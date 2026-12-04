@@ -1,0 +1,5 @@
+[submodule "upstream"]
+	path = upstream
+	url = https://github.com/anthropics/terraform-provider-anthropic
+	# Builds apply patches in this submodule; only report gitlink changes.
+	ignore = dirty

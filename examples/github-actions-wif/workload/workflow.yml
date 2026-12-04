@@ -1,0 +1,54 @@
+# Copy this file to .github/workflows/anthropic-wif-example.yml to turn it on.
+name: Anthropic GitHub WIF example
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: Deploy the example or delete its vault
+        type: choice
+        options: [up, destroy]
+        default: up
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: anthropic-wif-example
+      cancel-in-progress: false
+    env:
+      # Authentication to Pulumi Cloud is separate from authentication to Anthropic.
+      PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+      PULUMI_STACK: ${{ vars.ANTHROPIC_WIF_EXAMPLE_STACK }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_WIF_EXAMPLE_ORGANIZATION_ID }}
+      ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WIF_EXAMPLE_WORKSPACE_ID }}
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_WIF_EXAMPLE_FEDERATION_RULE_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_WIF_EXAMPLE_SERVICE_ACCOUNT_ID }}
+      # The provider runs this for every token exchange, so each exchange gets
+      # its own GitHub token. GitHub tokens work only once when the issuer
+      # checks jti.
+      ANTHROPIC_IDENTITY_TOKEN_COMMAND: ${{ github.workspace }}/examples/github-actions-wif/workload/get-github-oidc-token.sh
+      # These take precedence over federation; keep them out of this job.
+      ANTHROPIC_API_KEY: ""
+      ANTHROPIC_AUTH_TOKEN: ""
+      PULUMI_COMMAND: ${{ inputs.command }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pulumi/actions@v6
+      - name: Run the example
+        working-directory: examples/github-actions-wif/workload
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${PULUMI_STACK:?Set ANTHROPIC_WIF_EXAMPLE_STACK}"
+          : "${ANTHROPIC_ORGANIZATION_ID:?Set ANTHROPIC_WIF_EXAMPLE_ORGANIZATION_ID}"
+          : "${ANTHROPIC_WORKSPACE_ID:?Set ANTHROPIC_WIF_EXAMPLE_WORKSPACE_ID}"
+          : "${ANTHROPIC_FEDERATION_RULE_ID:?Set ANTHROPIC_WIF_EXAMPLE_FEDERATION_RULE_ID}"
+          : "${ANTHROPIC_SERVICE_ACCOUNT_ID:?Set ANTHROPIC_WIF_EXAMPLE_SERVICE_ACCOUNT_ID}"
+          pulumi stack select "${PULUMI_STACK}" --non-interactive
+          pulumi config set anthropic:organizationId "${ANTHROPIC_ORGANIZATION_ID}"
+          pulumi config set anthropic:workspaceId "${ANTHROPIC_WORKSPACE_ID}"
+          pulumi "${PULUMI_COMMAND}" --yes --non-interactive
