@@ -18,6 +18,10 @@ lint: true
 # Enables automatic generation of basic docs pages for the registry.
 registryDocs: true
 
+npmTrustedPublishing: true
+pypiTrustedPublishing: true
+nugetTrustedPublishing: true
+
 # Enables ESC for CI secrets. Uses the default environment,
 # github-secrets/pulumi-pulumi-anthropic.
 esc:
