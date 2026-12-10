@@ -1,3 +1,0 @@
-name: anthropic
-description: A Pulumi resource provider for anthropic.
-language: dotnet
