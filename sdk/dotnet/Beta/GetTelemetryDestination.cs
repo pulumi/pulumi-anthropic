@@ -116,7 +116,7 @@ namespace Pulumi.Anthropic.Beta
         public readonly Outputs.GetTelemetryDestinationStateResult State;
         public readonly Outputs.GetTelemetryDestinationTracesResult Traces;
         public readonly string UpdatedAt;
-        public readonly string Workspaces;
+        public readonly Outputs.GetTelemetryDestinationWorkspacesResult Workspaces;
 
         [OutputConstructor]
         private GetTelemetryDestinationResult(
@@ -142,7 +142,7 @@ namespace Pulumi.Anthropic.Beta
 
             string updatedAt,
 
-            string workspaces)
+            Outputs.GetTelemetryDestinationWorkspacesResult workspaces)
         {
             Betas = betas;
             CreatedAt = createdAt;

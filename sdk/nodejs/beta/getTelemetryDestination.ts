@@ -64,7 +64,7 @@ export interface GetTelemetryDestinationResult {
     readonly state: outputs.beta.GetTelemetryDestinationState;
     readonly traces: outputs.beta.GetTelemetryDestinationTraces;
     readonly updatedAt: string;
-    readonly workspaces: string;
+    readonly workspaces: outputs.beta.GetTelemetryDestinationWorkspaces;
 }
 /**
  * An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace's spans go to every enabled destination that covers it.

@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationDeliveryHealthTraces;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -13,40 +14,70 @@ public final class GetTelemetryDestinationDeliveryHealth {
     /**
      * @return A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
      * 
+     * @deprecated Read `delivery_health.traces.last_error` instead.
+     * 
      */
+    @Deprecated
     private String lastError;
     /**
      * @return Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
      * 
+     * @deprecated Read `delivery_health.traces.last_error_at` instead.
+     * 
      */
+    @Deprecated
     private String lastErrorAt;
     /**
      * @return Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
      * 
+     * @deprecated Read `delivery_health.traces.last_success_at` instead.
+     * 
      */
+    @Deprecated
     private String lastSuccessAt;
+    /**
+     * @return The most recent results of the deliveries of spans to this destination.
+     * 
+     */
+    private GetTelemetryDestinationDeliveryHealthTraces traces;
 
     private GetTelemetryDestinationDeliveryHealth() {}
     /**
      * @return A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
      * 
+     * @deprecated Read `delivery_health.traces.last_error` instead.
+     * 
      */
+    @Deprecated
     public String lastError() {
         return this.lastError;
     }
     /**
      * @return Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
      * 
+     * @deprecated Read `delivery_health.traces.last_error_at` instead.
+     * 
      */
+    @Deprecated
     public String lastErrorAt() {
         return this.lastErrorAt;
     }
     /**
      * @return Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
      * 
+     * @deprecated Read `delivery_health.traces.last_success_at` instead.
+     * 
      */
+    @Deprecated
     public String lastSuccessAt() {
         return this.lastSuccessAt;
+    }
+    /**
+     * @return The most recent results of the deliveries of spans to this destination.
+     * 
+     */
+    public GetTelemetryDestinationDeliveryHealthTraces traces() {
+        return this.traces;
     }
 
     public static Builder builder() {
@@ -61,12 +92,14 @@ public final class GetTelemetryDestinationDeliveryHealth {
         private String lastError;
         private String lastErrorAt;
         private String lastSuccessAt;
+        private GetTelemetryDestinationDeliveryHealthTraces traces;
         public Builder() {}
         public Builder(GetTelemetryDestinationDeliveryHealth defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.lastError = defaults.lastError;
     	      this.lastErrorAt = defaults.lastErrorAt;
     	      this.lastSuccessAt = defaults.lastSuccessAt;
+    	      this.traces = defaults.traces;
         }
 
         @CustomType.Setter
@@ -93,11 +126,20 @@ public final class GetTelemetryDestinationDeliveryHealth {
             this.lastSuccessAt = lastSuccessAt;
             return this;
         }
+        @CustomType.Setter
+        public Builder traces(GetTelemetryDestinationDeliveryHealthTraces traces) {
+            if (traces == null) {
+              throw new MissingRequiredPropertyException("GetTelemetryDestinationDeliveryHealth", "traces");
+            }
+            this.traces = traces;
+            return this;
+        }
         public GetTelemetryDestinationDeliveryHealth build() {
             final var _resultValue = new GetTelemetryDestinationDeliveryHealth();
             _resultValue.lastError = lastError;
             _resultValue.lastErrorAt = lastErrorAt;
             _resultValue.lastSuccessAt = lastSuccessAt;
+            _resultValue.traces = traces;
             return _resultValue;
         }
     }

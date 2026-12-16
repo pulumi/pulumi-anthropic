@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -32,19 +32,17 @@ public final class AgentToolAgentToolset20260401DefaultConfigArgs extends com.pu
     }
 
     /**
-     * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
+     * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
      * 
      */
     @Import(name="permissionPolicy")
-    private @Nullable Output<String> permissionPolicy;
+    private @Nullable Output<AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs> permissionPolicy;
 
     /**
-     * @return Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
+     * @return Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
      * 
      */
-    public Optional<Output<String>> permissionPolicy() {
+    public Optional<Output<AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs>> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -95,25 +93,23 @@ public final class AgentToolAgentToolset20260401DefaultConfigArgs extends com.pu
         }
 
         /**
-         * @param permissionPolicy Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
+         * @param permissionPolicy Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(@Nullable Output<String> permissionPolicy) {
+        public Builder permissionPolicy(@Nullable Output<AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs> permissionPolicy) {
             $.permissionPolicy = permissionPolicy;
             return this;
         }
 
         /**
-         * @param permissionPolicy Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
+         * @param permissionPolicy Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs permissionPolicy) {
             return permissionPolicy(Output.of(permissionPolicy));
         }
 

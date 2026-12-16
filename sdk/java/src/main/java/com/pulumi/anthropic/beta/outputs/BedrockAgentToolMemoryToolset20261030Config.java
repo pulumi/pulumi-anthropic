@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
@@ -26,10 +27,9 @@ public final class BedrockAgentToolMemoryToolset20261030Config {
     private String name;
     /**
      * @return Permission policy for this tool. Overrides the default*config setting.
-     * Available values: &#34;always*allow&#34;, &#34;alwaysAsk&#34;, &#34;auto&#34;.
      * 
      */
-    private @Nullable String permissionPolicy;
+    private @Nullable BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy permissionPolicy;
     /**
      * @return Optional. Must equal `name`.
      * Available values: &#34;memory*list&#34;, &#34;memory*read&#34;, &#34;memory*search&#34;, &#34;memory*write&#34;, &#34;memory*str*replace&#34;, &#34;memory*append&#34;, &#34;memory*delete&#34;.
@@ -55,10 +55,9 @@ public final class BedrockAgentToolMemoryToolset20261030Config {
     }
     /**
      * @return Permission policy for this tool. Overrides the default*config setting.
-     * Available values: &#34;always*allow&#34;, &#34;alwaysAsk&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<String> permissionPolicy() {
+    public Optional<BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
     /**
@@ -81,7 +80,7 @@ public final class BedrockAgentToolMemoryToolset20261030Config {
     public static final class Builder {
         private @Nullable Boolean enabled;
         private String name;
-        private @Nullable String permissionPolicy;
+        private @Nullable BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy permissionPolicy;
         private @Nullable String type;
         public Builder() {}
         public Builder(BedrockAgentToolMemoryToolset20261030Config defaults) {
@@ -107,7 +106,7 @@ public final class BedrockAgentToolMemoryToolset20261030Config {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(@Nullable String permissionPolicy) {
+        public Builder permissionPolicy(@Nullable BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy permissionPolicy) {
 
             this.permissionPolicy = permissionPolicy;
             return this;

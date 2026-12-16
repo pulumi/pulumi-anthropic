@@ -43,13 +43,13 @@ type LookupTelemetryDestinationResult struct {
 	// Human-readable name for the destination. Null when none was set.
 	DisplayName string `pulumi:"displayName"`
 	// The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
-	EndpointUrl string                        `pulumi:"endpointUrl"`
-	HeaderNames []string                      `pulumi:"headerNames"`
-	Id          string                        `pulumi:"id"`
-	State       GetTelemetryDestinationState  `pulumi:"state"`
-	Traces      GetTelemetryDestinationTraces `pulumi:"traces"`
-	UpdatedAt   string                        `pulumi:"updatedAt"`
-	Workspaces  string                        `pulumi:"workspaces"`
+	EndpointUrl string                            `pulumi:"endpointUrl"`
+	HeaderNames []string                          `pulumi:"headerNames"`
+	Id          string                            `pulumi:"id"`
+	State       GetTelemetryDestinationState      `pulumi:"state"`
+	Traces      GetTelemetryDestinationTraces     `pulumi:"traces"`
+	UpdatedAt   string                            `pulumi:"updatedAt"`
+	Workspaces  GetTelemetryDestinationWorkspaces `pulumi:"workspaces"`
 }
 
 func LookupTelemetryDestinationOutput(ctx *pulumi.Context, args LookupTelemetryDestinationOutputArgs, opts ...pulumi.InvokeOption) LookupTelemetryDestinationResultOutput {
@@ -136,8 +136,8 @@ func (o LookupTelemetryDestinationResultOutput) UpdatedAt() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupTelemetryDestinationResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-func (o LookupTelemetryDestinationResultOutput) Workspaces() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupTelemetryDestinationResult) string { return v.Workspaces }).(pulumi.StringOutput)
+func (o LookupTelemetryDestinationResultOutput) Workspaces() GetTelemetryDestinationWorkspacesOutput {
+	return o.ApplyT(func(v LookupTelemetryDestinationResult) GetTelemetryDestinationWorkspaces { return v.Workspaces }).(GetTelemetryDestinationWorkspacesOutput)
 }
 
 func init() {

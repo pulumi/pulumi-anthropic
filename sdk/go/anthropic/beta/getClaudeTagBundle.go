@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
 func GetClaudeTagBundle(ctx *pulumi.Context, args *GetClaudeTagBundleArgs, opts ...pulumi.InvokeOption) (*GetClaudeTagBundleResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetClaudeTagBundleResult

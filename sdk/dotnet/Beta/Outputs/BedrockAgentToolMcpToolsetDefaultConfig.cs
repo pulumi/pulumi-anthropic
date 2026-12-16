@@ -19,15 +19,14 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly bool? Enabled;
         /// <summary>
         /// Default permission policy for tools from this server.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy? PermissionPolicy;
 
         [OutputConstructor]
         private BedrockAgentToolMcpToolsetDefaultConfig(
             bool? enabled,
 
-            string? permissionPolicy)
+            Outputs.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy? permissionPolicy)
         {
             Enabled = enabled;
             PermissionPolicy = permissionPolicy;

@@ -25,6 +25,10 @@ namespace Pulumi.Anthropic.Beta.Outputs
         /// Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
         /// </summary>
         public readonly string? Name;
+        /// <summary>
+        /// Permission policy for this tool, evaluated by the server for each call. The decision is in `EvaluatedPermission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+        /// </summary>
+        public readonly Outputs.AgentToolCustomPermissionPolicy? PermissionPolicy;
 
         [OutputConstructor]
         private AgentToolCustom(
@@ -32,11 +36,14 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string? inputSchema,
 
-            string? name)
+            string? name,
+
+            Outputs.AgentToolCustomPermissionPolicy? permissionPolicy)
         {
             Description = description;
             InputSchema = inputSchema;
             Name = name;
+            PermissionPolicy = permissionPolicy;
         }
     }
 }

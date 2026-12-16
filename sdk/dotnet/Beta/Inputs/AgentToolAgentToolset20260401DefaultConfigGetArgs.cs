@@ -19,11 +19,10 @@ namespace Pulumi.Anthropic.Beta.Inputs
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
+        /// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
         /// </summary>
         [Input("permissionPolicy")]
-        public Input<string>? PermissionPolicy { get; set; }
+        public Input<Inputs.AgentToolAgentToolset20260401DefaultConfigPermissionPolicyGetArgs>? PermissionPolicy { get; set; }
 
         public AgentToolAgentToolset20260401DefaultConfigGetArgs()
         {

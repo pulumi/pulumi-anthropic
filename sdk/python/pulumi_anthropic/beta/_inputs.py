@@ -27,6 +27,18 @@ __all__ = [
     'AgentMcpServerUrlArgsDict',
     'AgentModelArgs',
     'AgentModelArgsDict',
+    'AgentModelEffortArgs',
+    'AgentModelEffortArgsDict',
+    'AgentModelEffortHighArgs',
+    'AgentModelEffortHighArgsDict',
+    'AgentModelEffortLowArgs',
+    'AgentModelEffortLowArgsDict',
+    'AgentModelEffortMaxArgs',
+    'AgentModelEffortMaxArgsDict',
+    'AgentModelEffortMediumArgs',
+    'AgentModelEffortMediumArgsDict',
+    'AgentModelEffortXhighArgs',
+    'AgentModelEffortXhighArgsDict',
     'AgentMultiagentArgs',
     'AgentMultiagentArgsDict',
     'AgentMultiagentCoordinatorArgs',
@@ -53,6 +65,12 @@ __all__ = [
     'AgentMultiagentMultiagent20261001SubagentsDisabledArgsDict',
     'AgentMultiagentMultiagent20261001SubagentsEnabledArgs',
     'AgentMultiagentMultiagent20261001SubagentsEnabledArgsDict',
+    'AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs',
+    'AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgsDict',
+    'AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabledArgs',
+    'AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabledArgsDict',
+    'AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabledArgs',
+    'AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabledArgsDict',
     'AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentArgs',
     'AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentArgsDict',
     'AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentAgentArgs',
@@ -65,6 +83,12 @@ __all__ = [
     'AgentMultiagentMultiagent20261001WorkflowsDisabledArgsDict',
     'AgentMultiagentMultiagent20261001WorkflowsEnabledArgs',
     'AgentMultiagentMultiagent20261001WorkflowsEnabledArgsDict',
+    'AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs',
+    'AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgsDict',
+    'AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabledArgs',
+    'AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabledArgsDict',
+    'AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabledArgs',
+    'AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabledArgsDict',
     'AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgs',
     'AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgsDict',
     'AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentAgentArgs',
@@ -85,16 +109,64 @@ __all__ = [
     'AgentToolAgentToolset20260401ConfigArgsDict',
     'AgentToolAgentToolset20260401ConfigBashArgs',
     'AgentToolAgentToolset20260401ConfigBashArgsDict',
+    'AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs',
+    'AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgsDict',
     'AgentToolAgentToolset20260401ConfigEditArgs',
     'AgentToolAgentToolset20260401ConfigEditArgsDict',
+    'AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs',
+    'AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgsDict',
     'AgentToolAgentToolset20260401ConfigGlobArgs',
     'AgentToolAgentToolset20260401ConfigGlobArgsDict',
+    'AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs',
+    'AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgsDict',
     'AgentToolAgentToolset20260401ConfigGrepArgs',
     'AgentToolAgentToolset20260401ConfigGrepArgsDict',
+    'AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs',
+    'AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgsDict',
     'AgentToolAgentToolset20260401ConfigReadArgs',
     'AgentToolAgentToolset20260401ConfigReadArgsDict',
+    'AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs',
+    'AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgsDict',
     'AgentToolAgentToolset20260401ConfigWebFetchArgs',
     'AgentToolAgentToolset20260401ConfigWebFetchArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs',
+    'AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgsDict',
     'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs',
     'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgsDict',
     'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgs',
@@ -125,28 +197,86 @@ __all__ = [
     'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsOnlyArgsDict',
     'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsOnlyToolArgs',
     'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsOnlyToolArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs',
+    'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs',
+    'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs',
+    'AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgsDict',
     'AgentToolAgentToolset20260401ConfigWebSearchArgs',
     'AgentToolAgentToolset20260401ConfigWebSearchArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs',
+    'AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgsDict',
     'AgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs',
     'AgentToolAgentToolset20260401ConfigWebSearchUserLocationArgsDict',
     'AgentToolAgentToolset20260401ConfigWriteArgs',
     'AgentToolAgentToolset20260401ConfigWriteArgsDict',
+    'AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs',
+    'AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgsDict',
     'AgentToolAgentToolset20260401DefaultConfigArgs',
     'AgentToolAgentToolset20260401DefaultConfigArgsDict',
+    'AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs',
+    'AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgsDict',
+    'AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs',
+    'AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs',
+    'AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs',
+    'AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgsDict',
     'AgentToolCustomArgs',
     'AgentToolCustomArgsDict',
+    'AgentToolCustomPermissionPolicyArgs',
+    'AgentToolCustomPermissionPolicyArgsDict',
+    'AgentToolCustomPermissionPolicyAlwaysAllowArgs',
+    'AgentToolCustomPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolCustomPermissionPolicyAlwaysAskArgs',
+    'AgentToolCustomPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolCustomPermissionPolicyAutoArgs',
+    'AgentToolCustomPermissionPolicyAutoArgsDict',
     'AgentToolMcpToolsetArgs',
     'AgentToolMcpToolsetArgsDict',
     'AgentToolMcpToolsetConfigArgs',
     'AgentToolMcpToolsetConfigArgsDict',
+    'AgentToolMcpToolsetConfigPermissionPolicyArgs',
+    'AgentToolMcpToolsetConfigPermissionPolicyArgsDict',
+    'AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs',
+    'AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs',
+    'AgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolMcpToolsetConfigPermissionPolicyAutoArgs',
+    'AgentToolMcpToolsetConfigPermissionPolicyAutoArgsDict',
     'AgentToolMcpToolsetDefaultConfigArgs',
     'AgentToolMcpToolsetDefaultConfigArgsDict',
+    'AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs',
+    'AgentToolMcpToolsetDefaultConfigPermissionPolicyArgsDict',
+    'AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs',
+    'AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgsDict',
+    'AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs',
+    'AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgsDict',
+    'AgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs',
+    'AgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgsDict',
     'BedrockAgentCreatedByArgs',
     'BedrockAgentCreatedByArgsDict',
+    'BedrockAgentCreatedByIamUserActorArgs',
+    'BedrockAgentCreatedByIamUserActorArgsDict',
     'BedrockAgentCreatedByPersonActorArgs',
     'BedrockAgentCreatedByPersonActorArgsDict',
     'BedrockAgentCreatedByRoleActorArgs',
     'BedrockAgentCreatedByRoleActorArgsDict',
+    'BedrockAgentCreatedByRootUserActorArgs',
+    'BedrockAgentCreatedByRootUserActorArgsDict',
     'BedrockAgentExecutionIdentityArgs',
     'BedrockAgentExecutionIdentityArgsDict',
     'BedrockAgentExecutionIdentityAwsRoleArgs',
@@ -157,6 +287,18 @@ __all__ = [
     'BedrockAgentMcpServerAwsAgentcoreGatewayArgsDict',
     'BedrockAgentModelArgs',
     'BedrockAgentModelArgsDict',
+    'BedrockAgentModelEffortArgs',
+    'BedrockAgentModelEffortArgsDict',
+    'BedrockAgentModelEffortHighArgs',
+    'BedrockAgentModelEffortHighArgsDict',
+    'BedrockAgentModelEffortLowArgs',
+    'BedrockAgentModelEffortLowArgsDict',
+    'BedrockAgentModelEffortMaxArgs',
+    'BedrockAgentModelEffortMaxArgsDict',
+    'BedrockAgentModelEffortMediumArgs',
+    'BedrockAgentModelEffortMediumArgsDict',
+    'BedrockAgentModelEffortXhighArgs',
+    'BedrockAgentModelEffortXhighArgsDict',
     'BedrockAgentMultiagentArgs',
     'BedrockAgentMultiagentArgsDict',
     'BedrockAgentMultiagentCoordinatorArgs',
@@ -181,16 +323,64 @@ __all__ = [
     'BedrockAgentToolAgentToolset20260401ConfigArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigBashArgs',
     'BedrockAgentToolAgentToolset20260401ConfigBashArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigEditArgs',
     'BedrockAgentToolAgentToolset20260401ConfigEditArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigGlobArgs',
     'BedrockAgentToolAgentToolset20260401ConfigGlobArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigGrepArgs',
     'BedrockAgentToolAgentToolset20260401ConfigGrepArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigReadArgs',
     'BedrockAgentToolAgentToolset20260401ConfigReadArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigWebFetchArgs',
     'BedrockAgentToolAgentToolset20260401ConfigWebFetchArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs',
     'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgs',
@@ -221,28 +411,98 @@ __all__ = [
     'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsOnlyArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsOnlyToolArgs',
     'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsOnlyToolArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigWebSearchArgs',
     'BedrockAgentToolAgentToolset20260401ConfigWebSearchArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs',
     'BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocationArgsDict',
     'BedrockAgentToolAgentToolset20260401ConfigWriteArgs',
     'BedrockAgentToolAgentToolset20260401ConfigWriteArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgsDict',
     'BedrockAgentToolAgentToolset20260401DefaultConfigArgs',
     'BedrockAgentToolAgentToolset20260401DefaultConfigArgsDict',
+    'BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs',
+    'BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgsDict',
+    'BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs',
+    'BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgsDict',
     'BedrockAgentToolCustomArgs',
     'BedrockAgentToolCustomArgsDict',
+    'BedrockAgentToolCustomPermissionPolicyArgs',
+    'BedrockAgentToolCustomPermissionPolicyArgsDict',
+    'BedrockAgentToolCustomPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolCustomPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolCustomPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolCustomPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolCustomPermissionPolicyAutoArgs',
+    'BedrockAgentToolCustomPermissionPolicyAutoArgsDict',
     'BedrockAgentToolMcpToolsetArgs',
     'BedrockAgentToolMcpToolsetArgsDict',
     'BedrockAgentToolMcpToolsetConfigArgs',
     'BedrockAgentToolMcpToolsetConfigArgsDict',
+    'BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs',
+    'BedrockAgentToolMcpToolsetConfigPermissionPolicyArgsDict',
+    'BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolMcpToolsetConfigPermissionPolicyAutoArgs',
+    'BedrockAgentToolMcpToolsetConfigPermissionPolicyAutoArgsDict',
     'BedrockAgentToolMcpToolsetDefaultConfigArgs',
     'BedrockAgentToolMcpToolsetDefaultConfigArgsDict',
+    'BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgs',
+    'BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgsDict',
+    'BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs',
+    'BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgsDict',
     'BedrockAgentToolMemoryToolset20261030Args',
     'BedrockAgentToolMemoryToolset20261030ArgsDict',
     'BedrockAgentToolMemoryToolset20261030ConfigArgs',
     'BedrockAgentToolMemoryToolset20261030ConfigArgsDict',
+    'BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgs',
+    'BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgsDict',
+    'BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAutoArgs',
+    'BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAutoArgsDict',
     'BedrockAgentToolMemoryToolset20261030DefaultConfigArgs',
     'BedrockAgentToolMemoryToolset20261030DefaultConfigArgsDict',
+    'BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs',
+    'BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgsDict',
+    'BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllowArgs',
+    'BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllowArgsDict',
+    'BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAskArgs',
+    'BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAskArgsDict',
+    'BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAutoArgs',
+    'BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAutoArgsDict',
     'BedrockMemoryPreconditionArgs',
     'BedrockMemoryPreconditionArgsDict',
     'BedrockMemoryPreconditionContentSha256Args',
@@ -253,12 +513,34 @@ __all__ = [
     'BedrockMemoryStoreBackendManagedArgsDict',
     'BedrockMemoryStoreCreatedByArgs',
     'BedrockMemoryStoreCreatedByArgsDict',
+    'BedrockMemoryStoreCreatedByIamUserActorArgs',
+    'BedrockMemoryStoreCreatedByIamUserActorArgsDict',
     'BedrockMemoryStoreCreatedByPersonActorArgs',
     'BedrockMemoryStoreCreatedByPersonActorArgsDict',
     'BedrockMemoryStoreCreatedByRoleActorArgs',
     'BedrockMemoryStoreCreatedByRoleActorArgsDict',
+    'BedrockMemoryStoreCreatedByRootUserActorArgs',
+    'BedrockMemoryStoreCreatedByRootUserActorArgsDict',
     'ClaudeTagSlackChannelSettingsArgs',
     'ClaudeTagSlackChannelSettingsArgsDict',
+    'ClaudeTagSlackChannelSettingsGuestPolicyArgs',
+    'ClaudeTagSlackChannelSettingsGuestPolicyArgsDict',
+    'ClaudeTagSlackChannelSettingsGuestPolicyAllowArgs',
+    'ClaudeTagSlackChannelSettingsGuestPolicyAllowArgsDict',
+    'ClaudeTagSlackChannelSettingsGuestPolicyChannelOnlyArgs',
+    'ClaudeTagSlackChannelSettingsGuestPolicyChannelOnlyArgsDict',
+    'ClaudeTagSlackChannelSettingsGuestPolicyRestrictArgs',
+    'ClaudeTagSlackChannelSettingsGuestPolicyRestrictArgsDict',
+    'ClaudeTagSlackChannelSettingsReplyModeArgs',
+    'ClaudeTagSlackChannelSettingsReplyModeArgsDict',
+    'ClaudeTagSlackChannelSettingsReplyModeAlwaysAwakeArgs',
+    'ClaudeTagSlackChannelSettingsReplyModeAlwaysAwakeArgsDict',
+    'ClaudeTagSlackChannelSettingsReplyModeAutomaticArgs',
+    'ClaudeTagSlackChannelSettingsReplyModeAutomaticArgsDict',
+    'ClaudeTagSlackChannelSettingsReplyModeMentionOnlyArgs',
+    'ClaudeTagSlackChannelSettingsReplyModeMentionOnlyArgsDict',
+    'ClaudeTagSlackChannelSettingsReplyModeThreadArgs',
+    'ClaudeTagSlackChannelSettingsReplyModeThreadArgsDict',
     'ClaudeTagSlackChannelSlackArgs',
     'ClaudeTagSlackChannelSlackArgsDict',
     'ClaudeTagSlackChannelSourcesArgs',
@@ -361,6 +643,24 @@ __all__ = [
     'ClaudeTagSlackChannelSourcesReplyModeSlackWorkspaceArgsDict',
     'ClaudeTagSlackWorkspaceSettingsArgs',
     'ClaudeTagSlackWorkspaceSettingsArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsGuestPolicyArgs',
+    'ClaudeTagSlackWorkspaceSettingsGuestPolicyArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsGuestPolicyAllowArgs',
+    'ClaudeTagSlackWorkspaceSettingsGuestPolicyAllowArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnlyArgs',
+    'ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnlyArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrictArgs',
+    'ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrictArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeArgs',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwakeArgs',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwakeArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeAutomaticArgs',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeAutomaticArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnlyArgs',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnlyArgsDict',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeThreadArgs',
+    'ClaudeTagSlackWorkspaceSettingsReplyModeThreadArgsDict',
     'ClaudeTagSlackWorkspaceSlackArgs',
     'ClaudeTagSlackWorkspaceSlackArgsDict',
     'ClaudeTagSlackWorkspaceSourcesArgs',
@@ -465,6 +765,12 @@ __all__ = [
     'DeploymentAgentArgsDict',
     'DeploymentAgentAgentArgs',
     'DeploymentAgentAgentArgsDict',
+    'DeploymentAsyncToolsArgs',
+    'DeploymentAsyncToolsArgsDict',
+    'DeploymentAsyncToolsDisabledArgs',
+    'DeploymentAsyncToolsDisabledArgsDict',
+    'DeploymentAsyncToolsEnabledArgs',
+    'DeploymentAsyncToolsEnabledArgsDict',
     'DeploymentBudgetArgs',
     'DeploymentBudgetArgsDict',
     'DeploymentBudgetLimitArgs',
@@ -519,6 +825,36 @@ __all__ = [
     'DeploymentPausedReasonArgsDict',
     'DeploymentPausedReasonErrorArgs',
     'DeploymentPausedReasonErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorArgs',
+    'DeploymentPausedReasonErrorErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorAgentArchivedErrorArgs',
+    'DeploymentPausedReasonErrorErrorAgentArchivedErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorEnvironmentArchivedErrorArgs',
+    'DeploymentPausedReasonErrorErrorEnvironmentArchivedErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorEnvironmentNotFoundErrorArgs',
+    'DeploymentPausedReasonErrorErrorEnvironmentNotFoundErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorFileNotFoundErrorArgs',
+    'DeploymentPausedReasonErrorErrorFileNotFoundErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorMcpEgressBlockedErrorArgs',
+    'DeploymentPausedReasonErrorErrorMcpEgressBlockedErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorMemoryStoreArchivedErrorArgs',
+    'DeploymentPausedReasonErrorErrorMemoryStoreArchivedErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorOrganizationDisabledErrorArgs',
+    'DeploymentPausedReasonErrorErrorOrganizationDisabledErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedErrorArgs',
+    'DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorSessionResourceNotFoundErrorArgs',
+    'DeploymentPausedReasonErrorErrorSessionResourceNotFoundErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorSkillNotFoundErrorArgs',
+    'DeploymentPausedReasonErrorErrorSkillNotFoundErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorUnknownErrorArgs',
+    'DeploymentPausedReasonErrorErrorUnknownErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorVaultArchivedErrorArgs',
+    'DeploymentPausedReasonErrorErrorVaultArchivedErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorVaultNotFoundErrorArgs',
+    'DeploymentPausedReasonErrorErrorVaultNotFoundErrorArgsDict',
+    'DeploymentPausedReasonErrorErrorWorkspaceArchivedErrorArgs',
+    'DeploymentPausedReasonErrorErrorWorkspaceArchivedErrorArgsDict',
     'DeploymentPausedReasonManualArgs',
     'DeploymentPausedReasonManualArgsDict',
     'DeploymentResourceArgs',
@@ -553,12 +889,36 @@ __all__ = [
     'EnvironmentConfigCloudPackagesArgsDict',
     'EnvironmentConfigSelfHostedArgs',
     'EnvironmentConfigSelfHostedArgsDict',
+    'ExternalStorageProviderConfigArgs',
+    'ExternalStorageProviderConfigArgsDict',
+    'ExternalStorageProviderConfigAwsArgs',
+    'ExternalStorageProviderConfigAwsArgsDict',
+    'ExternalStorageProviderConfigGcpArgs',
+    'ExternalStorageProviderConfigGcpArgsDict',
+    'ExternalStorageStatusArgs',
+    'ExternalStorageStatusArgsDict',
+    'ExternalStorageStatusActiveArgs',
+    'ExternalStorageStatusActiveArgsDict',
+    'ExternalStorageStatusAvailableArgs',
+    'ExternalStorageStatusAvailableArgsDict',
+    'ExternalStorageStatusDrainingArgs',
+    'ExternalStorageStatusDrainingArgsDict',
+    'ExternalStorageStatusPendingConfigurationArgs',
+    'ExternalStorageStatusPendingConfigurationArgsDict',
     'MemoryPreconditionArgs',
     'MemoryPreconditionArgsDict',
     'MemoryPreconditionContentSha256Args',
     'MemoryPreconditionContentSha256ArgsDict',
     'SkillFileArgs',
     'SkillFileArgsDict',
+    'SpendLimitAutoRaiseArgs',
+    'SpendLimitAutoRaiseArgsDict',
+    'SpendLimitAutoRaiseRevertsToArgs',
+    'SpendLimitAutoRaiseRevertsToArgsDict',
+    'SpendLimitAutoRaiseRevertsToAmountArgs',
+    'SpendLimitAutoRaiseRevertsToAmountArgsDict',
+    'SpendLimitAutoRaiseRevertsToInheritedArgs',
+    'SpendLimitAutoRaiseRevertsToInheritedArgsDict',
     'SpendLimitScopeArgs',
     'SpendLimitScopeArgsDict',
     'SpendLimitScopeOrganizationArgs',
@@ -569,10 +929,22 @@ __all__ = [
     'SpendLimitScopeWorkspaceArgsDict',
     'TelemetryDestinationDeliveryHealthArgs',
     'TelemetryDestinationDeliveryHealthArgsDict',
+    'TelemetryDestinationDeliveryHealthTracesArgs',
+    'TelemetryDestinationDeliveryHealthTracesArgsDict',
     'TelemetryDestinationStateArgs',
     'TelemetryDestinationStateArgsDict',
     'TelemetryDestinationStateDisabledArgs',
     'TelemetryDestinationStateDisabledArgsDict',
+    'TelemetryDestinationStateDisabledReasonArgs',
+    'TelemetryDestinationStateDisabledReasonArgsDict',
+    'TelemetryDestinationStateDisabledReasonCallerArgs',
+    'TelemetryDestinationStateDisabledReasonCallerArgsDict',
+    'TelemetryDestinationStateDisabledReasonInvalidAddressArgs',
+    'TelemetryDestinationStateDisabledReasonInvalidAddressArgsDict',
+    'TelemetryDestinationStateDisabledReasonRedirectArgs',
+    'TelemetryDestinationStateDisabledReasonRedirectArgsDict',
+    'TelemetryDestinationStateDisabledReasonSustainedFailureArgs',
+    'TelemetryDestinationStateDisabledReasonSustainedFailureArgsDict',
     'TelemetryDestinationStateEnabledArgs',
     'TelemetryDestinationStateEnabledArgsDict',
     'TelemetryDestinationTracesArgs',
@@ -611,6 +983,24 @@ __all__ = [
     'VaultCredentialAuthMcpOauthRefreshTokenEndpointAuthNoneArgsDict',
     'VaultCredentialAuthStaticBearerArgs',
     'VaultCredentialAuthStaticBearerArgsDict',
+    'WorkspaceDataResidencyArgs',
+    'WorkspaceDataResidencyArgsDict',
+    'WorkspaceInferenceDataPrivacyArgs',
+    'WorkspaceInferenceDataPrivacyArgsDict',
+    'WorkspaceInferenceDataPrivacyHumanReviewArgs',
+    'WorkspaceInferenceDataPrivacyHumanReviewArgsDict',
+    'WorkspaceInferenceDataPrivacySafeguardsStorageArgs',
+    'WorkspaceInferenceDataPrivacySafeguardsStorageArgsDict',
+    'WorkspaceInferenceDataPrivacySafeguardsStorageExternalArgs',
+    'WorkspaceInferenceDataPrivacySafeguardsStorageExternalArgsDict',
+    'WorkspaceInferenceDataPrivacySafeguardsStorageInternalArgs',
+    'WorkspaceInferenceDataPrivacySafeguardsStorageInternalArgsDict',
+    'WorkspaceInferenceDataPrivacyTranscriptsStorageArgs',
+    'WorkspaceInferenceDataPrivacyTranscriptsStorageArgsDict',
+    'WorkspaceInferenceDataPrivacyTranscriptsStorageExternalArgs',
+    'WorkspaceInferenceDataPrivacyTranscriptsStorageExternalArgsDict',
+    'WorkspaceInferenceDataPrivacyTranscriptsStorageInternalArgs',
+    'WorkspaceInferenceDataPrivacyTranscriptsStorageInternalArgsDict',
     'GetBedrockMemoryFindOneByArgs',
     'GetBedrockMemoryFindOneByArgsDict',
     'GetClaudeTagSlackChannelFindOneByArgs',
@@ -769,10 +1159,9 @@ class AgentModelArgsDict(TypedDict):
     """
     The model that will power your agent.
     """
-    effort: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    effort: NotRequired[pulumi.Input[Optional['AgentModelEffortArgsDict']]]
     """
-    How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-    Available values: "low", "medium", "high", "xhigh", "max".
+    How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
     """
     inference_geo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -788,13 +1177,12 @@ class AgentModelArgsDict(TypedDict):
 class AgentModelArgs:
     def __init__(__self__, *,
                  id: pulumi.Input[_builtins.str],
-                 effort: pulumi.Input[Optional[_builtins.str]] = None,
+                 effort: pulumi.Input[Optional['AgentModelEffortArgs']] = None,
                  inference_geo: pulumi.Input[Optional[_builtins.str]] = None,
                  speed: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] id: The model that will power your agent.
-        :param pulumi.Input[_builtins.str] effort: How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-               Available values: "low", "medium", "high", "xhigh", "max".
+        :param pulumi.Input['AgentModelEffortArgs'] effort: How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
         :param pulumi.Input[_builtins.str] inference_geo: Geographic region for model inference. When unset, requests fall through to the workspace's default_inference_geo. On update, `model` is whole-object replacement — omitting inference_geo clears it.
         :param pulumi.Input[_builtins.str] speed: Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
                Available values: "standard", "fast".
@@ -821,15 +1209,14 @@ class AgentModelArgs:
 
     @_builtins.property
     @pulumi.getter
-    def effort(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def effort(self) -> pulumi.Input[Optional['AgentModelEffortArgs']]:
         """
-        How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-        Available values: "low", "medium", "high", "xhigh", "max".
+        How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
         """
         return pulumi.get(self, "effort")
 
     @effort.setter
-    def effort(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def effort(self, value: pulumi.Input[Optional['AgentModelEffortArgs']]):
         pulumi.set(self, "effort", value)
 
     @_builtins.property
@@ -856,6 +1243,123 @@ class AgentModelArgs:
     @speed.setter
     def speed(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "speed", value)
+
+
+class AgentModelEffortArgsDict(TypedDict):
+    high: NotRequired[pulumi.Input[Optional['AgentModelEffortHighArgsDict']]]
+    low: NotRequired[pulumi.Input[Optional['AgentModelEffortLowArgsDict']]]
+    max: NotRequired[pulumi.Input[Optional['AgentModelEffortMaxArgsDict']]]
+    medium: NotRequired[pulumi.Input[Optional['AgentModelEffortMediumArgsDict']]]
+    xhigh: NotRequired[pulumi.Input[Optional['AgentModelEffortXhighArgsDict']]]
+
+@pulumi.input_type
+class AgentModelEffortArgs:
+    def __init__(__self__, *,
+                 high: pulumi.Input[Optional['AgentModelEffortHighArgs']] = None,
+                 low: pulumi.Input[Optional['AgentModelEffortLowArgs']] = None,
+                 max: pulumi.Input[Optional['AgentModelEffortMaxArgs']] = None,
+                 medium: pulumi.Input[Optional['AgentModelEffortMediumArgs']] = None,
+                 xhigh: pulumi.Input[Optional['AgentModelEffortXhighArgs']] = None):
+        if high is not None:
+            pulumi.set(__self__, "high", high)
+        if low is not None:
+            pulumi.set(__self__, "low", low)
+        if max is not None:
+            pulumi.set(__self__, "max", max)
+        if medium is not None:
+            pulumi.set(__self__, "medium", medium)
+        if xhigh is not None:
+            pulumi.set(__self__, "xhigh", xhigh)
+
+    @_builtins.property
+    @pulumi.getter
+    def high(self) -> pulumi.Input[Optional['AgentModelEffortHighArgs']]:
+        return pulumi.get(self, "high")
+
+    @high.setter
+    def high(self, value: pulumi.Input[Optional['AgentModelEffortHighArgs']]):
+        pulumi.set(self, "high", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def low(self) -> pulumi.Input[Optional['AgentModelEffortLowArgs']]:
+        return pulumi.get(self, "low")
+
+    @low.setter
+    def low(self, value: pulumi.Input[Optional['AgentModelEffortLowArgs']]):
+        pulumi.set(self, "low", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> pulumi.Input[Optional['AgentModelEffortMaxArgs']]:
+        return pulumi.get(self, "max")
+
+    @max.setter
+    def max(self, value: pulumi.Input[Optional['AgentModelEffortMaxArgs']]):
+        pulumi.set(self, "max", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def medium(self) -> pulumi.Input[Optional['AgentModelEffortMediumArgs']]:
+        return pulumi.get(self, "medium")
+
+    @medium.setter
+    def medium(self, value: pulumi.Input[Optional['AgentModelEffortMediumArgs']]):
+        pulumi.set(self, "medium", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def xhigh(self) -> pulumi.Input[Optional['AgentModelEffortXhighArgs']]:
+        return pulumi.get(self, "xhigh")
+
+    @xhigh.setter
+    def xhigh(self, value: pulumi.Input[Optional['AgentModelEffortXhighArgs']]):
+        pulumi.set(self, "xhigh", value)
+
+
+class AgentModelEffortHighArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentModelEffortHighArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentModelEffortLowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentModelEffortLowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentModelEffortMaxArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentModelEffortMaxArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentModelEffortMediumArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentModelEffortMediumArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentModelEffortXhighArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentModelEffortXhighArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentMultiagentArgsDict(TypedDict):
@@ -1245,10 +1749,9 @@ class AgentMultiagentMultiagent20261001SubagentsDisabledArgs:
 
 
 class AgentMultiagentMultiagent20261001SubagentsEnabledArgsDict(TypedDict):
-    inline_agents: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    inline_agents: NotRequired[pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgsDict']]]
     """
     Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-    Available values: "enabled", "disabled".
     """
     predefined_agents: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentArgsDict']]]]]
     """
@@ -1258,11 +1761,10 @@ class AgentMultiagentMultiagent20261001SubagentsEnabledArgsDict(TypedDict):
 @pulumi.input_type
 class AgentMultiagentMultiagent20261001SubagentsEnabledArgs:
     def __init__(__self__, *,
-                 inline_agents: pulumi.Input[Optional[_builtins.str]] = None,
+                 inline_agents: pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs']] = None,
                  predefined_agents: pulumi.Input[Optional[Sequence[pulumi.Input['AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentArgs']]]] = None):
         """
-        :param pulumi.Input[_builtins.str] inline_agents: Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-               Available values: "enabled", "disabled".
+        :param pulumi.Input['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs'] inline_agents: Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
         :param pulumi.Input[Sequence[pulumi.Input['AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentArgs']]] predefined_agents: Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `workflows.predefined_agents`, and an agent in one list is not added to the other.
         """
         if inline_agents is not None:
@@ -1272,15 +1774,14 @@ class AgentMultiagentMultiagent20261001SubagentsEnabledArgs:
 
     @_builtins.property
     @pulumi.getter(name="inlineAgents")
-    def inline_agents(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def inline_agents(self) -> pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs']]:
         """
         Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-        Available values: "enabled", "disabled".
         """
         return pulumi.get(self, "inline_agents")
 
     @inline_agents.setter
-    def inline_agents(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def inline_agents(self, value: pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs']]):
         pulumi.set(self, "inline_agents", value)
 
     @_builtins.property
@@ -1294,6 +1795,57 @@ class AgentMultiagentMultiagent20261001SubagentsEnabledArgs:
     @predefined_agents.setter
     def predefined_agents(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentArgs']]]]):
         pulumi.set(self, "predefined_agents", value)
+
+
+class AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgsDict(TypedDict):
+    disabled: NotRequired[pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabledArgsDict']]]
+    enabled: NotRequired[pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabledArgsDict']]]
+
+@pulumi.input_type
+class AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs:
+    def __init__(__self__, *,
+                 disabled: pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabledArgs']] = None,
+                 enabled: pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabledArgs']] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabledArgs']]:
+        return pulumi.get(self, "disabled")
+
+    @disabled.setter
+    def disabled(self, value: pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabledArgs']]):
+        pulumi.set(self, "disabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabledArgs']]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional['AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabledArgs']]):
+        pulumi.set(self, "enabled", value)
+
+
+class AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabledArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabledArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentArgsDict(TypedDict):
@@ -1439,10 +1991,9 @@ class AgentMultiagentMultiagent20261001WorkflowsDisabledArgs:
 
 
 class AgentMultiagentMultiagent20261001WorkflowsEnabledArgsDict(TypedDict):
-    inline_agents: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    inline_agents: NotRequired[pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgsDict']]]
     """
     Whether a run's plan can define inline agents. Defaults to enabled.
-    Available values: "enabled", "disabled".
     """
     predefined_agents: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgsDict']]]]]
     """
@@ -1452,11 +2003,10 @@ class AgentMultiagentMultiagent20261001WorkflowsEnabledArgsDict(TypedDict):
 @pulumi.input_type
 class AgentMultiagentMultiagent20261001WorkflowsEnabledArgs:
     def __init__(__self__, *,
-                 inline_agents: pulumi.Input[Optional[_builtins.str]] = None,
+                 inline_agents: pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs']] = None,
                  predefined_agents: pulumi.Input[Optional[Sequence[pulumi.Input['AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgs']]]] = None):
         """
-        :param pulumi.Input[_builtins.str] inline_agents: Whether a run's plan can define inline agents. Defaults to enabled.
-               Available values: "enabled", "disabled".
+        :param pulumi.Input['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs'] inline_agents: Whether a run's plan can define inline agents. Defaults to enabled.
         :param pulumi.Input[Sequence[pulumi.Input['AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgs']]] predefined_agents: Predefined agents that a run's plan can use. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `subagents.predefined_agents`, and an agent in one list is not added to the other.
         """
         if inline_agents is not None:
@@ -1466,15 +2016,14 @@ class AgentMultiagentMultiagent20261001WorkflowsEnabledArgs:
 
     @_builtins.property
     @pulumi.getter(name="inlineAgents")
-    def inline_agents(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def inline_agents(self) -> pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs']]:
         """
         Whether a run's plan can define inline agents. Defaults to enabled.
-        Available values: "enabled", "disabled".
         """
         return pulumi.get(self, "inline_agents")
 
     @inline_agents.setter
-    def inline_agents(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def inline_agents(self, value: pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs']]):
         pulumi.set(self, "inline_agents", value)
 
     @_builtins.property
@@ -1488,6 +2037,57 @@ class AgentMultiagentMultiagent20261001WorkflowsEnabledArgs:
     @predefined_agents.setter
     def predefined_agents(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgs']]]]):
         pulumi.set(self, "predefined_agents", value)
+
+
+class AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgsDict(TypedDict):
+    disabled: NotRequired[pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabledArgsDict']]]
+    enabled: NotRequired[pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabledArgsDict']]]
+
+@pulumi.input_type
+class AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs:
+    def __init__(__self__, *,
+                 disabled: pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabledArgs']] = None,
+                 enabled: pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabledArgs']] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabledArgs']]:
+        return pulumi.get(self, "disabled")
+
+    @disabled.setter
+    def disabled(self, value: pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabledArgs']]):
+        pulumi.set(self, "disabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabledArgs']]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional['AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabledArgs']]):
+        pulumi.set(self, "enabled", value)
+
+
+class AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabledArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabledArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgsDict(TypedDict):
@@ -1932,21 +2532,19 @@ class AgentToolAgentToolset20260401ConfigBashArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class AgentToolAgentToolset20260401ConfigBashArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -1967,16 +2565,88 @@ class AgentToolAgentToolset20260401ConfigBashArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolAgentToolset20260401ConfigEditArgsDict(TypedDict):
@@ -1984,21 +2654,19 @@ class AgentToolAgentToolset20260401ConfigEditArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class AgentToolAgentToolset20260401ConfigEditArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -2019,16 +2687,88 @@ class AgentToolAgentToolset20260401ConfigEditArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolAgentToolset20260401ConfigGlobArgsDict(TypedDict):
@@ -2036,21 +2776,19 @@ class AgentToolAgentToolset20260401ConfigGlobArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class AgentToolAgentToolset20260401ConfigGlobArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -2071,16 +2809,88 @@ class AgentToolAgentToolset20260401ConfigGlobArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolAgentToolset20260401ConfigGrepArgsDict(TypedDict):
@@ -2088,21 +2898,19 @@ class AgentToolAgentToolset20260401ConfigGrepArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class AgentToolAgentToolset20260401ConfigGrepArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -2123,16 +2931,88 @@ class AgentToolAgentToolset20260401ConfigGrepArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolAgentToolset20260401ConfigReadArgsDict(TypedDict):
@@ -2140,21 +3020,19 @@ class AgentToolAgentToolset20260401ConfigReadArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class AgentToolAgentToolset20260401ConfigReadArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -2175,16 +3053,88 @@ class AgentToolAgentToolset20260401ConfigReadArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolAgentToolset20260401ConfigWebFetchArgsDict(TypedDict):
@@ -2204,10 +3154,9 @@ class AgentToolAgentToolset20260401ConfigWebFetchArgsDict(TypedDict):
     """
     Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
     url_sources: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgsDict']]]
     """
@@ -2221,15 +3170,14 @@ class AgentToolAgentToolset20260401ConfigWebFetchArgs:
                  blocked_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  max_content_tokens: pulumi.Input[Optional[_builtins.int]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs']] = None,
                  url_sources: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs']] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_domains: Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_domains: Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
         :param pulumi.Input[_builtins.int] max_content_tokens: Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         :param pulumi.Input['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs'] url_sources: Which sources contribute URLs the tool may fetch. Omit to allow every source.
         """
         if allowed_domains is not None:
@@ -2295,15 +3243,14 @@ class AgentToolAgentToolset20260401ConfigWebFetchArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
 
     @_builtins.property
@@ -2319,6 +3266,79 @@ class AgentToolAgentToolset20260401ConfigWebFetchArgs:
         pulumi.set(self, "url_sources", value)
 
 
+class AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
+
+
 class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgsDict(TypedDict):
     client_tool_results: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgsDict']]]
     """
@@ -2328,10 +3348,9 @@ class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgsDict(TypedDict):
     """
     Which of the web*search and web*fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web*search" or "web*fetch".
     """
-    user_input: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    user_input: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgsDict']]]
     """
     Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-    Available values: "all", "none".
     """
 
 @pulumi.input_type
@@ -2339,12 +3358,11 @@ class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs:
     def __init__(__self__, *,
                  client_tool_results: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgs']] = None,
                  server_tool_results: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsArgs']] = None,
-                 user_input: pulumi.Input[Optional[_builtins.str]] = None):
+                 user_input: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs']] = None):
         """
         :param pulumi.Input['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgs'] client_tool_results: Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array.
         :param pulumi.Input['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsArgs'] server_tool_results: Which of the web*search and web*fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web*search" or "web*fetch".
-        :param pulumi.Input[_builtins.str] user_input: Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-               Available values: "all", "none".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs'] user_input: Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
         """
         if client_tool_results is not None:
             pulumi.set(__self__, "client_tool_results", client_tool_results)
@@ -2379,15 +3397,14 @@ class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs:
 
     @_builtins.property
     @pulumi.getter(name="userInput")
-    def user_input(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def user_input(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs']]:
         """
         Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-        Available values: "all", "none".
         """
         return pulumi.get(self, "user_input")
 
     @user_input.setter
-    def user_input(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def user_input(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs']]):
         pulumi.set(self, "user_input", value)
 
 
@@ -2773,6 +3790,57 @@ class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsOnly
         pulumi.set(self, "name", value)
 
 
+class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgsDict(TypedDict):
+    all: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgsDict']]]
+    none: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs:
+    def __init__(__self__, *,
+                 all: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs']] = None,
+                 none: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs']] = None):
+        if all is not None:
+            pulumi.set(__self__, "all", all)
+        if none is not None:
+            pulumi.set(__self__, "none", none)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs']]:
+        return pulumi.get(self, "all")
+
+    @all.setter
+    def all(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs']]):
+        pulumi.set(self, "all", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def none(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs']]:
+        return pulumi.get(self, "none")
+
+    @none.setter
+    def none(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs']]):
+        pulumi.set(self, "none", value)
+
+
+class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs:
+    def __init__(__self__):
+        pass
+
+
 class AgentToolAgentToolset20260401ConfigWebSearchArgsDict(TypedDict):
     allowed_domains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -2786,10 +3854,9 @@ class AgentToolAgentToolset20260401ConfigWebSearchArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
     user_location: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchUserLocationArgsDict']]]
     """
@@ -2802,14 +3869,13 @@ class AgentToolAgentToolset20260401ConfigWebSearchArgs:
                  allowed_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  blocked_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs']] = None,
                  user_location: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs']] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_domains: Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_domains: Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         :param pulumi.Input['AgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs'] user_location: Approximate user location for search result localization.
         """
         if allowed_domains is not None:
@@ -2861,15 +3927,14 @@ class AgentToolAgentToolset20260401ConfigWebSearchArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
 
     @_builtins.property
@@ -2883,6 +3948,79 @@ class AgentToolAgentToolset20260401ConfigWebSearchArgs:
     @user_location.setter
     def user_location(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs']]):
         pulumi.set(self, "user_location", value)
+
+
+class AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolAgentToolset20260401ConfigWebSearchUserLocationArgsDict(TypedDict):
@@ -2979,21 +4117,19 @@ class AgentToolAgentToolset20260401ConfigWriteArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class AgentToolAgentToolset20260401ConfigWriteArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -3014,16 +4150,88 @@ class AgentToolAgentToolset20260401ConfigWriteArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolAgentToolset20260401DefaultConfigArgsDict(TypedDict):
@@ -3031,21 +4239,19 @@ class AgentToolAgentToolset20260401DefaultConfigArgsDict(TypedDict):
     """
     Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgsDict']]]
     """
-    Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
+    Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
     """
 
 @pulumi.input_type
 class AgentToolAgentToolset20260401DefaultConfigArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
-        :param pulumi.Input[_builtins.str] permission_policy: Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs'] permission_policy: Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -3066,16 +4272,88 @@ class AgentToolAgentToolset20260401DefaultConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs']]:
         """
-        Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
+        Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolCustomArgsDict(TypedDict):
@@ -3091,17 +4369,23 @@ class AgentToolCustomArgsDict(TypedDict):
     """
     Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
     """
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolCustomPermissionPolicyArgsDict']]]
+    """
+    Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+    """
 
 @pulumi.input_type
 class AgentToolCustomArgs:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  input_schema: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_policy: pulumi.Input[Optional['AgentToolCustomPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] description: Description of what the tool does, shown to the agent to help it decide when to use the tool.
         :param pulumi.Input[_builtins.str] input_schema: JSON Schema defining the expected input parameters for the tool.
         :param pulumi.Input[_builtins.str] name: Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
+        :param pulumi.Input['AgentToolCustomPermissionPolicyArgs'] permission_policy: Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -3109,6 +4393,8 @@ class AgentToolCustomArgs:
             pulumi.set(__self__, "input_schema", input_schema)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if permission_policy is not None:
+            pulumi.set(__self__, "permission_policy", permission_policy)
 
     @_builtins.property
     @pulumi.getter
@@ -3145,6 +4431,91 @@ class AgentToolCustomArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="permissionPolicy")
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolCustomPermissionPolicyArgs']]:
+        """
+        Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+        """
+        return pulumi.get(self, "permission_policy")
+
+    @permission_policy.setter
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolCustomPermissionPolicyArgs']]):
+        pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolCustomPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolCustomPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolCustomPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolCustomPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolCustomPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolCustomPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolCustomPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolCustomPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolCustomPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolCustomPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolCustomPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolCustomPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolCustomPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolCustomPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolCustomPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolCustomPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolCustomPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolCustomPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolCustomPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolCustomPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolMcpToolsetArgsDict(TypedDict):
@@ -3225,10 +4596,9 @@ class AgentToolMcpToolsetConfigArgsDict(TypedDict):
     """
     Whether this tool is enabled. Overrides the `default_config` setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Overrides the `default_config` setting.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
@@ -3236,12 +4606,11 @@ class AgentToolMcpToolsetConfigArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] name: Name of the MCP tool to configure. 1-128 characters.
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled. Overrides the `default_config` setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Overrides the `default_config` setting.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolMcpToolsetConfigPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Overrides the `default_config` setting.
         """
         pulumi.set(__self__, "name", name)
         if enabled is not None:
@@ -3275,16 +4644,88 @@ class AgentToolMcpToolsetConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Overrides the `default_config` setting.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class AgentToolMcpToolsetConfigPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolMcpToolsetConfigPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolMcpToolsetConfigPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolMcpToolsetConfigPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolMcpToolsetConfigPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class AgentToolMcpToolsetDefaultConfigArgsDict(TypedDict):
@@ -3292,21 +4733,19 @@ class AgentToolMcpToolsetDefaultConfigArgsDict(TypedDict):
     """
     Whether tools are enabled by default. Defaults to true if not specified.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyArgsDict']]]
     """
-    Default permission policy for tools from this server.
-    Available values: "always*allow", "always*ask", "auto".
+    Default permission policy for tools from this server. Defaults to always*ask.
     """
 
 @pulumi.input_type
 class AgentToolMcpToolsetDefaultConfigArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether tools are enabled by default. Defaults to true if not specified.
-        :param pulumi.Input[_builtins.str] permission_policy: Default permission policy for tools from this server.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs'] permission_policy: Default permission policy for tools from this server. Defaults to always*ask.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -3327,31 +4766,120 @@ class AgentToolMcpToolsetDefaultConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs']]:
         """
-        Default permission policy for tools from this server.
-        Available values: "always*allow", "always*ask", "auto".
+        Default permission policy for tools from this server. Defaults to always*ask.
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
 
 
+class AgentToolMcpToolsetDefaultConfigPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['AgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class AgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class AgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
+
+
 class BedrockAgentCreatedByArgsDict(TypedDict):
+    iam_user_actor: NotRequired[pulumi.Input[Optional['BedrockAgentCreatedByIamUserActorArgsDict']]]
     person_actor: NotRequired[pulumi.Input[Optional['BedrockAgentCreatedByPersonActorArgsDict']]]
     role_actor: NotRequired[pulumi.Input[Optional['BedrockAgentCreatedByRoleActorArgsDict']]]
+    root_user_actor: NotRequired[pulumi.Input[Optional['BedrockAgentCreatedByRootUserActorArgsDict']]]
 
 @pulumi.input_type
 class BedrockAgentCreatedByArgs:
     def __init__(__self__, *,
+                 iam_user_actor: pulumi.Input[Optional['BedrockAgentCreatedByIamUserActorArgs']] = None,
                  person_actor: pulumi.Input[Optional['BedrockAgentCreatedByPersonActorArgs']] = None,
-                 role_actor: pulumi.Input[Optional['BedrockAgentCreatedByRoleActorArgs']] = None):
+                 role_actor: pulumi.Input[Optional['BedrockAgentCreatedByRoleActorArgs']] = None,
+                 root_user_actor: pulumi.Input[Optional['BedrockAgentCreatedByRootUserActorArgs']] = None):
+        if iam_user_actor is not None:
+            pulumi.set(__self__, "iam_user_actor", iam_user_actor)
         if person_actor is not None:
             pulumi.set(__self__, "person_actor", person_actor)
         if role_actor is not None:
             pulumi.set(__self__, "role_actor", role_actor)
+        if root_user_actor is not None:
+            pulumi.set(__self__, "root_user_actor", root_user_actor)
+
+    @_builtins.property
+    @pulumi.getter(name="iamUserActor")
+    def iam_user_actor(self) -> pulumi.Input[Optional['BedrockAgentCreatedByIamUserActorArgs']]:
+        return pulumi.get(self, "iam_user_actor")
+
+    @iam_user_actor.setter
+    def iam_user_actor(self, value: pulumi.Input[Optional['BedrockAgentCreatedByIamUserActorArgs']]):
+        pulumi.set(self, "iam_user_actor", value)
 
     @_builtins.property
     @pulumi.getter(name="personActor")
@@ -3370,6 +4898,64 @@ class BedrockAgentCreatedByArgs:
     @role_actor.setter
     def role_actor(self, value: pulumi.Input[Optional['BedrockAgentCreatedByRoleActorArgs']]):
         pulumi.set(self, "role_actor", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rootUserActor")
+    def root_user_actor(self) -> pulumi.Input[Optional['BedrockAgentCreatedByRootUserActorArgs']]:
+        return pulumi.get(self, "root_user_actor")
+
+    @root_user_actor.setter
+    def root_user_actor(self, value: pulumi.Input[Optional['BedrockAgentCreatedByRootUserActorArgs']]):
+        pulumi.set(self, "root_user_actor", value)
+
+
+class BedrockAgentCreatedByIamUserActorArgsDict(TypedDict):
+    arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+    """
+    iam_user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IAM user's unique ID.
+    """
+
+@pulumi.input_type
+class BedrockAgentCreatedByIamUserActorArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 iam_user_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] arn: The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+        :param pulumi.Input[_builtins.str] iam_user_id: The IAM user's unique ID.
+        """
+        if arn is not None:
+            pulumi.set(__self__, "arn", arn)
+        if iam_user_id is not None:
+            pulumi.set(__self__, "iam_user_id", iam_user_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="iamUserId")
+    def iam_user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IAM user's unique ID.
+        """
+        return pulumi.get(self, "iam_user_id")
+
+    @iam_user_id.setter
+    def iam_user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "iam_user_id", value)
 
 
 class BedrockAgentCreatedByPersonActorArgsDict(TypedDict):
@@ -3468,6 +5054,35 @@ class BedrockAgentCreatedByRoleActorArgs:
     @role_id.setter
     def role_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "role_id", value)
+
+
+class BedrockAgentCreatedByRootUserActorArgsDict(TypedDict):
+    arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The root user's ARN.
+    """
+
+@pulumi.input_type
+class BedrockAgentCreatedByRootUserActorArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] arn: The root user's ARN.
+        """
+        if arn is not None:
+            pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The root user's ARN.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "arn", value)
 
 
 class BedrockAgentExecutionIdentityArgsDict(TypedDict):
@@ -3591,10 +5206,9 @@ class BedrockAgentModelArgsDict(TypedDict):
     """
     The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.
     """
-    effort: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    effort: NotRequired[pulumi.Input[Optional['BedrockAgentModelEffortArgsDict']]]
     """
-    How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-    Available values: "low", "medium", "high", "xhigh", "max".
+    How hard Claude works on each inference call. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
     """
     inference_geo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3610,13 +5224,12 @@ class BedrockAgentModelArgsDict(TypedDict):
 class BedrockAgentModelArgs:
     def __init__(__self__, *,
                  id: pulumi.Input[_builtins.str],
-                 effort: pulumi.Input[Optional[_builtins.str]] = None,
+                 effort: pulumi.Input[Optional['BedrockAgentModelEffortArgs']] = None,
                  inference_geo: pulumi.Input[Optional[_builtins.str]] = None,
                  speed: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] id: The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.
-        :param pulumi.Input[_builtins.str] effort: How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-               Available values: "low", "medium", "high", "xhigh", "max".
+        :param pulumi.Input['BedrockAgentModelEffortArgs'] effort: How hard Claude works on each inference call. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
         :param pulumi.Input[_builtins.str] inference_geo: Geographic region for model inference. When unset, requests fall through to the workspace's default*inference*geo.
         :param pulumi.Input[_builtins.str] speed: Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
                Available values: "standard", "fast".
@@ -3643,15 +5256,14 @@ class BedrockAgentModelArgs:
 
     @_builtins.property
     @pulumi.getter
-    def effort(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def effort(self) -> pulumi.Input[Optional['BedrockAgentModelEffortArgs']]:
         """
-        How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-        Available values: "low", "medium", "high", "xhigh", "max".
+        How hard Claude works on each inference call. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
         """
         return pulumi.get(self, "effort")
 
     @effort.setter
-    def effort(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def effort(self, value: pulumi.Input[Optional['BedrockAgentModelEffortArgs']]):
         pulumi.set(self, "effort", value)
 
     @_builtins.property
@@ -3678,6 +5290,123 @@ class BedrockAgentModelArgs:
     @speed.setter
     def speed(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "speed", value)
+
+
+class BedrockAgentModelEffortArgsDict(TypedDict):
+    high: NotRequired[pulumi.Input[Optional['BedrockAgentModelEffortHighArgsDict']]]
+    low: NotRequired[pulumi.Input[Optional['BedrockAgentModelEffortLowArgsDict']]]
+    max: NotRequired[pulumi.Input[Optional['BedrockAgentModelEffortMaxArgsDict']]]
+    medium: NotRequired[pulumi.Input[Optional['BedrockAgentModelEffortMediumArgsDict']]]
+    xhigh: NotRequired[pulumi.Input[Optional['BedrockAgentModelEffortXhighArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentModelEffortArgs:
+    def __init__(__self__, *,
+                 high: pulumi.Input[Optional['BedrockAgentModelEffortHighArgs']] = None,
+                 low: pulumi.Input[Optional['BedrockAgentModelEffortLowArgs']] = None,
+                 max: pulumi.Input[Optional['BedrockAgentModelEffortMaxArgs']] = None,
+                 medium: pulumi.Input[Optional['BedrockAgentModelEffortMediumArgs']] = None,
+                 xhigh: pulumi.Input[Optional['BedrockAgentModelEffortXhighArgs']] = None):
+        if high is not None:
+            pulumi.set(__self__, "high", high)
+        if low is not None:
+            pulumi.set(__self__, "low", low)
+        if max is not None:
+            pulumi.set(__self__, "max", max)
+        if medium is not None:
+            pulumi.set(__self__, "medium", medium)
+        if xhigh is not None:
+            pulumi.set(__self__, "xhigh", xhigh)
+
+    @_builtins.property
+    @pulumi.getter
+    def high(self) -> pulumi.Input[Optional['BedrockAgentModelEffortHighArgs']]:
+        return pulumi.get(self, "high")
+
+    @high.setter
+    def high(self, value: pulumi.Input[Optional['BedrockAgentModelEffortHighArgs']]):
+        pulumi.set(self, "high", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def low(self) -> pulumi.Input[Optional['BedrockAgentModelEffortLowArgs']]:
+        return pulumi.get(self, "low")
+
+    @low.setter
+    def low(self, value: pulumi.Input[Optional['BedrockAgentModelEffortLowArgs']]):
+        pulumi.set(self, "low", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> pulumi.Input[Optional['BedrockAgentModelEffortMaxArgs']]:
+        return pulumi.get(self, "max")
+
+    @max.setter
+    def max(self, value: pulumi.Input[Optional['BedrockAgentModelEffortMaxArgs']]):
+        pulumi.set(self, "max", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def medium(self) -> pulumi.Input[Optional['BedrockAgentModelEffortMediumArgs']]:
+        return pulumi.get(self, "medium")
+
+    @medium.setter
+    def medium(self, value: pulumi.Input[Optional['BedrockAgentModelEffortMediumArgs']]):
+        pulumi.set(self, "medium", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def xhigh(self) -> pulumi.Input[Optional['BedrockAgentModelEffortXhighArgs']]:
+        return pulumi.get(self, "xhigh")
+
+    @xhigh.setter
+    def xhigh(self, value: pulumi.Input[Optional['BedrockAgentModelEffortXhighArgs']]):
+        pulumi.set(self, "xhigh", value)
+
+
+class BedrockAgentModelEffortHighArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentModelEffortHighArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentModelEffortLowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentModelEffortLowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentModelEffortMaxArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentModelEffortMaxArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentModelEffortMediumArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentModelEffortMediumArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentModelEffortXhighArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentModelEffortXhighArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentMultiagentArgsDict(TypedDict):
@@ -4183,21 +5912,19 @@ class BedrockAgentToolAgentToolset20260401ConfigBashArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolAgentToolset20260401ConfigBashArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -4218,16 +5945,88 @@ class BedrockAgentToolAgentToolset20260401ConfigBashArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolAgentToolset20260401ConfigEditArgsDict(TypedDict):
@@ -4235,21 +6034,19 @@ class BedrockAgentToolAgentToolset20260401ConfigEditArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolAgentToolset20260401ConfigEditArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -4270,16 +6067,88 @@ class BedrockAgentToolAgentToolset20260401ConfigEditArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolAgentToolset20260401ConfigGlobArgsDict(TypedDict):
@@ -4287,21 +6156,19 @@ class BedrockAgentToolAgentToolset20260401ConfigGlobArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolAgentToolset20260401ConfigGlobArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -4322,16 +6189,88 @@ class BedrockAgentToolAgentToolset20260401ConfigGlobArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolAgentToolset20260401ConfigGrepArgsDict(TypedDict):
@@ -4339,21 +6278,19 @@ class BedrockAgentToolAgentToolset20260401ConfigGrepArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolAgentToolset20260401ConfigGrepArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -4374,16 +6311,88 @@ class BedrockAgentToolAgentToolset20260401ConfigGrepArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolAgentToolset20260401ConfigReadArgsDict(TypedDict):
@@ -4391,21 +6400,19 @@ class BedrockAgentToolAgentToolset20260401ConfigReadArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolAgentToolset20260401ConfigReadArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -4426,16 +6433,88 @@ class BedrockAgentToolAgentToolset20260401ConfigReadArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolAgentToolset20260401ConfigWebFetchArgsDict(TypedDict):
@@ -4455,10 +6534,9 @@ class BedrockAgentToolAgentToolset20260401ConfigWebFetchArgsDict(TypedDict):
     """
     Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
     url_sources: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgsDict']]]
     """
@@ -4472,15 +6550,14 @@ class BedrockAgentToolAgentToolset20260401ConfigWebFetchArgs:
                  blocked_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  max_content_tokens: pulumi.Input[Optional[_builtins.int]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs']] = None,
                  url_sources: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs']] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_domains: Only fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_domains: Never fetch URLs whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme, port, or path). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
         :param pulumi.Input[_builtins.int] max_content_tokens: Maximum number of tokens of fetched text content to include in context per call. Does not apply to binary content such as PDFs.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs'] url_sources: Which sources contribute URLs the tool may fetch. Omit to allow every source.
         """
         if allowed_domains is not None:
@@ -4546,15 +6623,14 @@ class BedrockAgentToolAgentToolset20260401ConfigWebFetchArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
 
     @_builtins.property
@@ -4570,6 +6646,79 @@ class BedrockAgentToolAgentToolset20260401ConfigWebFetchArgs:
         pulumi.set(self, "url_sources", value)
 
 
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
+
+
 class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgsDict(TypedDict):
     client_tool_results: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgsDict']]]
     """
@@ -4579,10 +6728,9 @@ class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgsDict(Typed
     """
     Which of the web*search and web*fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web*search" or "web*fetch".
     """
-    user_input: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    user_input: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgsDict']]]
     """
     Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-    Available values: "all", "none".
     """
 
 @pulumi.input_type
@@ -4590,12 +6738,11 @@ class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs:
     def __init__(__self__, *,
                  client_tool_results: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgs']] = None,
                  server_tool_results: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsArgs']] = None,
-                 user_input: pulumi.Input[Optional[_builtins.str]] = None):
+                 user_input: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs']] = None):
         """
         :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgs'] client_tool_results: Which custom tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be a custom tool in the same tools array.
         :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsArgs'] server_tool_results: Which of the web*search and web*fetch tools' results contribute URLs that may be fetched: "all" (the default), "none", or an only or except list. Each name in a list must be "web*search" or "web*fetch".
-        :param pulumi.Input[_builtins.str] user_input: Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-               Available values: "all", "none".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs'] user_input: Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
         """
         if client_tool_results is not None:
             pulumi.set(__self__, "client_tool_results", client_tool_results)
@@ -4630,15 +6777,14 @@ class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs:
 
     @_builtins.property
     @pulumi.getter(name="userInput")
-    def user_input(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def user_input(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs']]:
         """
         Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-        Available values: "all", "none".
         """
         return pulumi.get(self, "user_input")
 
     @user_input.setter
-    def user_input(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def user_input(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs']]):
         pulumi.set(self, "user_input", value)
 
 
@@ -5024,6 +7170,57 @@ class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResu
         pulumi.set(self, "name", value)
 
 
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgsDict(TypedDict):
+    all: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgsDict']]]
+    none: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs:
+    def __init__(__self__, *,
+                 all: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs']] = None,
+                 none: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs']] = None):
+        if all is not None:
+            pulumi.set(__self__, "all", all)
+        if none is not None:
+            pulumi.set(__self__, "none", none)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs']]:
+        return pulumi.get(self, "all")
+
+    @all.setter
+    def all(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs']]):
+        pulumi.set(self, "all", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def none(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs']]:
+        return pulumi.get(self, "none")
+
+    @none.setter
+    def none(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs']]):
+        pulumi.set(self, "none", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAllArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNoneArgs:
+    def __init__(__self__):
+        pass
+
+
 class BedrockAgentToolAgentToolset20260401ConfigWebSearchArgsDict(TypedDict):
     allowed_domains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -5037,10 +7234,9 @@ class BedrockAgentToolAgentToolset20260401ConfigWebSearchArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
     user_location: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocationArgsDict']]]
     """
@@ -5053,14 +7249,13 @@ class BedrockAgentToolAgentToolset20260401ConfigWebSearchArgs:
                  allowed_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  blocked_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs']] = None,
                  user_location: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs']] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_domains: Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] blocked_domains: Never return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "ads.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with allowed_domains.
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs'] user_location: Approximate user location for search result localization.
         """
         if allowed_domains is not None:
@@ -5112,15 +7307,14 @@ class BedrockAgentToolAgentToolset20260401ConfigWebSearchArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
 
     @_builtins.property
@@ -5134,6 +7328,79 @@ class BedrockAgentToolAgentToolset20260401ConfigWebSearchArgs:
     @user_location.setter
     def user_location(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs']]):
         pulumi.set(self, "user_location", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocationArgsDict(TypedDict):
@@ -5230,21 +7497,19 @@ class BedrockAgentToolAgentToolset20260401ConfigWriteArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolAgentToolset20260401ConfigWriteArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs'] permission_policy: Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -5265,16 +7530,88 @@ class BedrockAgentToolAgentToolset20260401ConfigWriteArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs']]:
         """
         Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolAgentToolset20260401DefaultConfigArgsDict(TypedDict):
@@ -5282,21 +7619,19 @@ class BedrockAgentToolAgentToolset20260401DefaultConfigArgsDict(TypedDict):
     """
     Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgsDict']]]
     """
     Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolAgentToolset20260401DefaultConfigArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
-        :param pulumi.Input[_builtins.str] permission_policy: Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs'] permission_policy: Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -5317,16 +7652,88 @@ class BedrockAgentToolAgentToolset20260401DefaultConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs']]:
         """
         Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolCustomArgsDict(TypedDict):
@@ -5342,17 +7749,23 @@ class BedrockAgentToolCustomArgsDict(TypedDict):
     """
     Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
     """
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyArgsDict']]]
+    """
+    Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+    """
 
 @pulumi.input_type
 class BedrockAgentToolCustomArgs:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  input_schema: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] description: Description of what the tool does, shown to the agent to help it decide when to use the tool.
         :param pulumi.Input[_builtins.str] input_schema: JSON Schema defining the expected input parameters for the tool.
         :param pulumi.Input[_builtins.str] name: Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
+        :param pulumi.Input['BedrockAgentToolCustomPermissionPolicyArgs'] permission_policy: Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -5360,6 +7773,8 @@ class BedrockAgentToolCustomArgs:
             pulumi.set(__self__, "input_schema", input_schema)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if permission_policy is not None:
+            pulumi.set(__self__, "permission_policy", permission_policy)
 
     @_builtins.property
     @pulumi.getter
@@ -5396,6 +7811,91 @@ class BedrockAgentToolCustomArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="permissionPolicy")
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyArgs']]:
+        """
+        Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+        """
+        return pulumi.get(self, "permission_policy")
+
+    @permission_policy.setter
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyArgs']]):
+        pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolCustomPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolCustomPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolCustomPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolCustomPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolCustomPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolCustomPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolCustomPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolCustomPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolCustomPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolMcpToolsetArgsDict(TypedDict):
@@ -5476,10 +7976,9 @@ class BedrockAgentToolMcpToolsetConfigArgsDict(TypedDict):
     """
     Whether this tool is enabled. Overrides the `default_config` setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Overrides the `default_config` setting.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
@@ -5487,12 +7986,11 @@ class BedrockAgentToolMcpToolsetConfigArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] name: Name of the MCP tool to configure. 1-128 characters.
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled. Overrides the `default_config` setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Overrides the `default_config` setting.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Overrides the `default_config` setting.
         """
         pulumi.set(__self__, "name", name)
         if enabled is not None:
@@ -5526,16 +8024,88 @@ class BedrockAgentToolMcpToolsetConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Overrides the `default_config` setting.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolMcpToolsetConfigPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolMcpToolsetConfigPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolMcpToolsetConfigPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMcpToolsetConfigPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolMcpToolsetDefaultConfigArgsDict(TypedDict):
@@ -5543,21 +8113,19 @@ class BedrockAgentToolMcpToolsetDefaultConfigArgsDict(TypedDict):
     """
     Whether tools are enabled by default. Defaults to true if not specified.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgsDict']]]
     """
     Default permission policy for tools from this server.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolMcpToolsetDefaultConfigArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether tools are enabled by default. Defaults to true if not specified.
-        :param pulumi.Input[_builtins.str] permission_policy: Default permission policy for tools from this server.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgs'] permission_policy: Default permission policy for tools from this server.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -5578,16 +8146,88 @@ class BedrockAgentToolMcpToolsetDefaultConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgs']]:
         """
         Default permission policy for tools from this server.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockAgentToolMemoryToolset20261030ArgsDict(TypedDict):
@@ -5649,10 +8289,9 @@ class BedrockAgentToolMemoryToolset20261030ConfigArgsDict(TypedDict):
     """
     Whether this tool is enabled and available to Claude. Overrides the default_config setting.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgsDict']]]
     """
     Permission policy for this tool. Overrides the default*config setting.
-    Available values: "always*allow", "always_ask", "auto".
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5665,14 +8304,13 @@ class BedrockAgentToolMemoryToolset20261030ConfigArgs:
     def __init__(__self__, *,
                  name: pulumi.Input[_builtins.str],
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgs']] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] name: The memory tool this entry configures. At most one entry per tool.
                Available values: "memory*list", "memory*read", "memory*search", "memory*write", "memory*str*replace", "memory*append", "memory*delete".
         :param pulumi.Input[_builtins.bool] enabled: Whether this tool is enabled and available to Claude. Overrides the default_config setting.
-        :param pulumi.Input[_builtins.str] permission_policy: Permission policy for this tool. Overrides the default*config setting.
-               Available values: "always*allow", "always_ask", "auto".
+        :param pulumi.Input['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgs'] permission_policy: Permission policy for this tool. Overrides the default*config setting.
         :param pulumi.Input[_builtins.str] type: Optional. Must equal `name`.
                Available values: "memory*list", "memory*read", "memory*search", "memory*write", "memory*str*replace", "memory*append", "memory*delete".
         """
@@ -5711,15 +8349,14 @@ class BedrockAgentToolMemoryToolset20261030ConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgs']]:
         """
         Permission policy for this tool. Overrides the default*config setting.
-        Available values: "always*allow", "always_ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
 
     @_builtins.property
@@ -5736,26 +8373,97 @@ class BedrockAgentToolMemoryToolset20261030ConfigArgs:
         pulumi.set(self, "type", value)
 
 
+class BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
+
+
 class BedrockAgentToolMemoryToolset20261030DefaultConfigArgsDict(TypedDict):
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
     """
-    permission_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    permission_policy: NotRequired[pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgsDict']]]
     """
     Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-    Available values: "always*allow", "always*ask", "auto".
     """
 
 @pulumi.input_type
 class BedrockAgentToolMemoryToolset20261030DefaultConfigArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 permission_policy: pulumi.Input[Optional[_builtins.str]] = None):
+                 permission_policy: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
-        :param pulumi.Input[_builtins.str] permission_policy: Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-               Available values: "always*allow", "always*ask", "auto".
+        :param pulumi.Input['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs'] permission_policy: Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -5776,16 +8484,88 @@ class BedrockAgentToolMemoryToolset20261030DefaultConfigArgs:
 
     @_builtins.property
     @pulumi.getter(name="permissionPolicy")
-    def permission_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def permission_policy(self) -> pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs']]:
         """
         Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-        Available values: "always*allow", "always*ask", "auto".
         """
         return pulumi.get(self, "permission_policy")
 
     @permission_policy.setter
-    def permission_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def permission_policy(self, value: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs']]):
         pulumi.set(self, "permission_policy", value)
+
+
+class BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgsDict(TypedDict):
+    always_allow: NotRequired[pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllowArgsDict']]]
+    always_ask: NotRequired[pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAskArgsDict']]]
+    auto: NotRequired[pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAutoArgsDict']]]
+
+@pulumi.input_type
+class BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs:
+    def __init__(__self__, *,
+                 always_allow: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllowArgs']] = None,
+                 always_ask: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAskArgs']] = None,
+                 auto: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAutoArgs']] = None):
+        if always_allow is not None:
+            pulumi.set(__self__, "always_allow", always_allow)
+        if always_ask is not None:
+            pulumi.set(__self__, "always_ask", always_ask)
+        if auto is not None:
+            pulumi.set(__self__, "auto", auto)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAllow")
+    def always_allow(self) -> pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllowArgs']]:
+        return pulumi.get(self, "always_allow")
+
+    @always_allow.setter
+    def always_allow(self, value: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllowArgs']]):
+        pulumi.set(self, "always_allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAsk")
+    def always_ask(self) -> pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAskArgs']]:
+        return pulumi.get(self, "always_ask")
+
+    @always_ask.setter
+    def always_ask(self, value: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAskArgs']]):
+        pulumi.set(self, "always_ask", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def auto(self) -> pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAutoArgs']]:
+        return pulumi.get(self, "auto")
+
+    @auto.setter
+    def auto(self, value: pulumi.Input[Optional['BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAutoArgs']]):
+        pulumi.set(self, "auto", value)
+
+
+class BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAskArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAskArgs:
+    def __init__(__self__):
+        pass
+
+
+class BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAutoArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAutoArgs:
+    def __init__(__self__):
+        pass
 
 
 class BedrockMemoryPreconditionArgsDict(TypedDict):
@@ -5865,18 +8645,35 @@ class BedrockMemoryStoreBackendManagedArgs:
 
 
 class BedrockMemoryStoreCreatedByArgsDict(TypedDict):
+    iam_user_actor: NotRequired[pulumi.Input[Optional['BedrockMemoryStoreCreatedByIamUserActorArgsDict']]]
     person_actor: NotRequired[pulumi.Input[Optional['BedrockMemoryStoreCreatedByPersonActorArgsDict']]]
     role_actor: NotRequired[pulumi.Input[Optional['BedrockMemoryStoreCreatedByRoleActorArgsDict']]]
+    root_user_actor: NotRequired[pulumi.Input[Optional['BedrockMemoryStoreCreatedByRootUserActorArgsDict']]]
 
 @pulumi.input_type
 class BedrockMemoryStoreCreatedByArgs:
     def __init__(__self__, *,
+                 iam_user_actor: pulumi.Input[Optional['BedrockMemoryStoreCreatedByIamUserActorArgs']] = None,
                  person_actor: pulumi.Input[Optional['BedrockMemoryStoreCreatedByPersonActorArgs']] = None,
-                 role_actor: pulumi.Input[Optional['BedrockMemoryStoreCreatedByRoleActorArgs']] = None):
+                 role_actor: pulumi.Input[Optional['BedrockMemoryStoreCreatedByRoleActorArgs']] = None,
+                 root_user_actor: pulumi.Input[Optional['BedrockMemoryStoreCreatedByRootUserActorArgs']] = None):
+        if iam_user_actor is not None:
+            pulumi.set(__self__, "iam_user_actor", iam_user_actor)
         if person_actor is not None:
             pulumi.set(__self__, "person_actor", person_actor)
         if role_actor is not None:
             pulumi.set(__self__, "role_actor", role_actor)
+        if root_user_actor is not None:
+            pulumi.set(__self__, "root_user_actor", root_user_actor)
+
+    @_builtins.property
+    @pulumi.getter(name="iamUserActor")
+    def iam_user_actor(self) -> pulumi.Input[Optional['BedrockMemoryStoreCreatedByIamUserActorArgs']]:
+        return pulumi.get(self, "iam_user_actor")
+
+    @iam_user_actor.setter
+    def iam_user_actor(self, value: pulumi.Input[Optional['BedrockMemoryStoreCreatedByIamUserActorArgs']]):
+        pulumi.set(self, "iam_user_actor", value)
 
     @_builtins.property
     @pulumi.getter(name="personActor")
@@ -5895,6 +8692,64 @@ class BedrockMemoryStoreCreatedByArgs:
     @role_actor.setter
     def role_actor(self, value: pulumi.Input[Optional['BedrockMemoryStoreCreatedByRoleActorArgs']]):
         pulumi.set(self, "role_actor", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rootUserActor")
+    def root_user_actor(self) -> pulumi.Input[Optional['BedrockMemoryStoreCreatedByRootUserActorArgs']]:
+        return pulumi.get(self, "root_user_actor")
+
+    @root_user_actor.setter
+    def root_user_actor(self, value: pulumi.Input[Optional['BedrockMemoryStoreCreatedByRootUserActorArgs']]):
+        pulumi.set(self, "root_user_actor", value)
+
+
+class BedrockMemoryStoreCreatedByIamUserActorArgsDict(TypedDict):
+    arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+    """
+    iam_user_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The IAM user's unique ID.
+    """
+
+@pulumi.input_type
+class BedrockMemoryStoreCreatedByIamUserActorArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 iam_user_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] arn: The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+        :param pulumi.Input[_builtins.str] iam_user_id: The IAM user's unique ID.
+        """
+        if arn is not None:
+            pulumi.set(__self__, "arn", arn)
+        if iam_user_id is not None:
+            pulumi.set(__self__, "iam_user_id", iam_user_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="iamUserId")
+    def iam_user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IAM user's unique ID.
+        """
+        return pulumi.get(self, "iam_user_id")
+
+    @iam_user_id.setter
+    def iam_user_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "iam_user_id", value)
 
 
 class BedrockMemoryStoreCreatedByPersonActorArgsDict(TypedDict):
@@ -5995,6 +8850,35 @@ class BedrockMemoryStoreCreatedByRoleActorArgs:
         pulumi.set(self, "role_id", value)
 
 
+class BedrockMemoryStoreCreatedByRootUserActorArgsDict(TypedDict):
+    arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The root user's ARN.
+    """
+
+@pulumi.input_type
+class BedrockMemoryStoreCreatedByRootUserActorArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] arn: The root user's ARN.
+        """
+        if arn is not None:
+            pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The root user's ARN.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "arn", value)
+
+
 class ClaudeTagSlackChannelSettingsArgsDict(TypedDict):
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -6004,10 +8888,9 @@ class ClaudeTagSlackChannelSettingsArgsDict(TypedDict):
     """
     The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with `env_`, or of a self-hosted runner pool of the organization that every member may use, starting with `ccpool_`. Null clears it.
     """
-    guest_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    guest_policy: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyArgsDict']]]
     """
     What Claude does in a channel while a Slack guest is in it. Null clears it.
-    Available values: "allow", "restrict", "channel_only".
     """
     instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -6017,10 +8900,9 @@ class ClaudeTagSlackChannelSettingsArgsDict(TypedDict):
     """
     The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
     """
-    reply_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    reply_mode: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeArgsDict']]]
     """
     How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-    Available values: "automatic", "mention_only", "always_awake", "thread".
     """
 
 @pulumi.input_type
@@ -6028,19 +8910,17 @@ class ClaudeTagSlackChannelSettingsArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 guest_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 guest_policy: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyArgs']] = None,
                  instructions: pulumi.Input[Optional[_builtins.str]] = None,
                  model: pulumi.Input[Optional[_builtins.str]] = None,
-                 reply_mode: pulumi.Input[Optional[_builtins.str]] = None):
+                 reply_mode: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether Claude is on. `true` on a channel turns Claude on in it even when its workspace stores `false`. Null clears it.
         :param pulumi.Input[_builtins.str] environment_id: The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with `env_`, or of a self-hosted runner pool of the organization that every member may use, starting with `ccpool_`. Null clears it.
-        :param pulumi.Input[_builtins.str] guest_policy: What Claude does in a channel while a Slack guest is in it. Null clears it.
-               Available values: "allow", "restrict", "channel_only".
+        :param pulumi.Input['ClaudeTagSlackChannelSettingsGuestPolicyArgs'] guest_policy: What Claude does in a channel while a Slack guest is in it. Null clears it.
         :param pulumi.Input[_builtins.str] instructions: Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
         :param pulumi.Input[_builtins.str] model: The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
-        :param pulumi.Input[_builtins.str] reply_mode: How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-               Available values: "automatic", "mention_only", "always_awake", "thread".
+        :param pulumi.Input['ClaudeTagSlackChannelSettingsReplyModeArgs'] reply_mode: How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -6081,15 +8961,14 @@ class ClaudeTagSlackChannelSettingsArgs:
 
     @_builtins.property
     @pulumi.getter(name="guestPolicy")
-    def guest_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def guest_policy(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyArgs']]:
         """
         What Claude does in a channel while a Slack guest is in it. Null clears it.
-        Available values: "allow", "restrict", "channel_only".
         """
         return pulumi.get(self, "guest_policy")
 
     @guest_policy.setter
-    def guest_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def guest_policy(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyArgs']]):
         pulumi.set(self, "guest_policy", value)
 
     @_builtins.property
@@ -6118,16 +8997,183 @@ class ClaudeTagSlackChannelSettingsArgs:
 
     @_builtins.property
     @pulumi.getter(name="replyMode")
-    def reply_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def reply_mode(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeArgs']]:
         """
         How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-        Available values: "automatic", "mention_only", "always_awake", "thread".
         """
         return pulumi.get(self, "reply_mode")
 
     @reply_mode.setter
-    def reply_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def reply_mode(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeArgs']]):
         pulumi.set(self, "reply_mode", value)
+
+
+class ClaudeTagSlackChannelSettingsGuestPolicyArgsDict(TypedDict):
+    allow: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyAllowArgsDict']]]
+    channel_only: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyChannelOnlyArgsDict']]]
+    restrict: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyRestrictArgsDict']]]
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsGuestPolicyArgs:
+    def __init__(__self__, *,
+                 allow: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyAllowArgs']] = None,
+                 channel_only: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyChannelOnlyArgs']] = None,
+                 restrict: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyRestrictArgs']] = None):
+        if allow is not None:
+            pulumi.set(__self__, "allow", allow)
+        if channel_only is not None:
+            pulumi.set(__self__, "channel_only", channel_only)
+        if restrict is not None:
+            pulumi.set(__self__, "restrict", restrict)
+
+    @_builtins.property
+    @pulumi.getter
+    def allow(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyAllowArgs']]:
+        return pulumi.get(self, "allow")
+
+    @allow.setter
+    def allow(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyAllowArgs']]):
+        pulumi.set(self, "allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="channelOnly")
+    def channel_only(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyChannelOnlyArgs']]:
+        return pulumi.get(self, "channel_only")
+
+    @channel_only.setter
+    def channel_only(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyChannelOnlyArgs']]):
+        pulumi.set(self, "channel_only", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def restrict(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyRestrictArgs']]:
+        return pulumi.get(self, "restrict")
+
+    @restrict.setter
+    def restrict(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsGuestPolicyRestrictArgs']]):
+        pulumi.set(self, "restrict", value)
+
+
+class ClaudeTagSlackChannelSettingsGuestPolicyAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsGuestPolicyAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackChannelSettingsGuestPolicyChannelOnlyArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsGuestPolicyChannelOnlyArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackChannelSettingsGuestPolicyRestrictArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsGuestPolicyRestrictArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackChannelSettingsReplyModeArgsDict(TypedDict):
+    always_awake: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeAlwaysAwakeArgsDict']]]
+    automatic: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeAutomaticArgsDict']]]
+    mention_only: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeMentionOnlyArgsDict']]]
+    thread: NotRequired[pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeThreadArgsDict']]]
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsReplyModeArgs:
+    def __init__(__self__, *,
+                 always_awake: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeAlwaysAwakeArgs']] = None,
+                 automatic: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeAutomaticArgs']] = None,
+                 mention_only: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeMentionOnlyArgs']] = None,
+                 thread: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeThreadArgs']] = None):
+        if always_awake is not None:
+            pulumi.set(__self__, "always_awake", always_awake)
+        if automatic is not None:
+            pulumi.set(__self__, "automatic", automatic)
+        if mention_only is not None:
+            pulumi.set(__self__, "mention_only", mention_only)
+        if thread is not None:
+            pulumi.set(__self__, "thread", thread)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAwake")
+    def always_awake(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeAlwaysAwakeArgs']]:
+        return pulumi.get(self, "always_awake")
+
+    @always_awake.setter
+    def always_awake(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeAlwaysAwakeArgs']]):
+        pulumi.set(self, "always_awake", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def automatic(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeAutomaticArgs']]:
+        return pulumi.get(self, "automatic")
+
+    @automatic.setter
+    def automatic(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeAutomaticArgs']]):
+        pulumi.set(self, "automatic", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mentionOnly")
+    def mention_only(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeMentionOnlyArgs']]:
+        return pulumi.get(self, "mention_only")
+
+    @mention_only.setter
+    def mention_only(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeMentionOnlyArgs']]):
+        pulumi.set(self, "mention_only", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def thread(self) -> pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeThreadArgs']]:
+        return pulumi.get(self, "thread")
+
+    @thread.setter
+    def thread(self, value: pulumi.Input[Optional['ClaudeTagSlackChannelSettingsReplyModeThreadArgs']]):
+        pulumi.set(self, "thread", value)
+
+
+class ClaudeTagSlackChannelSettingsReplyModeAlwaysAwakeArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsReplyModeAlwaysAwakeArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackChannelSettingsReplyModeAutomaticArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsReplyModeAutomaticArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackChannelSettingsReplyModeMentionOnlyArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsReplyModeMentionOnlyArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackChannelSettingsReplyModeThreadArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackChannelSettingsReplyModeThreadArgs:
+    def __init__(__self__):
+        pass
 
 
 class ClaudeTagSlackChannelSlackArgsDict(TypedDict):
@@ -7923,10 +10969,9 @@ class ClaudeTagSlackWorkspaceSettingsArgsDict(TypedDict):
     """
     The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with `env_`, or of a self-hosted runner pool of the organization that every member may use, starting with `ccpool_`. Null clears it.
     """
-    guest_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    guest_policy: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyArgsDict']]]
     """
     What Claude does in a channel while a Slack guest is in it. Null clears it.
-    Available values: "allow", "restrict", "channel_only".
     """
     instructions: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -7936,10 +10981,9 @@ class ClaudeTagSlackWorkspaceSettingsArgsDict(TypedDict):
     """
     The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
     """
-    reply_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    reply_mode: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeArgsDict']]]
     """
     How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-    Available values: "automatic", "mention_only", "always_awake", "thread".
     """
 
 @pulumi.input_type
@@ -7947,19 +10991,17 @@ class ClaudeTagSlackWorkspaceSettingsArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 guest_policy: pulumi.Input[Optional[_builtins.str]] = None,
+                 guest_policy: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyArgs']] = None,
                  instructions: pulumi.Input[Optional[_builtins.str]] = None,
                  model: pulumi.Input[Optional[_builtins.str]] = None,
-                 reply_mode: pulumi.Input[Optional[_builtins.str]] = None):
+                 reply_mode: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeArgs']] = None):
         """
         :param pulumi.Input[_builtins.bool] enabled: Whether Claude is on. `true` on a channel turns Claude on in it even when its workspace stores `false`. Null clears it.
         :param pulumi.Input[_builtins.str] environment_id: The environment Claude's sessions run in: the identifier of an active environment of the organization, starting with `env_`, or of a self-hosted runner pool of the organization that every member may use, starting with `ccpool_`. Null clears it.
-        :param pulumi.Input[_builtins.str] guest_policy: What Claude does in a channel while a Slack guest is in it. Null clears it.
-               Available values: "allow", "restrict", "channel_only".
+        :param pulumi.Input['ClaudeTagSlackWorkspaceSettingsGuestPolicyArgs'] guest_policy: What Claude does in a channel while a Slack guest is in it. Null clears it.
         :param pulumi.Input[_builtins.str] instructions: Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
         :param pulumi.Input[_builtins.str] model: The model Claude uses: the identifier of a model, or the name of a model line, that the organization is entitled to for Claude Tag. Null clears it.
-        :param pulumi.Input[_builtins.str] reply_mode: How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-               Available values: "automatic", "mention_only", "always_awake", "thread".
+        :param pulumi.Input['ClaudeTagSlackWorkspaceSettingsReplyModeArgs'] reply_mode: How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -8000,15 +11042,14 @@ class ClaudeTagSlackWorkspaceSettingsArgs:
 
     @_builtins.property
     @pulumi.getter(name="guestPolicy")
-    def guest_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def guest_policy(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyArgs']]:
         """
         What Claude does in a channel while a Slack guest is in it. Null clears it.
-        Available values: "allow", "restrict", "channel_only".
         """
         return pulumi.get(self, "guest_policy")
 
     @guest_policy.setter
-    def guest_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def guest_policy(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyArgs']]):
         pulumi.set(self, "guest_policy", value)
 
     @_builtins.property
@@ -8037,16 +11078,183 @@ class ClaudeTagSlackWorkspaceSettingsArgs:
 
     @_builtins.property
     @pulumi.getter(name="replyMode")
-    def reply_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def reply_mode(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeArgs']]:
         """
         How Claude takes part in the channel: `automatic`, `mention_only`, `always_awake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-        Available values: "automatic", "mention_only", "always_awake", "thread".
         """
         return pulumi.get(self, "reply_mode")
 
     @reply_mode.setter
-    def reply_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def reply_mode(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeArgs']]):
         pulumi.set(self, "reply_mode", value)
+
+
+class ClaudeTagSlackWorkspaceSettingsGuestPolicyArgsDict(TypedDict):
+    allow: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyAllowArgsDict']]]
+    channel_only: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnlyArgsDict']]]
+    restrict: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrictArgsDict']]]
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsGuestPolicyArgs:
+    def __init__(__self__, *,
+                 allow: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyAllowArgs']] = None,
+                 channel_only: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnlyArgs']] = None,
+                 restrict: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrictArgs']] = None):
+        if allow is not None:
+            pulumi.set(__self__, "allow", allow)
+        if channel_only is not None:
+            pulumi.set(__self__, "channel_only", channel_only)
+        if restrict is not None:
+            pulumi.set(__self__, "restrict", restrict)
+
+    @_builtins.property
+    @pulumi.getter
+    def allow(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyAllowArgs']]:
+        return pulumi.get(self, "allow")
+
+    @allow.setter
+    def allow(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyAllowArgs']]):
+        pulumi.set(self, "allow", value)
+
+    @_builtins.property
+    @pulumi.getter(name="channelOnly")
+    def channel_only(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnlyArgs']]:
+        return pulumi.get(self, "channel_only")
+
+    @channel_only.setter
+    def channel_only(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnlyArgs']]):
+        pulumi.set(self, "channel_only", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def restrict(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrictArgs']]:
+        return pulumi.get(self, "restrict")
+
+    @restrict.setter
+    def restrict(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrictArgs']]):
+        pulumi.set(self, "restrict", value)
+
+
+class ClaudeTagSlackWorkspaceSettingsGuestPolicyAllowArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsGuestPolicyAllowArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnlyArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnlyArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrictArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrictArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackWorkspaceSettingsReplyModeArgsDict(TypedDict):
+    always_awake: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwakeArgsDict']]]
+    automatic: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeAutomaticArgsDict']]]
+    mention_only: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnlyArgsDict']]]
+    thread: NotRequired[pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeThreadArgsDict']]]
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsReplyModeArgs:
+    def __init__(__self__, *,
+                 always_awake: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwakeArgs']] = None,
+                 automatic: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeAutomaticArgs']] = None,
+                 mention_only: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnlyArgs']] = None,
+                 thread: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeThreadArgs']] = None):
+        if always_awake is not None:
+            pulumi.set(__self__, "always_awake", always_awake)
+        if automatic is not None:
+            pulumi.set(__self__, "automatic", automatic)
+        if mention_only is not None:
+            pulumi.set(__self__, "mention_only", mention_only)
+        if thread is not None:
+            pulumi.set(__self__, "thread", thread)
+
+    @_builtins.property
+    @pulumi.getter(name="alwaysAwake")
+    def always_awake(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwakeArgs']]:
+        return pulumi.get(self, "always_awake")
+
+    @always_awake.setter
+    def always_awake(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwakeArgs']]):
+        pulumi.set(self, "always_awake", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def automatic(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeAutomaticArgs']]:
+        return pulumi.get(self, "automatic")
+
+    @automatic.setter
+    def automatic(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeAutomaticArgs']]):
+        pulumi.set(self, "automatic", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mentionOnly")
+    def mention_only(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnlyArgs']]:
+        return pulumi.get(self, "mention_only")
+
+    @mention_only.setter
+    def mention_only(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnlyArgs']]):
+        pulumi.set(self, "mention_only", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def thread(self) -> pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeThreadArgs']]:
+        return pulumi.get(self, "thread")
+
+    @thread.setter
+    def thread(self, value: pulumi.Input[Optional['ClaudeTagSlackWorkspaceSettingsReplyModeThreadArgs']]):
+        pulumi.set(self, "thread", value)
+
+
+class ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwakeArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwakeArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackWorkspaceSettingsReplyModeAutomaticArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsReplyModeAutomaticArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnlyArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnlyArgs:
+    def __init__(__self__):
+        pass
+
+
+class ClaudeTagSlackWorkspaceSettingsReplyModeThreadArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ClaudeTagSlackWorkspaceSettingsReplyModeThreadArgs:
+    def __init__(__self__):
+        pass
 
 
 class ClaudeTagSlackWorkspaceSlackArgsDict(TypedDict):
@@ -9883,6 +13091,57 @@ class DeploymentAgentAgentArgs:
         pulumi.set(self, "version", value)
 
 
+class DeploymentAsyncToolsArgsDict(TypedDict):
+    disabled: NotRequired[pulumi.Input[Optional['DeploymentAsyncToolsDisabledArgsDict']]]
+    enabled: NotRequired[pulumi.Input[Optional['DeploymentAsyncToolsEnabledArgsDict']]]
+
+@pulumi.input_type
+class DeploymentAsyncToolsArgs:
+    def __init__(__self__, *,
+                 disabled: pulumi.Input[Optional['DeploymentAsyncToolsDisabledArgs']] = None,
+                 enabled: pulumi.Input[Optional['DeploymentAsyncToolsEnabledArgs']] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> pulumi.Input[Optional['DeploymentAsyncToolsDisabledArgs']]:
+        return pulumi.get(self, "disabled")
+
+    @disabled.setter
+    def disabled(self, value: pulumi.Input[Optional['DeploymentAsyncToolsDisabledArgs']]):
+        pulumi.set(self, "disabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional['DeploymentAsyncToolsEnabledArgs']]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional['DeploymentAsyncToolsEnabledArgs']]):
+        pulumi.set(self, "enabled", value)
+
+
+class DeploymentAsyncToolsDisabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentAsyncToolsDisabledArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentAsyncToolsEnabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentAsyncToolsEnabledArgs:
+    def __init__(__self__):
+        pass
+
+
 class DeploymentBudgetArgsDict(TypedDict):
     limit: pulumi.Input['DeploymentBudgetLimitArgsDict']
 
@@ -10848,35 +14107,347 @@ class DeploymentPausedReasonArgs:
 
 
 class DeploymentPausedReasonErrorArgsDict(TypedDict):
-    error: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorArgsDict']]]
     """
     The failed run's error.
-    Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
     """
 
 @pulumi.input_type
 class DeploymentPausedReasonErrorArgs:
     def __init__(__self__, *,
-                 error: pulumi.Input[Optional[_builtins.str]] = None):
+                 error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] error: The failed run's error.
-               Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
+        :param pulumi.Input['DeploymentPausedReasonErrorErrorArgs'] error: The failed run's error.
         """
         if error is not None:
             pulumi.set(__self__, "error", error)
 
     @_builtins.property
     @pulumi.getter
-    def error(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorArgs']]:
         """
         The failed run's error.
-        Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
         """
         return pulumi.get(self, "error")
 
     @error.setter
-    def error(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorArgs']]):
         pulumi.set(self, "error", value)
+
+
+class DeploymentPausedReasonErrorErrorArgsDict(TypedDict):
+    agent_archived_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorAgentArchivedErrorArgsDict']]]
+    environment_archived_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorEnvironmentArchivedErrorArgsDict']]]
+    environment_not_found_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorEnvironmentNotFoundErrorArgsDict']]]
+    file_not_found_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorFileNotFoundErrorArgsDict']]]
+    mcp_egress_blocked_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorMcpEgressBlockedErrorArgsDict']]]
+    memory_store_archived_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorMemoryStoreArchivedErrorArgsDict']]]
+    organization_disabled_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorOrganizationDisabledErrorArgsDict']]]
+    self_hosted_resources_unsupported_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedErrorArgsDict']]]
+    session_resource_not_found_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSessionResourceNotFoundErrorArgsDict']]]
+    skill_not_found_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSkillNotFoundErrorArgsDict']]]
+    unknown_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorUnknownErrorArgsDict']]]
+    vault_archived_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorVaultArchivedErrorArgsDict']]]
+    vault_not_found_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorVaultNotFoundErrorArgsDict']]]
+    workspace_archived_error: NotRequired[pulumi.Input[Optional['DeploymentPausedReasonErrorErrorWorkspaceArchivedErrorArgsDict']]]
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorArgs:
+    def __init__(__self__, *,
+                 agent_archived_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorAgentArchivedErrorArgs']] = None,
+                 environment_archived_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorEnvironmentArchivedErrorArgs']] = None,
+                 environment_not_found_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorEnvironmentNotFoundErrorArgs']] = None,
+                 file_not_found_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorFileNotFoundErrorArgs']] = None,
+                 mcp_egress_blocked_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorMcpEgressBlockedErrorArgs']] = None,
+                 memory_store_archived_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorMemoryStoreArchivedErrorArgs']] = None,
+                 organization_disabled_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorOrganizationDisabledErrorArgs']] = None,
+                 self_hosted_resources_unsupported_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedErrorArgs']] = None,
+                 session_resource_not_found_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSessionResourceNotFoundErrorArgs']] = None,
+                 skill_not_found_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSkillNotFoundErrorArgs']] = None,
+                 unknown_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorUnknownErrorArgs']] = None,
+                 vault_archived_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorVaultArchivedErrorArgs']] = None,
+                 vault_not_found_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorVaultNotFoundErrorArgs']] = None,
+                 workspace_archived_error: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorWorkspaceArchivedErrorArgs']] = None):
+        if agent_archived_error is not None:
+            pulumi.set(__self__, "agent_archived_error", agent_archived_error)
+        if environment_archived_error is not None:
+            pulumi.set(__self__, "environment_archived_error", environment_archived_error)
+        if environment_not_found_error is not None:
+            pulumi.set(__self__, "environment_not_found_error", environment_not_found_error)
+        if file_not_found_error is not None:
+            pulumi.set(__self__, "file_not_found_error", file_not_found_error)
+        if mcp_egress_blocked_error is not None:
+            pulumi.set(__self__, "mcp_egress_blocked_error", mcp_egress_blocked_error)
+        if memory_store_archived_error is not None:
+            pulumi.set(__self__, "memory_store_archived_error", memory_store_archived_error)
+        if organization_disabled_error is not None:
+            pulumi.set(__self__, "organization_disabled_error", organization_disabled_error)
+        if self_hosted_resources_unsupported_error is not None:
+            pulumi.set(__self__, "self_hosted_resources_unsupported_error", self_hosted_resources_unsupported_error)
+        if session_resource_not_found_error is not None:
+            pulumi.set(__self__, "session_resource_not_found_error", session_resource_not_found_error)
+        if skill_not_found_error is not None:
+            pulumi.set(__self__, "skill_not_found_error", skill_not_found_error)
+        if unknown_error is not None:
+            pulumi.set(__self__, "unknown_error", unknown_error)
+        if vault_archived_error is not None:
+            pulumi.set(__self__, "vault_archived_error", vault_archived_error)
+        if vault_not_found_error is not None:
+            pulumi.set(__self__, "vault_not_found_error", vault_not_found_error)
+        if workspace_archived_error is not None:
+            pulumi.set(__self__, "workspace_archived_error", workspace_archived_error)
+
+    @_builtins.property
+    @pulumi.getter(name="agentArchivedError")
+    def agent_archived_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorAgentArchivedErrorArgs']]:
+        return pulumi.get(self, "agent_archived_error")
+
+    @agent_archived_error.setter
+    def agent_archived_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorAgentArchivedErrorArgs']]):
+        pulumi.set(self, "agent_archived_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentArchivedError")
+    def environment_archived_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorEnvironmentArchivedErrorArgs']]:
+        return pulumi.get(self, "environment_archived_error")
+
+    @environment_archived_error.setter
+    def environment_archived_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorEnvironmentArchivedErrorArgs']]):
+        pulumi.set(self, "environment_archived_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentNotFoundError")
+    def environment_not_found_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorEnvironmentNotFoundErrorArgs']]:
+        return pulumi.get(self, "environment_not_found_error")
+
+    @environment_not_found_error.setter
+    def environment_not_found_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorEnvironmentNotFoundErrorArgs']]):
+        pulumi.set(self, "environment_not_found_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fileNotFoundError")
+    def file_not_found_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorFileNotFoundErrorArgs']]:
+        return pulumi.get(self, "file_not_found_error")
+
+    @file_not_found_error.setter
+    def file_not_found_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorFileNotFoundErrorArgs']]):
+        pulumi.set(self, "file_not_found_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mcpEgressBlockedError")
+    def mcp_egress_blocked_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorMcpEgressBlockedErrorArgs']]:
+        return pulumi.get(self, "mcp_egress_blocked_error")
+
+    @mcp_egress_blocked_error.setter
+    def mcp_egress_blocked_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorMcpEgressBlockedErrorArgs']]):
+        pulumi.set(self, "mcp_egress_blocked_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="memoryStoreArchivedError")
+    def memory_store_archived_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorMemoryStoreArchivedErrorArgs']]:
+        return pulumi.get(self, "memory_store_archived_error")
+
+    @memory_store_archived_error.setter
+    def memory_store_archived_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorMemoryStoreArchivedErrorArgs']]):
+        pulumi.set(self, "memory_store_archived_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="organizationDisabledError")
+    def organization_disabled_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorOrganizationDisabledErrorArgs']]:
+        return pulumi.get(self, "organization_disabled_error")
+
+    @organization_disabled_error.setter
+    def organization_disabled_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorOrganizationDisabledErrorArgs']]):
+        pulumi.set(self, "organization_disabled_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="selfHostedResourcesUnsupportedError")
+    def self_hosted_resources_unsupported_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedErrorArgs']]:
+        return pulumi.get(self, "self_hosted_resources_unsupported_error")
+
+    @self_hosted_resources_unsupported_error.setter
+    def self_hosted_resources_unsupported_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedErrorArgs']]):
+        pulumi.set(self, "self_hosted_resources_unsupported_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sessionResourceNotFoundError")
+    def session_resource_not_found_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSessionResourceNotFoundErrorArgs']]:
+        return pulumi.get(self, "session_resource_not_found_error")
+
+    @session_resource_not_found_error.setter
+    def session_resource_not_found_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSessionResourceNotFoundErrorArgs']]):
+        pulumi.set(self, "session_resource_not_found_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="skillNotFoundError")
+    def skill_not_found_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSkillNotFoundErrorArgs']]:
+        return pulumi.get(self, "skill_not_found_error")
+
+    @skill_not_found_error.setter
+    def skill_not_found_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorSkillNotFoundErrorArgs']]):
+        pulumi.set(self, "skill_not_found_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="unknownError")
+    def unknown_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorUnknownErrorArgs']]:
+        return pulumi.get(self, "unknown_error")
+
+    @unknown_error.setter
+    def unknown_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorUnknownErrorArgs']]):
+        pulumi.set(self, "unknown_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vaultArchivedError")
+    def vault_archived_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorVaultArchivedErrorArgs']]:
+        return pulumi.get(self, "vault_archived_error")
+
+    @vault_archived_error.setter
+    def vault_archived_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorVaultArchivedErrorArgs']]):
+        pulumi.set(self, "vault_archived_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vaultNotFoundError")
+    def vault_not_found_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorVaultNotFoundErrorArgs']]:
+        return pulumi.get(self, "vault_not_found_error")
+
+    @vault_not_found_error.setter
+    def vault_not_found_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorVaultNotFoundErrorArgs']]):
+        pulumi.set(self, "vault_not_found_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceArchivedError")
+    def workspace_archived_error(self) -> pulumi.Input[Optional['DeploymentPausedReasonErrorErrorWorkspaceArchivedErrorArgs']]:
+        return pulumi.get(self, "workspace_archived_error")
+
+    @workspace_archived_error.setter
+    def workspace_archived_error(self, value: pulumi.Input[Optional['DeploymentPausedReasonErrorErrorWorkspaceArchivedErrorArgs']]):
+        pulumi.set(self, "workspace_archived_error", value)
+
+
+class DeploymentPausedReasonErrorErrorAgentArchivedErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorAgentArchivedErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorEnvironmentArchivedErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorEnvironmentArchivedErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorEnvironmentNotFoundErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorEnvironmentNotFoundErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorFileNotFoundErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorFileNotFoundErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorMcpEgressBlockedErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorMcpEgressBlockedErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorMemoryStoreArchivedErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorMemoryStoreArchivedErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorOrganizationDisabledErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorOrganizationDisabledErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorSessionResourceNotFoundErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorSessionResourceNotFoundErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorSkillNotFoundErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorSkillNotFoundErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorUnknownErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorUnknownErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorVaultArchivedErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorVaultArchivedErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorVaultNotFoundErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorVaultNotFoundErrorArgs:
+    def __init__(__self__):
+        pass
+
+
+class DeploymentPausedReasonErrorErrorWorkspaceArchivedErrorArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class DeploymentPausedReasonErrorErrorWorkspaceArchivedErrorArgs:
+    def __init__(__self__):
+        pass
 
 
 class DeploymentPausedReasonManualArgsDict(TypedDict):
@@ -11752,6 +15323,412 @@ class EnvironmentConfigSelfHostedArgs:
         pass
 
 
+class ExternalStorageProviderConfigArgsDict(TypedDict):
+    aws: NotRequired[pulumi.Input[Optional['ExternalStorageProviderConfigAwsArgsDict']]]
+    gcp: NotRequired[pulumi.Input[Optional['ExternalStorageProviderConfigGcpArgsDict']]]
+
+@pulumi.input_type
+class ExternalStorageProviderConfigArgs:
+    def __init__(__self__, *,
+                 aws: pulumi.Input[Optional['ExternalStorageProviderConfigAwsArgs']] = None,
+                 gcp: pulumi.Input[Optional['ExternalStorageProviderConfigGcpArgs']] = None):
+        if aws is not None:
+            pulumi.set(__self__, "aws", aws)
+        if gcp is not None:
+            pulumi.set(__self__, "gcp", gcp)
+
+    @_builtins.property
+    @pulumi.getter
+    def aws(self) -> pulumi.Input[Optional['ExternalStorageProviderConfigAwsArgs']]:
+        return pulumi.get(self, "aws")
+
+    @aws.setter
+    def aws(self, value: pulumi.Input[Optional['ExternalStorageProviderConfigAwsArgs']]):
+        pulumi.set(self, "aws", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def gcp(self) -> pulumi.Input[Optional['ExternalStorageProviderConfigGcpArgs']]:
+        return pulumi.get(self, "gcp")
+
+    @gcp.setter
+    def gcp(self, value: pulumi.Input[Optional['ExternalStorageProviderConfigGcpArgs']]):
+        pulumi.set(self, "gcp", value)
+
+
+class ExternalStorageProviderConfigAwsArgsDict(TypedDict):
+    account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    12-digit ID of the AWS account that owns the bucket.
+    """
+    bucket_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit.
+    """
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The bucket's AWS region. Activating the storage fails if Anthropic can't use buckets in that region.
+    """
+
+@pulumi.input_type
+class ExternalStorageProviderConfigAwsArgs:
+    def __init__(__self__, *,
+                 account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] account_id: 12-digit ID of the AWS account that owns the bucket.
+        :param pulumi.Input[_builtins.str] bucket_name: The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit.
+        :param pulumi.Input[_builtins.str] region: The bucket's AWS region. Activating the storage fails if Anthropic can't use buckets in that region.
+        """
+        if account_id is not None:
+            pulumi.set(__self__, "account_id", account_id)
+        if bucket_name is not None:
+            pulumi.set(__self__, "bucket_name", bucket_name)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        12-digit ID of the AWS account that owns the bucket.
+        """
+        return pulumi.get(self, "account_id")
+
+    @account_id.setter
+    def account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketName")
+    def bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit.
+        """
+        return pulumi.get(self, "bucket_name")
+
+    @bucket_name.setter
+    def bucket_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bucket_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The bucket's AWS region. Activating the storage fails if Anthropic can't use buckets in that region.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+
+class ExternalStorageProviderConfigGcpArgsDict(TypedDict):
+    bucket_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit. It can't start with `goog` or contain `google`.
+    """
+    project_number: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Project number, not project ID, of the Google Cloud project that holds the bucket.
+    """
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The bucket's Google Cloud region, such as `us-east5`: one of the single regions that the setup guide lists. Dual-regions and multi-regions aren't supported.
+    """
+
+@pulumi.input_type
+class ExternalStorageProviderConfigGcpArgs:
+    def __init__(__self__, *,
+                 bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 project_number: pulumi.Input[Optional[_builtins.str]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] bucket_name: The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit. It can't start with `goog` or contain `google`.
+        :param pulumi.Input[_builtins.str] project_number: Project number, not project ID, of the Google Cloud project that holds the bucket.
+        :param pulumi.Input[_builtins.str] region: The bucket's Google Cloud region, such as `us-east5`: one of the single regions that the setup guide lists. Dual-regions and multi-regions aren't supported.
+        """
+        if bucket_name is not None:
+            pulumi.set(__self__, "bucket_name", bucket_name)
+        if project_number is not None:
+            pulumi.set(__self__, "project_number", project_number)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketName")
+    def bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit. It can't start with `goog` or contain `google`.
+        """
+        return pulumi.get(self, "bucket_name")
+
+    @bucket_name.setter
+    def bucket_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bucket_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectNumber")
+    def project_number(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Project number, not project ID, of the Google Cloud project that holds the bucket.
+        """
+        return pulumi.get(self, "project_number")
+
+    @project_number.setter
+    def project_number(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_number", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The bucket's Google Cloud region, such as `us-east5`: one of the single regions that the setup guide lists. Dual-regions and multi-regions aren't supported.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+
+class ExternalStorageStatusArgsDict(TypedDict):
+    active: NotRequired[pulumi.Input[Optional['ExternalStorageStatusActiveArgsDict']]]
+    available: NotRequired[pulumi.Input[Optional['ExternalStorageStatusAvailableArgsDict']]]
+    draining: NotRequired[pulumi.Input[Optional['ExternalStorageStatusDrainingArgsDict']]]
+    pending_configuration: NotRequired[pulumi.Input[Optional['ExternalStorageStatusPendingConfigurationArgsDict']]]
+
+@pulumi.input_type
+class ExternalStorageStatusArgs:
+    def __init__(__self__, *,
+                 active: pulumi.Input[Optional['ExternalStorageStatusActiveArgs']] = None,
+                 available: pulumi.Input[Optional['ExternalStorageStatusAvailableArgs']] = None,
+                 draining: pulumi.Input[Optional['ExternalStorageStatusDrainingArgs']] = None,
+                 pending_configuration: pulumi.Input[Optional['ExternalStorageStatusPendingConfigurationArgs']] = None):
+        if active is not None:
+            pulumi.set(__self__, "active", active)
+        if available is not None:
+            pulumi.set(__self__, "available", available)
+        if draining is not None:
+            pulumi.set(__self__, "draining", draining)
+        if pending_configuration is not None:
+            pulumi.set(__self__, "pending_configuration", pending_configuration)
+
+    @_builtins.property
+    @pulumi.getter
+    def active(self) -> pulumi.Input[Optional['ExternalStorageStatusActiveArgs']]:
+        return pulumi.get(self, "active")
+
+    @active.setter
+    def active(self, value: pulumi.Input[Optional['ExternalStorageStatusActiveArgs']]):
+        pulumi.set(self, "active", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def available(self) -> pulumi.Input[Optional['ExternalStorageStatusAvailableArgs']]:
+        return pulumi.get(self, "available")
+
+    @available.setter
+    def available(self, value: pulumi.Input[Optional['ExternalStorageStatusAvailableArgs']]):
+        pulumi.set(self, "available", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def draining(self) -> pulumi.Input[Optional['ExternalStorageStatusDrainingArgs']]:
+        return pulumi.get(self, "draining")
+
+    @draining.setter
+    def draining(self, value: pulumi.Input[Optional['ExternalStorageStatusDrainingArgs']]):
+        pulumi.set(self, "draining", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pendingConfiguration")
+    def pending_configuration(self) -> pulumi.Input[Optional['ExternalStorageStatusPendingConfigurationArgs']]:
+        return pulumi.get(self, "pending_configuration")
+
+    @pending_configuration.setter
+    def pending_configuration(self, value: pulumi.Input[Optional['ExternalStorageStatusPendingConfigurationArgs']]):
+        pulumi.set(self, "pending_configuration", value)
+
+
+class ExternalStorageStatusActiveArgsDict(TypedDict):
+    healthy: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+    """
+    last_checked_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the bucket's latest recorded check ran, in RFC 3339.
+    """
+
+@pulumi.input_type
+class ExternalStorageStatusActiveArgs:
+    def __init__(__self__, *,
+                 healthy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_checked_at: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] healthy: Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+        :param pulumi.Input[_builtins.str] last_checked_at: When the bucket's latest recorded check ran, in RFC 3339.
+        """
+        if healthy is not None:
+            pulumi.set(__self__, "healthy", healthy)
+        if last_checked_at is not None:
+            pulumi.set(__self__, "last_checked_at", last_checked_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def healthy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+        """
+        return pulumi.get(self, "healthy")
+
+    @healthy.setter
+    def healthy(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "healthy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastCheckedAt")
+    def last_checked_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the bucket's latest recorded check ran, in RFC 3339.
+        """
+        return pulumi.get(self, "last_checked_at")
+
+    @last_checked_at.setter
+    def last_checked_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_checked_at", value)
+
+
+class ExternalStorageStatusAvailableArgsDict(TypedDict):
+    healthy: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+    """
+    last_checked_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the bucket's latest recorded check ran, in RFC 3339.
+    """
+
+@pulumi.input_type
+class ExternalStorageStatusAvailableArgs:
+    def __init__(__self__, *,
+                 healthy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_checked_at: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] healthy: Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+        :param pulumi.Input[_builtins.str] last_checked_at: When the bucket's latest recorded check ran, in RFC 3339.
+        """
+        if healthy is not None:
+            pulumi.set(__self__, "healthy", healthy)
+        if last_checked_at is not None:
+            pulumi.set(__self__, "last_checked_at", last_checked_at)
+
+    @_builtins.property
+    @pulumi.getter
+    def healthy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+        """
+        return pulumi.get(self, "healthy")
+
+    @healthy.setter
+    def healthy(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "healthy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastCheckedAt")
+    def last_checked_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the bucket's latest recorded check ran, in RFC 3339.
+        """
+        return pulumi.get(self, "last_checked_at")
+
+    @last_checked_at.setter
+    def last_checked_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_checked_at", value)
+
+
+class ExternalStorageStatusDrainingArgsDict(TypedDict):
+    healthy: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+    """
+    last_checked_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When the bucket's latest recorded check ran, in RFC 3339.
+    """
+    removal_started: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+    """
+
+@pulumi.input_type
+class ExternalStorageStatusDrainingArgs:
+    def __init__(__self__, *,
+                 healthy: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_checked_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 removal_started: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] healthy: Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+        :param pulumi.Input[_builtins.str] last_checked_at: When the bucket's latest recorded check ran, in RFC 3339.
+        :param pulumi.Input[_builtins.bool] removal_started: True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+        """
+        if healthy is not None:
+            pulumi.set(__self__, "healthy", healthy)
+        if last_checked_at is not None:
+            pulumi.set(__self__, "last_checked_at", last_checked_at)
+        if removal_started is not None:
+            pulumi.set(__self__, "removal_started", removal_started)
+
+    @_builtins.property
+    @pulumi.getter
+    def healthy(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+        """
+        return pulumi.get(self, "healthy")
+
+    @healthy.setter
+    def healthy(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "healthy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastCheckedAt")
+    def last_checked_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When the bucket's latest recorded check ran, in RFC 3339.
+        """
+        return pulumi.get(self, "last_checked_at")
+
+    @last_checked_at.setter
+    def last_checked_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_checked_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="removalStarted")
+    def removal_started(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+        """
+        return pulumi.get(self, "removal_started")
+
+    @removal_started.setter
+    def removal_started(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "removal_started", value)
+
+
+class ExternalStorageStatusPendingConfigurationArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ExternalStorageStatusPendingConfigurationArgs:
+    def __init__(__self__):
+        pass
+
+
 class MemoryPreconditionArgsDict(TypedDict):
     content_sha256: pulumi.Input['MemoryPreconditionContentSha256ArgsDict']
 
@@ -11866,6 +15843,162 @@ class SkillFileArgs:
     @source.setter
     def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
+
+
+class SpendLimitAutoRaiseArgsDict(TypedDict):
+    expires_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+    """
+    reverts_to: NotRequired[pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToArgsDict']]]
+    """
+    What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+    """
+    spend_limit_increase_request_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+    """
+
+@pulumi.input_type
+class SpendLimitAutoRaiseArgs:
+    def __init__(__self__, *,
+                 expires_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 reverts_to: pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToArgs']] = None,
+                 spend_limit_increase_request_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] expires_at: RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+        :param pulumi.Input['SpendLimitAutoRaiseRevertsToArgs'] reverts_to: What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+        :param pulumi.Input[_builtins.str] spend_limit_increase_request_id: Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+        """
+        if expires_at is not None:
+            pulumi.set(__self__, "expires_at", expires_at)
+        if reverts_to is not None:
+            pulumi.set(__self__, "reverts_to", reverts_to)
+        if spend_limit_increase_request_id is not None:
+            pulumi.set(__self__, "spend_limit_increase_request_id", spend_limit_increase_request_id)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @expires_at.setter
+    def expires_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expires_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="revertsTo")
+    def reverts_to(self) -> pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToArgs']]:
+        """
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+        """
+        return pulumi.get(self, "reverts_to")
+
+    @reverts_to.setter
+    def reverts_to(self, value: pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToArgs']]):
+        pulumi.set(self, "reverts_to", value)
+
+    @_builtins.property
+    @pulumi.getter(name="spendLimitIncreaseRequestId")
+    def spend_limit_increase_request_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+        """
+        return pulumi.get(self, "spend_limit_increase_request_id")
+
+    @spend_limit_increase_request_id.setter
+    def spend_limit_increase_request_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "spend_limit_increase_request_id", value)
+
+
+class SpendLimitAutoRaiseRevertsToArgsDict(TypedDict):
+    amount: NotRequired[pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToAmountArgsDict']]]
+    """
+    Always `amount` for this variant.
+    """
+    inherited: NotRequired[pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToInheritedArgsDict']]]
+    """
+    Always `inherited` for this variant.
+    """
+
+@pulumi.input_type
+class SpendLimitAutoRaiseRevertsToArgs:
+    def __init__(__self__, *,
+                 amount: pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToAmountArgs']] = None,
+                 inherited: pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToInheritedArgs']] = None):
+        """
+        :param pulumi.Input['SpendLimitAutoRaiseRevertsToAmountArgs'] amount: Always `amount` for this variant.
+        :param pulumi.Input['SpendLimitAutoRaiseRevertsToInheritedArgs'] inherited: Always `inherited` for this variant.
+        """
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+        if inherited is not None:
+            pulumi.set(__self__, "inherited", inherited)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToAmountArgs']]:
+        """
+        Always `amount` for this variant.
+        """
+        return pulumi.get(self, "amount")
+
+    @amount.setter
+    def amount(self, value: pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToAmountArgs']]):
+        pulumi.set(self, "amount", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def inherited(self) -> pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToInheritedArgs']]:
+        """
+        Always `inherited` for this variant.
+        """
+        return pulumi.get(self, "inherited")
+
+    @inherited.setter
+    def inherited(self, value: pulumi.Input[Optional['SpendLimitAutoRaiseRevertsToInheritedArgs']]):
+        pulumi.set(self, "inherited", value)
+
+
+class SpendLimitAutoRaiseRevertsToAmountArgsDict(TypedDict):
+    amount: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+    """
+
+@pulumi.input_type
+class SpendLimitAutoRaiseRevertsToAmountArgs:
+    def __init__(__self__, *,
+                 amount: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] amount: The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+        """
+        if amount is not None:
+            pulumi.set(__self__, "amount", amount)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+        """
+        return pulumi.get(self, "amount")
+
+    @amount.setter
+    def amount(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "amount", value)
+
+
+class SpendLimitAutoRaiseRevertsToInheritedArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class SpendLimitAutoRaiseRevertsToInheritedArgs:
+    def __init__(__self__):
+        pass
 
 
 class SpendLimitScopeArgsDict(TypedDict):
@@ -12010,9 +16143,110 @@ class TelemetryDestinationDeliveryHealthArgsDict(TypedDict):
     """
     Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
     """
+    traces: NotRequired[pulumi.Input[Optional['TelemetryDestinationDeliveryHealthTracesArgsDict']]]
+    """
+    The most recent results of the deliveries of spans to this destination.
+    """
 
 @pulumi.input_type
 class TelemetryDestinationDeliveryHealthArgs:
+    def __init__(__self__, *,
+                 last_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_error_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_success_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 traces: pulumi.Input[Optional['TelemetryDestinationDeliveryHealthTracesArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] last_error: A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        :param pulumi.Input[_builtins.str] last_error_at: Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        :param pulumi.Input[_builtins.str] last_success_at: Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        :param pulumi.Input['TelemetryDestinationDeliveryHealthTracesArgs'] traces: The most recent results of the deliveries of spans to this destination.
+        """
+        if last_error is not None:
+            warnings.warn("""Read `delivery_health.traces.last_error` instead.""", DeprecationWarning)
+            pulumi.log.warn("""last_error is deprecated: Read `delivery_health.traces.last_error` instead.""")
+        if last_error is not None:
+            pulumi.set(__self__, "last_error", last_error)
+        if last_error_at is not None:
+            warnings.warn("""Read `delivery_health.traces.last_error_at` instead.""", DeprecationWarning)
+            pulumi.log.warn("""last_error_at is deprecated: Read `delivery_health.traces.last_error_at` instead.""")
+        if last_error_at is not None:
+            pulumi.set(__self__, "last_error_at", last_error_at)
+        if last_success_at is not None:
+            warnings.warn("""Read `delivery_health.traces.last_success_at` instead.""", DeprecationWarning)
+            pulumi.log.warn("""last_success_at is deprecated: Read `delivery_health.traces.last_success_at` instead.""")
+        if last_success_at is not None:
+            pulumi.set(__self__, "last_success_at", last_success_at)
+        if traces is not None:
+            pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter(name="lastError")
+    @_utilities.deprecated("""Read `delivery_health.traces.last_error` instead.""")
+    def last_error(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        """
+        return pulumi.get(self, "last_error")
+
+    @last_error.setter
+    def last_error(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastErrorAt")
+    @_utilities.deprecated("""Read `delivery_health.traces.last_error_at` instead.""")
+    def last_error_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        """
+        return pulumi.get(self, "last_error_at")
+
+    @last_error_at.setter
+    def last_error_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_error_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSuccessAt")
+    @_utilities.deprecated("""Read `delivery_health.traces.last_success_at` instead.""")
+    def last_success_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        return pulumi.get(self, "last_success_at")
+
+    @last_success_at.setter
+    def last_success_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_success_at", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def traces(self) -> pulumi.Input[Optional['TelemetryDestinationDeliveryHealthTracesArgs']]:
+        """
+        The most recent results of the deliveries of spans to this destination.
+        """
+        return pulumi.get(self, "traces")
+
+    @traces.setter
+    def traces(self, value: pulumi.Input[Optional['TelemetryDestinationDeliveryHealthTracesArgs']]):
+        pulumi.set(self, "traces", value)
+
+
+class TelemetryDestinationDeliveryHealthTracesArgsDict(TypedDict):
+    last_error: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+    """
+    last_error_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+    """
+    last_success_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+    """
+
+@pulumi.input_type
+class TelemetryDestinationDeliveryHealthTracesArgs:
     def __init__(__self__, *,
                  last_error: pulumi.Input[Optional[_builtins.str]] = None,
                  last_error_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -12100,35 +16334,127 @@ class TelemetryDestinationStateArgs:
 
 
 class TelemetryDestinationStateDisabledArgsDict(TypedDict):
-    reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    reason: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonArgsDict']]]
     """
     Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-    Available values: "caller", "sustained*failure", "invalid*address", "redirect".
     """
 
 @pulumi.input_type
 class TelemetryDestinationStateDisabledArgs:
     def __init__(__self__, *,
-                 reason: pulumi.Input[Optional[_builtins.str]] = None):
+                 reason: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonArgs']] = None):
         """
-        :param pulumi.Input[_builtins.str] reason: Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-               Available values: "caller", "sustained*failure", "invalid*address", "redirect".
+        :param pulumi.Input['TelemetryDestinationStateDisabledReasonArgs'] reason: Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
         """
         if reason is not None:
             pulumi.set(__self__, "reason", reason)
 
     @_builtins.property
     @pulumi.getter
-    def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def reason(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonArgs']]:
         """
         Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-        Available values: "caller", "sustained*failure", "invalid*address", "redirect".
         """
         return pulumi.get(self, "reason")
 
     @reason.setter
-    def reason(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def reason(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonArgs']]):
         pulumi.set(self, "reason", value)
+
+
+class TelemetryDestinationStateDisabledReasonArgsDict(TypedDict):
+    caller: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonCallerArgsDict']]]
+    invalid_address: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonInvalidAddressArgsDict']]]
+    redirect: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonRedirectArgsDict']]]
+    sustained_failure: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonSustainedFailureArgsDict']]]
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonArgs:
+    def __init__(__self__, *,
+                 caller: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonCallerArgs']] = None,
+                 invalid_address: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonInvalidAddressArgs']] = None,
+                 redirect: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonRedirectArgs']] = None,
+                 sustained_failure: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonSustainedFailureArgs']] = None):
+        if caller is not None:
+            pulumi.set(__self__, "caller", caller)
+        if invalid_address is not None:
+            pulumi.set(__self__, "invalid_address", invalid_address)
+        if redirect is not None:
+            pulumi.set(__self__, "redirect", redirect)
+        if sustained_failure is not None:
+            pulumi.set(__self__, "sustained_failure", sustained_failure)
+
+    @_builtins.property
+    @pulumi.getter
+    def caller(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonCallerArgs']]:
+        return pulumi.get(self, "caller")
+
+    @caller.setter
+    def caller(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonCallerArgs']]):
+        pulumi.set(self, "caller", value)
+
+    @_builtins.property
+    @pulumi.getter(name="invalidAddress")
+    def invalid_address(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonInvalidAddressArgs']]:
+        return pulumi.get(self, "invalid_address")
+
+    @invalid_address.setter
+    def invalid_address(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonInvalidAddressArgs']]):
+        pulumi.set(self, "invalid_address", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def redirect(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonRedirectArgs']]:
+        return pulumi.get(self, "redirect")
+
+    @redirect.setter
+    def redirect(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonRedirectArgs']]):
+        pulumi.set(self, "redirect", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sustainedFailure")
+    def sustained_failure(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonSustainedFailureArgs']]:
+        return pulumi.get(self, "sustained_failure")
+
+    @sustained_failure.setter
+    def sustained_failure(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonSustainedFailureArgs']]):
+        pulumi.set(self, "sustained_failure", value)
+
+
+class TelemetryDestinationStateDisabledReasonCallerArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonCallerArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationStateDisabledReasonInvalidAddressArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonInvalidAddressArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationStateDisabledReasonRedirectArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonRedirectArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationStateDisabledReasonSustainedFailureArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonSustainedFailureArgs:
+    def __init__(__self__):
+        pass
 
 
 class TelemetryDestinationStateEnabledArgsDict(TypedDict):
@@ -13158,6 +17484,327 @@ class VaultCredentialAuthStaticBearerArgs:
     @token_wo_version.setter
     def token_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "token_wo_version", value)
+
+
+class WorkspaceDataResidencyArgsDict(TypedDict):
+    allowed_inference_geos: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
+    Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+    """
+    default_inference_geo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
+    Available values: "global", "us".
+    """
+    workspace_geo: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
+    Available values: "us".
+    This value can only be set when the resource is created: a plan that changes it fails.
+    """
+
+@pulumi.input_type
+class WorkspaceDataResidencyArgs:
+    def __init__(__self__, *,
+                 allowed_inference_geos: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 default_inference_geo: pulumi.Input[Optional[_builtins.str]] = None,
+                 workspace_geo: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_inference_geos: Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
+               Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+        :param pulumi.Input[_builtins.str] default_inference_geo: Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
+               Available values: "global", "us".
+        :param pulumi.Input[_builtins.str] workspace_geo: Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
+               Available values: "us".
+               This value can only be set when the resource is created: a plan that changes it fails.
+        """
+        if allowed_inference_geos is not None:
+            pulumi.set(__self__, "allowed_inference_geos", allowed_inference_geos)
+        if default_inference_geo is not None:
+            pulumi.set(__self__, "default_inference_geo", default_inference_geo)
+        if workspace_geo is not None:
+            pulumi.set(__self__, "workspace_geo", workspace_geo)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedInferenceGeos")
+    def allowed_inference_geos(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
+        Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+        """
+        return pulumi.get(self, "allowed_inference_geos")
+
+    @allowed_inference_geos.setter
+    def allowed_inference_geos(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_inference_geos", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultInferenceGeo")
+    def default_inference_geo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
+        Available values: "global", "us".
+        """
+        return pulumi.get(self, "default_inference_geo")
+
+    @default_inference_geo.setter
+    def default_inference_geo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "default_inference_geo", value)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceGeo")
+    def workspace_geo(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
+        Available values: "us".
+        This value can only be set when the resource is created: a plan that changes it fails.
+        """
+        return pulumi.get(self, "workspace_geo")
+
+    @workspace_geo.setter
+    def workspace_geo(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "workspace_geo", value)
+
+
+class WorkspaceInferenceDataPrivacyArgsDict(TypedDict):
+    human_review: NotRequired[pulumi.Input[Optional['WorkspaceInferenceDataPrivacyHumanReviewArgsDict']]]
+    """
+    Whether Anthropic's human review applies to the Workspace. `disabled` needs Anthropic's approval. If you leave this argument out, a new workspace gets `enabled` and an existing workspace keeps the value it has.
+    """
+    safeguards_storage: NotRequired[pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageArgsDict']]]
+    """
+    Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. If you leave this argument out, a new workspace gets `internal` and an existing workspace keeps the value it has.
+    """
+    transcripts_storage: NotRequired[pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageArgsDict']]]
+    """
+    Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no copies are made. If you leave this argument out, a new workspace gets `internal` and an existing workspace keeps the value it has.
+    """
+
+@pulumi.input_type
+class WorkspaceInferenceDataPrivacyArgs:
+    def __init__(__self__, *,
+                 human_review: pulumi.Input[Optional['WorkspaceInferenceDataPrivacyHumanReviewArgs']] = None,
+                 safeguards_storage: pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageArgs']] = None,
+                 transcripts_storage: pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageArgs']] = None):
+        """
+        :param pulumi.Input['WorkspaceInferenceDataPrivacyHumanReviewArgs'] human_review: Whether Anthropic's human review applies to the Workspace. `disabled` needs Anthropic's approval. If you leave this argument out, a new workspace gets `enabled` and an existing workspace keeps the value it has.
+        :param pulumi.Input['WorkspaceInferenceDataPrivacySafeguardsStorageArgs'] safeguards_storage: Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. If you leave this argument out, a new workspace gets `internal` and an existing workspace keeps the value it has.
+        :param pulumi.Input['WorkspaceInferenceDataPrivacyTranscriptsStorageArgs'] transcripts_storage: Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no copies are made. If you leave this argument out, a new workspace gets `internal` and an existing workspace keeps the value it has.
+        """
+        if human_review is not None:
+            pulumi.set(__self__, "human_review", human_review)
+        if safeguards_storage is not None:
+            pulumi.set(__self__, "safeguards_storage", safeguards_storage)
+        if transcripts_storage is not None:
+            pulumi.set(__self__, "transcripts_storage", transcripts_storage)
+
+    @_builtins.property
+    @pulumi.getter(name="humanReview")
+    def human_review(self) -> pulumi.Input[Optional['WorkspaceInferenceDataPrivacyHumanReviewArgs']]:
+        """
+        Whether Anthropic's human review applies to the Workspace. `disabled` needs Anthropic's approval. If you leave this argument out, a new workspace gets `enabled` and an existing workspace keeps the value it has.
+        """
+        return pulumi.get(self, "human_review")
+
+    @human_review.setter
+    def human_review(self, value: pulumi.Input[Optional['WorkspaceInferenceDataPrivacyHumanReviewArgs']]):
+        pulumi.set(self, "human_review", value)
+
+    @_builtins.property
+    @pulumi.getter(name="safeguardsStorage")
+    def safeguards_storage(self) -> pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageArgs']]:
+        """
+        Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. If you leave this argument out, a new workspace gets `internal` and an existing workspace keeps the value it has.
+        """
+        return pulumi.get(self, "safeguards_storage")
+
+    @safeguards_storage.setter
+    def safeguards_storage(self, value: pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageArgs']]):
+        pulumi.set(self, "safeguards_storage", value)
+
+    @_builtins.property
+    @pulumi.getter(name="transcriptsStorage")
+    def transcripts_storage(self) -> pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageArgs']]:
+        """
+        Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them, once the attach takes effect, to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no copies are made. If you leave this argument out, a new workspace gets `internal` and an existing workspace keeps the value it has.
+        """
+        return pulumi.get(self, "transcripts_storage")
+
+    @transcripts_storage.setter
+    def transcripts_storage(self, value: pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageArgs']]):
+        pulumi.set(self, "transcripts_storage", value)
+
+
+class WorkspaceInferenceDataPrivacyHumanReviewArgsDict(TypedDict):
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Available values: "disabled", "enabled".
+    """
+
+@pulumi.input_type
+class WorkspaceInferenceDataPrivacyHumanReviewArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] type: Available values: "disabled", "enabled".
+        """
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Available values: "disabled", "enabled".
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class WorkspaceInferenceDataPrivacySafeguardsStorageArgsDict(TypedDict):
+    external: NotRequired[pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageExternalArgsDict']]]
+    internal: NotRequired[pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageInternalArgsDict']]]
+
+@pulumi.input_type
+class WorkspaceInferenceDataPrivacySafeguardsStorageArgs:
+    def __init__(__self__, *,
+                 external: pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageExternalArgs']] = None,
+                 internal: pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageInternalArgs']] = None):
+        if external is not None:
+            pulumi.set(__self__, "external", external)
+        if internal is not None:
+            pulumi.set(__self__, "internal", internal)
+
+    @_builtins.property
+    @pulumi.getter
+    def external(self) -> pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageExternalArgs']]:
+        return pulumi.get(self, "external")
+
+    @external.setter
+    def external(self, value: pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageExternalArgs']]):
+        pulumi.set(self, "external", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def internal(self) -> pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageInternalArgs']]:
+        return pulumi.get(self, "internal")
+
+    @internal.setter
+    def internal(self, value: pulumi.Input[Optional['WorkspaceInferenceDataPrivacySafeguardsStorageInternalArgs']]):
+        pulumi.set(self, "internal", value)
+
+
+class WorkspaceInferenceDataPrivacySafeguardsStorageExternalArgsDict(TypedDict):
+    external_storage_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+    """
+
+@pulumi.input_type
+class WorkspaceInferenceDataPrivacySafeguardsStorageExternalArgs:
+    def __init__(__self__, *,
+                 external_storage_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] external_storage_id: The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+        """
+        if external_storage_id is not None:
+            pulumi.set(__self__, "external_storage_id", external_storage_id)
+
+    @_builtins.property
+    @pulumi.getter(name="externalStorageId")
+    def external_storage_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+        """
+        return pulumi.get(self, "external_storage_id")
+
+    @external_storage_id.setter
+    def external_storage_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_storage_id", value)
+
+
+class WorkspaceInferenceDataPrivacySafeguardsStorageInternalArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class WorkspaceInferenceDataPrivacySafeguardsStorageInternalArgs:
+    def __init__(__self__):
+        pass
+
+
+class WorkspaceInferenceDataPrivacyTranscriptsStorageArgsDict(TypedDict):
+    external: NotRequired[pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageExternalArgsDict']]]
+    internal: NotRequired[pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageInternalArgsDict']]]
+
+@pulumi.input_type
+class WorkspaceInferenceDataPrivacyTranscriptsStorageArgs:
+    def __init__(__self__, *,
+                 external: pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageExternalArgs']] = None,
+                 internal: pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageInternalArgs']] = None):
+        if external is not None:
+            pulumi.set(__self__, "external", external)
+        if internal is not None:
+            pulumi.set(__self__, "internal", internal)
+
+    @_builtins.property
+    @pulumi.getter
+    def external(self) -> pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageExternalArgs']]:
+        return pulumi.get(self, "external")
+
+    @external.setter
+    def external(self, value: pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageExternalArgs']]):
+        pulumi.set(self, "external", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def internal(self) -> pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageInternalArgs']]:
+        return pulumi.get(self, "internal")
+
+    @internal.setter
+    def internal(self, value: pulumi.Input[Optional['WorkspaceInferenceDataPrivacyTranscriptsStorageInternalArgs']]):
+        pulumi.set(self, "internal", value)
+
+
+class WorkspaceInferenceDataPrivacyTranscriptsStorageExternalArgsDict(TypedDict):
+    external_storage_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+    """
+
+@pulumi.input_type
+class WorkspaceInferenceDataPrivacyTranscriptsStorageExternalArgs:
+    def __init__(__self__, *,
+                 external_storage_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] external_storage_id: The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+        """
+        if external_storage_id is not None:
+            pulumi.set(__self__, "external_storage_id", external_storage_id)
+
+    @_builtins.property
+    @pulumi.getter(name="externalStorageId")
+    def external_storage_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+        """
+        return pulumi.get(self, "external_storage_id")
+
+    @external_storage_id.setter
+    def external_storage_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_storage_id", value)
+
+
+class WorkspaceInferenceDataPrivacyTranscriptsStorageInternalArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class WorkspaceInferenceDataPrivacyTranscriptsStorageInternalArgs:
+    def __init__(__self__):
+        pass
 
 
 class GetBedrockMemoryFindOneByArgsDict(TypedDict):

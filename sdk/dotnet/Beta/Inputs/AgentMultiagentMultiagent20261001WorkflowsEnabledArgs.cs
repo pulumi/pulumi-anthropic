@@ -14,10 +14,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
     {
         /// <summary>
         /// Whether a run's plan can define inline agents. Defaults to enabled.
-        /// Available values: "enabled", "disabled".
         /// </summary>
         [Input("inlineAgents")]
-        public Input<string>? InlineAgents { get; set; }
+        public Input<Inputs.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs>? InlineAgents { get; set; }
 
         [Input("predefinedAgents")]
         private InputList<Inputs.AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgs>? _predefinedAgents;

@@ -28,7 +28,7 @@ namespace Pulumi.Anthropic.Beta
         private List<string>? _betas;
 
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public List<string> Betas
         {
@@ -60,7 +60,7 @@ namespace Pulumi.Anthropic.Beta
         private InputList<string>? _betas;
 
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public InputList<string> Betas
         {
@@ -91,7 +91,7 @@ namespace Pulumi.Anthropic.Beta
     public sealed class GetPluginMarketplaceResult
     {
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public readonly ImmutableArray<string> Betas;
         /// <summary>

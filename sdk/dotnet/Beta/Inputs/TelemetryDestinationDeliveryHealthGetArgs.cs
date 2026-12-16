@@ -16,19 +16,28 @@ namespace Pulumi.Anthropic.Beta.Inputs
         /// A message that describes the most recent failed delivery to the destination, or `Null` if no delivery has failed yet.
         /// </summary>
         [Input("lastError")]
+        [Obsolete(@"Read `delivery_health.traces.last_error` instead.")]
         public Input<string>? LastError { get; set; }
 
         /// <summary>
         /// Time of the failure that `LastError` describes. Changes together with `LastError`. Null until a delivery first fails.
         /// </summary>
         [Input("lastErrorAt")]
+        [Obsolete(@"Read `delivery_health.traces.last_error_at` instead.")]
         public Input<string>? LastErrorAt { get; set; }
 
         /// <summary>
         /// Time of the most recent successful delivery to the destination, or `Null` if no delivery has succeeded yet.
         /// </summary>
         [Input("lastSuccessAt")]
+        [Obsolete(@"Read `delivery_health.traces.last_success_at` instead.")]
         public Input<string>? LastSuccessAt { get; set; }
+
+        /// <summary>
+        /// The most recent results of the deliveries of spans to this destination.
+        /// </summary>
+        [Input("traces")]
+        public Input<Inputs.TelemetryDestinationDeliveryHealthTracesGetArgs>? Traces { get; set; }
 
         public TelemetryDestinationDeliveryHealthGetArgs()
         {

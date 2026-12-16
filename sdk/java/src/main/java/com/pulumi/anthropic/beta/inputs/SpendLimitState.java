@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.SpendLimitAutoRaiseArgs;
 import com.pulumi.anthropic.beta.inputs.SpendLimitScopeArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -31,6 +32,21 @@ public final class SpendLimitState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> amount() {
         return Optional.ofNullable(this.amount);
+    }
+
+    /**
+     * Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member&#39;s per-user limit can have one. The raise is set when the member&#39;s spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise&#39;s `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period&#39;s automatic approval can start a new raise on the same limit.
+     * 
+     */
+    @Import(name="autoRaise")
+    private @Nullable Output<SpendLimitAutoRaiseArgs> autoRaise;
+
+    /**
+     * @return Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member&#39;s per-user limit can have one. The raise is set when the member&#39;s spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise&#39;s `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period&#39;s automatic approval can start a new raise on the same limit.
+     * 
+     */
+    public Optional<Output<SpendLimitAutoRaiseArgs>> autoRaise() {
+        return Optional.ofNullable(this.autoRaise);
     }
 
     /**
@@ -150,6 +166,7 @@ public final class SpendLimitState extends com.pulumi.resources.ResourceArgs {
 
     private SpendLimitState(SpendLimitState $) {
         this.amount = $.amount;
+        this.autoRaise = $.autoRaise;
         this.betas = $.betas;
         this.createdAt = $.createdAt;
         this.currency = $.currency;
@@ -196,6 +213,27 @@ public final class SpendLimitState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder amount(String amount) {
             return amount(Output.of(amount));
+        }
+
+        /**
+         * @param autoRaise Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member&#39;s per-user limit can have one. The raise is set when the member&#39;s spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise&#39;s `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period&#39;s automatic approval can start a new raise on the same limit.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoRaise(@Nullable Output<SpendLimitAutoRaiseArgs> autoRaise) {
+            $.autoRaise = autoRaise;
+            return this;
+        }
+
+        /**
+         * @param autoRaise Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member&#39;s per-user limit can have one. The raise is set when the member&#39;s spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise&#39;s `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period&#39;s automatic approval can start a new raise on the same limit.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder autoRaise(SpendLimitAutoRaiseArgs autoRaise) {
+            return autoRaise(Output.of(autoRaise));
         }
 
         /**

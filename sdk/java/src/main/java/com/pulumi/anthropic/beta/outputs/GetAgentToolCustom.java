@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetAgentToolCustomPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -17,6 +18,11 @@ public final class GetAgentToolCustom {
      */
     private String inputSchema;
     private String name;
+    /**
+     * @return Permission policy for this tool. Can be absent when none was set, which means always*allow.
+     * 
+     */
+    private GetAgentToolCustomPermissionPolicy permissionPolicy;
 
     private GetAgentToolCustom() {}
     public String description() {
@@ -32,6 +38,13 @@ public final class GetAgentToolCustom {
     public String name() {
         return this.name;
     }
+    /**
+     * @return Permission policy for this tool. Can be absent when none was set, which means always*allow.
+     * 
+     */
+    public GetAgentToolCustomPermissionPolicy permissionPolicy() {
+        return this.permissionPolicy;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -45,12 +58,14 @@ public final class GetAgentToolCustom {
         private String description;
         private String inputSchema;
         private String name;
+        private GetAgentToolCustomPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(GetAgentToolCustom defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.description = defaults.description;
     	      this.inputSchema = defaults.inputSchema;
     	      this.name = defaults.name;
+    	      this.permissionPolicy = defaults.permissionPolicy;
         }
 
         @CustomType.Setter
@@ -77,11 +92,20 @@ public final class GetAgentToolCustom {
             this.name = name;
             return this;
         }
+        @CustomType.Setter
+        public Builder permissionPolicy(GetAgentToolCustomPermissionPolicy permissionPolicy) {
+            if (permissionPolicy == null) {
+              throw new MissingRequiredPropertyException("GetAgentToolCustom", "permissionPolicy");
+            }
+            this.permissionPolicy = permissionPolicy;
+            return this;
+        }
         public GetAgentToolCustom build() {
             final var _resultValue = new GetAgentToolCustom();
             _resultValue.description = description;
             _resultValue.inputSchema = inputSchema;
             _resultValue.name = name;
+            _resultValue.permissionPolicy = permissionPolicy;
             return _resultValue;
         }
     }

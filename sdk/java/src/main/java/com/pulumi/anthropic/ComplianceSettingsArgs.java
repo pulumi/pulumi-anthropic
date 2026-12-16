@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic;
 
+import com.pulumi.anthropic.inputs.ComplianceSettingsStateArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.String;
 import java.util.Objects;
 
 
@@ -15,19 +15,17 @@ public final class ComplianceSettingsArgs extends com.pulumi.resources.ResourceA
     public static final ComplianceSettingsArgs Empty = new ComplianceSettingsArgs();
 
     /**
-     * Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+     * Desired state.
      * 
      */
     @Import(name="state", required=true)
-    private Output<String> state;
+    private Output<ComplianceSettingsStateArgs> state;
 
     /**
-     * @return Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+     * @return Desired state.
      * 
      */
-    public Output<String> state() {
+    public Output<ComplianceSettingsStateArgs> state() {
         return this.state;
     }
 
@@ -56,25 +54,23 @@ public final class ComplianceSettingsArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param state Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-         * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+         * @param state Desired state.
          * 
          * @return builder
          * 
          */
-        public Builder state(Output<String> state) {
+        public Builder state(Output<ComplianceSettingsStateArgs> state) {
             $.state = state;
             return this;
         }
 
         /**
-         * @param state Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-         * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+         * @param state Desired state.
          * 
          * @return builder
          * 
          */
-        public Builder state(String state) {
+        public Builder state(ComplianceSettingsStateArgs state) {
             return state(Output.of(state));
         }
 

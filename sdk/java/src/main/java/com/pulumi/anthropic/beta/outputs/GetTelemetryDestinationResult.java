@@ -6,6 +6,7 @@ package com.pulumi.anthropic.beta.outputs;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationDeliveryHealth;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationState;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationTraces;
+import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationWorkspaces;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -50,7 +51,7 @@ public final class GetTelemetryDestinationResult {
     private GetTelemetryDestinationState state;
     private GetTelemetryDestinationTraces traces;
     private String updatedAt;
-    private String workspaces;
+    private GetTelemetryDestinationWorkspaces workspaces;
 
     private GetTelemetryDestinationResult() {}
     /**
@@ -110,7 +111,7 @@ public final class GetTelemetryDestinationResult {
     public String updatedAt() {
         return this.updatedAt;
     }
-    public String workspaces() {
+    public GetTelemetryDestinationWorkspaces workspaces() {
         return this.workspaces;
     }
 
@@ -134,7 +135,7 @@ public final class GetTelemetryDestinationResult {
         private GetTelemetryDestinationState state;
         private GetTelemetryDestinationTraces traces;
         private String updatedAt;
-        private String workspaces;
+        private GetTelemetryDestinationWorkspaces workspaces;
         public Builder() {}
         public Builder(GetTelemetryDestinationResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -245,7 +246,7 @@ public final class GetTelemetryDestinationResult {
             return this;
         }
         @CustomType.Setter
-        public Builder workspaces(String workspaces) {
+        public Builder workspaces(GetTelemetryDestinationWorkspaces workspaces) {
             if (workspaces == null) {
               throw new MissingRequiredPropertyException("GetTelemetryDestinationResult", "workspaces");
             }

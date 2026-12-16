@@ -53,10 +53,9 @@ namespace Pulumi.Anthropic
     {
         /// <summary>
         /// Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `Unattached` config is inert and can be deleted.
-        /// Available values: "attached", "unattached".
         /// </summary>
         [Output("attachment")]
-        public Output<string> Attachment { get; private set; } = null!;
+        public Output<Outputs.ExternalKeyAttachment> Attachment { get; private set; } = null!;
 
         [Output("createdAt")]
         public Output<string> CreatedAt { get; private set; } = null!;
@@ -180,10 +179,9 @@ namespace Pulumi.Anthropic
     {
         /// <summary>
         /// Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `Unattached` config is inert and can be deleted.
-        /// Available values: "attached", "unattached".
         /// </summary>
         [Input("attachment")]
-        public Input<string>? Attachment { get; set; }
+        public Input<Inputs.ExternalKeyAttachmentGetArgs>? Attachment { get; set; }
 
         [Input("createdAt")]
         public Input<string>? CreatedAt { get; set; }

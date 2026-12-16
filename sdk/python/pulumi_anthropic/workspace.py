@@ -48,7 +48,7 @@ class WorkspaceArgs:
                the underlying key on your cloud KMS; the `external_key_id` stays the same.
         :param pulumi.Input[_builtins.str] name: Name of the Workspace.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
                
                To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
                
@@ -157,7 +157,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="userProfileId")
     def user_profile_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
         To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 
@@ -217,7 +217,7 @@ class _WorkspaceState:
                the underlying key on your cloud KMS; the `external_key_id` stays the same.
         :param pulumi.Input[_builtins.str] name: Name of the Workspace.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
                
                To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
                
@@ -378,7 +378,7 @@ class _WorkspaceState:
     @pulumi.getter(name="userProfileId")
     def user_profile_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
         To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 
@@ -450,7 +450,7 @@ class Workspace(pulumi.CustomResource):
                the underlying key on your cloud KMS; the `external_key_id` stays the same.
         :param pulumi.Input[_builtins.str] name: Name of the Workspace.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
                
                To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
                
@@ -586,7 +586,7 @@ class Workspace(pulumi.CustomResource):
                the underlying key on your cloud KMS; the `external_key_id` stays the same.
         :param pulumi.Input[_builtins.str] name: Name of the Workspace.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
                
                To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
                
@@ -732,7 +732,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="userProfileId")
     def user_profile_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
         To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 

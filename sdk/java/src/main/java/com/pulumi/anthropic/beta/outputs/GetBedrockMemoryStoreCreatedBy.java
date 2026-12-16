@@ -3,23 +3,33 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetBedrockMemoryStoreCreatedByIamUserActor;
 import com.pulumi.anthropic.beta.outputs.GetBedrockMemoryStoreCreatedByPersonActor;
 import com.pulumi.anthropic.beta.outputs.GetBedrockMemoryStoreCreatedByRoleActor;
+import com.pulumi.anthropic.beta.outputs.GetBedrockMemoryStoreCreatedByRootUserActor;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.util.Objects;
 
 @CustomType
 public final class GetBedrockMemoryStoreCreatedBy {
+    private GetBedrockMemoryStoreCreatedByIamUserActor iamUserActor;
     private GetBedrockMemoryStoreCreatedByPersonActor personActor;
     private GetBedrockMemoryStoreCreatedByRoleActor roleActor;
+    private GetBedrockMemoryStoreCreatedByRootUserActor rootUserActor;
 
     private GetBedrockMemoryStoreCreatedBy() {}
+    public GetBedrockMemoryStoreCreatedByIamUserActor iamUserActor() {
+        return this.iamUserActor;
+    }
     public GetBedrockMemoryStoreCreatedByPersonActor personActor() {
         return this.personActor;
     }
     public GetBedrockMemoryStoreCreatedByRoleActor roleActor() {
         return this.roleActor;
+    }
+    public GetBedrockMemoryStoreCreatedByRootUserActor rootUserActor() {
+        return this.rootUserActor;
     }
 
     public static Builder builder() {
@@ -31,15 +41,27 @@ public final class GetBedrockMemoryStoreCreatedBy {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetBedrockMemoryStoreCreatedByIamUserActor iamUserActor;
         private GetBedrockMemoryStoreCreatedByPersonActor personActor;
         private GetBedrockMemoryStoreCreatedByRoleActor roleActor;
+        private GetBedrockMemoryStoreCreatedByRootUserActor rootUserActor;
         public Builder() {}
         public Builder(GetBedrockMemoryStoreCreatedBy defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.iamUserActor = defaults.iamUserActor;
     	      this.personActor = defaults.personActor;
     	      this.roleActor = defaults.roleActor;
+    	      this.rootUserActor = defaults.rootUserActor;
         }
 
+        @CustomType.Setter
+        public Builder iamUserActor(GetBedrockMemoryStoreCreatedByIamUserActor iamUserActor) {
+            if (iamUserActor == null) {
+              throw new MissingRequiredPropertyException("GetBedrockMemoryStoreCreatedBy", "iamUserActor");
+            }
+            this.iamUserActor = iamUserActor;
+            return this;
+        }
         @CustomType.Setter
         public Builder personActor(GetBedrockMemoryStoreCreatedByPersonActor personActor) {
             if (personActor == null) {
@@ -56,10 +78,20 @@ public final class GetBedrockMemoryStoreCreatedBy {
             this.roleActor = roleActor;
             return this;
         }
+        @CustomType.Setter
+        public Builder rootUserActor(GetBedrockMemoryStoreCreatedByRootUserActor rootUserActor) {
+            if (rootUserActor == null) {
+              throw new MissingRequiredPropertyException("GetBedrockMemoryStoreCreatedBy", "rootUserActor");
+            }
+            this.rootUserActor = rootUserActor;
+            return this;
+        }
         public GetBedrockMemoryStoreCreatedBy build() {
             final var _resultValue = new GetBedrockMemoryStoreCreatedBy();
+            _resultValue.iamUserActor = iamUserActor;
             _resultValue.personActor = personActor;
             _resultValue.roleActor = roleActor;
+            _resultValue.rootUserActor = rootUserActor;
             return _resultValue;
         }
     }

@@ -17,14 +17,14 @@ public final class GetPluginMarketplacesPlainArgs extends com.pulumi.resources.I
     public static final GetPluginMarketplacesPlainArgs Empty = new GetPluginMarketplacesPlainArgs();
 
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     @Import(name="betas")
     private @Nullable List<String> betas;
 
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     public Optional<List<String>> betas() {
@@ -124,7 +124,7 @@ public final class GetPluginMarketplacesPlainArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class GetPluginMarketplacesPlainArgs extends com.pulumi.resources.I
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
          * 
          * @return builder
          * 

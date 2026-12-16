@@ -19,9 +19,8 @@ namespace Pulumi.Anthropic.Outputs
         public readonly int OrgLimit;
         /// <summary>
         /// Where `Value` comes from. `Organization` values are listed only when `IncludeInherited` is `True`, and then `Value` equals `OrgLimit`.
-        /// Available values: "workspace", "organization".
         /// </summary>
-        public readonly string Source;
+        public readonly Outputs.GetWorkspaceRateLimitsItemLimitSourceResult Source;
         /// <summary>
         /// The limiter type (for example, `RequestsPerMinute` or `InputTokensPerMinuteCacheAware`).
         /// </summary>
@@ -35,7 +34,7 @@ namespace Pulumi.Anthropic.Outputs
         private GetWorkspaceRateLimitsItemLimitResult(
             int orgLimit,
 
-            string source,
+            Outputs.GetWorkspaceRateLimitsItemLimitSourceResult source,
 
             string type,
 
