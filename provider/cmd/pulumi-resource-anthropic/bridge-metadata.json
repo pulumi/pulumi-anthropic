@@ -403,6 +403,14 @@
                     }
                 }
             },
+            "anthropic_beta_external_storage": {
+                "current": "anthropic:beta/externalStorage:ExternalStorage",
+                "fields": {
+                    "betas": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "anthropic_beta_memory": {
                 "current": "anthropic:beta/memory:Memory",
                 "fields": {
@@ -537,6 +545,21 @@
                     },
                     "betas": {
                         "maxItemsOne": false
+                    }
+                }
+            },
+            "anthropic_beta_workspace": {
+                "current": "anthropic:beta/workspace:Workspace",
+                "fields": {
+                    "betas": {
+                        "maxItemsOne": false
+                    },
+                    "data_residency": {
+                        "fields": {
+                            "allowed_inference_geos": {
+                                "maxItemsOne": false
+                            }
+                        }
                     }
                 }
             },
@@ -1377,6 +1400,28 @@
                     }
                 }
             },
+            "anthropic_beta_external_storage": {
+                "current": "anthropic:beta/getExternalStorage:getExternalStorage",
+                "fields": {
+                    "betas": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "anthropic_beta_external_storages": {
+                "current": "anthropic:beta/getExternalStorages:getExternalStorages",
+                "fields": {
+                    "betas": {
+                        "maxItemsOne": false
+                    },
+                    "items": {
+                        "maxItemsOne": false
+                    },
+                    "user_profile_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "anthropic_beta_memories": {
                 "current": "anthropic:beta/getMemories:getMemories",
                 "fields": {
@@ -1674,6 +1719,49 @@
                     }
                 }
             },
+            "anthropic_beta_workspace": {
+                "current": "anthropic:beta/getWorkspace:getWorkspace",
+                "fields": {
+                    "betas": {
+                        "maxItemsOne": false
+                    },
+                    "data_residency": {
+                        "fields": {
+                            "allowed_inference_geos": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    }
+                }
+            },
+            "anthropic_beta_workspaces": {
+                "current": "anthropic:beta/getWorkspaces:getWorkspaces",
+                "fields": {
+                    "betas": {
+                        "maxItemsOne": false
+                    },
+                    "ids": {
+                        "maxItemsOne": false
+                    },
+                    "items": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "data_residency": {
+                                    "fields": {
+                                        "allowed_inference_geos": {
+                                            "maxItemsOne": false
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "user_profile_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "anthropic_compliance_settings": {
                 "current": "anthropic:index/getComplianceSettings:getComplianceSettings"
             },
@@ -1893,6 +1981,9 @@
                                 }
                             }
                         }
+                    },
+                    "user_profile_ids": {
+                        "maxItemsOne": false
                     }
                 }
             }
@@ -1920,6 +2011,7 @@
             },
             "anthropic_beta_deployment": {},
             "anthropic_beta_environment": {},
+            "anthropic_beta_external_storage": {},
             "anthropic_beta_memory": {},
             "anthropic_beta_memory_store": {},
             "anthropic_beta_organization_webhook": {},
@@ -1932,6 +2024,7 @@
             "anthropic_beta_tunnel_certificate": {},
             "anthropic_beta_vault": {},
             "anthropic_beta_vault_credential": {},
+            "anthropic_beta_workspace": {},
             "anthropic_compliance_settings": {
                 "computeID": {
                     "kind": "missing"
