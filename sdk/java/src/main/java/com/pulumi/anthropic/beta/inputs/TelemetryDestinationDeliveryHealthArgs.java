@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.TelemetryDestinationDeliveryHealthTracesArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
@@ -18,14 +19,20 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
     /**
      * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
      * 
+     * @deprecated Read `delivery_health.traces.last_error` instead.
+     * 
      */
+    @Deprecated
     @Import(name="lastError")
     private @Nullable Output<String> lastError;
 
     /**
      * @return A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
      * 
+     * @deprecated Read `delivery_health.traces.last_error` instead.
+     * 
      */
+    @Deprecated
     public Optional<Output<String>> lastError() {
         return Optional.ofNullable(this.lastError);
     }
@@ -33,14 +40,20 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
     /**
      * Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
      * 
+     * @deprecated Read `delivery_health.traces.last_error_at` instead.
+     * 
      */
+    @Deprecated
     @Import(name="lastErrorAt")
     private @Nullable Output<String> lastErrorAt;
 
     /**
      * @return Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
      * 
+     * @deprecated Read `delivery_health.traces.last_error_at` instead.
+     * 
      */
+    @Deprecated
     public Optional<Output<String>> lastErrorAt() {
         return Optional.ofNullable(this.lastErrorAt);
     }
@@ -48,16 +61,37 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
     /**
      * Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
      * 
+     * @deprecated Read `delivery_health.traces.last_success_at` instead.
+     * 
      */
+    @Deprecated
     @Import(name="lastSuccessAt")
     private @Nullable Output<String> lastSuccessAt;
 
     /**
      * @return Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
      * 
+     * @deprecated Read `delivery_health.traces.last_success_at` instead.
+     * 
      */
+    @Deprecated
     public Optional<Output<String>> lastSuccessAt() {
         return Optional.ofNullable(this.lastSuccessAt);
+    }
+
+    /**
+     * The most recent results of the deliveries of spans to this destination.
+     * 
+     */
+    @Import(name="traces")
+    private @Nullable Output<TelemetryDestinationDeliveryHealthTracesArgs> traces;
+
+    /**
+     * @return The most recent results of the deliveries of spans to this destination.
+     * 
+     */
+    public Optional<Output<TelemetryDestinationDeliveryHealthTracesArgs>> traces() {
+        return Optional.ofNullable(this.traces);
     }
 
     private TelemetryDestinationDeliveryHealthArgs() {}
@@ -66,6 +100,7 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
         this.lastError = $.lastError;
         this.lastErrorAt = $.lastErrorAt;
         this.lastSuccessAt = $.lastSuccessAt;
+        this.traces = $.traces;
     }
 
     public static Builder builder() {
@@ -91,7 +126,10 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
          * 
          * @return builder
          * 
+         * @deprecated Read `delivery_health.traces.last_error` instead.
+         * 
          */
+        @Deprecated
         public Builder lastError(@Nullable Output<String> lastError) {
             $.lastError = lastError;
             return this;
@@ -102,7 +140,10 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
          * 
          * @return builder
          * 
+         * @deprecated Read `delivery_health.traces.last_error` instead.
+         * 
          */
+        @Deprecated
         public Builder lastError(String lastError) {
             return lastError(Output.of(lastError));
         }
@@ -112,7 +153,10 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
          * 
          * @return builder
          * 
+         * @deprecated Read `delivery_health.traces.last_error_at` instead.
+         * 
          */
+        @Deprecated
         public Builder lastErrorAt(@Nullable Output<String> lastErrorAt) {
             $.lastErrorAt = lastErrorAt;
             return this;
@@ -123,7 +167,10 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
          * 
          * @return builder
          * 
+         * @deprecated Read `delivery_health.traces.last_error_at` instead.
+         * 
          */
+        @Deprecated
         public Builder lastErrorAt(String lastErrorAt) {
             return lastErrorAt(Output.of(lastErrorAt));
         }
@@ -133,7 +180,10 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
          * 
          * @return builder
          * 
+         * @deprecated Read `delivery_health.traces.last_success_at` instead.
+         * 
          */
+        @Deprecated
         public Builder lastSuccessAt(@Nullable Output<String> lastSuccessAt) {
             $.lastSuccessAt = lastSuccessAt;
             return this;
@@ -144,9 +194,33 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
          * 
          * @return builder
          * 
+         * @deprecated Read `delivery_health.traces.last_success_at` instead.
+         * 
          */
+        @Deprecated
         public Builder lastSuccessAt(String lastSuccessAt) {
             return lastSuccessAt(Output.of(lastSuccessAt));
+        }
+
+        /**
+         * @param traces The most recent results of the deliveries of spans to this destination.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder traces(@Nullable Output<TelemetryDestinationDeliveryHealthTracesArgs> traces) {
+            $.traces = traces;
+            return this;
+        }
+
+        /**
+         * @param traces The most recent results of the deliveries of spans to this destination.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder traces(TelemetryDestinationDeliveryHealthTracesArgs traces) {
+            return traces(Output.of(traces));
         }
 
         public TelemetryDestinationDeliveryHealthArgs build() {

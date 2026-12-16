@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.BedrockAgentToolCustomPermissionPolicyArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
@@ -60,12 +61,28 @@ public final class BedrockAgentToolCustomArgs extends com.pulumi.resources.Resou
         return Optional.ofNullable(this.name);
     }
 
+    /**
+     * Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call&#39;s `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+     * 
+     */
+    @Import(name="permissionPolicy")
+    private @Nullable Output<BedrockAgentToolCustomPermissionPolicyArgs> permissionPolicy;
+
+    /**
+     * @return Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call&#39;s `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+     * 
+     */
+    public Optional<Output<BedrockAgentToolCustomPermissionPolicyArgs>> permissionPolicy() {
+        return Optional.ofNullable(this.permissionPolicy);
+    }
+
     private BedrockAgentToolCustomArgs() {}
 
     private BedrockAgentToolCustomArgs(BedrockAgentToolCustomArgs $) {
         this.description = $.description;
         this.inputSchema = $.inputSchema;
         this.name = $.name;
+        this.permissionPolicy = $.permissionPolicy;
     }
 
     public static Builder builder() {
@@ -147,6 +164,27 @@ public final class BedrockAgentToolCustomArgs extends com.pulumi.resources.Resou
          */
         public Builder name(String name) {
             return name(Output.of(name));
+        }
+
+        /**
+         * @param permissionPolicy Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call&#39;s `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder permissionPolicy(@Nullable Output<BedrockAgentToolCustomPermissionPolicyArgs> permissionPolicy) {
+            $.permissionPolicy = permissionPolicy;
+            return this;
+        }
+
+        /**
+         * @param permissionPolicy Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call&#39;s `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder permissionPolicy(BedrockAgentToolCustomPermissionPolicyArgs permissionPolicy) {
+            return permissionPolicy(Output.of(permissionPolicy));
         }
 
         public BedrockAgentToolCustomArgs build() {

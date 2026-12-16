@@ -132,6 +132,14 @@ _utilities.register(
  },
  {
   "pkg": "anthropic",
+  "mod": "beta/externalStorage",
+  "fqn": "pulumi_anthropic.beta",
+  "classes": {
+   "anthropic:beta/externalStorage:ExternalStorage": "ExternalStorage"
+  }
+ },
+ {
+  "pkg": "anthropic",
   "mod": "beta/memory",
   "fqn": "pulumi_anthropic.beta",
   "classes": {
@@ -224,6 +232,14 @@ _utilities.register(
   "fqn": "pulumi_anthropic.beta",
   "classes": {
    "anthropic:beta/vaultCredential:VaultCredential": "VaultCredential"
+  }
+ },
+ {
+  "pkg": "anthropic",
+  "mod": "beta/workspace",
+  "fqn": "pulumi_anthropic.beta",
+  "classes": {
+   "anthropic:beta/workspace:Workspace": "Workspace"
   }
  },
  {

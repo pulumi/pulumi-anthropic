@@ -47,6 +47,10 @@ export interface GetDeploymentResult {
      */
     readonly archivedAt: string;
     /**
+     * Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+     */
+    readonly asyncTools: outputs.beta.GetDeploymentAsyncTools;
+    /**
      * Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`.
      */
     readonly betas?: string[];

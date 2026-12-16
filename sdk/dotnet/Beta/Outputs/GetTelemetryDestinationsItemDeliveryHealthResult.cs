@@ -16,15 +16,22 @@ namespace Pulumi.Anthropic.Beta.Outputs
         /// <summary>
         /// A message that describes the most recent failed delivery to the destination, or `Null` if no delivery has failed yet.
         /// </summary>
+        [Obsolete(@"Read `delivery_health.traces.last_error` instead.")]
         public readonly string LastError;
         /// <summary>
         /// Time of the failure that `LastError` describes. Changes together with `LastError`. Null until a delivery first fails.
         /// </summary>
+        [Obsolete(@"Read `delivery_health.traces.last_error_at` instead.")]
         public readonly string LastErrorAt;
         /// <summary>
         /// Time of the most recent successful delivery to the destination, or `Null` if no delivery has succeeded yet.
         /// </summary>
+        [Obsolete(@"Read `delivery_health.traces.last_success_at` instead.")]
         public readonly string LastSuccessAt;
+        /// <summary>
+        /// The most recent results of the deliveries of spans to this destination.
+        /// </summary>
+        public readonly Outputs.GetTelemetryDestinationsItemDeliveryHealthTracesResult Traces;
 
         [OutputConstructor]
         private GetTelemetryDestinationsItemDeliveryHealthResult(
@@ -32,11 +39,20 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string lastErrorAt,
 
-            string lastSuccessAt)
+            string lastSuccessAt,
+
+            Outputs.GetTelemetryDestinationsItemDeliveryHealthTracesResult traces)
         {
+#pragma warning disable CS0618
             LastError = lastError;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             LastErrorAt = lastErrorAt;
+#pragma warning restore CS0618
+#pragma warning disable CS0618
             LastSuccessAt = lastSuccessAt;
+#pragma warning restore CS0618
+            Traces = traces;
         }
     }
 }

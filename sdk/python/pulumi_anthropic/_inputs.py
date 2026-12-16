@@ -15,6 +15,18 @@ else:
 from . import _utilities
 
 __all__ = [
+    'ComplianceSettingsStateArgs',
+    'ComplianceSettingsStateArgsDict',
+    'ComplianceSettingsStateDisabledArgs',
+    'ComplianceSettingsStateDisabledArgsDict',
+    'ComplianceSettingsStateEnabledArgs',
+    'ComplianceSettingsStateEnabledArgsDict',
+    'ExternalKeyAttachmentArgs',
+    'ExternalKeyAttachmentArgsDict',
+    'ExternalKeyAttachmentAttachedArgs',
+    'ExternalKeyAttachmentAttachedArgsDict',
+    'ExternalKeyAttachmentUnattachedArgs',
+    'ExternalKeyAttachmentUnattachedArgsDict',
     'ExternalKeyProviderConfigArgs',
     'ExternalKeyProviderConfigArgsDict',
     'ExternalKeyProviderConfigAwsArgs',
@@ -50,6 +62,108 @@ __all__ = [
     'GetSkillFindOneByArgs',
     'GetSkillFindOneByArgsDict',
 ]
+
+class ComplianceSettingsStateArgsDict(TypedDict):
+    disabled: NotRequired[pulumi.Input[Optional['ComplianceSettingsStateDisabledArgsDict']]]
+    enabled: NotRequired[pulumi.Input[Optional['ComplianceSettingsStateEnabledArgsDict']]]
+
+@pulumi.input_type
+class ComplianceSettingsStateArgs:
+    def __init__(__self__, *,
+                 disabled: pulumi.Input[Optional['ComplianceSettingsStateDisabledArgs']] = None,
+                 enabled: pulumi.Input[Optional['ComplianceSettingsStateEnabledArgs']] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> pulumi.Input[Optional['ComplianceSettingsStateDisabledArgs']]:
+        return pulumi.get(self, "disabled")
+
+    @disabled.setter
+    def disabled(self, value: pulumi.Input[Optional['ComplianceSettingsStateDisabledArgs']]):
+        pulumi.set(self, "disabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional['ComplianceSettingsStateEnabledArgs']]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional['ComplianceSettingsStateEnabledArgs']]):
+        pulumi.set(self, "enabled", value)
+
+
+class ComplianceSettingsStateDisabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ComplianceSettingsStateDisabledArgs:
+    def __init__(__self__):
+        pass
+
+
+class ComplianceSettingsStateEnabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ComplianceSettingsStateEnabledArgs:
+    def __init__(__self__):
+        pass
+
+
+class ExternalKeyAttachmentArgsDict(TypedDict):
+    attached: NotRequired[pulumi.Input[Optional['ExternalKeyAttachmentAttachedArgsDict']]]
+    unattached: NotRequired[pulumi.Input[Optional['ExternalKeyAttachmentUnattachedArgsDict']]]
+
+@pulumi.input_type
+class ExternalKeyAttachmentArgs:
+    def __init__(__self__, *,
+                 attached: pulumi.Input[Optional['ExternalKeyAttachmentAttachedArgs']] = None,
+                 unattached: pulumi.Input[Optional['ExternalKeyAttachmentUnattachedArgs']] = None):
+        if attached is not None:
+            pulumi.set(__self__, "attached", attached)
+        if unattached is not None:
+            pulumi.set(__self__, "unattached", unattached)
+
+    @_builtins.property
+    @pulumi.getter
+    def attached(self) -> pulumi.Input[Optional['ExternalKeyAttachmentAttachedArgs']]:
+        return pulumi.get(self, "attached")
+
+    @attached.setter
+    def attached(self, value: pulumi.Input[Optional['ExternalKeyAttachmentAttachedArgs']]):
+        pulumi.set(self, "attached", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def unattached(self) -> pulumi.Input[Optional['ExternalKeyAttachmentUnattachedArgs']]:
+        return pulumi.get(self, "unattached")
+
+    @unattached.setter
+    def unattached(self, value: pulumi.Input[Optional['ExternalKeyAttachmentUnattachedArgs']]):
+        pulumi.set(self, "unattached", value)
+
+
+class ExternalKeyAttachmentAttachedArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ExternalKeyAttachmentAttachedArgs:
+    def __init__(__self__):
+        pass
+
+
+class ExternalKeyAttachmentUnattachedArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ExternalKeyAttachmentUnattachedArgs:
+    def __init__(__self__):
+        pass
+
 
 class ExternalKeyProviderConfigArgsDict(TypedDict):
     aws: NotRequired[pulumi.Input[Optional['ExternalKeyProviderConfigAwsArgsDict']]]

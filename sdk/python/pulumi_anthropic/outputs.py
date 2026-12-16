@@ -16,6 +16,12 @@ from . import _utilities
 from . import outputs
 
 __all__ = [
+    'ComplianceSettingsState',
+    'ComplianceSettingsStateDisabled',
+    'ComplianceSettingsStateEnabled',
+    'ExternalKeyAttachment',
+    'ExternalKeyAttachmentAttached',
+    'ExternalKeyAttachmentUnattached',
     'ExternalKeyProviderConfig',
     'ExternalKeyProviderConfigAws',
     'ExternalKeyProviderConfigAzure',
@@ -30,10 +36,17 @@ __all__ = [
     'FederationRuleTargetServiceAccount',
     'SkillFile',
     'WorkspaceDataResidency',
+    'GetComplianceSettingsStateResult',
+    'GetComplianceSettingsStateDisabledResult',
+    'GetComplianceSettingsStateEnabledResult',
     'GetEffectiveSpendLimitsItemResult',
     'GetEffectiveSpendLimitsItemActorResult',
     'GetEffectiveSpendLimitsItemActorScopedApiKeyActorResult',
     'GetEffectiveSpendLimitsItemActorUserActorResult',
+    'GetEffectiveSpendLimitsItemAutoRaiseResult',
+    'GetEffectiveSpendLimitsItemAutoRaiseRevertsToResult',
+    'GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountResult',
+    'GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedResult',
     'GetEffectiveSpendLimitsItemScopeResult',
     'GetEffectiveSpendLimitsItemScopeOrganizationResult',
     'GetEffectiveSpendLimitsItemScopeOrganizationServiceResult',
@@ -71,6 +84,7 @@ __all__ = [
     'GetFederationRulesItemTargetServiceAccountResult',
     'GetModelsItemResult',
     'GetModelsItemCapabilitiesResult',
+    'GetModelsItemCapabilitiesAsyncToolsResult',
     'GetModelsItemCapabilitiesBatchResult',
     'GetModelsItemCapabilitiesCitationsResult',
     'GetModelsItemCapabilitiesCodeExecutionResult',
@@ -115,7 +129,13 @@ __all__ = [
     'GetRbacRolePermissionsItemResourceConnectorScopeResult',
     'GetRbacRolePermissionsItemResourceConnectorToolResult',
     'GetRbacRolePermissionsItemResourceOrganizationResult',
+    'GetRbacRoleSourceResult',
+    'GetRbacRoleSourceBuiltInResult',
+    'GetRbacRoleSourceCustomResult',
     'GetRbacRolesItemResult',
+    'GetRbacRolesItemSourceResult',
+    'GetRbacRolesItemSourceBuiltInResult',
+    'GetRbacRolesItemSourceCustomResult',
     'GetServiceAccountsItemResult',
     'GetSkillFindOneByResult',
     'GetSkillSourceResult',
@@ -131,9 +151,78 @@ __all__ = [
     'GetWorkspaceRateLimitsItemGroupTokenCountResult',
     'GetWorkspaceRateLimitsItemGroupWebSearchResult',
     'GetWorkspaceRateLimitsItemLimitResult',
+    'GetWorkspaceRateLimitsItemLimitSourceResult',
+    'GetWorkspaceRateLimitsItemLimitSourceOrganizationResult',
+    'GetWorkspaceRateLimitsItemLimitSourceWorkspaceResult',
     'GetWorkspacesItemResult',
     'GetWorkspacesItemDataResidencyResult',
 ]
+
+@pulumi.output_type
+class ComplianceSettingsState(dict):
+    def __init__(__self__, *,
+                 disabled: Optional['outputs.ComplianceSettingsStateDisabled'] = None,
+                 enabled: Optional['outputs.ComplianceSettingsStateEnabled'] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> Optional['outputs.ComplianceSettingsStateDisabled']:
+        return pulumi.get(self, "disabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional['outputs.ComplianceSettingsStateEnabled']:
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class ComplianceSettingsStateDisabled(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class ComplianceSettingsStateEnabled(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class ExternalKeyAttachment(dict):
+    def __init__(__self__, *,
+                 attached: Optional['outputs.ExternalKeyAttachmentAttached'] = None,
+                 unattached: Optional['outputs.ExternalKeyAttachmentUnattached'] = None):
+        if attached is not None:
+            pulumi.set(__self__, "attached", attached)
+        if unattached is not None:
+            pulumi.set(__self__, "unattached", unattached)
+
+    @_builtins.property
+    @pulumi.getter
+    def attached(self) -> Optional['outputs.ExternalKeyAttachmentAttached']:
+        return pulumi.get(self, "attached")
+
+    @_builtins.property
+    @pulumi.getter
+    def unattached(self) -> Optional['outputs.ExternalKeyAttachmentUnattached']:
+        return pulumi.get(self, "unattached")
+
+
+@pulumi.output_type
+class ExternalKeyAttachmentAttached(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class ExternalKeyAttachmentUnattached(dict):
+    def __init__(__self__):
+        pass
+
 
 @pulumi.output_type
 class ExternalKeyProviderConfig(dict):
@@ -819,10 +908,42 @@ class WorkspaceDataResidency(dict):
 
 
 @pulumi.output_type
+class GetComplianceSettingsStateResult(dict):
+    def __init__(__self__, *,
+                 disabled: 'outputs.GetComplianceSettingsStateDisabledResult',
+                 enabled: 'outputs.GetComplianceSettingsStateEnabledResult'):
+        pulumi.set(__self__, "disabled", disabled)
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> 'outputs.GetComplianceSettingsStateDisabledResult':
+        return pulumi.get(self, "disabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> 'outputs.GetComplianceSettingsStateEnabledResult':
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class GetComplianceSettingsStateDisabledResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetComplianceSettingsStateEnabledResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
 class GetEffectiveSpendLimitsItemResult(dict):
     def __init__(__self__, *,
                  actor: 'outputs.GetEffectiveSpendLimitsItemActorResult',
                  amount: _builtins.str,
+                 auto_raise: 'outputs.GetEffectiveSpendLimitsItemAutoRaiseResult',
                  currency: _builtins.str,
                  period: _builtins.str,
                  period_to_date_spend: _builtins.str,
@@ -831,6 +952,7 @@ class GetEffectiveSpendLimitsItemResult(dict):
                  spend_limit_id: _builtins.str):
         """
         :param _builtins.str amount: Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+        :param 'GetEffectiveSpendLimitsItemAutoRaiseArgs' auto_raise: The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
         :param _builtins.str currency: ISO 4217 code of the organization's billing currency; the unit for `amount` and `period_to_date_spend`.
         :param _builtins.str period: Period this row's effective limit and spend are reported for.
                Available values: "daily", "monthly", "weekly".
@@ -838,6 +960,7 @@ class GetEffectiveSpendLimitsItemResult(dict):
         """
         pulumi.set(__self__, "actor", actor)
         pulumi.set(__self__, "amount", amount)
+        pulumi.set(__self__, "auto_raise", auto_raise)
         pulumi.set(__self__, "currency", currency)
         pulumi.set(__self__, "period", period)
         pulumi.set(__self__, "period_to_date_spend", period_to_date_spend)
@@ -857,6 +980,14 @@ class GetEffectiveSpendLimitsItemResult(dict):
         Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
         """
         return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter(name="autoRaise")
+    def auto_raise(self) -> 'outputs.GetEffectiveSpendLimitsItemAutoRaiseResult':
+        """
+        The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+        """
+        return pulumi.get(self, "auto_raise")
 
     @_builtins.property
     @pulumi.getter
@@ -985,6 +1116,99 @@ class GetEffectiveSpendLimitsItemActorUserActorResult(dict):
         Tagged ID of the user.
         """
         return pulumi.get(self, "user_id")
+
+
+@pulumi.output_type
+class GetEffectiveSpendLimitsItemAutoRaiseResult(dict):
+    def __init__(__self__, *,
+                 expires_at: _builtins.str,
+                 reverts_to: 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToResult',
+                 spend_limit_increase_request_id: _builtins.str):
+        """
+        :param _builtins.str expires_at: RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+        :param 'GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs' reverts_to: What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+        :param _builtins.str spend_limit_increase_request_id: Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+        """
+        pulumi.set(__self__, "expires_at", expires_at)
+        pulumi.set(__self__, "reverts_to", reverts_to)
+        pulumi.set(__self__, "spend_limit_increase_request_id", spend_limit_increase_request_id)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> _builtins.str:
+        """
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @_builtins.property
+    @pulumi.getter(name="revertsTo")
+    def reverts_to(self) -> 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToResult':
+        """
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+        """
+        return pulumi.get(self, "reverts_to")
+
+    @_builtins.property
+    @pulumi.getter(name="spendLimitIncreaseRequestId")
+    def spend_limit_increase_request_id(self) -> _builtins.str:
+        """
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+        """
+        return pulumi.get(self, "spend_limit_increase_request_id")
+
+
+@pulumi.output_type
+class GetEffectiveSpendLimitsItemAutoRaiseRevertsToResult(dict):
+    def __init__(__self__, *,
+                 amount: 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountResult',
+                 inherited: 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedResult'):
+        """
+        :param 'GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs' amount: Always `amount` for this variant.
+        :param 'GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs' inherited: Always `inherited` for this variant.
+        """
+        pulumi.set(__self__, "amount", amount)
+        pulumi.set(__self__, "inherited", inherited)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountResult':
+        """
+        Always `amount` for this variant.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def inherited(self) -> 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedResult':
+        """
+        Always `inherited` for this variant.
+        """
+        return pulumi.get(self, "inherited")
+
+
+@pulumi.output_type
+class GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountResult(dict):
+    def __init__(__self__, *,
+                 amount: _builtins.str):
+        """
+        :param _builtins.str amount: The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+        """
+        pulumi.set(__self__, "amount", amount)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> _builtins.str:
+        """
+        The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+        """
+        return pulumi.get(self, "amount")
+
+
+@pulumi.output_type
+class GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedResult(dict):
+    def __init__(__self__):
+        pass
 
 
 @pulumi.output_type
@@ -2266,6 +2490,7 @@ class GetModelsItemResult(dict):
 @pulumi.output_type
 class GetModelsItemCapabilitiesResult(dict):
     def __init__(__self__, *,
+                 async_tools: 'outputs.GetModelsItemCapabilitiesAsyncToolsResult',
                  batch: 'outputs.GetModelsItemCapabilitiesBatchResult',
                  citations: 'outputs.GetModelsItemCapabilitiesCitationsResult',
                  code_execution: 'outputs.GetModelsItemCapabilitiesCodeExecutionResult',
@@ -2277,6 +2502,7 @@ class GetModelsItemCapabilitiesResult(dict):
                  structured_outputs: 'outputs.GetModelsItemCapabilitiesStructuredOutputsResult',
                  thinking: 'outputs.GetModelsItemCapabilitiesThinkingResult'):
         """
+        :param 'GetModelsItemCapabilitiesAsyncToolsArgs' async_tools: Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
         :param 'GetModelsItemCapabilitiesBatchArgs' batch: Whether the model supports the Batch API.
         :param 'GetModelsItemCapabilitiesCitationsArgs' citations: Whether the model supports citation generation.
         :param 'GetModelsItemCapabilitiesCodeExecutionArgs' code_execution: Whether code that the model runs in the code execution tool can call the request's other tools, as in programmatic tool calling and dynamic filtering for web search and web fetch. Support for the code execution tool itself is in `server_tools.code_execution`.
@@ -2288,6 +2514,7 @@ class GetModelsItemCapabilitiesResult(dict):
         :param 'GetModelsItemCapabilitiesStructuredOutputsArgs' structured_outputs: Whether the model supports structured output / JSON mode / strict tool schemas.
         :param 'GetModelsItemCapabilitiesThinkingArgs' thinking: Thinking capability and supported type configurations.
         """
+        pulumi.set(__self__, "async_tools", async_tools)
         pulumi.set(__self__, "batch", batch)
         pulumi.set(__self__, "citations", citations)
         pulumi.set(__self__, "code_execution", code_execution)
@@ -2298,6 +2525,14 @@ class GetModelsItemCapabilitiesResult(dict):
         pulumi.set(__self__, "server_tools", server_tools)
         pulumi.set(__self__, "structured_outputs", structured_outputs)
         pulumi.set(__self__, "thinking", thinking)
+
+    @_builtins.property
+    @pulumi.getter(name="asyncTools")
+    def async_tools(self) -> 'outputs.GetModelsItemCapabilitiesAsyncToolsResult':
+        """
+        Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+        """
+        return pulumi.get(self, "async_tools")
 
     @_builtins.property
     @pulumi.getter
@@ -2378,6 +2613,24 @@ class GetModelsItemCapabilitiesResult(dict):
         Thinking capability and supported type configurations.
         """
         return pulumi.get(self, "thinking")
+
+
+@pulumi.output_type
+class GetModelsItemCapabilitiesAsyncToolsResult(dict):
+    def __init__(__self__, *,
+                 supported: _builtins.bool):
+        """
+        :param _builtins.bool supported: Whether this capability is supported by the model.
+        """
+        pulumi.set(__self__, "supported", supported)
+
+    @_builtins.property
+    @pulumi.getter
+    def supported(self) -> _builtins.bool:
+        """
+        Whether this capability is supported by the model.
+        """
+        return pulumi.get(self, "supported")
 
 
 @pulumi.output_type
@@ -3626,19 +3879,59 @@ class GetRbacRolePermissionsItemResourceOrganizationResult(dict):
 
 
 @pulumi.output_type
+class GetRbacRoleSourceResult(dict):
+    def __init__(__self__, *,
+                 built_in: 'outputs.GetRbacRoleSourceBuiltInResult',
+                 custom: 'outputs.GetRbacRoleSourceCustomResult'):
+        """
+        :param 'GetRbacRoleSourceBuiltInArgs' built_in: Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+        :param 'GetRbacRoleSourceCustomArgs' custom: The organization's administrators can change and delete the RBAC Role.
+        """
+        pulumi.set(__self__, "built_in", built_in)
+        pulumi.set(__self__, "custom", custom)
+
+    @_builtins.property
+    @pulumi.getter(name="builtIn")
+    def built_in(self) -> 'outputs.GetRbacRoleSourceBuiltInResult':
+        """
+        Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+        """
+        return pulumi.get(self, "built_in")
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> 'outputs.GetRbacRoleSourceCustomResult':
+        """
+        The organization's administrators can change and delete the RBAC Role.
+        """
+        return pulumi.get(self, "custom")
+
+
+@pulumi.output_type
+class GetRbacRoleSourceBuiltInResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetRbacRoleSourceCustomResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
 class GetRbacRolesItemResult(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
                  display_name: _builtins.str,
                  id: _builtins.str,
-                 source: _builtins.str,
+                 source: 'outputs.GetRbacRolesItemSourceResult',
                  updated_at: _builtins.str):
         """
         :param _builtins.str created_at: RFC 3339 datetime string indicating when the RBAC Role was created.
         :param _builtins.str display_name: Name of the RBAC Role. For a built-in role, this is Anthropic's name for the access that the role grants. Anthropic may change this name, so to keep a lasting reference to a role, store its `id`.
         :param _builtins.str id: ID of the RBAC Role.
-        :param _builtins.str source: Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`.
-               Available values: "built_in", "custom".
+        :param 'GetRbacRolesItemSourceArgs' source: Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`.
         :param _builtins.str updated_at: RFC 3339 datetime string indicating when the RBAC Role was last updated.
         """
         pulumi.set(__self__, "created_at", created_at)
@@ -3673,10 +3966,9 @@ class GetRbacRolesItemResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> _builtins.str:
+    def source(self) -> 'outputs.GetRbacRolesItemSourceResult':
         """
         Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`.
-        Available values: "built_in", "custom".
         """
         return pulumi.get(self, "source")
 
@@ -3687,6 +3979,47 @@ class GetRbacRolesItemResult(dict):
         RFC 3339 datetime string indicating when the RBAC Role was last updated.
         """
         return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetRbacRolesItemSourceResult(dict):
+    def __init__(__self__, *,
+                 built_in: 'outputs.GetRbacRolesItemSourceBuiltInResult',
+                 custom: 'outputs.GetRbacRolesItemSourceCustomResult'):
+        """
+        :param 'GetRbacRolesItemSourceBuiltInArgs' built_in: Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+        :param 'GetRbacRolesItemSourceCustomArgs' custom: The organization's administrators can change and delete the RBAC Role.
+        """
+        pulumi.set(__self__, "built_in", built_in)
+        pulumi.set(__self__, "custom", custom)
+
+    @_builtins.property
+    @pulumi.getter(name="builtIn")
+    def built_in(self) -> 'outputs.GetRbacRolesItemSourceBuiltInResult':
+        """
+        Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+        """
+        return pulumi.get(self, "built_in")
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> 'outputs.GetRbacRolesItemSourceCustomResult':
+        """
+        The organization's administrators can change and delete the RBAC Role.
+        """
+        return pulumi.get(self, "custom")
+
+
+@pulumi.output_type
+class GetRbacRolesItemSourceBuiltInResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetRbacRolesItemSourceCustomResult(dict):
+    def __init__(__self__):
+        pass
 
 
 @pulumi.output_type
@@ -3710,7 +4043,7 @@ class GetServiceAccountsItemResult(dict):
         :param _builtins.str description: Optional free-text description.
         :param _builtins.str id: Tagged ID of the service account.
         :param _builtins.str name: Admin-chosen slug identifier.
-        :param _builtins.str organization_role: Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+        :param _builtins.str organization_role: Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
                Available values: "admin", "developer".
         :param _builtins.str updated_at: When this service account was last updated.
         :param _builtins.str updated_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that last updated this service account.
@@ -3786,7 +4119,7 @@ class GetServiceAccountsItemResult(dict):
     @pulumi.getter(name="organizationRole")
     def organization_role(self) -> _builtins.str:
         """
-        Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+        Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
         Available values: "admin", "developer".
         """
         return pulumi.get(self, "organization_role")
@@ -4244,13 +4577,12 @@ class GetWorkspaceRateLimitsItemGroupWebSearchResult(dict):
 class GetWorkspaceRateLimitsItemLimitResult(dict):
     def __init__(__self__, *,
                  org_limit: _builtins.int,
-                 source: _builtins.str,
+                 source: 'outputs.GetWorkspaceRateLimitsItemLimitSourceResult',
                  type: _builtins.str,
                  value: _builtins.int):
         """
         :param _builtins.int org_limit: The organization-level value for the same limiter type, for reference. `null` when the organization has no limit configured for this limiter type.
-        :param _builtins.str source: Where `value` comes from. `organization` values are listed only when `include_inherited` is `true`, and then `value` equals `org_limit`.
-               Available values: "workspace", "organization".
+        :param 'GetWorkspaceRateLimitsItemLimitSourceArgs' source: Where `value` comes from. `organization` values are listed only when `include_inherited` is `true`, and then `value` equals `org_limit`.
         :param _builtins.str type: The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute_cache_aware`).
         :param _builtins.int value: The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
         """
@@ -4269,10 +4601,9 @@ class GetWorkspaceRateLimitsItemLimitResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> _builtins.str:
+    def source(self) -> 'outputs.GetWorkspaceRateLimitsItemLimitSourceResult':
         """
         Where `value` comes from. `organization` values are listed only when `include_inherited` is `true`, and then `value` equals `org_limit`.
-        Available values: "workspace", "organization".
         """
         return pulumi.get(self, "source")
 
@@ -4291,6 +4622,47 @@ class GetWorkspaceRateLimitsItemLimitResult(dict):
         The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetWorkspaceRateLimitsItemLimitSourceResult(dict):
+    def __init__(__self__, *,
+                 organization: 'outputs.GetWorkspaceRateLimitsItemLimitSourceOrganizationResult',
+                 workspace: 'outputs.GetWorkspaceRateLimitsItemLimitSourceWorkspaceResult'):
+        """
+        :param 'GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs' organization: Always `organization`: no workspace-level override is stored, so the organization's value applies.
+        :param 'GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs' workspace: Always `workspace`: a workspace-level override is stored.
+        """
+        pulumi.set(__self__, "organization", organization)
+        pulumi.set(__self__, "workspace", workspace)
+
+    @_builtins.property
+    @pulumi.getter
+    def organization(self) -> 'outputs.GetWorkspaceRateLimitsItemLimitSourceOrganizationResult':
+        """
+        Always `organization`: no workspace-level override is stored, so the organization's value applies.
+        """
+        return pulumi.get(self, "organization")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspace(self) -> 'outputs.GetWorkspaceRateLimitsItemLimitSourceWorkspaceResult':
+        """
+        Always `workspace`: a workspace-level override is stored.
+        """
+        return pulumi.get(self, "workspace")
+
+
+@pulumi.output_type
+class GetWorkspaceRateLimitsItemLimitSourceOrganizationResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetWorkspaceRateLimitsItemLimitSourceWorkspaceResult(dict):
+    def __init__(__self__):
+        pass
 
 
 @pulumi.output_type

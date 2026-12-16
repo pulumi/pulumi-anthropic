@@ -61,8 +61,8 @@ class GetTelemetryDestinationResult:
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
-        if workspaces and not isinstance(workspaces, str):
-            raise TypeError("Expected argument 'workspaces' to be a str")
+        if workspaces and not isinstance(workspaces, dict):
+            raise TypeError("Expected argument 'workspaces' to be a dict")
         pulumi.set(__self__, "workspaces", workspaces)
 
     @_builtins.property
@@ -140,7 +140,7 @@ class GetTelemetryDestinationResult:
 
     @_builtins.property
     @pulumi.getter
-    def workspaces(self) -> _builtins.str:
+    def workspaces(self) -> 'outputs.GetTelemetryDestinationWorkspacesResult':
         return pulumi.get(self, "workspaces")
 
 

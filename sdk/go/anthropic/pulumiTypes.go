@@ -13,6 +13,774 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ComplianceSettingsStateType struct {
+	Disabled *ComplianceSettingsStateDisabled `pulumi:"disabled"`
+	Enabled  *ComplianceSettingsStateEnabled  `pulumi:"enabled"`
+}
+
+// ComplianceSettingsStateTypeInput is an input type that accepts ComplianceSettingsStateTypeArgs and ComplianceSettingsStateTypeOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateTypeInput` via:
+//
+//	ComplianceSettingsStateTypeArgs{...}
+type ComplianceSettingsStateTypeInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateTypeOutput() ComplianceSettingsStateTypeOutput
+	ToComplianceSettingsStateTypeOutputWithContext(context.Context) ComplianceSettingsStateTypeOutput
+}
+
+type ComplianceSettingsStateTypeArgs struct {
+	Disabled ComplianceSettingsStateDisabledPtrInput `pulumi:"disabled"`
+	Enabled  ComplianceSettingsStateEnabledPtrInput  `pulumi:"enabled"`
+}
+
+func (ComplianceSettingsStateTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateType)(nil)).Elem()
+}
+
+func (i ComplianceSettingsStateTypeArgs) ToComplianceSettingsStateTypeOutput() ComplianceSettingsStateTypeOutput {
+	return i.ToComplianceSettingsStateTypeOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateTypeArgs) ToComplianceSettingsStateTypeOutputWithContext(ctx context.Context) ComplianceSettingsStateTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateTypeOutput)
+}
+
+func (i ComplianceSettingsStateTypeArgs) ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput {
+	return i.ToComplianceSettingsStateTypePtrOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateTypeArgs) ToComplianceSettingsStateTypePtrOutputWithContext(ctx context.Context) ComplianceSettingsStateTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateTypeOutput).ToComplianceSettingsStateTypePtrOutputWithContext(ctx)
+}
+
+// ComplianceSettingsStateTypePtrInput is an input type that accepts ComplianceSettingsStateTypeArgs, ComplianceSettingsStateTypePtr and ComplianceSettingsStateTypePtrOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateTypePtrInput` via:
+//
+//	        ComplianceSettingsStateTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ComplianceSettingsStateTypePtrInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput
+	ToComplianceSettingsStateTypePtrOutputWithContext(context.Context) ComplianceSettingsStateTypePtrOutput
+}
+
+type complianceSettingsStateTypePtrType ComplianceSettingsStateTypeArgs
+
+func ComplianceSettingsStateTypePtr(v *ComplianceSettingsStateTypeArgs) ComplianceSettingsStateTypePtrInput {
+	return (*complianceSettingsStateTypePtrType)(v)
+}
+
+func (*complianceSettingsStateTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateType)(nil)).Elem()
+}
+
+func (i *complianceSettingsStateTypePtrType) ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput {
+	return i.ToComplianceSettingsStateTypePtrOutputWithContext(context.Background())
+}
+
+func (i *complianceSettingsStateTypePtrType) ToComplianceSettingsStateTypePtrOutputWithContext(ctx context.Context) ComplianceSettingsStateTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateTypePtrOutput)
+}
+
+type ComplianceSettingsStateTypeOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateType)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateTypeOutput) ToComplianceSettingsStateTypeOutput() ComplianceSettingsStateTypeOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateTypeOutput) ToComplianceSettingsStateTypeOutputWithContext(ctx context.Context) ComplianceSettingsStateTypeOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateTypeOutput) ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput {
+	return o.ToComplianceSettingsStateTypePtrOutputWithContext(context.Background())
+}
+
+func (o ComplianceSettingsStateTypeOutput) ToComplianceSettingsStateTypePtrOutputWithContext(ctx context.Context) ComplianceSettingsStateTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComplianceSettingsStateType) *ComplianceSettingsStateType {
+		return &v
+	}).(ComplianceSettingsStateTypePtrOutput)
+}
+
+func (o ComplianceSettingsStateTypeOutput) Disabled() ComplianceSettingsStateDisabledPtrOutput {
+	return o.ApplyT(func(v ComplianceSettingsStateType) *ComplianceSettingsStateDisabled { return v.Disabled }).(ComplianceSettingsStateDisabledPtrOutput)
+}
+
+func (o ComplianceSettingsStateTypeOutput) Enabled() ComplianceSettingsStateEnabledPtrOutput {
+	return o.ApplyT(func(v ComplianceSettingsStateType) *ComplianceSettingsStateEnabled { return v.Enabled }).(ComplianceSettingsStateEnabledPtrOutput)
+}
+
+type ComplianceSettingsStateTypePtrOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateType)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) ToComplianceSettingsStateTypePtrOutputWithContext(ctx context.Context) ComplianceSettingsStateTypePtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) Elem() ComplianceSettingsStateTypeOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateType) ComplianceSettingsStateType {
+		if v != nil {
+			return *v
+		}
+		var ret ComplianceSettingsStateType
+		return ret
+	}).(ComplianceSettingsStateTypeOutput)
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) Disabled() ComplianceSettingsStateDisabledPtrOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateType) *ComplianceSettingsStateDisabled {
+		if v == nil {
+			return nil
+		}
+		return v.Disabled
+	}).(ComplianceSettingsStateDisabledPtrOutput)
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) Enabled() ComplianceSettingsStateEnabledPtrOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateType) *ComplianceSettingsStateEnabled {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(ComplianceSettingsStateEnabledPtrOutput)
+}
+
+type ComplianceSettingsStateDisabled struct {
+}
+
+// ComplianceSettingsStateDisabledInput is an input type that accepts ComplianceSettingsStateDisabledArgs and ComplianceSettingsStateDisabledOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateDisabledInput` via:
+//
+//	ComplianceSettingsStateDisabledArgs{...}
+type ComplianceSettingsStateDisabledInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateDisabledOutput() ComplianceSettingsStateDisabledOutput
+	ToComplianceSettingsStateDisabledOutputWithContext(context.Context) ComplianceSettingsStateDisabledOutput
+}
+
+type ComplianceSettingsStateDisabledArgs struct {
+}
+
+func (ComplianceSettingsStateDisabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (i ComplianceSettingsStateDisabledArgs) ToComplianceSettingsStateDisabledOutput() ComplianceSettingsStateDisabledOutput {
+	return i.ToComplianceSettingsStateDisabledOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateDisabledArgs) ToComplianceSettingsStateDisabledOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateDisabledOutput)
+}
+
+func (i ComplianceSettingsStateDisabledArgs) ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput {
+	return i.ToComplianceSettingsStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateDisabledArgs) ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateDisabledOutput).ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx)
+}
+
+// ComplianceSettingsStateDisabledPtrInput is an input type that accepts ComplianceSettingsStateDisabledArgs, ComplianceSettingsStateDisabledPtr and ComplianceSettingsStateDisabledPtrOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateDisabledPtrInput` via:
+//
+//	        ComplianceSettingsStateDisabledArgs{...}
+//
+//	or:
+//
+//	        nil
+type ComplianceSettingsStateDisabledPtrInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput
+	ToComplianceSettingsStateDisabledPtrOutputWithContext(context.Context) ComplianceSettingsStateDisabledPtrOutput
+}
+
+type complianceSettingsStateDisabledPtrType ComplianceSettingsStateDisabledArgs
+
+func ComplianceSettingsStateDisabledPtr(v *ComplianceSettingsStateDisabledArgs) ComplianceSettingsStateDisabledPtrInput {
+	return (*complianceSettingsStateDisabledPtrType)(v)
+}
+
+func (*complianceSettingsStateDisabledPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (i *complianceSettingsStateDisabledPtrType) ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput {
+	return i.ToComplianceSettingsStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (i *complianceSettingsStateDisabledPtrType) ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateDisabledPtrOutput)
+}
+
+type ComplianceSettingsStateDisabledOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateDisabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateDisabledOutput) ToComplianceSettingsStateDisabledOutput() ComplianceSettingsStateDisabledOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateDisabledOutput) ToComplianceSettingsStateDisabledOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateDisabledOutput) ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput {
+	return o.ToComplianceSettingsStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (o ComplianceSettingsStateDisabledOutput) ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComplianceSettingsStateDisabled) *ComplianceSettingsStateDisabled {
+		return &v
+	}).(ComplianceSettingsStateDisabledPtrOutput)
+}
+
+type ComplianceSettingsStateDisabledPtrOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateDisabledPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateDisabledPtrOutput) ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateDisabledPtrOutput) ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledPtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateDisabledPtrOutput) Elem() ComplianceSettingsStateDisabledOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateDisabled) ComplianceSettingsStateDisabled {
+		if v != nil {
+			return *v
+		}
+		var ret ComplianceSettingsStateDisabled
+		return ret
+	}).(ComplianceSettingsStateDisabledOutput)
+}
+
+type ComplianceSettingsStateEnabled struct {
+}
+
+// ComplianceSettingsStateEnabledInput is an input type that accepts ComplianceSettingsStateEnabledArgs and ComplianceSettingsStateEnabledOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateEnabledInput` via:
+//
+//	ComplianceSettingsStateEnabledArgs{...}
+type ComplianceSettingsStateEnabledInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateEnabledOutput() ComplianceSettingsStateEnabledOutput
+	ToComplianceSettingsStateEnabledOutputWithContext(context.Context) ComplianceSettingsStateEnabledOutput
+}
+
+type ComplianceSettingsStateEnabledArgs struct {
+}
+
+func (ComplianceSettingsStateEnabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (i ComplianceSettingsStateEnabledArgs) ToComplianceSettingsStateEnabledOutput() ComplianceSettingsStateEnabledOutput {
+	return i.ToComplianceSettingsStateEnabledOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateEnabledArgs) ToComplianceSettingsStateEnabledOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateEnabledOutput)
+}
+
+func (i ComplianceSettingsStateEnabledArgs) ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput {
+	return i.ToComplianceSettingsStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateEnabledArgs) ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateEnabledOutput).ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx)
+}
+
+// ComplianceSettingsStateEnabledPtrInput is an input type that accepts ComplianceSettingsStateEnabledArgs, ComplianceSettingsStateEnabledPtr and ComplianceSettingsStateEnabledPtrOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateEnabledPtrInput` via:
+//
+//	        ComplianceSettingsStateEnabledArgs{...}
+//
+//	or:
+//
+//	        nil
+type ComplianceSettingsStateEnabledPtrInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput
+	ToComplianceSettingsStateEnabledPtrOutputWithContext(context.Context) ComplianceSettingsStateEnabledPtrOutput
+}
+
+type complianceSettingsStateEnabledPtrType ComplianceSettingsStateEnabledArgs
+
+func ComplianceSettingsStateEnabledPtr(v *ComplianceSettingsStateEnabledArgs) ComplianceSettingsStateEnabledPtrInput {
+	return (*complianceSettingsStateEnabledPtrType)(v)
+}
+
+func (*complianceSettingsStateEnabledPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (i *complianceSettingsStateEnabledPtrType) ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput {
+	return i.ToComplianceSettingsStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (i *complianceSettingsStateEnabledPtrType) ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateEnabledPtrOutput)
+}
+
+type ComplianceSettingsStateEnabledOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateEnabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateEnabledOutput) ToComplianceSettingsStateEnabledOutput() ComplianceSettingsStateEnabledOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateEnabledOutput) ToComplianceSettingsStateEnabledOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateEnabledOutput) ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput {
+	return o.ToComplianceSettingsStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (o ComplianceSettingsStateEnabledOutput) ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComplianceSettingsStateEnabled) *ComplianceSettingsStateEnabled {
+		return &v
+	}).(ComplianceSettingsStateEnabledPtrOutput)
+}
+
+type ComplianceSettingsStateEnabledPtrOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateEnabledPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateEnabledPtrOutput) ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateEnabledPtrOutput) ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledPtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateEnabledPtrOutput) Elem() ComplianceSettingsStateEnabledOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateEnabled) ComplianceSettingsStateEnabled {
+		if v != nil {
+			return *v
+		}
+		var ret ComplianceSettingsStateEnabled
+		return ret
+	}).(ComplianceSettingsStateEnabledOutput)
+}
+
+type ExternalKeyAttachment struct {
+	Attached   *ExternalKeyAttachmentAttached   `pulumi:"attached"`
+	Unattached *ExternalKeyAttachmentUnattached `pulumi:"unattached"`
+}
+
+// ExternalKeyAttachmentInput is an input type that accepts ExternalKeyAttachmentArgs and ExternalKeyAttachmentOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentInput` via:
+//
+//	ExternalKeyAttachmentArgs{...}
+type ExternalKeyAttachmentInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentOutput() ExternalKeyAttachmentOutput
+	ToExternalKeyAttachmentOutputWithContext(context.Context) ExternalKeyAttachmentOutput
+}
+
+type ExternalKeyAttachmentArgs struct {
+	Attached   ExternalKeyAttachmentAttachedPtrInput   `pulumi:"attached"`
+	Unattached ExternalKeyAttachmentUnattachedPtrInput `pulumi:"unattached"`
+}
+
+func (ExternalKeyAttachmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachment)(nil)).Elem()
+}
+
+func (i ExternalKeyAttachmentArgs) ToExternalKeyAttachmentOutput() ExternalKeyAttachmentOutput {
+	return i.ToExternalKeyAttachmentOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentArgs) ToExternalKeyAttachmentOutputWithContext(ctx context.Context) ExternalKeyAttachmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentOutput)
+}
+
+func (i ExternalKeyAttachmentArgs) ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput {
+	return i.ToExternalKeyAttachmentPtrOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentArgs) ToExternalKeyAttachmentPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentOutput).ToExternalKeyAttachmentPtrOutputWithContext(ctx)
+}
+
+// ExternalKeyAttachmentPtrInput is an input type that accepts ExternalKeyAttachmentArgs, ExternalKeyAttachmentPtr and ExternalKeyAttachmentPtrOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentPtrInput` via:
+//
+//	        ExternalKeyAttachmentArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExternalKeyAttachmentPtrInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput
+	ToExternalKeyAttachmentPtrOutputWithContext(context.Context) ExternalKeyAttachmentPtrOutput
+}
+
+type externalKeyAttachmentPtrType ExternalKeyAttachmentArgs
+
+func ExternalKeyAttachmentPtr(v *ExternalKeyAttachmentArgs) ExternalKeyAttachmentPtrInput {
+	return (*externalKeyAttachmentPtrType)(v)
+}
+
+func (*externalKeyAttachmentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachment)(nil)).Elem()
+}
+
+func (i *externalKeyAttachmentPtrType) ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput {
+	return i.ToExternalKeyAttachmentPtrOutputWithContext(context.Background())
+}
+
+func (i *externalKeyAttachmentPtrType) ToExternalKeyAttachmentPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentPtrOutput)
+}
+
+type ExternalKeyAttachmentOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachment)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentOutput) ToExternalKeyAttachmentOutput() ExternalKeyAttachmentOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentOutput) ToExternalKeyAttachmentOutputWithContext(ctx context.Context) ExternalKeyAttachmentOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentOutput) ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput {
+	return o.ToExternalKeyAttachmentPtrOutputWithContext(context.Background())
+}
+
+func (o ExternalKeyAttachmentOutput) ToExternalKeyAttachmentPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExternalKeyAttachment) *ExternalKeyAttachment {
+		return &v
+	}).(ExternalKeyAttachmentPtrOutput)
+}
+
+func (o ExternalKeyAttachmentOutput) Attached() ExternalKeyAttachmentAttachedPtrOutput {
+	return o.ApplyT(func(v ExternalKeyAttachment) *ExternalKeyAttachmentAttached { return v.Attached }).(ExternalKeyAttachmentAttachedPtrOutput)
+}
+
+func (o ExternalKeyAttachmentOutput) Unattached() ExternalKeyAttachmentUnattachedPtrOutput {
+	return o.ApplyT(func(v ExternalKeyAttachment) *ExternalKeyAttachmentUnattached { return v.Unattached }).(ExternalKeyAttachmentUnattachedPtrOutput)
+}
+
+type ExternalKeyAttachmentPtrOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachment)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentPtrOutput) ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentPtrOutput) ToExternalKeyAttachmentPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentPtrOutput) Elem() ExternalKeyAttachmentOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachment) ExternalKeyAttachment {
+		if v != nil {
+			return *v
+		}
+		var ret ExternalKeyAttachment
+		return ret
+	}).(ExternalKeyAttachmentOutput)
+}
+
+func (o ExternalKeyAttachmentPtrOutput) Attached() ExternalKeyAttachmentAttachedPtrOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachment) *ExternalKeyAttachmentAttached {
+		if v == nil {
+			return nil
+		}
+		return v.Attached
+	}).(ExternalKeyAttachmentAttachedPtrOutput)
+}
+
+func (o ExternalKeyAttachmentPtrOutput) Unattached() ExternalKeyAttachmentUnattachedPtrOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachment) *ExternalKeyAttachmentUnattached {
+		if v == nil {
+			return nil
+		}
+		return v.Unattached
+	}).(ExternalKeyAttachmentUnattachedPtrOutput)
+}
+
+type ExternalKeyAttachmentAttached struct {
+}
+
+// ExternalKeyAttachmentAttachedInput is an input type that accepts ExternalKeyAttachmentAttachedArgs and ExternalKeyAttachmentAttachedOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentAttachedInput` via:
+//
+//	ExternalKeyAttachmentAttachedArgs{...}
+type ExternalKeyAttachmentAttachedInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentAttachedOutput() ExternalKeyAttachmentAttachedOutput
+	ToExternalKeyAttachmentAttachedOutputWithContext(context.Context) ExternalKeyAttachmentAttachedOutput
+}
+
+type ExternalKeyAttachmentAttachedArgs struct {
+}
+
+func (ExternalKeyAttachmentAttachedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachmentAttached)(nil)).Elem()
+}
+
+func (i ExternalKeyAttachmentAttachedArgs) ToExternalKeyAttachmentAttachedOutput() ExternalKeyAttachmentAttachedOutput {
+	return i.ToExternalKeyAttachmentAttachedOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentAttachedArgs) ToExternalKeyAttachmentAttachedOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentAttachedOutput)
+}
+
+func (i ExternalKeyAttachmentAttachedArgs) ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput {
+	return i.ToExternalKeyAttachmentAttachedPtrOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentAttachedArgs) ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentAttachedOutput).ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx)
+}
+
+// ExternalKeyAttachmentAttachedPtrInput is an input type that accepts ExternalKeyAttachmentAttachedArgs, ExternalKeyAttachmentAttachedPtr and ExternalKeyAttachmentAttachedPtrOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentAttachedPtrInput` via:
+//
+//	        ExternalKeyAttachmentAttachedArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExternalKeyAttachmentAttachedPtrInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput
+	ToExternalKeyAttachmentAttachedPtrOutputWithContext(context.Context) ExternalKeyAttachmentAttachedPtrOutput
+}
+
+type externalKeyAttachmentAttachedPtrType ExternalKeyAttachmentAttachedArgs
+
+func ExternalKeyAttachmentAttachedPtr(v *ExternalKeyAttachmentAttachedArgs) ExternalKeyAttachmentAttachedPtrInput {
+	return (*externalKeyAttachmentAttachedPtrType)(v)
+}
+
+func (*externalKeyAttachmentAttachedPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachmentAttached)(nil)).Elem()
+}
+
+func (i *externalKeyAttachmentAttachedPtrType) ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput {
+	return i.ToExternalKeyAttachmentAttachedPtrOutputWithContext(context.Background())
+}
+
+func (i *externalKeyAttachmentAttachedPtrType) ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentAttachedPtrOutput)
+}
+
+type ExternalKeyAttachmentAttachedOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentAttachedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachmentAttached)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentAttachedOutput) ToExternalKeyAttachmentAttachedOutput() ExternalKeyAttachmentAttachedOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentAttachedOutput) ToExternalKeyAttachmentAttachedOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentAttachedOutput) ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput {
+	return o.ToExternalKeyAttachmentAttachedPtrOutputWithContext(context.Background())
+}
+
+func (o ExternalKeyAttachmentAttachedOutput) ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExternalKeyAttachmentAttached) *ExternalKeyAttachmentAttached {
+		return &v
+	}).(ExternalKeyAttachmentAttachedPtrOutput)
+}
+
+type ExternalKeyAttachmentAttachedPtrOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentAttachedPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachmentAttached)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentAttachedPtrOutput) ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentAttachedPtrOutput) ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentAttachedPtrOutput) Elem() ExternalKeyAttachmentAttachedOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachmentAttached) ExternalKeyAttachmentAttached {
+		if v != nil {
+			return *v
+		}
+		var ret ExternalKeyAttachmentAttached
+		return ret
+	}).(ExternalKeyAttachmentAttachedOutput)
+}
+
+type ExternalKeyAttachmentUnattached struct {
+}
+
+// ExternalKeyAttachmentUnattachedInput is an input type that accepts ExternalKeyAttachmentUnattachedArgs and ExternalKeyAttachmentUnattachedOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentUnattachedInput` via:
+//
+//	ExternalKeyAttachmentUnattachedArgs{...}
+type ExternalKeyAttachmentUnattachedInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentUnattachedOutput() ExternalKeyAttachmentUnattachedOutput
+	ToExternalKeyAttachmentUnattachedOutputWithContext(context.Context) ExternalKeyAttachmentUnattachedOutput
+}
+
+type ExternalKeyAttachmentUnattachedArgs struct {
+}
+
+func (ExternalKeyAttachmentUnattachedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachmentUnattached)(nil)).Elem()
+}
+
+func (i ExternalKeyAttachmentUnattachedArgs) ToExternalKeyAttachmentUnattachedOutput() ExternalKeyAttachmentUnattachedOutput {
+	return i.ToExternalKeyAttachmentUnattachedOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentUnattachedArgs) ToExternalKeyAttachmentUnattachedOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentUnattachedOutput)
+}
+
+func (i ExternalKeyAttachmentUnattachedArgs) ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput {
+	return i.ToExternalKeyAttachmentUnattachedPtrOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentUnattachedArgs) ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentUnattachedOutput).ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx)
+}
+
+// ExternalKeyAttachmentUnattachedPtrInput is an input type that accepts ExternalKeyAttachmentUnattachedArgs, ExternalKeyAttachmentUnattachedPtr and ExternalKeyAttachmentUnattachedPtrOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentUnattachedPtrInput` via:
+//
+//	        ExternalKeyAttachmentUnattachedArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExternalKeyAttachmentUnattachedPtrInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput
+	ToExternalKeyAttachmentUnattachedPtrOutputWithContext(context.Context) ExternalKeyAttachmentUnattachedPtrOutput
+}
+
+type externalKeyAttachmentUnattachedPtrType ExternalKeyAttachmentUnattachedArgs
+
+func ExternalKeyAttachmentUnattachedPtr(v *ExternalKeyAttachmentUnattachedArgs) ExternalKeyAttachmentUnattachedPtrInput {
+	return (*externalKeyAttachmentUnattachedPtrType)(v)
+}
+
+func (*externalKeyAttachmentUnattachedPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachmentUnattached)(nil)).Elem()
+}
+
+func (i *externalKeyAttachmentUnattachedPtrType) ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput {
+	return i.ToExternalKeyAttachmentUnattachedPtrOutputWithContext(context.Background())
+}
+
+func (i *externalKeyAttachmentUnattachedPtrType) ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentUnattachedPtrOutput)
+}
+
+type ExternalKeyAttachmentUnattachedOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentUnattachedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachmentUnattached)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentUnattachedOutput) ToExternalKeyAttachmentUnattachedOutput() ExternalKeyAttachmentUnattachedOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentUnattachedOutput) ToExternalKeyAttachmentUnattachedOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentUnattachedOutput) ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput {
+	return o.ToExternalKeyAttachmentUnattachedPtrOutputWithContext(context.Background())
+}
+
+func (o ExternalKeyAttachmentUnattachedOutput) ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExternalKeyAttachmentUnattached) *ExternalKeyAttachmentUnattached {
+		return &v
+	}).(ExternalKeyAttachmentUnattachedPtrOutput)
+}
+
+type ExternalKeyAttachmentUnattachedPtrOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentUnattachedPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachmentUnattached)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentUnattachedPtrOutput) ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentUnattachedPtrOutput) ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentUnattachedPtrOutput) Elem() ExternalKeyAttachmentUnattachedOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachmentUnattached) ExternalKeyAttachmentUnattached {
+		if v != nil {
+			return *v
+		}
+		var ret ExternalKeyAttachmentUnattached
+		return ret
+	}).(ExternalKeyAttachmentUnattachedOutput)
+}
+
 type ExternalKeyProviderConfig struct {
 	Aws   *ExternalKeyProviderConfigAws   `pulumi:"aws"`
 	Azure *ExternalKeyProviderConfigAzure `pulumi:"azure"`
@@ -2239,10 +3007,153 @@ func (o WorkspaceDataResidencyPtrOutput) WorkspaceGeo() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type GetComplianceSettingsState struct {
+	Disabled GetComplianceSettingsStateDisabled `pulumi:"disabled"`
+	Enabled  GetComplianceSettingsStateEnabled  `pulumi:"enabled"`
+}
+
+// GetComplianceSettingsStateInput is an input type that accepts GetComplianceSettingsStateArgs and GetComplianceSettingsStateOutput values.
+// You can construct a concrete instance of `GetComplianceSettingsStateInput` via:
+//
+//	GetComplianceSettingsStateArgs{...}
+type GetComplianceSettingsStateInput interface {
+	pulumi.Input
+
+	ToGetComplianceSettingsStateOutput() GetComplianceSettingsStateOutput
+	ToGetComplianceSettingsStateOutputWithContext(context.Context) GetComplianceSettingsStateOutput
+}
+
+type GetComplianceSettingsStateArgs struct {
+	Disabled GetComplianceSettingsStateDisabledInput `pulumi:"disabled"`
+	Enabled  GetComplianceSettingsStateEnabledInput  `pulumi:"enabled"`
+}
+
+func (GetComplianceSettingsStateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsState)(nil)).Elem()
+}
+
+func (i GetComplianceSettingsStateArgs) ToGetComplianceSettingsStateOutput() GetComplianceSettingsStateOutput {
+	return i.ToGetComplianceSettingsStateOutputWithContext(context.Background())
+}
+
+func (i GetComplianceSettingsStateArgs) ToGetComplianceSettingsStateOutputWithContext(ctx context.Context) GetComplianceSettingsStateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetComplianceSettingsStateOutput)
+}
+
+type GetComplianceSettingsStateOutput struct{ *pulumi.OutputState }
+
+func (GetComplianceSettingsStateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsState)(nil)).Elem()
+}
+
+func (o GetComplianceSettingsStateOutput) ToGetComplianceSettingsStateOutput() GetComplianceSettingsStateOutput {
+	return o
+}
+
+func (o GetComplianceSettingsStateOutput) ToGetComplianceSettingsStateOutputWithContext(ctx context.Context) GetComplianceSettingsStateOutput {
+	return o
+}
+
+func (o GetComplianceSettingsStateOutput) Disabled() GetComplianceSettingsStateDisabledOutput {
+	return o.ApplyT(func(v GetComplianceSettingsState) GetComplianceSettingsStateDisabled { return v.Disabled }).(GetComplianceSettingsStateDisabledOutput)
+}
+
+func (o GetComplianceSettingsStateOutput) Enabled() GetComplianceSettingsStateEnabledOutput {
+	return o.ApplyT(func(v GetComplianceSettingsState) GetComplianceSettingsStateEnabled { return v.Enabled }).(GetComplianceSettingsStateEnabledOutput)
+}
+
+type GetComplianceSettingsStateDisabled struct {
+}
+
+// GetComplianceSettingsStateDisabledInput is an input type that accepts GetComplianceSettingsStateDisabledArgs and GetComplianceSettingsStateDisabledOutput values.
+// You can construct a concrete instance of `GetComplianceSettingsStateDisabledInput` via:
+//
+//	GetComplianceSettingsStateDisabledArgs{...}
+type GetComplianceSettingsStateDisabledInput interface {
+	pulumi.Input
+
+	ToGetComplianceSettingsStateDisabledOutput() GetComplianceSettingsStateDisabledOutput
+	ToGetComplianceSettingsStateDisabledOutputWithContext(context.Context) GetComplianceSettingsStateDisabledOutput
+}
+
+type GetComplianceSettingsStateDisabledArgs struct {
+}
+
+func (GetComplianceSettingsStateDisabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (i GetComplianceSettingsStateDisabledArgs) ToGetComplianceSettingsStateDisabledOutput() GetComplianceSettingsStateDisabledOutput {
+	return i.ToGetComplianceSettingsStateDisabledOutputWithContext(context.Background())
+}
+
+func (i GetComplianceSettingsStateDisabledArgs) ToGetComplianceSettingsStateDisabledOutputWithContext(ctx context.Context) GetComplianceSettingsStateDisabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetComplianceSettingsStateDisabledOutput)
+}
+
+type GetComplianceSettingsStateDisabledOutput struct{ *pulumi.OutputState }
+
+func (GetComplianceSettingsStateDisabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (o GetComplianceSettingsStateDisabledOutput) ToGetComplianceSettingsStateDisabledOutput() GetComplianceSettingsStateDisabledOutput {
+	return o
+}
+
+func (o GetComplianceSettingsStateDisabledOutput) ToGetComplianceSettingsStateDisabledOutputWithContext(ctx context.Context) GetComplianceSettingsStateDisabledOutput {
+	return o
+}
+
+type GetComplianceSettingsStateEnabled struct {
+}
+
+// GetComplianceSettingsStateEnabledInput is an input type that accepts GetComplianceSettingsStateEnabledArgs and GetComplianceSettingsStateEnabledOutput values.
+// You can construct a concrete instance of `GetComplianceSettingsStateEnabledInput` via:
+//
+//	GetComplianceSettingsStateEnabledArgs{...}
+type GetComplianceSettingsStateEnabledInput interface {
+	pulumi.Input
+
+	ToGetComplianceSettingsStateEnabledOutput() GetComplianceSettingsStateEnabledOutput
+	ToGetComplianceSettingsStateEnabledOutputWithContext(context.Context) GetComplianceSettingsStateEnabledOutput
+}
+
+type GetComplianceSettingsStateEnabledArgs struct {
+}
+
+func (GetComplianceSettingsStateEnabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (i GetComplianceSettingsStateEnabledArgs) ToGetComplianceSettingsStateEnabledOutput() GetComplianceSettingsStateEnabledOutput {
+	return i.ToGetComplianceSettingsStateEnabledOutputWithContext(context.Background())
+}
+
+func (i GetComplianceSettingsStateEnabledArgs) ToGetComplianceSettingsStateEnabledOutputWithContext(ctx context.Context) GetComplianceSettingsStateEnabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetComplianceSettingsStateEnabledOutput)
+}
+
+type GetComplianceSettingsStateEnabledOutput struct{ *pulumi.OutputState }
+
+func (GetComplianceSettingsStateEnabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (o GetComplianceSettingsStateEnabledOutput) ToGetComplianceSettingsStateEnabledOutput() GetComplianceSettingsStateEnabledOutput {
+	return o
+}
+
+func (o GetComplianceSettingsStateEnabledOutput) ToGetComplianceSettingsStateEnabledOutputWithContext(ctx context.Context) GetComplianceSettingsStateEnabledOutput {
+	return o
+}
+
 type GetEffectiveSpendLimitsItem struct {
 	Actor GetEffectiveSpendLimitsItemActor `pulumi:"actor"`
 	// Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
 	Amount string `pulumi:"amount"`
+	// The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+	AutoRaise GetEffectiveSpendLimitsItemAutoRaise `pulumi:"autoRaise"`
 	// ISO 4217 code of the organization's billing currency; the unit for `amount` and `periodToDateSpend`.
 	Currency string `pulumi:"currency"`
 	// Period this row's effective limit and spend are reported for.
@@ -2270,6 +3181,8 @@ type GetEffectiveSpendLimitsItemArgs struct {
 	Actor GetEffectiveSpendLimitsItemActorInput `pulumi:"actor"`
 	// Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
 	Amount pulumi.StringInput `pulumi:"amount"`
+	// The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+	AutoRaise GetEffectiveSpendLimitsItemAutoRaiseInput `pulumi:"autoRaise"`
 	// ISO 4217 code of the organization's billing currency; the unit for `amount` and `periodToDateSpend`.
 	Currency pulumi.StringInput `pulumi:"currency"`
 	// Period this row's effective limit and spend are reported for.
@@ -2340,6 +3253,11 @@ func (o GetEffectiveSpendLimitsItemOutput) Actor() GetEffectiveSpendLimitsItemAc
 // Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
 func (o GetEffectiveSpendLimitsItemOutput) Amount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEffectiveSpendLimitsItem) string { return v.Amount }).(pulumi.StringOutput)
+}
+
+// The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+func (o GetEffectiveSpendLimitsItemOutput) AutoRaise() GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItem) GetEffectiveSpendLimitsItemAutoRaise { return v.AutoRaise }).(GetEffectiveSpendLimitsItemAutoRaiseOutput)
 }
 
 // ISO 4217 code of the organization's billing currency; the unit for `amount` and `periodToDateSpend`.
@@ -2576,6 +3494,238 @@ func (o GetEffectiveSpendLimitsItemActorUserActorOutput) Name() pulumi.StringOut
 // Tagged ID of the user.
 func (o GetEffectiveSpendLimitsItemActorUserActorOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEffectiveSpendLimitsItemActorUserActor) string { return v.UserId }).(pulumi.StringOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaise struct {
+	// RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+	ExpiresAt string `pulumi:"expiresAt"`
+	// What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+	RevertsTo GetEffectiveSpendLimitsItemAutoRaiseRevertsTo `pulumi:"revertsTo"`
+	// Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+	SpendLimitIncreaseRequestId string `pulumi:"spendLimitIncreaseRequestId"`
+}
+
+// GetEffectiveSpendLimitsItemAutoRaiseInput is an input type that accepts GetEffectiveSpendLimitsItemAutoRaiseArgs and GetEffectiveSpendLimitsItemAutoRaiseOutput values.
+// You can construct a concrete instance of `GetEffectiveSpendLimitsItemAutoRaiseInput` via:
+//
+//	GetEffectiveSpendLimitsItemAutoRaiseArgs{...}
+type GetEffectiveSpendLimitsItemAutoRaiseInput interface {
+	pulumi.Input
+
+	ToGetEffectiveSpendLimitsItemAutoRaiseOutput() GetEffectiveSpendLimitsItemAutoRaiseOutput
+	ToGetEffectiveSpendLimitsItemAutoRaiseOutputWithContext(context.Context) GetEffectiveSpendLimitsItemAutoRaiseOutput
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseArgs struct {
+	// RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+	ExpiresAt pulumi.StringInput `pulumi:"expiresAt"`
+	// What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+	RevertsTo GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput `pulumi:"revertsTo"`
+	// Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+	SpendLimitIncreaseRequestId pulumi.StringInput `pulumi:"spendLimitIncreaseRequestId"`
+}
+
+func (GetEffectiveSpendLimitsItemAutoRaiseArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaise)(nil)).Elem()
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseArgs) ToGetEffectiveSpendLimitsItemAutoRaiseOutput() GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return i.ToGetEffectiveSpendLimitsItemAutoRaiseOutputWithContext(context.Background())
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseArgs) ToGetEffectiveSpendLimitsItemAutoRaiseOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEffectiveSpendLimitsItemAutoRaiseOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseOutput struct{ *pulumi.OutputState }
+
+func (GetEffectiveSpendLimitsItemAutoRaiseOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaise)(nil)).Elem()
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) ToGetEffectiveSpendLimitsItemAutoRaiseOutput() GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return o
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) ToGetEffectiveSpendLimitsItemAutoRaiseOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return o
+}
+
+// RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) ExpiresAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaise) string { return v.ExpiresAt }).(pulumi.StringOutput)
+}
+
+// What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) RevertsTo() GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaise) GetEffectiveSpendLimitsItemAutoRaiseRevertsTo {
+		return v.RevertsTo
+	}).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput)
+}
+
+// Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) SpendLimitIncreaseRequestId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaise) string { return v.SpendLimitIncreaseRequestId }).(pulumi.StringOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsTo struct {
+	// Always `amount` for this variant.
+	Amount GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount `pulumi:"amount"`
+	// Always `inherited` for this variant.
+	Inherited GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited `pulumi:"inherited"`
+}
+
+// GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput is an input type that accepts GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs and GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput values.
+// You can construct a concrete instance of `GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput` via:
+//
+//	GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs{...}
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput interface {
+	pulumi.Input
+
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutputWithContext(context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs struct {
+	// Always `amount` for this variant.
+	Amount GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput `pulumi:"amount"`
+	// Always `inherited` for this variant.
+	Inherited GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput `pulumi:"inherited"`
+}
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsTo)(nil)).Elem()
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return i.ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutputWithContext(context.Background())
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput struct{ *pulumi.OutputState }
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsTo)(nil)).Elem()
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return o
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return o
+}
+
+// Always `amount` for this variant.
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) Amount() GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaiseRevertsTo) GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount {
+		return v.Amount
+	}).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput)
+}
+
+// Always `inherited` for this variant.
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) Inherited() GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaiseRevertsTo) GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited {
+		return v.Inherited
+	}).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount struct {
+	// The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+	Amount string `pulumi:"amount"`
+}
+
+// GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput is an input type that accepts GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs and GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput values.
+// You can construct a concrete instance of `GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput` via:
+//
+//	GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs{...}
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput interface {
+	pulumi.Input
+
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutputWithContext(context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs struct {
+	// The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+	Amount pulumi.StringInput `pulumi:"amount"`
+}
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount)(nil)).Elem()
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return i.ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutputWithContext(context.Background())
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput struct{ *pulumi.OutputState }
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount)(nil)).Elem()
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return o
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return o
+}
+
+// The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput) Amount() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount) string { return v.Amount }).(pulumi.StringOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited struct {
+}
+
+// GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput is an input type that accepts GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs and GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput values.
+// You can construct a concrete instance of `GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput` via:
+//
+//	GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs{...}
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput interface {
+	pulumi.Input
+
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutputWithContext(context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs struct {
+}
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited)(nil)).Elem()
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return i.ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutputWithContext(context.Background())
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput struct{ *pulumi.OutputState }
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited)(nil)).Elem()
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return o
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return o
 }
 
 type GetEffectiveSpendLimitsItemScope struct {
@@ -5237,6 +6387,8 @@ func (o GetModelsItemArrayOutput) Index(i pulumi.IntInput) GetModelsItemOutput {
 }
 
 type GetModelsItemCapabilities struct {
+	// Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+	AsyncTools GetModelsItemCapabilitiesAsyncTools `pulumi:"asyncTools"`
 	// Whether the model supports the Batch API.
 	Batch GetModelsItemCapabilitiesBatch `pulumi:"batch"`
 	// Whether the model supports citation generation.
@@ -5271,6 +6423,8 @@ type GetModelsItemCapabilitiesInput interface {
 }
 
 type GetModelsItemCapabilitiesArgs struct {
+	// Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+	AsyncTools GetModelsItemCapabilitiesAsyncToolsInput `pulumi:"asyncTools"`
 	// Whether the model supports the Batch API.
 	Batch GetModelsItemCapabilitiesBatchInput `pulumi:"batch"`
 	// Whether the model supports citation generation.
@@ -5317,6 +6471,11 @@ func (o GetModelsItemCapabilitiesOutput) ToGetModelsItemCapabilitiesOutput() Get
 
 func (o GetModelsItemCapabilitiesOutput) ToGetModelsItemCapabilitiesOutputWithContext(ctx context.Context) GetModelsItemCapabilitiesOutput {
 	return o
+}
+
+// Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+func (o GetModelsItemCapabilitiesOutput) AsyncTools() GetModelsItemCapabilitiesAsyncToolsOutput {
+	return o.ApplyT(func(v GetModelsItemCapabilities) GetModelsItemCapabilitiesAsyncTools { return v.AsyncTools }).(GetModelsItemCapabilitiesAsyncToolsOutput)
 }
 
 // Whether the model supports the Batch API.
@@ -5371,6 +6530,58 @@ func (o GetModelsItemCapabilitiesOutput) StructuredOutputs() GetModelsItemCapabi
 // Thinking capability and supported type configurations.
 func (o GetModelsItemCapabilitiesOutput) Thinking() GetModelsItemCapabilitiesThinkingOutput {
 	return o.ApplyT(func(v GetModelsItemCapabilities) GetModelsItemCapabilitiesThinking { return v.Thinking }).(GetModelsItemCapabilitiesThinkingOutput)
+}
+
+type GetModelsItemCapabilitiesAsyncTools struct {
+	// Whether this capability is supported by the model.
+	Supported bool `pulumi:"supported"`
+}
+
+// GetModelsItemCapabilitiesAsyncToolsInput is an input type that accepts GetModelsItemCapabilitiesAsyncToolsArgs and GetModelsItemCapabilitiesAsyncToolsOutput values.
+// You can construct a concrete instance of `GetModelsItemCapabilitiesAsyncToolsInput` via:
+//
+//	GetModelsItemCapabilitiesAsyncToolsArgs{...}
+type GetModelsItemCapabilitiesAsyncToolsInput interface {
+	pulumi.Input
+
+	ToGetModelsItemCapabilitiesAsyncToolsOutput() GetModelsItemCapabilitiesAsyncToolsOutput
+	ToGetModelsItemCapabilitiesAsyncToolsOutputWithContext(context.Context) GetModelsItemCapabilitiesAsyncToolsOutput
+}
+
+type GetModelsItemCapabilitiesAsyncToolsArgs struct {
+	// Whether this capability is supported by the model.
+	Supported pulumi.BoolInput `pulumi:"supported"`
+}
+
+func (GetModelsItemCapabilitiesAsyncToolsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetModelsItemCapabilitiesAsyncTools)(nil)).Elem()
+}
+
+func (i GetModelsItemCapabilitiesAsyncToolsArgs) ToGetModelsItemCapabilitiesAsyncToolsOutput() GetModelsItemCapabilitiesAsyncToolsOutput {
+	return i.ToGetModelsItemCapabilitiesAsyncToolsOutputWithContext(context.Background())
+}
+
+func (i GetModelsItemCapabilitiesAsyncToolsArgs) ToGetModelsItemCapabilitiesAsyncToolsOutputWithContext(ctx context.Context) GetModelsItemCapabilitiesAsyncToolsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetModelsItemCapabilitiesAsyncToolsOutput)
+}
+
+type GetModelsItemCapabilitiesAsyncToolsOutput struct{ *pulumi.OutputState }
+
+func (GetModelsItemCapabilitiesAsyncToolsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetModelsItemCapabilitiesAsyncTools)(nil)).Elem()
+}
+
+func (o GetModelsItemCapabilitiesAsyncToolsOutput) ToGetModelsItemCapabilitiesAsyncToolsOutput() GetModelsItemCapabilitiesAsyncToolsOutput {
+	return o
+}
+
+func (o GetModelsItemCapabilitiesAsyncToolsOutput) ToGetModelsItemCapabilitiesAsyncToolsOutputWithContext(ctx context.Context) GetModelsItemCapabilitiesAsyncToolsOutput {
+	return o
+}
+
+// Whether this capability is supported by the model.
+func (o GetModelsItemCapabilitiesAsyncToolsOutput) Supported() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetModelsItemCapabilitiesAsyncTools) bool { return v.Supported }).(pulumi.BoolOutput)
 }
 
 type GetModelsItemCapabilitiesBatch struct {
@@ -8387,6 +9598,153 @@ func (o GetRbacRolePermissionsItemResourceOrganizationOutput) OrganizationId() p
 	return o.ApplyT(func(v GetRbacRolePermissionsItemResourceOrganization) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
+type GetRbacRoleSource struct {
+	// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+	BuiltIn GetRbacRoleSourceBuiltIn `pulumi:"builtIn"`
+	// The organization's administrators can change and delete the RBAC Role.
+	Custom GetRbacRoleSourceCustom `pulumi:"custom"`
+}
+
+// GetRbacRoleSourceInput is an input type that accepts GetRbacRoleSourceArgs and GetRbacRoleSourceOutput values.
+// You can construct a concrete instance of `GetRbacRoleSourceInput` via:
+//
+//	GetRbacRoleSourceArgs{...}
+type GetRbacRoleSourceInput interface {
+	pulumi.Input
+
+	ToGetRbacRoleSourceOutput() GetRbacRoleSourceOutput
+	ToGetRbacRoleSourceOutputWithContext(context.Context) GetRbacRoleSourceOutput
+}
+
+type GetRbacRoleSourceArgs struct {
+	// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+	BuiltIn GetRbacRoleSourceBuiltInInput `pulumi:"builtIn"`
+	// The organization's administrators can change and delete the RBAC Role.
+	Custom GetRbacRoleSourceCustomInput `pulumi:"custom"`
+}
+
+func (GetRbacRoleSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSource)(nil)).Elem()
+}
+
+func (i GetRbacRoleSourceArgs) ToGetRbacRoleSourceOutput() GetRbacRoleSourceOutput {
+	return i.ToGetRbacRoleSourceOutputWithContext(context.Background())
+}
+
+func (i GetRbacRoleSourceArgs) ToGetRbacRoleSourceOutputWithContext(ctx context.Context) GetRbacRoleSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRoleSourceOutput)
+}
+
+type GetRbacRoleSourceOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRoleSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSource)(nil)).Elem()
+}
+
+func (o GetRbacRoleSourceOutput) ToGetRbacRoleSourceOutput() GetRbacRoleSourceOutput {
+	return o
+}
+
+func (o GetRbacRoleSourceOutput) ToGetRbacRoleSourceOutputWithContext(ctx context.Context) GetRbacRoleSourceOutput {
+	return o
+}
+
+// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+func (o GetRbacRoleSourceOutput) BuiltIn() GetRbacRoleSourceBuiltInOutput {
+	return o.ApplyT(func(v GetRbacRoleSource) GetRbacRoleSourceBuiltIn { return v.BuiltIn }).(GetRbacRoleSourceBuiltInOutput)
+}
+
+// The organization's administrators can change and delete the RBAC Role.
+func (o GetRbacRoleSourceOutput) Custom() GetRbacRoleSourceCustomOutput {
+	return o.ApplyT(func(v GetRbacRoleSource) GetRbacRoleSourceCustom { return v.Custom }).(GetRbacRoleSourceCustomOutput)
+}
+
+type GetRbacRoleSourceBuiltIn struct {
+}
+
+// GetRbacRoleSourceBuiltInInput is an input type that accepts GetRbacRoleSourceBuiltInArgs and GetRbacRoleSourceBuiltInOutput values.
+// You can construct a concrete instance of `GetRbacRoleSourceBuiltInInput` via:
+//
+//	GetRbacRoleSourceBuiltInArgs{...}
+type GetRbacRoleSourceBuiltInInput interface {
+	pulumi.Input
+
+	ToGetRbacRoleSourceBuiltInOutput() GetRbacRoleSourceBuiltInOutput
+	ToGetRbacRoleSourceBuiltInOutputWithContext(context.Context) GetRbacRoleSourceBuiltInOutput
+}
+
+type GetRbacRoleSourceBuiltInArgs struct {
+}
+
+func (GetRbacRoleSourceBuiltInArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSourceBuiltIn)(nil)).Elem()
+}
+
+func (i GetRbacRoleSourceBuiltInArgs) ToGetRbacRoleSourceBuiltInOutput() GetRbacRoleSourceBuiltInOutput {
+	return i.ToGetRbacRoleSourceBuiltInOutputWithContext(context.Background())
+}
+
+func (i GetRbacRoleSourceBuiltInArgs) ToGetRbacRoleSourceBuiltInOutputWithContext(ctx context.Context) GetRbacRoleSourceBuiltInOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRoleSourceBuiltInOutput)
+}
+
+type GetRbacRoleSourceBuiltInOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRoleSourceBuiltInOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSourceBuiltIn)(nil)).Elem()
+}
+
+func (o GetRbacRoleSourceBuiltInOutput) ToGetRbacRoleSourceBuiltInOutput() GetRbacRoleSourceBuiltInOutput {
+	return o
+}
+
+func (o GetRbacRoleSourceBuiltInOutput) ToGetRbacRoleSourceBuiltInOutputWithContext(ctx context.Context) GetRbacRoleSourceBuiltInOutput {
+	return o
+}
+
+type GetRbacRoleSourceCustom struct {
+}
+
+// GetRbacRoleSourceCustomInput is an input type that accepts GetRbacRoleSourceCustomArgs and GetRbacRoleSourceCustomOutput values.
+// You can construct a concrete instance of `GetRbacRoleSourceCustomInput` via:
+//
+//	GetRbacRoleSourceCustomArgs{...}
+type GetRbacRoleSourceCustomInput interface {
+	pulumi.Input
+
+	ToGetRbacRoleSourceCustomOutput() GetRbacRoleSourceCustomOutput
+	ToGetRbacRoleSourceCustomOutputWithContext(context.Context) GetRbacRoleSourceCustomOutput
+}
+
+type GetRbacRoleSourceCustomArgs struct {
+}
+
+func (GetRbacRoleSourceCustomArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSourceCustom)(nil)).Elem()
+}
+
+func (i GetRbacRoleSourceCustomArgs) ToGetRbacRoleSourceCustomOutput() GetRbacRoleSourceCustomOutput {
+	return i.ToGetRbacRoleSourceCustomOutputWithContext(context.Background())
+}
+
+func (i GetRbacRoleSourceCustomArgs) ToGetRbacRoleSourceCustomOutputWithContext(ctx context.Context) GetRbacRoleSourceCustomOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRoleSourceCustomOutput)
+}
+
+type GetRbacRoleSourceCustomOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRoleSourceCustomOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSourceCustom)(nil)).Elem()
+}
+
+func (o GetRbacRoleSourceCustomOutput) ToGetRbacRoleSourceCustomOutput() GetRbacRoleSourceCustomOutput {
+	return o
+}
+
+func (o GetRbacRoleSourceCustomOutput) ToGetRbacRoleSourceCustomOutputWithContext(ctx context.Context) GetRbacRoleSourceCustomOutput {
+	return o
+}
+
 type GetRbacRolesItem struct {
 	// RFC 3339 datetime string indicating when the RBAC Role was created.
 	CreatedAt string `pulumi:"createdAt"`
@@ -8395,8 +9753,7 @@ type GetRbacRolesItem struct {
 	// ID of the RBAC Role.
 	Id string `pulumi:"id"`
 	// Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-	// Available values: "builtIn", "custom".
-	Source string `pulumi:"source"`
+	Source GetRbacRolesItemSource `pulumi:"source"`
 	// RFC 3339 datetime string indicating when the RBAC Role was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
 }
@@ -8420,8 +9777,7 @@ type GetRbacRolesItemArgs struct {
 	// ID of the RBAC Role.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-	// Available values: "builtIn", "custom".
-	Source pulumi.StringInput `pulumi:"source"`
+	Source GetRbacRolesItemSourceInput `pulumi:"source"`
 	// RFC 3339 datetime string indicating when the RBAC Role was last updated.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
 }
@@ -8493,9 +9849,8 @@ func (o GetRbacRolesItemOutput) Id() pulumi.StringOutput {
 }
 
 // Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-// Available values: "builtIn", "custom".
-func (o GetRbacRolesItemOutput) Source() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRbacRolesItem) string { return v.Source }).(pulumi.StringOutput)
+func (o GetRbacRolesItemOutput) Source() GetRbacRolesItemSourceOutput {
+	return o.ApplyT(func(v GetRbacRolesItem) GetRbacRolesItemSource { return v.Source }).(GetRbacRolesItemSourceOutput)
 }
 
 // RFC 3339 datetime string indicating when the RBAC Role was last updated.
@@ -8523,6 +9878,153 @@ func (o GetRbacRolesItemArrayOutput) Index(i pulumi.IntInput) GetRbacRolesItemOu
 	}).(GetRbacRolesItemOutput)
 }
 
+type GetRbacRolesItemSource struct {
+	// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+	BuiltIn GetRbacRolesItemSourceBuiltIn `pulumi:"builtIn"`
+	// The organization's administrators can change and delete the RBAC Role.
+	Custom GetRbacRolesItemSourceCustom `pulumi:"custom"`
+}
+
+// GetRbacRolesItemSourceInput is an input type that accepts GetRbacRolesItemSourceArgs and GetRbacRolesItemSourceOutput values.
+// You can construct a concrete instance of `GetRbacRolesItemSourceInput` via:
+//
+//	GetRbacRolesItemSourceArgs{...}
+type GetRbacRolesItemSourceInput interface {
+	pulumi.Input
+
+	ToGetRbacRolesItemSourceOutput() GetRbacRolesItemSourceOutput
+	ToGetRbacRolesItemSourceOutputWithContext(context.Context) GetRbacRolesItemSourceOutput
+}
+
+type GetRbacRolesItemSourceArgs struct {
+	// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+	BuiltIn GetRbacRolesItemSourceBuiltInInput `pulumi:"builtIn"`
+	// The organization's administrators can change and delete the RBAC Role.
+	Custom GetRbacRolesItemSourceCustomInput `pulumi:"custom"`
+}
+
+func (GetRbacRolesItemSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSource)(nil)).Elem()
+}
+
+func (i GetRbacRolesItemSourceArgs) ToGetRbacRolesItemSourceOutput() GetRbacRolesItemSourceOutput {
+	return i.ToGetRbacRolesItemSourceOutputWithContext(context.Background())
+}
+
+func (i GetRbacRolesItemSourceArgs) ToGetRbacRolesItemSourceOutputWithContext(ctx context.Context) GetRbacRolesItemSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRolesItemSourceOutput)
+}
+
+type GetRbacRolesItemSourceOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRolesItemSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSource)(nil)).Elem()
+}
+
+func (o GetRbacRolesItemSourceOutput) ToGetRbacRolesItemSourceOutput() GetRbacRolesItemSourceOutput {
+	return o
+}
+
+func (o GetRbacRolesItemSourceOutput) ToGetRbacRolesItemSourceOutputWithContext(ctx context.Context) GetRbacRolesItemSourceOutput {
+	return o
+}
+
+// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+func (o GetRbacRolesItemSourceOutput) BuiltIn() GetRbacRolesItemSourceBuiltInOutput {
+	return o.ApplyT(func(v GetRbacRolesItemSource) GetRbacRolesItemSourceBuiltIn { return v.BuiltIn }).(GetRbacRolesItemSourceBuiltInOutput)
+}
+
+// The organization's administrators can change and delete the RBAC Role.
+func (o GetRbacRolesItemSourceOutput) Custom() GetRbacRolesItemSourceCustomOutput {
+	return o.ApplyT(func(v GetRbacRolesItemSource) GetRbacRolesItemSourceCustom { return v.Custom }).(GetRbacRolesItemSourceCustomOutput)
+}
+
+type GetRbacRolesItemSourceBuiltIn struct {
+}
+
+// GetRbacRolesItemSourceBuiltInInput is an input type that accepts GetRbacRolesItemSourceBuiltInArgs and GetRbacRolesItemSourceBuiltInOutput values.
+// You can construct a concrete instance of `GetRbacRolesItemSourceBuiltInInput` via:
+//
+//	GetRbacRolesItemSourceBuiltInArgs{...}
+type GetRbacRolesItemSourceBuiltInInput interface {
+	pulumi.Input
+
+	ToGetRbacRolesItemSourceBuiltInOutput() GetRbacRolesItemSourceBuiltInOutput
+	ToGetRbacRolesItemSourceBuiltInOutputWithContext(context.Context) GetRbacRolesItemSourceBuiltInOutput
+}
+
+type GetRbacRolesItemSourceBuiltInArgs struct {
+}
+
+func (GetRbacRolesItemSourceBuiltInArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSourceBuiltIn)(nil)).Elem()
+}
+
+func (i GetRbacRolesItemSourceBuiltInArgs) ToGetRbacRolesItemSourceBuiltInOutput() GetRbacRolesItemSourceBuiltInOutput {
+	return i.ToGetRbacRolesItemSourceBuiltInOutputWithContext(context.Background())
+}
+
+func (i GetRbacRolesItemSourceBuiltInArgs) ToGetRbacRolesItemSourceBuiltInOutputWithContext(ctx context.Context) GetRbacRolesItemSourceBuiltInOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRolesItemSourceBuiltInOutput)
+}
+
+type GetRbacRolesItemSourceBuiltInOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRolesItemSourceBuiltInOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSourceBuiltIn)(nil)).Elem()
+}
+
+func (o GetRbacRolesItemSourceBuiltInOutput) ToGetRbacRolesItemSourceBuiltInOutput() GetRbacRolesItemSourceBuiltInOutput {
+	return o
+}
+
+func (o GetRbacRolesItemSourceBuiltInOutput) ToGetRbacRolesItemSourceBuiltInOutputWithContext(ctx context.Context) GetRbacRolesItemSourceBuiltInOutput {
+	return o
+}
+
+type GetRbacRolesItemSourceCustom struct {
+}
+
+// GetRbacRolesItemSourceCustomInput is an input type that accepts GetRbacRolesItemSourceCustomArgs and GetRbacRolesItemSourceCustomOutput values.
+// You can construct a concrete instance of `GetRbacRolesItemSourceCustomInput` via:
+//
+//	GetRbacRolesItemSourceCustomArgs{...}
+type GetRbacRolesItemSourceCustomInput interface {
+	pulumi.Input
+
+	ToGetRbacRolesItemSourceCustomOutput() GetRbacRolesItemSourceCustomOutput
+	ToGetRbacRolesItemSourceCustomOutputWithContext(context.Context) GetRbacRolesItemSourceCustomOutput
+}
+
+type GetRbacRolesItemSourceCustomArgs struct {
+}
+
+func (GetRbacRolesItemSourceCustomArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSourceCustom)(nil)).Elem()
+}
+
+func (i GetRbacRolesItemSourceCustomArgs) ToGetRbacRolesItemSourceCustomOutput() GetRbacRolesItemSourceCustomOutput {
+	return i.ToGetRbacRolesItemSourceCustomOutputWithContext(context.Background())
+}
+
+func (i GetRbacRolesItemSourceCustomArgs) ToGetRbacRolesItemSourceCustomOutputWithContext(ctx context.Context) GetRbacRolesItemSourceCustomOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRolesItemSourceCustomOutput)
+}
+
+type GetRbacRolesItemSourceCustomOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRolesItemSourceCustomOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSourceCustom)(nil)).Elem()
+}
+
+func (o GetRbacRolesItemSourceCustomOutput) ToGetRbacRolesItemSourceCustomOutput() GetRbacRolesItemSourceCustomOutput {
+	return o
+}
+
+func (o GetRbacRolesItemSourceCustomOutput) ToGetRbacRolesItemSourceCustomOutputWithContext(ctx context.Context) GetRbacRolesItemSourceCustomOutput {
+	return o
+}
+
 type GetServiceAccountsItem struct {
 	// If set, this service account is archived.
 	ArchivedAt string `pulumi:"archivedAt"`
@@ -8538,7 +10040,7 @@ type GetServiceAccountsItem struct {
 	Id string `pulumi:"id"`
 	// Admin-chosen slug identifier.
 	Name string `pulumi:"name"`
-	// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+	// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 	// Available values: "admin", "developer".
 	OrganizationRole string `pulumi:"organizationRole"`
 	// When this service account was last updated.
@@ -8573,7 +10075,7 @@ type GetServiceAccountsItemArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// Admin-chosen slug identifier.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+	// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 	// Available values: "admin", "developer".
 	OrganizationRole pulumi.StringInput `pulumi:"organizationRole"`
 	// When this service account was last updated.
@@ -8668,7 +10170,7 @@ func (o GetServiceAccountsItemOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceAccountsItem) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 // Available values: "admin", "developer".
 func (o GetServiceAccountsItemOutput) OrganizationRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceAccountsItem) string { return v.OrganizationRole }).(pulumi.StringOutput)
@@ -9727,8 +11229,7 @@ type GetWorkspaceRateLimitsItemLimit struct {
 	// The organization-level value for the same limiter type, for reference. `null` when the organization has no limit configured for this limiter type.
 	OrgLimit int `pulumi:"orgLimit"`
 	// Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-	// Available values: "workspace", "organization".
-	Source string `pulumi:"source"`
+	Source GetWorkspaceRateLimitsItemLimitSource `pulumi:"source"`
 	// The limiter type (for example, `requestsPerMinute` or `inputTokensPerMinuteCacheAware`).
 	Type string `pulumi:"type"`
 	// The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
@@ -9750,8 +11251,7 @@ type GetWorkspaceRateLimitsItemLimitArgs struct {
 	// The organization-level value for the same limiter type, for reference. `null` when the organization has no limit configured for this limiter type.
 	OrgLimit pulumi.IntInput `pulumi:"orgLimit"`
 	// Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-	// Available values: "workspace", "organization".
-	Source pulumi.StringInput `pulumi:"source"`
+	Source GetWorkspaceRateLimitsItemLimitSourceInput `pulumi:"source"`
 	// The limiter type (for example, `requestsPerMinute` or `inputTokensPerMinuteCacheAware`).
 	Type pulumi.StringInput `pulumi:"type"`
 	// The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
@@ -9815,9 +11315,8 @@ func (o GetWorkspaceRateLimitsItemLimitOutput) OrgLimit() pulumi.IntOutput {
 }
 
 // Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-// Available values: "workspace", "organization".
-func (o GetWorkspaceRateLimitsItemLimitOutput) Source() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkspaceRateLimitsItemLimit) string { return v.Source }).(pulumi.StringOutput)
+func (o GetWorkspaceRateLimitsItemLimitOutput) Source() GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return o.ApplyT(func(v GetWorkspaceRateLimitsItemLimit) GetWorkspaceRateLimitsItemLimitSource { return v.Source }).(GetWorkspaceRateLimitsItemLimitSourceOutput)
 }
 
 // The limiter type (for example, `requestsPerMinute` or `inputTokensPerMinuteCacheAware`).
@@ -9848,6 +11347,157 @@ func (o GetWorkspaceRateLimitsItemLimitArrayOutput) Index(i pulumi.IntInput) Get
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRateLimitsItemLimit {
 		return vs[0].([]GetWorkspaceRateLimitsItemLimit)[vs[1].(int)]
 	}).(GetWorkspaceRateLimitsItemLimitOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSource struct {
+	// Always `organization`: no workspace-level override is stored, so the organization's value applies.
+	Organization GetWorkspaceRateLimitsItemLimitSourceOrganization `pulumi:"organization"`
+	// Always `workspace`: a workspace-level override is stored.
+	Workspace GetWorkspaceRateLimitsItemLimitSourceWorkspace `pulumi:"workspace"`
+}
+
+// GetWorkspaceRateLimitsItemLimitSourceInput is an input type that accepts GetWorkspaceRateLimitsItemLimitSourceArgs and GetWorkspaceRateLimitsItemLimitSourceOutput values.
+// You can construct a concrete instance of `GetWorkspaceRateLimitsItemLimitSourceInput` via:
+//
+//	GetWorkspaceRateLimitsItemLimitSourceArgs{...}
+type GetWorkspaceRateLimitsItemLimitSourceInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRateLimitsItemLimitSourceOutput() GetWorkspaceRateLimitsItemLimitSourceOutput
+	ToGetWorkspaceRateLimitsItemLimitSourceOutputWithContext(context.Context) GetWorkspaceRateLimitsItemLimitSourceOutput
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceArgs struct {
+	// Always `organization`: no workspace-level override is stored, so the organization's value applies.
+	Organization GetWorkspaceRateLimitsItemLimitSourceOrganizationInput `pulumi:"organization"`
+	// Always `workspace`: a workspace-level override is stored.
+	Workspace GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput `pulumi:"workspace"`
+}
+
+func (GetWorkspaceRateLimitsItemLimitSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSource)(nil)).Elem()
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceArgs) ToGetWorkspaceRateLimitsItemLimitSourceOutput() GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return i.ToGetWorkspaceRateLimitsItemLimitSourceOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceArgs) ToGetWorkspaceRateLimitsItemLimitSourceOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRateLimitsItemLimitSourceOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRateLimitsItemLimitSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSource)(nil)).Elem()
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceOutput) ToGetWorkspaceRateLimitsItemLimitSourceOutput() GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return o
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceOutput) ToGetWorkspaceRateLimitsItemLimitSourceOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return o
+}
+
+// Always `organization`: no workspace-level override is stored, so the organization's value applies.
+func (o GetWorkspaceRateLimitsItemLimitSourceOutput) Organization() GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return o.ApplyT(func(v GetWorkspaceRateLimitsItemLimitSource) GetWorkspaceRateLimitsItemLimitSourceOrganization {
+		return v.Organization
+	}).(GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput)
+}
+
+// Always `workspace`: a workspace-level override is stored.
+func (o GetWorkspaceRateLimitsItemLimitSourceOutput) Workspace() GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return o.ApplyT(func(v GetWorkspaceRateLimitsItemLimitSource) GetWorkspaceRateLimitsItemLimitSourceWorkspace {
+		return v.Workspace
+	}).(GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceOrganization struct {
+}
+
+// GetWorkspaceRateLimitsItemLimitSourceOrganizationInput is an input type that accepts GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs and GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput values.
+// You can construct a concrete instance of `GetWorkspaceRateLimitsItemLimitSourceOrganizationInput` via:
+//
+//	GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs{...}
+type GetWorkspaceRateLimitsItemLimitSourceOrganizationInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutput() GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput
+	ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutputWithContext(context.Context) GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs struct {
+}
+
+func (GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceOrganization)(nil)).Elem()
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs) ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutput() GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return i.ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs) ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceOrganization)(nil)).Elem()
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput) ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutput() GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return o
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput) ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return o
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceWorkspace struct {
+}
+
+// GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput is an input type that accepts GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs and GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput values.
+// You can construct a concrete instance of `GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput` via:
+//
+//	GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs{...}
+type GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput() GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput
+	ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutputWithContext(context.Context) GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs struct {
+}
+
+func (GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceWorkspace)(nil)).Elem()
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs) ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput() GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return i.ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs) ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceWorkspace)(nil)).Elem()
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput) ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput() GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return o
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput) ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return o
 }
 
 type GetWorkspacesItem struct {
@@ -10171,6 +11821,18 @@ func (o GetWorkspacesItemDataResidencyOutput) WorkspaceGeo() pulumi.StringOutput
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateTypeInput)(nil)).Elem(), ComplianceSettingsStateTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateTypePtrInput)(nil)).Elem(), ComplianceSettingsStateTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateDisabledInput)(nil)).Elem(), ComplianceSettingsStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateDisabledPtrInput)(nil)).Elem(), ComplianceSettingsStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateEnabledInput)(nil)).Elem(), ComplianceSettingsStateEnabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateEnabledPtrInput)(nil)).Elem(), ComplianceSettingsStateEnabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentInput)(nil)).Elem(), ExternalKeyAttachmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentPtrInput)(nil)).Elem(), ExternalKeyAttachmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentAttachedInput)(nil)).Elem(), ExternalKeyAttachmentAttachedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentAttachedPtrInput)(nil)).Elem(), ExternalKeyAttachmentAttachedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentUnattachedInput)(nil)).Elem(), ExternalKeyAttachmentUnattachedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentUnattachedPtrInput)(nil)).Elem(), ExternalKeyAttachmentUnattachedArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyProviderConfigInput)(nil)).Elem(), ExternalKeyProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyProviderConfigPtrInput)(nil)).Elem(), ExternalKeyProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyProviderConfigAwsInput)(nil)).Elem(), ExternalKeyProviderConfigAwsArgs{})
@@ -10199,11 +11861,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SkillFileArrayInput)(nil)).Elem(), SkillFileArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDataResidencyInput)(nil)).Elem(), WorkspaceDataResidencyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDataResidencyPtrInput)(nil)).Elem(), WorkspaceDataResidencyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetComplianceSettingsStateInput)(nil)).Elem(), GetComplianceSettingsStateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetComplianceSettingsStateDisabledInput)(nil)).Elem(), GetComplianceSettingsStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetComplianceSettingsStateEnabledInput)(nil)).Elem(), GetComplianceSettingsStateEnabledArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemInput)(nil)).Elem(), GetEffectiveSpendLimitsItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemArrayInput)(nil)).Elem(), GetEffectiveSpendLimitsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemActorInput)(nil)).Elem(), GetEffectiveSpendLimitsItemActorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemActorScopedApiKeyActorInput)(nil)).Elem(), GetEffectiveSpendLimitsItemActorScopedApiKeyActorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemActorUserActorInput)(nil)).Elem(), GetEffectiveSpendLimitsItemActorUserActorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseInput)(nil)).Elem(), GetEffectiveSpendLimitsItemAutoRaiseArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput)(nil)).Elem(), GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput)(nil)).Elem(), GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput)(nil)).Elem(), GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemScopeInput)(nil)).Elem(), GetEffectiveSpendLimitsItemScopeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemScopeOrganizationInput)(nil)).Elem(), GetEffectiveSpendLimitsItemScopeOrganizationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemScopeOrganizationServiceInput)(nil)).Elem(), GetEffectiveSpendLimitsItemScopeOrganizationServiceArgs{})
@@ -10245,6 +11914,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemInput)(nil)).Elem(), GetModelsItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemArrayInput)(nil)).Elem(), GetModelsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesInput)(nil)).Elem(), GetModelsItemCapabilitiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesAsyncToolsInput)(nil)).Elem(), GetModelsItemCapabilitiesAsyncToolsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesBatchInput)(nil)).Elem(), GetModelsItemCapabilitiesBatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesCitationsInput)(nil)).Elem(), GetModelsItemCapabilitiesCitationsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesCodeExecutionInput)(nil)).Elem(), GetModelsItemCapabilitiesCodeExecutionArgs{})
@@ -10295,8 +11965,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolePermissionsItemResourceConnectorScopeInput)(nil)).Elem(), GetRbacRolePermissionsItemResourceConnectorScopeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolePermissionsItemResourceConnectorToolInput)(nil)).Elem(), GetRbacRolePermissionsItemResourceConnectorToolArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolePermissionsItemResourceOrganizationInput)(nil)).Elem(), GetRbacRolePermissionsItemResourceOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRoleSourceInput)(nil)).Elem(), GetRbacRoleSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRoleSourceBuiltInInput)(nil)).Elem(), GetRbacRoleSourceBuiltInArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRoleSourceCustomInput)(nil)).Elem(), GetRbacRoleSourceCustomArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemInput)(nil)).Elem(), GetRbacRolesItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemArrayInput)(nil)).Elem(), GetRbacRolesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemSourceInput)(nil)).Elem(), GetRbacRolesItemSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemSourceBuiltInInput)(nil)).Elem(), GetRbacRolesItemSourceBuiltInArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemSourceCustomInput)(nil)).Elem(), GetRbacRolesItemSourceCustomArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceAccountsItemInput)(nil)).Elem(), GetServiceAccountsItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceAccountsItemArrayInput)(nil)).Elem(), GetServiceAccountsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillFindOneByInput)(nil)).Elem(), GetSkillFindOneByArgs{})
@@ -10317,9 +11993,24 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemGroupWebSearchInput)(nil)).Elem(), GetWorkspaceRateLimitsItemGroupWebSearchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitArrayInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceOrganizationInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesItemInput)(nil)).Elem(), GetWorkspacesItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesItemArrayInput)(nil)).Elem(), GetWorkspacesItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesItemDataResidencyInput)(nil)).Elem(), GetWorkspacesItemDataResidencyArgs{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateTypeOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateTypePtrOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateDisabledOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateDisabledPtrOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateEnabledOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateEnabledPtrOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentPtrOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentAttachedOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentAttachedPtrOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentUnattachedOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentUnattachedPtrOutput{})
 	pulumi.RegisterOutputType(ExternalKeyProviderConfigOutput{})
 	pulumi.RegisterOutputType(ExternalKeyProviderConfigPtrOutput{})
 	pulumi.RegisterOutputType(ExternalKeyProviderConfigAwsOutput{})
@@ -10348,11 +12039,18 @@ func init() {
 	pulumi.RegisterOutputType(SkillFileArrayOutput{})
 	pulumi.RegisterOutputType(WorkspaceDataResidencyOutput{})
 	pulumi.RegisterOutputType(WorkspaceDataResidencyPtrOutput{})
+	pulumi.RegisterOutputType(GetComplianceSettingsStateOutput{})
+	pulumi.RegisterOutputType(GetComplianceSettingsStateDisabledOutput{})
+	pulumi.RegisterOutputType(GetComplianceSettingsStateEnabledOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemActorOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemActorScopedApiKeyActorOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemActorUserActorOutput{})
+	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemAutoRaiseOutput{})
+	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput{})
+	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput{})
+	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemScopeOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemScopeOrganizationOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemScopeOrganizationServiceOutput{})
@@ -10394,6 +12092,7 @@ func init() {
 	pulumi.RegisterOutputType(GetModelsItemOutput{})
 	pulumi.RegisterOutputType(GetModelsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetModelsItemCapabilitiesOutput{})
+	pulumi.RegisterOutputType(GetModelsItemCapabilitiesAsyncToolsOutput{})
 	pulumi.RegisterOutputType(GetModelsItemCapabilitiesBatchOutput{})
 	pulumi.RegisterOutputType(GetModelsItemCapabilitiesCitationsOutput{})
 	pulumi.RegisterOutputType(GetModelsItemCapabilitiesCodeExecutionOutput{})
@@ -10444,8 +12143,14 @@ func init() {
 	pulumi.RegisterOutputType(GetRbacRolePermissionsItemResourceConnectorScopeOutput{})
 	pulumi.RegisterOutputType(GetRbacRolePermissionsItemResourceConnectorToolOutput{})
 	pulumi.RegisterOutputType(GetRbacRolePermissionsItemResourceOrganizationOutput{})
+	pulumi.RegisterOutputType(GetRbacRoleSourceOutput{})
+	pulumi.RegisterOutputType(GetRbacRoleSourceBuiltInOutput{})
+	pulumi.RegisterOutputType(GetRbacRoleSourceCustomOutput{})
 	pulumi.RegisterOutputType(GetRbacRolesItemOutput{})
 	pulumi.RegisterOutputType(GetRbacRolesItemArrayOutput{})
+	pulumi.RegisterOutputType(GetRbacRolesItemSourceOutput{})
+	pulumi.RegisterOutputType(GetRbacRolesItemSourceBuiltInOutput{})
+	pulumi.RegisterOutputType(GetRbacRolesItemSourceCustomOutput{})
 	pulumi.RegisterOutputType(GetServiceAccountsItemOutput{})
 	pulumi.RegisterOutputType(GetServiceAccountsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetSkillFindOneByOutput{})
@@ -10466,6 +12171,9 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemGroupWebSearchOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitSourceOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesItemOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesItemArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesItemDataResidencyOutput{})
