@@ -102,6 +102,10 @@ namespace Pulumi.Anthropic.Beta
         /// </summary>
         public readonly string ArchivedAt;
         /// <summary>
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+        /// </summary>
+        public readonly Outputs.GetDeploymentAsyncToolsResult AsyncTools;
+        /// <summary>
         /// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `Betas`.
         /// </summary>
         public readonly ImmutableArray<string> Betas;
@@ -174,6 +178,8 @@ namespace Pulumi.Anthropic.Beta
 
             string archivedAt,
 
+            Outputs.GetDeploymentAsyncToolsResult asyncTools,
+
             ImmutableArray<string> betas,
 
             Outputs.GetDeploymentBudgetResult budget,
@@ -210,6 +216,7 @@ namespace Pulumi.Anthropic.Beta
         {
             Agent = agent;
             ArchivedAt = archivedAt;
+            AsyncTools = asyncTools;
             Betas = betas;
             Budget = budget;
             CreatedAt = createdAt;

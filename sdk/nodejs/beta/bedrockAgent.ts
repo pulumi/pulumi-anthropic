@@ -120,7 +120,7 @@ export class BedrockAgent extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `executionIdentity` on create session), as an object: `{"type": "awsRole", "roleArn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+     * The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `executionIdentity` on create session), as an object: `{"type": "awsRole", "roleArn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
      * Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
      */
     declare public readonly executionIdentity: pulumi.Output<outputs.beta.BedrockAgentExecutionIdentity>;
@@ -157,7 +157,7 @@ export class BedrockAgent extends pulumi.CustomResource {
      */
     declare public readonly system: pulumi.Output<string | undefined>;
     /**
-     * Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `webFetch` and `webSearch` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+     * Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `webFetch` and `webSearch` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
      */
     declare public readonly tools: pulumi.Output<outputs.beta.BedrockAgentTool[] | undefined>;
     /**
@@ -261,7 +261,7 @@ export interface BedrockAgentState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `executionIdentity` on create session), as an object: `{"type": "awsRole", "roleArn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+     * The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `executionIdentity` on create session), as an object: `{"type": "awsRole", "roleArn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
      * Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
      */
     executionIdentity?: pulumi.Input<inputs.beta.BedrockAgentExecutionIdentity | undefined>;
@@ -298,7 +298,7 @@ export interface BedrockAgentState {
      */
     system?: pulumi.Input<string | undefined>;
     /**
-     * Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `webFetch` and `webSearch` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+     * Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `webFetch` and `webSearch` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
      */
     tools?: pulumi.Input<pulumi.Input<inputs.beta.BedrockAgentTool>[] | undefined>;
     /**
@@ -328,7 +328,7 @@ export interface BedrockAgentArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `executionIdentity` on create session), as an object: `{"type": "awsRole", "roleArn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+     * The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `executionIdentity` on create session), as an object: `{"type": "awsRole", "roleArn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
      * Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
      */
     executionIdentity: pulumi.Input<inputs.beta.BedrockAgentExecutionIdentity>;
@@ -361,7 +361,7 @@ export interface BedrockAgentArgs {
      */
     system?: pulumi.Input<string | undefined>;
     /**
-     * Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `webFetch` and `webSearch` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+     * Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `webFetch` and `webSearch` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
      */
     tools?: pulumi.Input<pulumi.Input<inputs.beta.BedrockAgentTool>[] | undefined>;
 }

@@ -38,8 +38,7 @@ type GetRbacRoleResult struct {
 	// ID of the RBAC Role.
 	RbacRoleId string `pulumi:"rbacRoleId"`
 	// Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-	// Available values: "builtIn", "custom".
-	Source string `pulumi:"source"`
+	Source GetRbacRoleSource `pulumi:"source"`
 	// RFC 3339 datetime string indicating when the RBAC Role was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
 }
@@ -95,9 +94,8 @@ func (o GetRbacRoleResultOutput) RbacRoleId() pulumi.StringOutput {
 }
 
 // Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-// Available values: "builtIn", "custom".
-func (o GetRbacRoleResultOutput) Source() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRbacRoleResult) string { return v.Source }).(pulumi.StringOutput)
+func (o GetRbacRoleResultOutput) Source() GetRbacRoleSourceOutput {
+	return o.ApplyT(func(v GetRbacRoleResult) GetRbacRoleSource { return v.Source }).(GetRbacRoleSourceOutput)
 }
 
 // RFC 3339 datetime string indicating when the RBAC Role was last updated.

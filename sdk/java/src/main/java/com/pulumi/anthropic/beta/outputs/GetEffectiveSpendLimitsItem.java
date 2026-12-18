@@ -4,6 +4,7 @@
 package com.pulumi.anthropic.beta.outputs;
 
 import com.pulumi.anthropic.beta.outputs.GetEffectiveSpendLimitsItemActor;
+import com.pulumi.anthropic.beta.outputs.GetEffectiveSpendLimitsItemAutoRaise;
 import com.pulumi.anthropic.beta.outputs.GetEffectiveSpendLimitsItemScope;
 import com.pulumi.anthropic.beta.outputs.GetEffectiveSpendLimitsItemSource;
 import com.pulumi.core.annotations.CustomType;
@@ -19,6 +20,11 @@ public final class GetEffectiveSpendLimitsItem {
      * 
      */
     private String amount;
+    /**
+     * @return The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member&#39;s own per-user limit (type `user`) and that limit has an automatic raise.
+     * 
+     */
+    private GetEffectiveSpendLimitsItemAutoRaise autoRaise;
     /**
      * @return ISO 4217 code of the organization&#39;s billing currency; the unit for `amount` and `periodToDateSpend`.
      * 
@@ -49,6 +55,13 @@ public final class GetEffectiveSpendLimitsItem {
      */
     public String amount() {
         return this.amount;
+    }
+    /**
+     * @return The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member&#39;s own per-user limit (type `user`) and that limit has an automatic raise.
+     * 
+     */
+    public GetEffectiveSpendLimitsItemAutoRaise autoRaise() {
+        return this.autoRaise;
     }
     /**
      * @return ISO 4217 code of the organization&#39;s billing currency; the unit for `amount` and `periodToDateSpend`.
@@ -93,6 +106,7 @@ public final class GetEffectiveSpendLimitsItem {
     public static final class Builder {
         private GetEffectiveSpendLimitsItemActor actor;
         private String amount;
+        private GetEffectiveSpendLimitsItemAutoRaise autoRaise;
         private String currency;
         private String period;
         private String periodToDateSpend;
@@ -104,6 +118,7 @@ public final class GetEffectiveSpendLimitsItem {
     	      Objects.requireNonNull(defaults);
     	      this.actor = defaults.actor;
     	      this.amount = defaults.amount;
+    	      this.autoRaise = defaults.autoRaise;
     	      this.currency = defaults.currency;
     	      this.period = defaults.period;
     	      this.periodToDateSpend = defaults.periodToDateSpend;
@@ -126,6 +141,14 @@ public final class GetEffectiveSpendLimitsItem {
               throw new MissingRequiredPropertyException("GetEffectiveSpendLimitsItem", "amount");
             }
             this.amount = amount;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder autoRaise(GetEffectiveSpendLimitsItemAutoRaise autoRaise) {
+            if (autoRaise == null) {
+              throw new MissingRequiredPropertyException("GetEffectiveSpendLimitsItem", "autoRaise");
+            }
+            this.autoRaise = autoRaise;
             return this;
         }
         @CustomType.Setter
@@ -180,6 +203,7 @@ public final class GetEffectiveSpendLimitsItem {
             final var _resultValue = new GetEffectiveSpendLimitsItem();
             _resultValue.actor = actor;
             _resultValue.amount = amount;
+            _resultValue.autoRaise = autoRaise;
             _resultValue.currency = currency;
             _resultValue.period = period;
             _resultValue.periodToDateSpend = periodToDateSpend;

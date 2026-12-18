@@ -13,11 +13,10 @@ namespace Pulumi.Anthropic.Beta.Inputs
     public sealed class BedrockAgentModelArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-        /// Available values: "low", "medium", "high", "xhigh", "max".
+        /// How hard Claude works on each inference call. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
         /// </summary>
         [Input("effort")]
-        public Input<string>? Effort { get; set; }
+        public Input<Inputs.BedrockAgentModelEffortArgs>? Effort { get; set; }
 
         /// <summary>
         /// The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.

@@ -31,6 +31,8 @@ from .get_service_account import *
 from .get_service_accounts import *
 from .get_skill import *
 from .get_skills import *
+from .get_telemetry_destination import *
+from .get_telemetry_destinations import *
 from .get_workspace import *
 from .get_workspace_rate_limits import *
 from .get_workspaces import *
@@ -39,6 +41,7 @@ from .rbac_group import *
 from .rbac_group_member import *
 from .service_account import *
 from .skill import *
+from .telemetry_destination import *
 from .workspace import *
 from .workspace_member import *
 from .workspace_service_account import *
@@ -128,6 +131,14 @@ _utilities.register(
   "fqn": "pulumi_anthropic.beta",
   "classes": {
    "anthropic:beta/environment:Environment": "Environment"
+  }
+ },
+ {
+  "pkg": "anthropic",
+  "mod": "beta/externalStorage",
+  "fqn": "pulumi_anthropic.beta",
+  "classes": {
+   "anthropic:beta/externalStorage:ExternalStorage": "ExternalStorage"
   }
  },
  {
@@ -228,6 +239,14 @@ _utilities.register(
  },
  {
   "pkg": "anthropic",
+  "mod": "beta/workspace",
+  "fqn": "pulumi_anthropic.beta",
+  "classes": {
+   "anthropic:beta/workspace:Workspace": "Workspace"
+  }
+ },
+ {
+  "pkg": "anthropic",
   "mod": "index/complianceSettings",
   "fqn": "pulumi_anthropic",
   "classes": {
@@ -296,6 +315,14 @@ _utilities.register(
   "fqn": "pulumi_anthropic",
   "classes": {
    "anthropic:index/skill:Skill": "Skill"
+  }
+ },
+ {
+  "pkg": "anthropic",
+  "mod": "index/telemetryDestination",
+  "fqn": "pulumi_anthropic",
+  "classes": {
+   "anthropic:index/telemetryDestination:TelemetryDestination": "TelemetryDestination"
   }
  },
  {

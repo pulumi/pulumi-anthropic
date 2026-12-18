@@ -19,9 +19,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly int MaxContentTokens;
         /// <summary>
         /// Permission policy for tool execution.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string PermissionPolicy;
+        public readonly Outputs.GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyResult PermissionPolicy;
         /// <summary>
         /// Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source.
         /// </summary>
@@ -37,7 +36,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             int maxContentTokens,
 
-            string permissionPolicy,
+            Outputs.GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyResult permissionPolicy,
 
             Outputs.GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesResult urlSources)
         {

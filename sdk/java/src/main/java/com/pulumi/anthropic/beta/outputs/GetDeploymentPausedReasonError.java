@@ -3,27 +3,25 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetDeploymentPausedReasonErrorError;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.String;
 import java.util.Objects;
 
 @CustomType
 public final class GetDeploymentPausedReasonError {
     /**
      * @return The failed run&#39;s error.
-     * Available values: &#34;environment*archived*error&#34;, &#34;agent*archived*error&#34;, &#34;environment*not*found*error&#34;, &#34;vault*not*found*error&#34;, &#34;file*not*found*error&#34;, &#34;session*resource*not*found*error&#34;, &#34;workspace*archived*error&#34;, &#34;organization*disabled*error&#34;, &#34;memory*store*archived*error&#34;, &#34;skill*not*found*error&#34;, &#34;vault*archived*error&#34;, &#34;unknown*error&#34;, &#34;self*hosted*resources*unsupported*error&#34;, &#34;mcp*egress*blocked_error&#34;.
      * 
      */
-    private String error;
+    private GetDeploymentPausedReasonErrorError error;
 
     private GetDeploymentPausedReasonError() {}
     /**
      * @return The failed run&#39;s error.
-     * Available values: &#34;environment*archived*error&#34;, &#34;agent*archived*error&#34;, &#34;environment*not*found*error&#34;, &#34;vault*not*found*error&#34;, &#34;file*not*found*error&#34;, &#34;session*resource*not*found*error&#34;, &#34;workspace*archived*error&#34;, &#34;organization*disabled*error&#34;, &#34;memory*store*archived*error&#34;, &#34;skill*not*found*error&#34;, &#34;vault*archived*error&#34;, &#34;unknown*error&#34;, &#34;self*hosted*resources*unsupported*error&#34;, &#34;mcp*egress*blocked_error&#34;.
      * 
      */
-    public String error() {
+    public GetDeploymentPausedReasonErrorError error() {
         return this.error;
     }
 
@@ -36,7 +34,7 @@ public final class GetDeploymentPausedReasonError {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String error;
+        private GetDeploymentPausedReasonErrorError error;
         public Builder() {}
         public Builder(GetDeploymentPausedReasonError defaults) {
     	      Objects.requireNonNull(defaults);
@@ -44,7 +42,7 @@ public final class GetDeploymentPausedReasonError {
         }
 
         @CustomType.Setter
-        public Builder error(String error) {
+        public Builder error(GetDeploymentPausedReasonErrorError error) {
             if (error == null) {
               throw new MissingRequiredPropertyException("GetDeploymentPausedReasonError", "error");
             }
