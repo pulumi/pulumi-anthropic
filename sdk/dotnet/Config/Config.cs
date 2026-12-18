@@ -154,7 +154,7 @@ namespace Pulumi.Anthropic
 
         private static readonly __Value<string?> _workspaceId = new __Value<string?>(() => __config.Get("workspaceId"));
         /// <summary>
-        /// The `wrkspc_...` ID of the workspace to manage. Required when `Platform` is `Aws` or `GoogleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `Platform` is `Bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `Default` (used when unset). The provider doesn't check that the project exists.
+        /// The `wrkspc_...` ID of the workspace to manage. Required when `Platform` is `Aws` or `GoogleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `Platform` is `Bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `Default` (used when unset). The provider doesn't check that the project exists.
         /// </summary>
         public static string? WorkspaceId
         {

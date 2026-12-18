@@ -12,7 +12,7 @@ namespace Pulumi.Anthropic
     /// <summary>
     /// Whether the Compliance API is turned on for the organization.
     /// 
-    /// Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = "disabled"` before you remove the resource.
+    /// Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = { disabled = {} }` before you remove the resource.
     /// 
     /// ## Example Usage
     /// 
@@ -26,7 +26,10 @@ namespace Pulumi.Anthropic
     /// {
     ///     var exampleComplianceSettings = new Anthropic.ComplianceSettings("example_compliance_settings", new()
     ///     {
-    ///         State = "enabled",
+    ///         State = new Anthropic.Inputs.ComplianceSettingsStateArgs
+    ///         {
+    ///             Enabled = null,
+    ///         },
     ///     });
     /// 
     /// });
@@ -36,11 +39,10 @@ namespace Pulumi.Anthropic
     public partial class ComplianceSettings : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-        /// Available values: "enabled", "disabled".
+        /// Desired state.
         /// </summary>
         [Output("state")]
-        public Output<string> State { get; private set; } = null!;
+        public Output<Outputs.ComplianceSettingsState> State { get; private set; } = null!;
 
 
         /// <summary>
@@ -89,11 +91,10 @@ namespace Pulumi.Anthropic
     public sealed class ComplianceSettingsArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-        /// Available values: "enabled", "disabled".
+        /// Desired state.
         /// </summary>
         [Input("state", required: true)]
-        public Input<string> State { get; set; } = null!;
+        public Input<Inputs.ComplianceSettingsStateArgs> State { get; set; } = null!;
 
         public ComplianceSettingsArgs()
         {
@@ -104,11 +105,10 @@ namespace Pulumi.Anthropic
     public sealed class ComplianceSettingsState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-        /// Available values: "enabled", "disabled".
+        /// Desired state.
         /// </summary>
         [Input("state")]
-        public Input<string>? State { get; set; }
+        public Input<Inputs.ComplianceSettingsStateGetArgs>? State { get; set; }
 
         public ComplianceSettingsState()
         {

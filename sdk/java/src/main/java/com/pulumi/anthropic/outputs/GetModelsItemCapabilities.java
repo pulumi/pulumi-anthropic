@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.outputs;
 
+import com.pulumi.anthropic.outputs.GetModelsItemCapabilitiesAsyncTools;
 import com.pulumi.anthropic.outputs.GetModelsItemCapabilitiesBatch;
 import com.pulumi.anthropic.outputs.GetModelsItemCapabilitiesCitations;
 import com.pulumi.anthropic.outputs.GetModelsItemCapabilitiesCodeExecution;
@@ -19,6 +20,11 @@ import java.util.Objects;
 
 @CustomType
 public final class GetModelsItemCapabilities {
+    /**
+     * @return Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+     * 
+     */
+    private GetModelsItemCapabilitiesAsyncTools asyncTools;
     /**
      * @return Whether the model supports the Batch API.
      * 
@@ -71,6 +77,13 @@ public final class GetModelsItemCapabilities {
     private GetModelsItemCapabilitiesThinking thinking;
 
     private GetModelsItemCapabilities() {}
+    /**
+     * @return Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+     * 
+     */
+    public GetModelsItemCapabilitiesAsyncTools asyncTools() {
+        return this.asyncTools;
+    }
     /**
      * @return Whether the model supports the Batch API.
      * 
@@ -151,6 +164,7 @@ public final class GetModelsItemCapabilities {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetModelsItemCapabilitiesAsyncTools asyncTools;
         private GetModelsItemCapabilitiesBatch batch;
         private GetModelsItemCapabilitiesCitations citations;
         private GetModelsItemCapabilitiesCodeExecution codeExecution;
@@ -164,6 +178,7 @@ public final class GetModelsItemCapabilities {
         public Builder() {}
         public Builder(GetModelsItemCapabilities defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.asyncTools = defaults.asyncTools;
     	      this.batch = defaults.batch;
     	      this.citations = defaults.citations;
     	      this.codeExecution = defaults.codeExecution;
@@ -176,6 +191,14 @@ public final class GetModelsItemCapabilities {
     	      this.thinking = defaults.thinking;
         }
 
+        @CustomType.Setter
+        public Builder asyncTools(GetModelsItemCapabilitiesAsyncTools asyncTools) {
+            if (asyncTools == null) {
+              throw new MissingRequiredPropertyException("GetModelsItemCapabilities", "asyncTools");
+            }
+            this.asyncTools = asyncTools;
+            return this;
+        }
         @CustomType.Setter
         public Builder batch(GetModelsItemCapabilitiesBatch batch) {
             if (batch == null) {
@@ -258,6 +281,7 @@ public final class GetModelsItemCapabilities {
         }
         public GetModelsItemCapabilities build() {
             final var _resultValue = new GetModelsItemCapabilities();
+            _resultValue.asyncTools = asyncTools;
             _resultValue.batch = batch;
             _resultValue.citations = citations;
             _resultValue.codeExecution = codeExecution;

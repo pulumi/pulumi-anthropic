@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs;
 import com.pulumi.anthropic.beta.inputs.AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -19,18 +19,16 @@ public final class AgentMultiagentMultiagent20261001WorkflowsEnabledArgs extends
 
     /**
      * Whether a run&#39;s plan can define inline agents. Defaults to enabled.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
     @Import(name="inlineAgents")
-    private @Nullable Output<String> inlineAgents;
+    private @Nullable Output<AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs> inlineAgents;
 
     /**
      * @return Whether a run&#39;s plan can define inline agents. Defaults to enabled.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    public Optional<Output<String>> inlineAgents() {
+    public Optional<Output<AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs>> inlineAgents() {
         return Optional.ofNullable(this.inlineAgents);
     }
 
@@ -76,24 +74,22 @@ public final class AgentMultiagentMultiagent20261001WorkflowsEnabledArgs extends
 
         /**
          * @param inlineAgents Whether a run&#39;s plan can define inline agents. Defaults to enabled.
-         * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder inlineAgents(@Nullable Output<String> inlineAgents) {
+        public Builder inlineAgents(@Nullable Output<AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs> inlineAgents) {
             $.inlineAgents = inlineAgents;
             return this;
         }
 
         /**
          * @param inlineAgents Whether a run&#39;s plan can define inline agents. Defaults to enabled.
-         * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder inlineAgents(String inlineAgents) {
+        public Builder inlineAgents(AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsArgs inlineAgents) {
             return inlineAgents(Output.of(inlineAgents));
         }
 

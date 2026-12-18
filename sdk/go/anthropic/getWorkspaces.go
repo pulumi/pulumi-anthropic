@@ -32,6 +32,9 @@ type GetWorkspacesArgs struct {
 	IncludeDefault *bool `pulumi:"includeDefault"`
 	// Max items to fetch, default: 1000
 	MaxItems *int `pulumi:"maxItems"`
+	// Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn't accepted with this filter; page forward with `afterId`.
+	// An empty list matches nothing.
+	UserProfileIds []string `pulumi:"userProfileIds"`
 }
 
 // A collection of values returned by getWorkspaces.
@@ -47,6 +50,9 @@ type GetWorkspacesResult struct {
 	Items []GetWorkspacesItem `pulumi:"items"`
 	// Max items to fetch, default: 1000
 	MaxItems *int `pulumi:"maxItems"`
+	// Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn't accepted with this filter; page forward with `afterId`.
+	// An empty list matches nothing.
+	UserProfileIds []string `pulumi:"userProfileIds"`
 }
 
 func GetWorkspacesOutput(ctx *pulumi.Context, args GetWorkspacesOutputArgs, opts ...pulumi.InvokeOption) GetWorkspacesResultOutput {
@@ -65,6 +71,9 @@ type GetWorkspacesOutputArgs struct {
 	IncludeDefault pulumi.BoolPtrInput `pulumi:"includeDefault"`
 	// Max items to fetch, default: 1000
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
+	// Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn't accepted with this filter; page forward with `afterId`.
+	// An empty list matches nothing.
+	UserProfileIds pulumi.StringArrayInput `pulumi:"userProfileIds"`
 }
 
 func (GetWorkspacesOutputArgs) ElementType() reflect.Type {
@@ -110,6 +119,12 @@ func (o GetWorkspacesResultOutput) Items() GetWorkspacesItemArrayOutput {
 // Max items to fetch, default: 1000
 func (o GetWorkspacesResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetWorkspacesResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
+}
+
+// Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn't accepted with this filter; page forward with `afterId`.
+// An empty list matches nothing.
+func (o GetWorkspacesResultOutput) UserProfileIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetWorkspacesResult) []string { return v.UserProfileIds }).(pulumi.StringArrayOutput)
 }
 
 func init() {

@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy;
 import com.pulumi.anthropic.beta.outputs.GetBedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -18,10 +19,9 @@ public final class GetBedrockAgentToolAgentToolset20260401ConfigWebSearch {
     private Boolean enabled;
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private String permissionPolicy;
+    private GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy permissionPolicy;
     /**
      * @return Approximate user location for search result localization.
      * 
@@ -40,10 +40,9 @@ public final class GetBedrockAgentToolAgentToolset20260401ConfigWebSearch {
     }
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public String permissionPolicy() {
+    public GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy permissionPolicy() {
         return this.permissionPolicy;
     }
     /**
@@ -66,7 +65,7 @@ public final class GetBedrockAgentToolAgentToolset20260401ConfigWebSearch {
         private List<String> allowedDomains;
         private List<String> blockedDomains;
         private Boolean enabled;
-        private String permissionPolicy;
+        private GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy permissionPolicy;
         private GetBedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation userLocation;
         public Builder() {}
         public Builder(GetBedrockAgentToolAgentToolset20260401ConfigWebSearch defaults) {
@@ -109,7 +108,7 @@ public final class GetBedrockAgentToolAgentToolset20260401ConfigWebSearch {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy permissionPolicy) {
             if (permissionPolicy == null) {
               throw new MissingRequiredPropertyException("GetBedrockAgentToolAgentToolset20260401ConfigWebSearch", "permissionPolicy");
             }

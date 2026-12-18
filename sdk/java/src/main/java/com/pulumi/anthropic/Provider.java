@@ -178,14 +178,14 @@ public class Provider extends com.pulumi.resources.ProviderResource {
         return Codegen.optional(this.profile);
     }
     /**
-     * The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
+     * The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn&#39;t scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
      * 
      */
     @Export(name="workspaceId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> workspaceId;
 
     /**
-     * @return The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
+     * @return The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn&#39;t scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
      * 
      */
     public Output<Optional<String>> workspaceId() {

@@ -5,9 +5,9 @@ package com.pulumi.anthropic.beta.inputs;
 
 import com.pulumi.anthropic.beta.inputs.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResultsArgs;
 import com.pulumi.anthropic.beta.inputs.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResultsArgs;
+import com.pulumi.anthropic.beta.inputs.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -49,18 +49,16 @@ public final class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesA
 
     /**
      * Whether URLs in the text of user messages may be fetched: &#34;all&#34; (the default) or &#34;none&#34;.
-     * Available values: &#34;all&#34;, &#34;none&#34;.
      * 
      */
     @Import(name="userInput")
-    private @Nullable Output<String> userInput;
+    private @Nullable Output<BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs> userInput;
 
     /**
      * @return Whether URLs in the text of user messages may be fetched: &#34;all&#34; (the default) or &#34;none&#34;.
-     * Available values: &#34;all&#34;, &#34;none&#34;.
      * 
      */
-    public Optional<Output<String>> userInput() {
+    public Optional<Output<BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs>> userInput() {
         return Optional.ofNullable(this.userInput);
     }
 
@@ -134,24 +132,22 @@ public final class BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesA
 
         /**
          * @param userInput Whether URLs in the text of user messages may be fetched: &#34;all&#34; (the default) or &#34;none&#34;.
-         * Available values: &#34;all&#34;, &#34;none&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder userInput(@Nullable Output<String> userInput) {
+        public Builder userInput(@Nullable Output<BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs> userInput) {
             $.userInput = userInput;
             return this;
         }
 
         /**
          * @param userInput Whether URLs in the text of user messages may be fetched: &#34;all&#34; (the default) or &#34;none&#34;.
-         * Available values: &#34;all&#34;, &#34;none&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder userInput(String userInput) {
+        public Builder userInput(BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputArgs userInput) {
             return userInput(Output.of(userInput));
         }
 
