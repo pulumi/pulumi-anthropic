@@ -61,15 +61,15 @@ class GetTelemetryDestinationResult:
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
-        if workspaces and not isinstance(workspaces, str):
-            raise TypeError("Expected argument 'workspaces' to be a str")
+        if workspaces and not isinstance(workspaces, dict):
+            raise TypeError("Expected argument 'workspaces' to be a dict")
         pulumi.set(__self__, "workspaces", workspaces)
 
     @_builtins.property
     @pulumi.getter
     def betas(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+        Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
         """
         return pulumi.get(self, "betas")
 
@@ -140,7 +140,7 @@ class GetTelemetryDestinationResult:
 
     @_builtins.property
     @pulumi.getter
-    def workspaces(self) -> _builtins.str:
+    def workspaces(self) -> 'outputs.GetTelemetryDestinationWorkspacesResult':
         return pulumi.get(self, "workspaces")
 
 
@@ -171,7 +171,7 @@ def get_telemetry_destination(betas: Optional[Sequence[_builtins.str]] = None,
     An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace's spans go to every enabled destination that covers it.
 
 
-    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
     :param _builtins.str destination_id: ID of the destination (`tdst_...`).
     """
     __args__ = dict()
@@ -200,7 +200,7 @@ def get_telemetry_destination_output(betas: pulumi.Input[Optional[Optional[Seque
     An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace's spans go to every enabled destination that covers it.
 
 
-    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
     :param _builtins.str destination_id: ID of the destination (`tdst_...`).
     """
     __args__ = dict()

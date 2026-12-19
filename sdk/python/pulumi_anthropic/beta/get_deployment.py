@@ -28,13 +28,16 @@ class GetDeploymentResult:
     """
     A collection of values returned by getDeployment.
     """
-    def __init__(__self__, agent=None, archived_at=None, betas=None, budget=None, created_at=None, deployment_id=None, description=None, environment_id=None, find_one_by=None, id=None, initial_events=None, metadata=None, name=None, paused_reason=None, resources=None, schedule=None, status=None, updated_at=None, vault_ids=None):
+    def __init__(__self__, agent=None, archived_at=None, async_tools=None, betas=None, budget=None, created_at=None, deployment_id=None, description=None, environment_id=None, find_one_by=None, id=None, initial_events=None, metadata=None, name=None, paused_reason=None, resources=None, schedule=None, status=None, updated_at=None, vault_ids=None):
         if agent and not isinstance(agent, dict):
             raise TypeError("Expected argument 'agent' to be a dict")
         pulumi.set(__self__, "agent", agent)
         if archived_at and not isinstance(archived_at, str):
             raise TypeError("Expected argument 'archived_at' to be a str")
         pulumi.set(__self__, "archived_at", archived_at)
+        if async_tools and not isinstance(async_tools, dict):
+            raise TypeError("Expected argument 'async_tools' to be a dict")
+        pulumi.set(__self__, "async_tools", async_tools)
         if betas and not isinstance(betas, list):
             raise TypeError("Expected argument 'betas' to be a list")
         pulumi.set(__self__, "betas", betas)
@@ -102,6 +105,14 @@ class GetDeploymentResult:
         Time the deployment was archived. Null if not archived.
         """
         return pulumi.get(self, "archived_at")
+
+    @_builtins.property
+    @pulumi.getter(name="asyncTools")
+    def async_tools(self) -> 'outputs.GetDeploymentAsyncToolsResult':
+        """
+        Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+        """
+        return pulumi.get(self, "async_tools")
 
     @_builtins.property
     @pulumi.getter
@@ -246,6 +257,7 @@ class AwaitableGetDeploymentResult(GetDeploymentResult):
         return GetDeploymentResult(
             agent=self.agent,
             archived_at=self.archived_at,
+            async_tools=self.async_tools,
             betas=self.betas,
             budget=self.budget,
             created_at=self.created_at,
@@ -286,6 +298,7 @@ def get_deployment(betas: Optional[Sequence[_builtins.str]] = None,
     return AwaitableGetDeploymentResult(
         agent=pulumi.get(__ret__, 'agent'),
         archived_at=pulumi.get(__ret__, 'archived_at'),
+        async_tools=pulumi.get(__ret__, 'async_tools'),
         betas=pulumi.get(__ret__, 'betas'),
         budget=pulumi.get(__ret__, 'budget'),
         created_at=pulumi.get(__ret__, 'created_at'),
@@ -323,6 +336,7 @@ def get_deployment_output(betas: pulumi.Input[Optional[Optional[Sequence[_builti
     return __ret__.apply(lambda __response__: GetDeploymentResult(
         agent=pulumi.get(__response__, 'agent'),
         archived_at=pulumi.get(__response__, 'archived_at'),
+        async_tools=pulumi.get(__response__, 'async_tools'),
         betas=pulumi.get(__response__, 'betas'),
         budget=pulumi.get(__response__, 'budget'),
         created_at=pulumi.get(__response__, 'created_at'),

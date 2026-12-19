@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -19,9 +21,8 @@ export function getComplianceSettings(opts?: pulumi.InvokeOptions): Promise<GetC
 export interface GetComplianceSettingsResult {
     /**
      * Whether the Compliance API is enabled for this organization.
-     * Available values: "enabled", "disabled".
      */
-    readonly state: string;
+    readonly state: outputs.GetComplianceSettingsState;
 }
 /**
  * Whether the Compliance API is turned on for the organization.

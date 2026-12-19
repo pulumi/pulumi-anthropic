@@ -24,7 +24,7 @@ func LookupTelemetryDestination(ctx *pulumi.Context, args *LookupTelemetryDestin
 
 // A collection of arguments for invoking getTelemetryDestination.
 type LookupTelemetryDestinationArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
 	// ID of the destination (`tdst_...`).
 	DestinationId string `pulumi:"destinationId"`
@@ -32,7 +32,7 @@ type LookupTelemetryDestinationArgs struct {
 
 // A collection of values returned by getTelemetryDestination.
 type LookupTelemetryDestinationResult struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
 	// Time the destination was created.
 	CreatedAt string `pulumi:"createdAt"`
@@ -43,13 +43,13 @@ type LookupTelemetryDestinationResult struct {
 	// Human-readable name for the destination. Null when none was set.
 	DisplayName string `pulumi:"displayName"`
 	// The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
-	EndpointUrl string                        `pulumi:"endpointUrl"`
-	HeaderNames []string                      `pulumi:"headerNames"`
-	Id          string                        `pulumi:"id"`
-	State       GetTelemetryDestinationState  `pulumi:"state"`
-	Traces      GetTelemetryDestinationTraces `pulumi:"traces"`
-	UpdatedAt   string                        `pulumi:"updatedAt"`
-	Workspaces  string                        `pulumi:"workspaces"`
+	EndpointUrl string                            `pulumi:"endpointUrl"`
+	HeaderNames []string                          `pulumi:"headerNames"`
+	Id          string                            `pulumi:"id"`
+	State       GetTelemetryDestinationState      `pulumi:"state"`
+	Traces      GetTelemetryDestinationTraces     `pulumi:"traces"`
+	UpdatedAt   string                            `pulumi:"updatedAt"`
+	Workspaces  GetTelemetryDestinationWorkspaces `pulumi:"workspaces"`
 }
 
 func LookupTelemetryDestinationOutput(ctx *pulumi.Context, args LookupTelemetryDestinationOutputArgs, opts ...pulumi.InvokeOption) LookupTelemetryDestinationResultOutput {
@@ -59,7 +59,7 @@ func LookupTelemetryDestinationOutput(ctx *pulumi.Context, args LookupTelemetryD
 
 // A collection of arguments for invoking getTelemetryDestination.
 type LookupTelemetryDestinationOutputArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
 	// ID of the destination (`tdst_...`).
 	DestinationId pulumi.StringInput `pulumi:"destinationId"`
@@ -84,7 +84,7 @@ func (o LookupTelemetryDestinationResultOutput) ToLookupTelemetryDestinationResu
 	return o
 }
 
-// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 func (o LookupTelemetryDestinationResultOutput) Betas() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupTelemetryDestinationResult) []string { return v.Betas }).(pulumi.StringArrayOutput)
 }
@@ -136,8 +136,8 @@ func (o LookupTelemetryDestinationResultOutput) UpdatedAt() pulumi.StringOutput 
 	return o.ApplyT(func(v LookupTelemetryDestinationResult) string { return v.UpdatedAt }).(pulumi.StringOutput)
 }
 
-func (o LookupTelemetryDestinationResultOutput) Workspaces() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupTelemetryDestinationResult) string { return v.Workspaces }).(pulumi.StringOutput)
+func (o LookupTelemetryDestinationResultOutput) Workspaces() GetTelemetryDestinationWorkspacesOutput {
+	return o.ApplyT(func(v LookupTelemetryDestinationResult) GetTelemetryDestinationWorkspaces { return v.Workspaces }).(GetTelemetryDestinationWorkspacesOutput)
 }
 
 func init() {

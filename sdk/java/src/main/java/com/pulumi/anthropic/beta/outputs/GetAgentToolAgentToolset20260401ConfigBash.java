@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetAgentToolAgentToolset20260401ConfigBashPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
-import java.lang.String;
 import java.util.Objects;
 
 @CustomType
@@ -14,10 +14,9 @@ public final class GetAgentToolAgentToolset20260401ConfigBash {
     private Boolean enabled;
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private String permissionPolicy;
+    private GetAgentToolAgentToolset20260401ConfigBashPermissionPolicy permissionPolicy;
 
     private GetAgentToolAgentToolset20260401ConfigBash() {}
     public Boolean enabled() {
@@ -25,10 +24,9 @@ public final class GetAgentToolAgentToolset20260401ConfigBash {
     }
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public String permissionPolicy() {
+    public GetAgentToolAgentToolset20260401ConfigBashPermissionPolicy permissionPolicy() {
         return this.permissionPolicy;
     }
 
@@ -42,7 +40,7 @@ public final class GetAgentToolAgentToolset20260401ConfigBash {
     @CustomType.Builder
     public static final class Builder {
         private Boolean enabled;
-        private String permissionPolicy;
+        private GetAgentToolAgentToolset20260401ConfigBashPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(GetAgentToolAgentToolset20260401ConfigBash defaults) {
     	      Objects.requireNonNull(defaults);
@@ -59,7 +57,7 @@ public final class GetAgentToolAgentToolset20260401ConfigBash {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(GetAgentToolAgentToolset20260401ConfigBashPermissionPolicy permissionPolicy) {
             if (permissionPolicy == null) {
               throw new MissingRequiredPropertyException("GetAgentToolAgentToolset20260401ConfigBash", "permissionPolicy");
             }

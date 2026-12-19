@@ -42,7 +42,7 @@ namespace Pulumi.Anthropic.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `Admin`. A rule granting `org:admin` whose target is later demoted to `Developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+        /// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
         /// Available values: "admin", "developer".
         /// </summary>
         public readonly string OrganizationRole;

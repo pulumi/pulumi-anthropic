@@ -3,27 +3,25 @@
 
 package com.pulumi.anthropic.outputs;
 
+import com.pulumi.anthropic.outputs.GetComplianceSettingsState;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.String;
 import java.util.Objects;
 
 @CustomType
 public final class GetComplianceSettingsResult {
     /**
      * @return Whether the Compliance API is enabled for this organization.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    private String state;
+    private GetComplianceSettingsState state;
 
     private GetComplianceSettingsResult() {}
     /**
      * @return Whether the Compliance API is enabled for this organization.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    public String state() {
+    public GetComplianceSettingsState state() {
         return this.state;
     }
 
@@ -36,7 +34,7 @@ public final class GetComplianceSettingsResult {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String state;
+        private GetComplianceSettingsState state;
         public Builder() {}
         public Builder(GetComplianceSettingsResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -44,7 +42,7 @@ public final class GetComplianceSettingsResult {
         }
 
         @CustomType.Setter
-        public Builder state(String state) {
+        public Builder state(GetComplianceSettingsState state) {
             if (state == null) {
               throw new MissingRequiredPropertyException("GetComplianceSettingsResult", "state");
             }

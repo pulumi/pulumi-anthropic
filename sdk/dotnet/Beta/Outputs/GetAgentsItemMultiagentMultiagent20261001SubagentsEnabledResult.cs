@@ -15,9 +15,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Whether the agent can define inline agents, which are not saved, when it spawns session threads.
-        /// Available values: "enabled", "disabled".
         /// </summary>
-        public readonly string InlineAgents;
+        public readonly Outputs.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgentsResult InlineAgents;
         /// <summary>
         /// Predefined agents, which are saved agents that this agent can spawn as session threads, each resolved to a specific version.
         /// </summary>
@@ -25,7 +24,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
         [OutputConstructor]
         private GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledResult(
-            string inlineAgents,
+            Outputs.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgentsResult inlineAgents,
 
             ImmutableArray<Outputs.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentResult> predefinedAgents)
         {

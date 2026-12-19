@@ -23,14 +23,14 @@ public final class TelemetryDestinationState extends com.pulumi.resources.Resour
     public static final TelemetryDestinationState Empty = new TelemetryDestinationState();
 
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      * 
      */
     @Import(name="betas")
     private @Nullable Output<List<String>> betas;
 
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      * 
      */
     public Optional<Output<List<String>>> betas() {
@@ -276,7 +276,7 @@ public final class TelemetryDestinationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
          * 
          * @return builder
          * 
@@ -287,7 +287,7 @@ public final class TelemetryDestinationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
          * 
          * @return builder
          * 
@@ -297,7 +297,7 @@ public final class TelemetryDestinationState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
          * 
          * @return builder
          * 

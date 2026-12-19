@@ -23,7 +23,7 @@ func GetPluginMarketplaces(ctx *pulumi.Context, args *GetPluginMarketplacesArgs,
 
 // A collection of arguments for invoking getPluginMarketplaces.
 type GetPluginMarketplacesArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
 	// Max items to fetch, default: 1000
 	MaxItems *int `pulumi:"maxItems"`
@@ -39,7 +39,7 @@ type GetPluginMarketplacesArgs struct {
 
 // A collection of values returned by getPluginMarketplaces.
 type GetPluginMarketplacesResult struct {
-	// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
 	// The items returned by the data source
 	Items []GetPluginMarketplacesItem `pulumi:"items"`
@@ -62,7 +62,7 @@ func GetPluginMarketplacesOutput(ctx *pulumi.Context, args GetPluginMarketplaces
 
 // A collection of arguments for invoking getPluginMarketplaces.
 type GetPluginMarketplacesOutputArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
 	// Max items to fetch, default: 1000
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
@@ -95,7 +95,7 @@ func (o GetPluginMarketplacesResultOutput) ToGetPluginMarketplacesResultOutputWi
 	return o
 }
 
-// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 func (o GetPluginMarketplacesResultOutput) Betas() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPluginMarketplacesResult) []string { return v.Betas }).(pulumi.StringArrayOutput)
 }

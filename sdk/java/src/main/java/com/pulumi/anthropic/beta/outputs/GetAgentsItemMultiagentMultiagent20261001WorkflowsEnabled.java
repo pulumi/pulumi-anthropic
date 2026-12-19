@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgents;
 import com.pulumi.anthropic.beta.outputs.GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 
@@ -14,10 +14,9 @@ import java.util.Objects;
 public final class GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabled {
     /**
      * @return Whether a run&#39;s plan can define inline agents, which are not saved.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    private String inlineAgents;
+    private GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgents inlineAgents;
     /**
      * @return Predefined agents, which are saved agents that a run&#39;s plan can use, each resolved to a specific version.
      * 
@@ -27,10 +26,9 @@ public final class GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabled {
     private GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabled() {}
     /**
      * @return Whether a run&#39;s plan can define inline agents, which are not saved.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    public String inlineAgents() {
+    public GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgents inlineAgents() {
         return this.inlineAgents;
     }
     /**
@@ -50,7 +48,7 @@ public final class GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabled {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String inlineAgents;
+        private GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgents inlineAgents;
         private List<GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent> predefinedAgents;
         public Builder() {}
         public Builder(GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabled defaults) {
@@ -60,7 +58,7 @@ public final class GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabled {
         }
 
         @CustomType.Setter
-        public Builder inlineAgents(String inlineAgents) {
+        public Builder inlineAgents(GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgents inlineAgents) {
             if (inlineAgents == null) {
               throw new MissingRequiredPropertyException("GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabled", "inlineAgents");
             }

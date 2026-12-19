@@ -48,7 +48,7 @@ namespace Pulumi.Anthropic.Beta
     public partial class TelemetryDestination : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         /// </summary>
         [Output("betas")]
         public Output<ImmutableArray<string>> Betas { get; private set; } = null!;
@@ -192,7 +192,7 @@ namespace Pulumi.Anthropic.Beta
         private InputList<string>? _betas;
 
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         /// </summary>
         public InputList<string> Betas
         {
@@ -273,7 +273,7 @@ namespace Pulumi.Anthropic.Beta
         private InputList<string>? _betas;
 
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         /// </summary>
         public InputList<string> Betas
         {

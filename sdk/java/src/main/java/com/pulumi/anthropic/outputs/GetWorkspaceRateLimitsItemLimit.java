@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.outputs;
 
+import com.pulumi.anthropic.outputs.GetWorkspaceRateLimitsItemLimitSource;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
@@ -18,10 +19,9 @@ public final class GetWorkspaceRateLimitsItemLimit {
     private Integer orgLimit;
     /**
      * @return Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-     * Available values: &#34;workspace&#34;, &#34;organization&#34;.
      * 
      */
-    private String source;
+    private GetWorkspaceRateLimitsItemLimitSource source;
     /**
      * @return The limiter type (for example, `requestsPerMinute` or `inputTokensPerMinuteCacheAware`).
      * 
@@ -43,10 +43,9 @@ public final class GetWorkspaceRateLimitsItemLimit {
     }
     /**
      * @return Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-     * Available values: &#34;workspace&#34;, &#34;organization&#34;.
      * 
      */
-    public String source() {
+    public GetWorkspaceRateLimitsItemLimitSource source() {
         return this.source;
     }
     /**
@@ -74,7 +73,7 @@ public final class GetWorkspaceRateLimitsItemLimit {
     @CustomType.Builder
     public static final class Builder {
         private Integer orgLimit;
-        private String source;
+        private GetWorkspaceRateLimitsItemLimitSource source;
         private String type;
         private Integer value;
         public Builder() {}
@@ -95,7 +94,7 @@ public final class GetWorkspaceRateLimitsItemLimit {
             return this;
         }
         @CustomType.Setter
-        public Builder source(String source) {
+        public Builder source(GetWorkspaceRateLimitsItemLimitSource source) {
             if (source == null) {
               throw new MissingRequiredPropertyException("GetWorkspaceRateLimitsItemLimit", "source");
             }
