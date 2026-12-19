@@ -46,6 +46,10 @@ import com.pulumi.anthropic.beta.inputs.GetEnvironmentArgs;
 import com.pulumi.anthropic.beta.inputs.GetEnvironmentPlainArgs;
 import com.pulumi.anthropic.beta.inputs.GetEnvironmentsArgs;
 import com.pulumi.anthropic.beta.inputs.GetEnvironmentsPlainArgs;
+import com.pulumi.anthropic.beta.inputs.GetExternalStorageArgs;
+import com.pulumi.anthropic.beta.inputs.GetExternalStoragePlainArgs;
+import com.pulumi.anthropic.beta.inputs.GetExternalStoragesArgs;
+import com.pulumi.anthropic.beta.inputs.GetExternalStoragesPlainArgs;
 import com.pulumi.anthropic.beta.inputs.GetMemoriesArgs;
 import com.pulumi.anthropic.beta.inputs.GetMemoriesPlainArgs;
 import com.pulumi.anthropic.beta.inputs.GetMemoryArgs;
@@ -96,6 +100,10 @@ import com.pulumi.anthropic.beta.inputs.GetVaultCredentialsPlainArgs;
 import com.pulumi.anthropic.beta.inputs.GetVaultPlainArgs;
 import com.pulumi.anthropic.beta.inputs.GetVaultsArgs;
 import com.pulumi.anthropic.beta.inputs.GetVaultsPlainArgs;
+import com.pulumi.anthropic.beta.inputs.GetWorkspaceArgs;
+import com.pulumi.anthropic.beta.inputs.GetWorkspacePlainArgs;
+import com.pulumi.anthropic.beta.inputs.GetWorkspacesArgs;
+import com.pulumi.anthropic.beta.inputs.GetWorkspacesPlainArgs;
 import com.pulumi.anthropic.beta.outputs.GetAgentResult;
 import com.pulumi.anthropic.beta.outputs.GetAgentsResult;
 import com.pulumi.anthropic.beta.outputs.GetBedrockAgentResult;
@@ -117,6 +125,8 @@ import com.pulumi.anthropic.beta.outputs.GetDeploymentsResult;
 import com.pulumi.anthropic.beta.outputs.GetEffectiveSpendLimitsResult;
 import com.pulumi.anthropic.beta.outputs.GetEnvironmentResult;
 import com.pulumi.anthropic.beta.outputs.GetEnvironmentsResult;
+import com.pulumi.anthropic.beta.outputs.GetExternalStorageResult;
+import com.pulumi.anthropic.beta.outputs.GetExternalStoragesResult;
 import com.pulumi.anthropic.beta.outputs.GetMemoriesResult;
 import com.pulumi.anthropic.beta.outputs.GetMemoryResult;
 import com.pulumi.anthropic.beta.outputs.GetMemoryStoreResult;
@@ -142,6 +152,8 @@ import com.pulumi.anthropic.beta.outputs.GetVaultCredentialResult;
 import com.pulumi.anthropic.beta.outputs.GetVaultCredentialsResult;
 import com.pulumi.anthropic.beta.outputs.GetVaultResult;
 import com.pulumi.anthropic.beta.outputs.GetVaultsResult;
+import com.pulumi.anthropic.beta.outputs.GetWorkspaceResult;
+import com.pulumi.anthropic.beta.outputs.GetWorkspacesResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
@@ -389,35 +401,35 @@ public final class BetaFunctions {
         return Deployment.getInstance().invokeAsync("anthropic:beta/getBedrockMemoryStores:getBedrockMemoryStores", TypeShape.of(GetBedrockMemoryStoresResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
      * 
      */
     public static Output<GetClaudeTagBundleResult> getClaudeTagBundle(GetClaudeTagBundleArgs args) {
         return getClaudeTagBundle(args, InvokeOptions.Empty);
     }
     /**
-     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
      * 
      */
     public static CompletableFuture<GetClaudeTagBundleResult> getClaudeTagBundlePlain(GetClaudeTagBundlePlainArgs args) {
         return getClaudeTagBundlePlain(args, InvokeOptions.Empty);
     }
     /**
-     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
      * 
      */
     public static Output<GetClaudeTagBundleResult> getClaudeTagBundle(GetClaudeTagBundleArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("anthropic:beta/getClaudeTagBundle:getClaudeTagBundle", TypeShape.of(GetClaudeTagBundleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
      * 
      */
     public static Output<GetClaudeTagBundleResult> getClaudeTagBundle(GetClaudeTagBundleArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("anthropic:beta/getClaudeTagBundle:getClaudeTagBundle", TypeShape.of(GetClaudeTagBundleResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+     * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
      * 
      */
     public static CompletableFuture<GetClaudeTagBundleResult> getClaudeTagBundlePlain(GetClaudeTagBundlePlainArgs args, InvokeOptions options) {
@@ -774,6 +786,92 @@ public final class BetaFunctions {
     }
     public static CompletableFuture<GetEnvironmentsResult> getEnvironmentsPlain(GetEnvironmentsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("anthropic:beta/getEnvironments:getEnvironments", TypeShape.of(GetEnvironmentsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A storage bucket in your organization&#39;s own cloud account. Anthropic writes inference data to it from each workspace it is attached to.
+     * 
+     * It needs an organization-level credential. The API returns a 404 if Anthropic has not enabled External Storage for your organization.
+     * 
+     * A create also activates the storage, which is when Anthropic checks the bucket, so set up the bucket and Anthropic&#39;s access to it first. If a check fails, the apply fails and shows the failed checks, and the next apply replaces the storage. Access to a Google Cloud Storage bucket takes 10 minutes to work after it is granted. Terraform doesn&#39;t activate storage that it imports. To use the storage, attach it to a workspace with `inferenceDataPrivacy` on `anthropic.beta.Workspace`.
+     * 
+     * The API refuses to delete storage that is in use. A destroy, or a change that replaces the storage, then fails with the API&#39;s message, and Terraform keeps the storage in its state. On `draining` storage a refused delete can start a removal that cannot be undone: `status.draining.removal_started` is then true, and another destroy finishes the removal.
+     * 
+     */
+    public static Output<GetExternalStorageResult> getExternalStorage(GetExternalStorageArgs args) {
+        return getExternalStorage(args, InvokeOptions.Empty);
+    }
+    /**
+     * A storage bucket in your organization&#39;s own cloud account. Anthropic writes inference data to it from each workspace it is attached to.
+     * 
+     * It needs an organization-level credential. The API returns a 404 if Anthropic has not enabled External Storage for your organization.
+     * 
+     * A create also activates the storage, which is when Anthropic checks the bucket, so set up the bucket and Anthropic&#39;s access to it first. If a check fails, the apply fails and shows the failed checks, and the next apply replaces the storage. Access to a Google Cloud Storage bucket takes 10 minutes to work after it is granted. Terraform doesn&#39;t activate storage that it imports. To use the storage, attach it to a workspace with `inferenceDataPrivacy` on `anthropic.beta.Workspace`.
+     * 
+     * The API refuses to delete storage that is in use. A destroy, or a change that replaces the storage, then fails with the API&#39;s message, and Terraform keeps the storage in its state. On `draining` storage a refused delete can start a removal that cannot be undone: `status.draining.removal_started` is then true, and another destroy finishes the removal.
+     * 
+     */
+    public static CompletableFuture<GetExternalStorageResult> getExternalStoragePlain(GetExternalStoragePlainArgs args) {
+        return getExternalStoragePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A storage bucket in your organization&#39;s own cloud account. Anthropic writes inference data to it from each workspace it is attached to.
+     * 
+     * It needs an organization-level credential. The API returns a 404 if Anthropic has not enabled External Storage for your organization.
+     * 
+     * A create also activates the storage, which is when Anthropic checks the bucket, so set up the bucket and Anthropic&#39;s access to it first. If a check fails, the apply fails and shows the failed checks, and the next apply replaces the storage. Access to a Google Cloud Storage bucket takes 10 minutes to work after it is granted. Terraform doesn&#39;t activate storage that it imports. To use the storage, attach it to a workspace with `inferenceDataPrivacy` on `anthropic.beta.Workspace`.
+     * 
+     * The API refuses to delete storage that is in use. A destroy, or a change that replaces the storage, then fails with the API&#39;s message, and Terraform keeps the storage in its state. On `draining` storage a refused delete can start a removal that cannot be undone: `status.draining.removal_started` is then true, and another destroy finishes the removal.
+     * 
+     */
+    public static Output<GetExternalStorageResult> getExternalStorage(GetExternalStorageArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("anthropic:beta/getExternalStorage:getExternalStorage", TypeShape.of(GetExternalStorageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A storage bucket in your organization&#39;s own cloud account. Anthropic writes inference data to it from each workspace it is attached to.
+     * 
+     * It needs an organization-level credential. The API returns a 404 if Anthropic has not enabled External Storage for your organization.
+     * 
+     * A create also activates the storage, which is when Anthropic checks the bucket, so set up the bucket and Anthropic&#39;s access to it first. If a check fails, the apply fails and shows the failed checks, and the next apply replaces the storage. Access to a Google Cloud Storage bucket takes 10 minutes to work after it is granted. Terraform doesn&#39;t activate storage that it imports. To use the storage, attach it to a workspace with `inferenceDataPrivacy` on `anthropic.beta.Workspace`.
+     * 
+     * The API refuses to delete storage that is in use. A destroy, or a change that replaces the storage, then fails with the API&#39;s message, and Terraform keeps the storage in its state. On `draining` storage a refused delete can start a removal that cannot be undone: `status.draining.removal_started` is then true, and another destroy finishes the removal.
+     * 
+     */
+    public static Output<GetExternalStorageResult> getExternalStorage(GetExternalStorageArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("anthropic:beta/getExternalStorage:getExternalStorage", TypeShape.of(GetExternalStorageResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A storage bucket in your organization&#39;s own cloud account. Anthropic writes inference data to it from each workspace it is attached to.
+     * 
+     * It needs an organization-level credential. The API returns a 404 if Anthropic has not enabled External Storage for your organization.
+     * 
+     * A create also activates the storage, which is when Anthropic checks the bucket, so set up the bucket and Anthropic&#39;s access to it first. If a check fails, the apply fails and shows the failed checks, and the next apply replaces the storage. Access to a Google Cloud Storage bucket takes 10 minutes to work after it is granted. Terraform doesn&#39;t activate storage that it imports. To use the storage, attach it to a workspace with `inferenceDataPrivacy` on `anthropic.beta.Workspace`.
+     * 
+     * The API refuses to delete storage that is in use. A destroy, or a change that replaces the storage, then fails with the API&#39;s message, and Terraform keeps the storage in its state. On `draining` storage a refused delete can start a removal that cannot be undone: `status.draining.removal_started` is then true, and another destroy finishes the removal.
+     * 
+     */
+    public static CompletableFuture<GetExternalStorageResult> getExternalStoragePlain(GetExternalStoragePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("anthropic:beta/getExternalStorage:getExternalStorage", TypeShape.of(GetExternalStorageResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetExternalStoragesResult> getExternalStorages() {
+        return getExternalStorages(GetExternalStoragesArgs.Empty, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetExternalStoragesResult> getExternalStoragesPlain() {
+        return getExternalStoragesPlain(GetExternalStoragesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    public static Output<GetExternalStoragesResult> getExternalStorages(GetExternalStoragesArgs args) {
+        return getExternalStorages(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetExternalStoragesResult> getExternalStoragesPlain(GetExternalStoragesPlainArgs args) {
+        return getExternalStoragesPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetExternalStoragesResult> getExternalStorages(GetExternalStoragesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("anthropic:beta/getExternalStorages:getExternalStorages", TypeShape.of(GetExternalStoragesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetExternalStoragesResult> getExternalStorages(GetExternalStoragesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("anthropic:beta/getExternalStorages:getExternalStorages", TypeShape.of(GetExternalStoragesResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetExternalStoragesResult> getExternalStoragesPlain(GetExternalStoragesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("anthropic:beta/getExternalStorages:getExternalStorages", TypeShape.of(GetExternalStoragesResult.class), args, Utilities.withVersion(options));
     }
     public static Output<GetMemoriesResult> getMemories(GetMemoriesArgs args) {
         return getMemories(args, InvokeOptions.Empty);
@@ -1439,5 +1537,71 @@ public final class BetaFunctions {
     }
     public static CompletableFuture<GetVaultsResult> getVaultsPlain(GetVaultsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("anthropic:beta/getVaults:getVaults", TypeShape.of(GetVaultsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A workspace, with the arguments that are still in beta. It&#39;s the same workspace that `anthropic.Workspace` manages. This type adds `inferenceDataPrivacy`, which attaches External Storage. Manage a workspace with one of the two types, not both.
+     * 
+     * To move a workspace here from `anthropic.Workspace`, add a `removed` block with `lifecycle { destroy = false }` for the old address and an `import` block for the new one. Before Terraform 1.7, run `terraform state rm` on the old address and `pulumi import` on the new one. Changing only the type in the `resource` block doesn&#39;t move it. That plan fails while `deletionProtection` is on, and otherwise archives the workspace and creates another.
+     * 
+     */
+    public static Output<GetWorkspaceResult> getWorkspace(GetWorkspaceArgs args) {
+        return getWorkspace(args, InvokeOptions.Empty);
+    }
+    /**
+     * A workspace, with the arguments that are still in beta. It&#39;s the same workspace that `anthropic.Workspace` manages. This type adds `inferenceDataPrivacy`, which attaches External Storage. Manage a workspace with one of the two types, not both.
+     * 
+     * To move a workspace here from `anthropic.Workspace`, add a `removed` block with `lifecycle { destroy = false }` for the old address and an `import` block for the new one. Before Terraform 1.7, run `terraform state rm` on the old address and `pulumi import` on the new one. Changing only the type in the `resource` block doesn&#39;t move it. That plan fails while `deletionProtection` is on, and otherwise archives the workspace and creates another.
+     * 
+     */
+    public static CompletableFuture<GetWorkspaceResult> getWorkspacePlain(GetWorkspacePlainArgs args) {
+        return getWorkspacePlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * A workspace, with the arguments that are still in beta. It&#39;s the same workspace that `anthropic.Workspace` manages. This type adds `inferenceDataPrivacy`, which attaches External Storage. Manage a workspace with one of the two types, not both.
+     * 
+     * To move a workspace here from `anthropic.Workspace`, add a `removed` block with `lifecycle { destroy = false }` for the old address and an `import` block for the new one. Before Terraform 1.7, run `terraform state rm` on the old address and `pulumi import` on the new one. Changing only the type in the `resource` block doesn&#39;t move it. That plan fails while `deletionProtection` is on, and otherwise archives the workspace and creates another.
+     * 
+     */
+    public static Output<GetWorkspaceResult> getWorkspace(GetWorkspaceArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("anthropic:beta/getWorkspace:getWorkspace", TypeShape.of(GetWorkspaceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A workspace, with the arguments that are still in beta. It&#39;s the same workspace that `anthropic.Workspace` manages. This type adds `inferenceDataPrivacy`, which attaches External Storage. Manage a workspace with one of the two types, not both.
+     * 
+     * To move a workspace here from `anthropic.Workspace`, add a `removed` block with `lifecycle { destroy = false }` for the old address and an `import` block for the new one. Before Terraform 1.7, run `terraform state rm` on the old address and `pulumi import` on the new one. Changing only the type in the `resource` block doesn&#39;t move it. That plan fails while `deletionProtection` is on, and otherwise archives the workspace and creates another.
+     * 
+     */
+    public static Output<GetWorkspaceResult> getWorkspace(GetWorkspaceArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("anthropic:beta/getWorkspace:getWorkspace", TypeShape.of(GetWorkspaceResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * A workspace, with the arguments that are still in beta. It&#39;s the same workspace that `anthropic.Workspace` manages. This type adds `inferenceDataPrivacy`, which attaches External Storage. Manage a workspace with one of the two types, not both.
+     * 
+     * To move a workspace here from `anthropic.Workspace`, add a `removed` block with `lifecycle { destroy = false }` for the old address and an `import` block for the new one. Before Terraform 1.7, run `terraform state rm` on the old address and `pulumi import` on the new one. Changing only the type in the `resource` block doesn&#39;t move it. That plan fails while `deletionProtection` is on, and otherwise archives the workspace and creates another.
+     * 
+     */
+    public static CompletableFuture<GetWorkspaceResult> getWorkspacePlain(GetWorkspacePlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("anthropic:beta/getWorkspace:getWorkspace", TypeShape.of(GetWorkspaceResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetWorkspacesResult> getWorkspaces() {
+        return getWorkspaces(GetWorkspacesArgs.Empty, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetWorkspacesResult> getWorkspacesPlain() {
+        return getWorkspacesPlain(GetWorkspacesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    public static Output<GetWorkspacesResult> getWorkspaces(GetWorkspacesArgs args) {
+        return getWorkspaces(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetWorkspacesResult> getWorkspacesPlain(GetWorkspacesPlainArgs args) {
+        return getWorkspacesPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetWorkspacesResult> getWorkspaces(GetWorkspacesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("anthropic:beta/getWorkspaces:getWorkspaces", TypeShape.of(GetWorkspacesResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetWorkspacesResult> getWorkspaces(GetWorkspacesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("anthropic:beta/getWorkspaces:getWorkspaces", TypeShape.of(GetWorkspacesResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetWorkspacesResult> getWorkspacesPlain(GetWorkspacesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("anthropic:beta/getWorkspaces:getWorkspaces", TypeShape.of(GetWorkspacesResult.class), args, Utilities.withVersion(options));
     }
 }

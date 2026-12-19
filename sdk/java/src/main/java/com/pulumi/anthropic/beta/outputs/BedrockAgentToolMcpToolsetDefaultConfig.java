@@ -3,9 +3,9 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Boolean;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -19,10 +19,9 @@ public final class BedrockAgentToolMcpToolsetDefaultConfig {
     private @Nullable Boolean enabled;
     /**
      * @return Default permission policy for tools from this server.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private @Nullable String permissionPolicy;
+    private @Nullable BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy permissionPolicy;
 
     private BedrockAgentToolMcpToolsetDefaultConfig() {}
     /**
@@ -34,10 +33,9 @@ public final class BedrockAgentToolMcpToolsetDefaultConfig {
     }
     /**
      * @return Default permission policy for tools from this server.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<String> permissionPolicy() {
+    public Optional<BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -51,7 +49,7 @@ public final class BedrockAgentToolMcpToolsetDefaultConfig {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean enabled;
-        private @Nullable String permissionPolicy;
+        private @Nullable BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(BedrockAgentToolMcpToolsetDefaultConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -66,7 +64,7 @@ public final class BedrockAgentToolMcpToolsetDefaultConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(@Nullable String permissionPolicy) {
+        public Builder permissionPolicy(@Nullable BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy permissionPolicy) {
 
             this.permissionPolicy = permissionPolicy;
             return this;

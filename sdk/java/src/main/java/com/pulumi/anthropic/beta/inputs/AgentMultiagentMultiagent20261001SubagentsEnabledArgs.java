@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs;
 import com.pulumi.anthropic.beta.inputs.AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -19,18 +19,16 @@ public final class AgentMultiagentMultiagent20261001SubagentsEnabledArgs extends
 
     /**
      * Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
     @Import(name="inlineAgents")
-    private @Nullable Output<String> inlineAgents;
+    private @Nullable Output<AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs> inlineAgents;
 
     /**
      * @return Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    public Optional<Output<String>> inlineAgents() {
+    public Optional<Output<AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs>> inlineAgents() {
         return Optional.ofNullable(this.inlineAgents);
     }
 
@@ -76,24 +74,22 @@ public final class AgentMultiagentMultiagent20261001SubagentsEnabledArgs extends
 
         /**
          * @param inlineAgents Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-         * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder inlineAgents(@Nullable Output<String> inlineAgents) {
+        public Builder inlineAgents(@Nullable Output<AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs> inlineAgents) {
             $.inlineAgents = inlineAgents;
             return this;
         }
 
         /**
          * @param inlineAgents Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-         * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder inlineAgents(String inlineAgents) {
+        public Builder inlineAgents(AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsArgs inlineAgents) {
             return inlineAgents(Output.of(inlineAgents));
         }
 

@@ -20,7 +20,7 @@ command.
 Pulumi tracking issue: pulumi/pulumi-anthropic#TODO
 
 diff --git a/docs/index.md b/docs/index.md
-index 5b9b6c722423..2e11751dcfe2 100644
+index 065e0e1cb089..0bddc82642ed 100644
 --- a/docs/index.md
 +++ b/docs/index.md
 @@ -59,9 +59,11 @@ With the default `platform`, a provider block uses the first of these credential
@@ -351,10 +351,10 @@ index 000000000000..e997e2161dd1
 +	}
 +}
 diff --git a/internal/provider.go b/internal/provider.go
-index bbd16eb430d8..ecbf1c16ad66 100644
+index 02e4cd5730aa..4fc1a1abb323 100644
 --- a/internal/provider.go
 +++ b/internal/provider.go
-@@ -355,6 +355,21 @@ func (p *AnthropicProvider) Configure(ctx context.Context, req provider.Configur
+@@ -360,6 +360,21 @@ func (p *AnthropicProvider) Configure(ctx context.Context, req provider.Configur
  		opts = append(opts, option.WithoutEnvironmentDefaults(), option.WithConfig(cfg))
  		credentialSource = fmt.Sprintf("the profile %q that the provider block names", name)
  	}
@@ -377,10 +377,10 @@ index bbd16eb430d8..ecbf1c16ad66 100644
  		credentialSource = "the environment (the workload identity federation variables if they are set, otherwise the `ant` CLI's active profile)"
  		if name := os.Getenv("ANTHROPIC_PROFILE"); name != "" {
 diff --git a/internal/provider_test.go b/internal/provider_test.go
-index 8f5613611065..e498038c5176 100644
+index 0267a9c8b038..4114596c73e2 100644
 --- a/internal/provider_test.go
 +++ b/internal/provider_test.go
-@@ -95,7 +95,7 @@ func isolateEnv(t *testing.T) string {
+@@ -97,7 +97,7 @@ func isolateEnv(t *testing.T) string {
  	t.Helper()
  	dir := t.TempDir()
  	t.Setenv("ANTHROPIC_CONFIG_DIR", dir)
@@ -390,7 +390,7 @@ index 8f5613611065..e498038c5176 100644
  	}
  	return dir
 diff --git a/templates/index.md.tmpl b/templates/index.md.tmpl
-index 390d5210e68d..b05a2932b48c 100644
+index d1467683d23c..f58d53f8f3ce 100644
 --- a/templates/index.md.tmpl
 +++ b/templates/index.md.tmpl
 @@ -54,9 +54,11 @@ With the default `platform`, a provider block uses the first of these credential

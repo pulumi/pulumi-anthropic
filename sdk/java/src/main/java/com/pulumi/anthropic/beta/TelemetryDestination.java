@@ -76,14 +76,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="anthropic:beta/telemetryDestination:TelemetryDestination")
 public class TelemetryDestination extends com.pulumi.resources.CustomResource {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      * 
      */
     @Export(name="betas", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> betas;
 
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      * 
      */
     public Output<Optional<List<String>>> betas() {

@@ -15,6 +15,18 @@ else:
 from . import _utilities
 
 __all__ = [
+    'ComplianceSettingsStateArgs',
+    'ComplianceSettingsStateArgsDict',
+    'ComplianceSettingsStateDisabledArgs',
+    'ComplianceSettingsStateDisabledArgsDict',
+    'ComplianceSettingsStateEnabledArgs',
+    'ComplianceSettingsStateEnabledArgsDict',
+    'ExternalKeyAttachmentArgs',
+    'ExternalKeyAttachmentArgsDict',
+    'ExternalKeyAttachmentAttachedArgs',
+    'ExternalKeyAttachmentAttachedArgsDict',
+    'ExternalKeyAttachmentUnattachedArgs',
+    'ExternalKeyAttachmentUnattachedArgsDict',
     'ExternalKeyProviderConfigArgs',
     'ExternalKeyProviderConfigArgsDict',
     'ExternalKeyProviderConfigAwsArgs',
@@ -41,6 +53,36 @@ __all__ = [
     'FederationRuleTargetServiceAccountArgsDict',
     'SkillFileArgs',
     'SkillFileArgsDict',
+    'TelemetryDestinationDeliveryHealthArgs',
+    'TelemetryDestinationDeliveryHealthArgsDict',
+    'TelemetryDestinationDeliveryHealthTracesArgs',
+    'TelemetryDestinationDeliveryHealthTracesArgsDict',
+    'TelemetryDestinationStateArgs',
+    'TelemetryDestinationStateArgsDict',
+    'TelemetryDestinationStateDisabledArgs',
+    'TelemetryDestinationStateDisabledArgsDict',
+    'TelemetryDestinationStateDisabledReasonArgs',
+    'TelemetryDestinationStateDisabledReasonArgsDict',
+    'TelemetryDestinationStateDisabledReasonCallerArgs',
+    'TelemetryDestinationStateDisabledReasonCallerArgsDict',
+    'TelemetryDestinationStateDisabledReasonInvalidAddressArgs',
+    'TelemetryDestinationStateDisabledReasonInvalidAddressArgsDict',
+    'TelemetryDestinationStateDisabledReasonRedirectArgs',
+    'TelemetryDestinationStateDisabledReasonRedirectArgsDict',
+    'TelemetryDestinationStateDisabledReasonSustainedFailureArgs',
+    'TelemetryDestinationStateDisabledReasonSustainedFailureArgsDict',
+    'TelemetryDestinationStateEnabledArgs',
+    'TelemetryDestinationStateEnabledArgsDict',
+    'TelemetryDestinationTracesArgs',
+    'TelemetryDestinationTracesArgsDict',
+    'TelemetryDestinationWorkspacesArgs',
+    'TelemetryDestinationWorkspacesArgsDict',
+    'TelemetryDestinationWorkspacesAllArgs',
+    'TelemetryDestinationWorkspacesAllArgsDict',
+    'TelemetryDestinationWorkspacesExcludeArgs',
+    'TelemetryDestinationWorkspacesExcludeArgsDict',
+    'TelemetryDestinationWorkspacesIncludeArgs',
+    'TelemetryDestinationWorkspacesIncludeArgsDict',
     'WorkspaceDataResidencyArgs',
     'WorkspaceDataResidencyArgsDict',
     'GetFederationRuleFindOneByArgs',
@@ -50,6 +92,108 @@ __all__ = [
     'GetSkillFindOneByArgs',
     'GetSkillFindOneByArgsDict',
 ]
+
+class ComplianceSettingsStateArgsDict(TypedDict):
+    disabled: NotRequired[pulumi.Input[Optional['ComplianceSettingsStateDisabledArgsDict']]]
+    enabled: NotRequired[pulumi.Input[Optional['ComplianceSettingsStateEnabledArgsDict']]]
+
+@pulumi.input_type
+class ComplianceSettingsStateArgs:
+    def __init__(__self__, *,
+                 disabled: pulumi.Input[Optional['ComplianceSettingsStateDisabledArgs']] = None,
+                 enabled: pulumi.Input[Optional['ComplianceSettingsStateEnabledArgs']] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> pulumi.Input[Optional['ComplianceSettingsStateDisabledArgs']]:
+        return pulumi.get(self, "disabled")
+
+    @disabled.setter
+    def disabled(self, value: pulumi.Input[Optional['ComplianceSettingsStateDisabledArgs']]):
+        pulumi.set(self, "disabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional['ComplianceSettingsStateEnabledArgs']]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional['ComplianceSettingsStateEnabledArgs']]):
+        pulumi.set(self, "enabled", value)
+
+
+class ComplianceSettingsStateDisabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ComplianceSettingsStateDisabledArgs:
+    def __init__(__self__):
+        pass
+
+
+class ComplianceSettingsStateEnabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ComplianceSettingsStateEnabledArgs:
+    def __init__(__self__):
+        pass
+
+
+class ExternalKeyAttachmentArgsDict(TypedDict):
+    attached: NotRequired[pulumi.Input[Optional['ExternalKeyAttachmentAttachedArgsDict']]]
+    unattached: NotRequired[pulumi.Input[Optional['ExternalKeyAttachmentUnattachedArgsDict']]]
+
+@pulumi.input_type
+class ExternalKeyAttachmentArgs:
+    def __init__(__self__, *,
+                 attached: pulumi.Input[Optional['ExternalKeyAttachmentAttachedArgs']] = None,
+                 unattached: pulumi.Input[Optional['ExternalKeyAttachmentUnattachedArgs']] = None):
+        if attached is not None:
+            pulumi.set(__self__, "attached", attached)
+        if unattached is not None:
+            pulumi.set(__self__, "unattached", unattached)
+
+    @_builtins.property
+    @pulumi.getter
+    def attached(self) -> pulumi.Input[Optional['ExternalKeyAttachmentAttachedArgs']]:
+        return pulumi.get(self, "attached")
+
+    @attached.setter
+    def attached(self, value: pulumi.Input[Optional['ExternalKeyAttachmentAttachedArgs']]):
+        pulumi.set(self, "attached", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def unattached(self) -> pulumi.Input[Optional['ExternalKeyAttachmentUnattachedArgs']]:
+        return pulumi.get(self, "unattached")
+
+    @unattached.setter
+    def unattached(self, value: pulumi.Input[Optional['ExternalKeyAttachmentUnattachedArgs']]):
+        pulumi.set(self, "unattached", value)
+
+
+class ExternalKeyAttachmentAttachedArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ExternalKeyAttachmentAttachedArgs:
+    def __init__(__self__):
+        pass
+
+
+class ExternalKeyAttachmentUnattachedArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class ExternalKeyAttachmentUnattachedArgs:
+    def __init__(__self__):
+        pass
+
 
 class ExternalKeyProviderConfigArgsDict(TypedDict):
     aws: NotRequired[pulumi.Input[Optional['ExternalKeyProviderConfigAwsArgsDict']]]
@@ -729,6 +873,484 @@ class SkillFileArgs:
     @source.setter
     def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
+
+
+class TelemetryDestinationDeliveryHealthArgsDict(TypedDict):
+    traces: NotRequired[pulumi.Input[Optional['TelemetryDestinationDeliveryHealthTracesArgsDict']]]
+    """
+    The most recent results of the deliveries of spans to this destination.
+    """
+
+@pulumi.input_type
+class TelemetryDestinationDeliveryHealthArgs:
+    def __init__(__self__, *,
+                 traces: pulumi.Input[Optional['TelemetryDestinationDeliveryHealthTracesArgs']] = None):
+        """
+        :param pulumi.Input['TelemetryDestinationDeliveryHealthTracesArgs'] traces: The most recent results of the deliveries of spans to this destination.
+        """
+        if traces is not None:
+            pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def traces(self) -> pulumi.Input[Optional['TelemetryDestinationDeliveryHealthTracesArgs']]:
+        """
+        The most recent results of the deliveries of spans to this destination.
+        """
+        return pulumi.get(self, "traces")
+
+    @traces.setter
+    def traces(self, value: pulumi.Input[Optional['TelemetryDestinationDeliveryHealthTracesArgs']]):
+        pulumi.set(self, "traces", value)
+
+
+class TelemetryDestinationDeliveryHealthTracesArgsDict(TypedDict):
+    last_error: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+    """
+    last_error_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+    """
+    last_success_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+    """
+
+@pulumi.input_type
+class TelemetryDestinationDeliveryHealthTracesArgs:
+    def __init__(__self__, *,
+                 last_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_error_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_success_at: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] last_error: A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        :param pulumi.Input[_builtins.str] last_error_at: Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        :param pulumi.Input[_builtins.str] last_success_at: Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        if last_error is not None:
+            pulumi.set(__self__, "last_error", last_error)
+        if last_error_at is not None:
+            pulumi.set(__self__, "last_error_at", last_error_at)
+        if last_success_at is not None:
+            pulumi.set(__self__, "last_success_at", last_success_at)
+
+    @_builtins.property
+    @pulumi.getter(name="lastError")
+    def last_error(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        """
+        return pulumi.get(self, "last_error")
+
+    @last_error.setter
+    def last_error(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastErrorAt")
+    def last_error_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        """
+        return pulumi.get(self, "last_error_at")
+
+    @last_error_at.setter
+    def last_error_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_error_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSuccessAt")
+    def last_success_at(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        return pulumi.get(self, "last_success_at")
+
+    @last_success_at.setter
+    def last_success_at(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_success_at", value)
+
+
+class TelemetryDestinationStateArgsDict(TypedDict):
+    disabled: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledArgsDict']]]
+    enabled: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateEnabledArgsDict']]]
+
+@pulumi.input_type
+class TelemetryDestinationStateArgs:
+    def __init__(__self__, *,
+                 disabled: pulumi.Input[Optional['TelemetryDestinationStateDisabledArgs']] = None,
+                 enabled: pulumi.Input[Optional['TelemetryDestinationStateEnabledArgs']] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledArgs']]:
+        return pulumi.get(self, "disabled")
+
+    @disabled.setter
+    def disabled(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledArgs']]):
+        pulumi.set(self, "disabled", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional['TelemetryDestinationStateEnabledArgs']]:
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional['TelemetryDestinationStateEnabledArgs']]):
+        pulumi.set(self, "enabled", value)
+
+
+class TelemetryDestinationStateDisabledArgsDict(TypedDict):
+    reason: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonArgsDict']]]
+    """
+    Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+    """
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledArgs:
+    def __init__(__self__, *,
+                 reason: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonArgs']] = None):
+        """
+        :param pulumi.Input['TelemetryDestinationStateDisabledReasonArgs'] reason: Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+        """
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonArgs']]:
+        """
+        Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+        """
+        return pulumi.get(self, "reason")
+
+    @reason.setter
+    def reason(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonArgs']]):
+        pulumi.set(self, "reason", value)
+
+
+class TelemetryDestinationStateDisabledReasonArgsDict(TypedDict):
+    caller: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonCallerArgsDict']]]
+    invalid_address: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonInvalidAddressArgsDict']]]
+    redirect: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonRedirectArgsDict']]]
+    sustained_failure: NotRequired[pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonSustainedFailureArgsDict']]]
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonArgs:
+    def __init__(__self__, *,
+                 caller: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonCallerArgs']] = None,
+                 invalid_address: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonInvalidAddressArgs']] = None,
+                 redirect: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonRedirectArgs']] = None,
+                 sustained_failure: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonSustainedFailureArgs']] = None):
+        if caller is not None:
+            pulumi.set(__self__, "caller", caller)
+        if invalid_address is not None:
+            pulumi.set(__self__, "invalid_address", invalid_address)
+        if redirect is not None:
+            pulumi.set(__self__, "redirect", redirect)
+        if sustained_failure is not None:
+            pulumi.set(__self__, "sustained_failure", sustained_failure)
+
+    @_builtins.property
+    @pulumi.getter
+    def caller(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonCallerArgs']]:
+        return pulumi.get(self, "caller")
+
+    @caller.setter
+    def caller(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonCallerArgs']]):
+        pulumi.set(self, "caller", value)
+
+    @_builtins.property
+    @pulumi.getter(name="invalidAddress")
+    def invalid_address(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonInvalidAddressArgs']]:
+        return pulumi.get(self, "invalid_address")
+
+    @invalid_address.setter
+    def invalid_address(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonInvalidAddressArgs']]):
+        pulumi.set(self, "invalid_address", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def redirect(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonRedirectArgs']]:
+        return pulumi.get(self, "redirect")
+
+    @redirect.setter
+    def redirect(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonRedirectArgs']]):
+        pulumi.set(self, "redirect", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sustainedFailure")
+    def sustained_failure(self) -> pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonSustainedFailureArgs']]:
+        return pulumi.get(self, "sustained_failure")
+
+    @sustained_failure.setter
+    def sustained_failure(self, value: pulumi.Input[Optional['TelemetryDestinationStateDisabledReasonSustainedFailureArgs']]):
+        pulumi.set(self, "sustained_failure", value)
+
+
+class TelemetryDestinationStateDisabledReasonCallerArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonCallerArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationStateDisabledReasonInvalidAddressArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonInvalidAddressArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationStateDisabledReasonRedirectArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonRedirectArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationStateDisabledReasonSustainedFailureArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateDisabledReasonSustainedFailureArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationStateEnabledArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationStateEnabledArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationTracesArgsDict(TypedDict):
+    content_mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    What the exported spans contain. Defaults to `metadata_only` on create.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the destination receives traces. Defaults to true on create. It cannot be null.
+
+    In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+    """
+    endpoint_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+    """
+    max_content_bytes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+
+    On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+    """
+
+@pulumi.input_type
+class TelemetryDestinationTracesArgs:
+    def __init__(__self__, *,
+                 content_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 endpoint_url: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_content_bytes: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] content_mode: What the exported spans contain. Defaults to `metadata_only` on create.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the destination receives traces. Defaults to true on create. It cannot be null.
+               
+               In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+        :param pulumi.Input[_builtins.str] endpoint_url: The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+        :param pulumi.Input[_builtins.int] max_content_bytes: The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+               
+               On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+        """
+        if content_mode is not None:
+            pulumi.set(__self__, "content_mode", content_mode)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if endpoint_url is not None:
+            pulumi.set(__self__, "endpoint_url", endpoint_url)
+        if max_content_bytes is not None:
+            pulumi.set(__self__, "max_content_bytes", max_content_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="contentMode")
+    def content_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        What the exported spans contain. Defaults to `metadata_only` on create.
+        """
+        return pulumi.get(self, "content_mode")
+
+    @content_mode.setter
+    def content_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "content_mode", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the destination receives traces. Defaults to true on create. It cannot be null.
+
+        In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endpointUrl")
+    def endpoint_url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+        """
+        return pulumi.get(self, "endpoint_url")
+
+    @endpoint_url.setter
+    def endpoint_url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "endpoint_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxContentBytes")
+    def max_content_bytes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+
+        On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+        """
+        return pulumi.get(self, "max_content_bytes")
+
+    @max_content_bytes.setter
+    def max_content_bytes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_content_bytes", value)
+
+
+class TelemetryDestinationWorkspacesArgsDict(TypedDict):
+    all: NotRequired[pulumi.Input[Optional['TelemetryDestinationWorkspacesAllArgsDict']]]
+    exclude: NotRequired[pulumi.Input[Optional['TelemetryDestinationWorkspacesExcludeArgsDict']]]
+    include: NotRequired[pulumi.Input[Optional['TelemetryDestinationWorkspacesIncludeArgsDict']]]
+
+@pulumi.input_type
+class TelemetryDestinationWorkspacesArgs:
+    def __init__(__self__, *,
+                 all: pulumi.Input[Optional['TelemetryDestinationWorkspacesAllArgs']] = None,
+                 exclude: pulumi.Input[Optional['TelemetryDestinationWorkspacesExcludeArgs']] = None,
+                 include: pulumi.Input[Optional['TelemetryDestinationWorkspacesIncludeArgs']] = None):
+        if all is not None:
+            pulumi.set(__self__, "all", all)
+        if exclude is not None:
+            pulumi.set(__self__, "exclude", exclude)
+        if include is not None:
+            pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> pulumi.Input[Optional['TelemetryDestinationWorkspacesAllArgs']]:
+        return pulumi.get(self, "all")
+
+    @all.setter
+    def all(self, value: pulumi.Input[Optional['TelemetryDestinationWorkspacesAllArgs']]):
+        pulumi.set(self, "all", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> pulumi.Input[Optional['TelemetryDestinationWorkspacesExcludeArgs']]:
+        return pulumi.get(self, "exclude")
+
+    @exclude.setter
+    def exclude(self, value: pulumi.Input[Optional['TelemetryDestinationWorkspacesExcludeArgs']]):
+        pulumi.set(self, "exclude", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> pulumi.Input[Optional['TelemetryDestinationWorkspacesIncludeArgs']]:
+        return pulumi.get(self, "include")
+
+    @include.setter
+    def include(self, value: pulumi.Input[Optional['TelemetryDestinationWorkspacesIncludeArgs']]):
+        pulumi.set(self, "include", value)
+
+
+class TelemetryDestinationWorkspacesAllArgsDict(TypedDict):
+    pass
+
+@pulumi.input_type
+class TelemetryDestinationWorkspacesAllArgs:
+    def __init__(__self__):
+        pass
+
+
+class TelemetryDestinationWorkspacesExcludeArgsDict(TypedDict):
+    workspace_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+    """
+
+@pulumi.input_type
+class TelemetryDestinationWorkspacesExcludeArgs:
+    def __init__(__self__, *,
+                 workspace_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] workspace_ids: The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+        """
+        if workspace_ids is not None:
+            pulumi.set(__self__, "workspace_ids", workspace_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceIds")
+    def workspace_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+        """
+        return pulumi.get(self, "workspace_ids")
+
+    @workspace_ids.setter
+    def workspace_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "workspace_ids", value)
+
+
+class TelemetryDestinationWorkspacesIncludeArgsDict(TypedDict):
+    workspace_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+    """
+
+@pulumi.input_type
+class TelemetryDestinationWorkspacesIncludeArgs:
+    def __init__(__self__, *,
+                 workspace_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] workspace_ids: The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+        """
+        if workspace_ids is not None:
+            pulumi.set(__self__, "workspace_ids", workspace_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceIds")
+    def workspace_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+        """
+        return pulumi.get(self, "workspace_ids")
+
+    @workspace_ids.setter
+    def workspace_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "workspace_ids", value)
 
 
 class WorkspaceDataResidencyArgsDict(TypedDict):

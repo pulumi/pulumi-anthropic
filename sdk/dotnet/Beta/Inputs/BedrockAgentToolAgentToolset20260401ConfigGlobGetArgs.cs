@@ -20,10 +20,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
         /// <summary>
         /// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
         [Input("permissionPolicy")]
-        public Input<string>? PermissionPolicy { get; set; }
+        public Input<Inputs.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyGetArgs>? PermissionPolicy { get; set; }
 
         public BedrockAgentToolAgentToolset20260401ConfigGlobGetArgs()
         {

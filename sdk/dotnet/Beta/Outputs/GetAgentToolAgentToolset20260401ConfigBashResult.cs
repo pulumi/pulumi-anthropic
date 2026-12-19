@@ -16,15 +16,14 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly bool Enabled;
         /// <summary>
         /// Permission policy for tool execution.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string PermissionPolicy;
+        public readonly Outputs.GetAgentToolAgentToolset20260401ConfigBashPermissionPolicyResult PermissionPolicy;
 
         [OutputConstructor]
         private GetAgentToolAgentToolset20260401ConfigBashResult(
             bool enabled,
 
-            string permissionPolicy)
+            Outputs.GetAgentToolAgentToolset20260401ConfigBashPermissionPolicyResult permissionPolicy)
         {
             Enabled = enabled;
             PermissionPolicy = permissionPolicy;

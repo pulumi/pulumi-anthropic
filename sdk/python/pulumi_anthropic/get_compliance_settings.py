@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetComplianceSettingsResult',
@@ -27,16 +28,15 @@ class GetComplianceSettingsResult:
     A collection of values returned by getComplianceSettings.
     """
     def __init__(__self__, state=None):
-        if state and not isinstance(state, str):
-            raise TypeError("Expected argument 'state' to be a str")
+        if state and not isinstance(state, dict):
+            raise TypeError("Expected argument 'state' to be a dict")
         pulumi.set(__self__, "state", state)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> _builtins.str:
+    def state(self) -> 'outputs.GetComplianceSettingsStateResult':
         """
         Whether the Compliance API is enabled for this organization.
-        Available values: "enabled", "disabled".
         """
         return pulumi.get(self, "state")
 

@@ -24,9 +24,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string Name;
         /// <summary>
         /// Permission policy for this tool. Overrides the default*config setting.
-        /// Available values: "always*allow", "AlwaysAsk", "auto".
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy? PermissionPolicy;
         /// <summary>
         /// Optional. Must equal `Name`.
         /// Available values: "memory*list", "memory*read", "memory*search", "memory*write", "memory*str*replace", "memory*append", "memory*delete".
@@ -39,7 +38,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string name,
 
-            string? permissionPolicy,
+            Outputs.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy? permissionPolicy,
 
             string? type)
         {

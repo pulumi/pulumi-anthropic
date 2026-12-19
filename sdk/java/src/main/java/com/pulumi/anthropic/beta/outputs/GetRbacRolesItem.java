@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetRbacRolesItemSource;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -27,10 +28,9 @@ public final class GetRbacRolesItem {
     private String id;
     /**
      * @return Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-     * Available values: &#34;builtIn&#34;, &#34;custom&#34;.
      * 
      */
-    private String source;
+    private GetRbacRolesItemSource source;
     /**
      * @return RFC 3339 datetime string indicating when the RBAC Role was last updated.
      * 
@@ -61,10 +61,9 @@ public final class GetRbacRolesItem {
     }
     /**
      * @return Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-     * Available values: &#34;builtIn&#34;, &#34;custom&#34;.
      * 
      */
-    public String source() {
+    public GetRbacRolesItemSource source() {
         return this.source;
     }
     /**
@@ -87,7 +86,7 @@ public final class GetRbacRolesItem {
         private String createdAt;
         private String displayName;
         private String id;
-        private String source;
+        private GetRbacRolesItemSource source;
         private String updatedAt;
         public Builder() {}
         public Builder(GetRbacRolesItem defaults) {
@@ -124,7 +123,7 @@ public final class GetRbacRolesItem {
             return this;
         }
         @CustomType.Setter
-        public Builder source(String source) {
+        public Builder source(GetRbacRolesItemSource source) {
             if (source == null) {
               throw new MissingRequiredPropertyException("GetRbacRolesItem", "source");
             }

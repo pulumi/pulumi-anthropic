@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTelemetryDestinationsResult {
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     private @Nullable List<String> betas;
@@ -34,7 +34,7 @@ public final class GetTelemetryDestinationsResult {
 
     private GetTelemetryDestinationsResult() {}
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     public List<String> betas() {

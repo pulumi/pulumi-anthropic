@@ -59,9 +59,8 @@ type ExternalKey struct {
 	pulumi.CustomResourceState
 
 	// Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-	// Available values: "attached", "unattached".
-	Attachment pulumi.StringOutput `pulumi:"attachment"`
-	CreatedAt  pulumi.StringOutput `pulumi:"createdAt"`
+	Attachment ExternalKeyAttachmentOutput `pulumi:"attachment"`
+	CreatedAt  pulumi.StringOutput         `pulumi:"createdAt"`
 	// Human-friendly display name.
 	DisplayName pulumi.StringOutput `pulumi:"displayName"`
 	// Data residency geo. Only `us` is supported.
@@ -113,9 +112,8 @@ func GetExternalKey(ctx *pulumi.Context,
 // Input properties used for looking up and filtering ExternalKey resources.
 type externalKeyState struct {
 	// Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-	// Available values: "attached", "unattached".
-	Attachment *string `pulumi:"attachment"`
-	CreatedAt  *string `pulumi:"createdAt"`
+	Attachment *ExternalKeyAttachment `pulumi:"attachment"`
+	CreatedAt  *string                `pulumi:"createdAt"`
 	// Human-friendly display name.
 	DisplayName *string `pulumi:"displayName"`
 	// Data residency geo. Only `us` is supported.
@@ -135,8 +133,7 @@ type externalKeyState struct {
 
 type ExternalKeyState struct {
 	// Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-	// Available values: "attached", "unattached".
-	Attachment pulumi.StringPtrInput
+	Attachment ExternalKeyAttachmentPtrInput
 	CreatedAt  pulumi.StringPtrInput
 	// Human-friendly display name.
 	DisplayName pulumi.StringPtrInput
@@ -288,9 +285,8 @@ func (o ExternalKeyOutput) ToExternalKeyOutputWithContext(ctx context.Context) E
 }
 
 // Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-// Available values: "attached", "unattached".
-func (o ExternalKeyOutput) Attachment() pulumi.StringOutput {
-	return o.ApplyT(func(v *ExternalKey) pulumi.StringOutput { return v.Attachment }).(pulumi.StringOutput)
+func (o ExternalKeyOutput) Attachment() ExternalKeyAttachmentOutput {
+	return o.ApplyT(func(v *ExternalKey) ExternalKeyAttachmentOutput { return v.Attachment }).(ExternalKeyAttachmentOutput)
 }
 
 func (o ExternalKeyOutput) CreatedAt() pulumi.StringOutput {

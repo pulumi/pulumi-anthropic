@@ -3,9 +3,9 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.AgentToolAgentToolset20260401ConfigGrepPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Boolean;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -19,10 +19,9 @@ public final class AgentToolAgentToolset20260401ConfigGrep {
     private @Nullable Boolean enabled;
     /**
      * @return Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private @Nullable String permissionPolicy;
+    private @Nullable AgentToolAgentToolset20260401ConfigGrepPermissionPolicy permissionPolicy;
 
     private AgentToolAgentToolset20260401ConfigGrep() {}
     /**
@@ -34,10 +33,9 @@ public final class AgentToolAgentToolset20260401ConfigGrep {
     }
     /**
      * @return Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<String> permissionPolicy() {
+    public Optional<AgentToolAgentToolset20260401ConfigGrepPermissionPolicy> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -51,7 +49,7 @@ public final class AgentToolAgentToolset20260401ConfigGrep {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean enabled;
-        private @Nullable String permissionPolicy;
+        private @Nullable AgentToolAgentToolset20260401ConfigGrepPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(AgentToolAgentToolset20260401ConfigGrep defaults) {
     	      Objects.requireNonNull(defaults);
@@ -66,7 +64,7 @@ public final class AgentToolAgentToolset20260401ConfigGrep {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(@Nullable String permissionPolicy) {
+        public Builder permissionPolicy(@Nullable AgentToolAgentToolset20260401ConfigGrepPermissionPolicy permissionPolicy) {
 
             this.permissionPolicy = permissionPolicy;
             return this;

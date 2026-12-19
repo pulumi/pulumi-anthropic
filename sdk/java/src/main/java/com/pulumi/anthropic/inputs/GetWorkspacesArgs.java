@@ -80,6 +80,23 @@ public final class GetWorkspacesArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.maxItems);
     }
 
+    /**
+     * Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     * 
+     */
+    @Import(name="userProfileIds")
+    private @Nullable Output<List<String>> userProfileIds;
+
+    /**
+     * @return Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     * 
+     */
+    public Optional<Output<List<String>>> userProfileIds() {
+        return Optional.ofNullable(this.userProfileIds);
+    }
+
     private GetWorkspacesArgs() {}
 
     private GetWorkspacesArgs(GetWorkspacesArgs $) {
@@ -87,6 +104,7 @@ public final class GetWorkspacesArgs extends com.pulumi.resources.InvokeArgs {
         this.includeArchived = $.includeArchived;
         this.includeDefault = $.includeDefault;
         this.maxItems = $.maxItems;
+        this.userProfileIds = $.userProfileIds;
     }
 
     public static Builder builder() {
@@ -202,6 +220,40 @@ public final class GetWorkspacesArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder maxItems(Integer maxItems) {
             return maxItems(Output.of(maxItems));
+        }
+
+        /**
+         * @param userProfileIds Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+         * An empty list matches nothing.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userProfileIds(@Nullable Output<List<String>> userProfileIds) {
+            $.userProfileIds = userProfileIds;
+            return this;
+        }
+
+        /**
+         * @param userProfileIds Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+         * An empty list matches nothing.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userProfileIds(List<String> userProfileIds) {
+            return userProfileIds(Output.of(userProfileIds));
+        }
+
+        /**
+         * @param userProfileIds Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+         * An empty list matches nothing.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userProfileIds(String... userProfileIds) {
+            return userProfileIds(List.of(userProfileIds));
         }
 
         public GetWorkspacesArgs build() {

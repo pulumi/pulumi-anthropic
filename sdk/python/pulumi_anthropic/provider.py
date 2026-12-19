@@ -47,7 +47,7 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.str] organization_id: The UUID of the organization to manage, shown in the Claude Console settings and by `ant auth status`. Required when `platform` is `anthropic` and not allowed otherwise. The provider stops if the credentials belong to another organization. Set to `unchecked` to skip the check.
         :param pulumi.Input[_builtins.str] platform: Where to manage resources: `anthropic` (the default), `aws` for Claude Platform on AWS, `google_cloud` for Claude Models on Google Cloud (Anthropic managed), or `bedrock` for Amazon Bedrock.
         :param pulumi.Input[_builtins.str] profile: The name of an `ant` CLI or workload identity federation profile. The block uses this profile and ignores `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. Conflicts with `api_key`, `auth_token`, and `base_url`. Applies only when `platform` is `anthropic`.
-        :param pulumi.Input[_builtins.str] workspace_id: The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+        :param pulumi.Input[_builtins.str] workspace_id: The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
         """
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
@@ -224,7 +224,7 @@ class ProviderArgs:
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+        The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
         """
         return pulumi.get(self, "workspace_id")
 
@@ -274,7 +274,7 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.Input[_builtins.str] organization_id: The UUID of the organization to manage, shown in the Claude Console settings and by `ant auth status`. Required when `platform` is `anthropic` and not allowed otherwise. The provider stops if the credentials belong to another organization. Set to `unchecked` to skip the check.
         :param pulumi.Input[_builtins.str] platform: Where to manage resources: `anthropic` (the default), `aws` for Claude Platform on AWS, `google_cloud` for Claude Models on Google Cloud (Anthropic managed), or `bedrock` for Amazon Bedrock.
         :param pulumi.Input[_builtins.str] profile: The name of an `ant` CLI or workload identity federation profile. The block uses this profile and ignores `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. Conflicts with `api_key`, `auth_token`, and `base_url`. Applies only when `platform` is `anthropic`.
-        :param pulumi.Input[_builtins.str] workspace_id: The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+        :param pulumi.Input[_builtins.str] workspace_id: The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
         """
         ...
     @overload
@@ -439,7 +439,7 @@ class Provider(pulumi.ProviderResource):
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+        The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
         """
         return pulumi.get(self, "workspace_id")
 
