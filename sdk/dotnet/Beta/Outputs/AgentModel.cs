@@ -14,10 +14,9 @@ namespace Pulumi.Anthropic.Beta.Outputs
     public sealed class AgentModel
     {
         /// <summary>
-        /// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-        /// Available values: "low", "medium", "high", "xhigh", "max".
+        /// How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `Id` changes.
         /// </summary>
-        public readonly string? Effort;
+        public readonly Outputs.AgentModelEffort? Effort;
         /// <summary>
         /// The model that will power your agent.
         /// </summary>
@@ -34,7 +33,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
         [OutputConstructor]
         private AgentModel(
-            string? effort,
+            Outputs.AgentModelEffort? effort,
 
             string id,
 

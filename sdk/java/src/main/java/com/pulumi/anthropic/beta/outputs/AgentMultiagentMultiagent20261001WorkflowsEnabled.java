@@ -3,9 +3,9 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents;
 import com.pulumi.anthropic.beta.outputs.AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent;
 import com.pulumi.core.annotations.CustomType;
-import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -15,10 +15,9 @@ import javax.annotation.Nullable;
 public final class AgentMultiagentMultiagent20261001WorkflowsEnabled {
     /**
      * @return Whether a run&#39;s plan can define inline agents. Defaults to enabled.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    private @Nullable String inlineAgents;
+    private @Nullable AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents inlineAgents;
     /**
      * @return Predefined agents that a run&#39;s plan can use. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `subagents.predefined_agents`, and an agent in one list is not added to the other.
      * 
@@ -28,10 +27,9 @@ public final class AgentMultiagentMultiagent20261001WorkflowsEnabled {
     private AgentMultiagentMultiagent20261001WorkflowsEnabled() {}
     /**
      * @return Whether a run&#39;s plan can define inline agents. Defaults to enabled.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    public Optional<String> inlineAgents() {
+    public Optional<AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents> inlineAgents() {
         return Optional.ofNullable(this.inlineAgents);
     }
     /**
@@ -51,7 +49,7 @@ public final class AgentMultiagentMultiagent20261001WorkflowsEnabled {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String inlineAgents;
+        private @Nullable AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents inlineAgents;
         private @Nullable List<AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent> predefinedAgents;
         public Builder() {}
         public Builder(AgentMultiagentMultiagent20261001WorkflowsEnabled defaults) {
@@ -61,7 +59,7 @@ public final class AgentMultiagentMultiagent20261001WorkflowsEnabled {
         }
 
         @CustomType.Setter
-        public Builder inlineAgents(@Nullable String inlineAgents) {
+        public Builder inlineAgents(@Nullable AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents inlineAgents) {
 
             this.inlineAgents = inlineAgents;
             return this;

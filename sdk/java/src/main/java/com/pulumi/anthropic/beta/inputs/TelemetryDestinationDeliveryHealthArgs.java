@@ -3,9 +3,9 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.TelemetryDestinationDeliveryHealthTracesArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -16,56 +16,24 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
     public static final TelemetryDestinationDeliveryHealthArgs Empty = new TelemetryDestinationDeliveryHealthArgs();
 
     /**
-     * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+     * The most recent results of the deliveries of spans to this destination.
      * 
      */
-    @Import(name="lastError")
-    private @Nullable Output<String> lastError;
+    @Import(name="traces")
+    private @Nullable Output<TelemetryDestinationDeliveryHealthTracesArgs> traces;
 
     /**
-     * @return A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+     * @return The most recent results of the deliveries of spans to this destination.
      * 
      */
-    public Optional<Output<String>> lastError() {
-        return Optional.ofNullable(this.lastError);
-    }
-
-    /**
-     * Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
-     * 
-     */
-    @Import(name="lastErrorAt")
-    private @Nullable Output<String> lastErrorAt;
-
-    /**
-     * @return Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
-     * 
-     */
-    public Optional<Output<String>> lastErrorAt() {
-        return Optional.ofNullable(this.lastErrorAt);
-    }
-
-    /**
-     * Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-     * 
-     */
-    @Import(name="lastSuccessAt")
-    private @Nullable Output<String> lastSuccessAt;
-
-    /**
-     * @return Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-     * 
-     */
-    public Optional<Output<String>> lastSuccessAt() {
-        return Optional.ofNullable(this.lastSuccessAt);
+    public Optional<Output<TelemetryDestinationDeliveryHealthTracesArgs>> traces() {
+        return Optional.ofNullable(this.traces);
     }
 
     private TelemetryDestinationDeliveryHealthArgs() {}
 
     private TelemetryDestinationDeliveryHealthArgs(TelemetryDestinationDeliveryHealthArgs $) {
-        this.lastError = $.lastError;
-        this.lastErrorAt = $.lastErrorAt;
-        this.lastSuccessAt = $.lastSuccessAt;
+        this.traces = $.traces;
     }
 
     public static Builder builder() {
@@ -87,66 +55,24 @@ public final class TelemetryDestinationDeliveryHealthArgs extends com.pulumi.res
         }
 
         /**
-         * @param lastError A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+         * @param traces The most recent results of the deliveries of spans to this destination.
          * 
          * @return builder
          * 
          */
-        public Builder lastError(@Nullable Output<String> lastError) {
-            $.lastError = lastError;
+        public Builder traces(@Nullable Output<TelemetryDestinationDeliveryHealthTracesArgs> traces) {
+            $.traces = traces;
             return this;
         }
 
         /**
-         * @param lastError A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+         * @param traces The most recent results of the deliveries of spans to this destination.
          * 
          * @return builder
          * 
          */
-        public Builder lastError(String lastError) {
-            return lastError(Output.of(lastError));
-        }
-
-        /**
-         * @param lastErrorAt Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lastErrorAt(@Nullable Output<String> lastErrorAt) {
-            $.lastErrorAt = lastErrorAt;
-            return this;
-        }
-
-        /**
-         * @param lastErrorAt Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lastErrorAt(String lastErrorAt) {
-            return lastErrorAt(Output.of(lastErrorAt));
-        }
-
-        /**
-         * @param lastSuccessAt Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lastSuccessAt(@Nullable Output<String> lastSuccessAt) {
-            $.lastSuccessAt = lastSuccessAt;
-            return this;
-        }
-
-        /**
-         * @param lastSuccessAt Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder lastSuccessAt(String lastSuccessAt) {
-            return lastSuccessAt(Output.of(lastSuccessAt));
+        public Builder traces(TelemetryDestinationDeliveryHealthTracesArgs traces) {
+            return traces(Output.of(traces));
         }
 
         public TelemetryDestinationDeliveryHealthArgs build() {

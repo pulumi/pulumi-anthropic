@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPluginMarketplaceResult {
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     private @Nullable List<String> betas;
@@ -80,7 +80,7 @@ public final class GetPluginMarketplaceResult {
 
     private GetPluginMarketplaceResult() {}
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     public List<String> betas() {

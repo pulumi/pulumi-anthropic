@@ -7,6 +7,7 @@ import com.pulumi.anthropic.Utilities;
 import com.pulumi.anthropic.beta.DeploymentArgs;
 import com.pulumi.anthropic.beta.inputs.DeploymentState;
 import com.pulumi.anthropic.beta.outputs.DeploymentAgent;
+import com.pulumi.anthropic.beta.outputs.DeploymentAsyncTools;
 import com.pulumi.anthropic.beta.outputs.DeploymentBudget;
 import com.pulumi.anthropic.beta.outputs.DeploymentInitialEvent;
 import com.pulumi.anthropic.beta.outputs.DeploymentPausedReason;
@@ -121,6 +122,20 @@ public class Deployment extends com.pulumi.resources.CustomResource {
      */
     public Output<String> archivedAt() {
         return this.archivedAt;
+    }
+    /**
+     * Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+     * 
+     */
+    @Export(name="asyncTools", refs={DeploymentAsyncTools.class}, tree="[0]")
+    private Output<DeploymentAsyncTools> asyncTools;
+
+    /**
+     * @return Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+     * 
+     */
+    public Output<DeploymentAsyncTools> asyncTools() {
+        return this.asyncTools;
     }
     /**
      * Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.

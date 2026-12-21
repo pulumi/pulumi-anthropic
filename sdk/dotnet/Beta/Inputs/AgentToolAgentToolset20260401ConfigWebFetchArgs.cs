@@ -50,10 +50,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
         /// <summary>
         /// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
         [Input("permissionPolicy")]
-        public Input<string>? PermissionPolicy { get; set; }
+        public Input<Inputs.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs>? PermissionPolicy { get; set; }
 
         /// <summary>
         /// Which sources contribute URLs the tool may fetch. Omit to allow every source.

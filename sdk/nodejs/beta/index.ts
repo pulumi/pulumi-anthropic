@@ -50,6 +50,11 @@ export type Environment = import("./environment").Environment;
 export const Environment: typeof import("./environment").Environment = null as any;
 utilities.lazyLoad(exports, ["Environment"], () => require("./environment"));
 
+export { ExternalStorageArgs, ExternalStorageState } from "./externalStorage";
+export type ExternalStorage = import("./externalStorage").ExternalStorage;
+export const ExternalStorage: typeof import("./externalStorage").ExternalStorage = null as any;
+utilities.lazyLoad(exports, ["ExternalStorage"], () => require("./externalStorage"));
+
 export { GetAgentArgs, GetAgentResult, GetAgentOutputArgs } from "./getAgent";
 export const getAgent: typeof import("./getAgent").getAgent = null as any;
 export const getAgentOutput: typeof import("./getAgent").getAgentOutput = null as any;
@@ -154,6 +159,16 @@ export { GetEnvironmentsArgs, GetEnvironmentsResult, GetEnvironmentsOutputArgs }
 export const getEnvironments: typeof import("./getEnvironments").getEnvironments = null as any;
 export const getEnvironmentsOutput: typeof import("./getEnvironments").getEnvironmentsOutput = null as any;
 utilities.lazyLoad(exports, ["getEnvironments","getEnvironmentsOutput"], () => require("./getEnvironments"));
+
+export { GetExternalStorageArgs, GetExternalStorageResult, GetExternalStorageOutputArgs } from "./getExternalStorage";
+export const getExternalStorage: typeof import("./getExternalStorage").getExternalStorage = null as any;
+export const getExternalStorageOutput: typeof import("./getExternalStorage").getExternalStorageOutput = null as any;
+utilities.lazyLoad(exports, ["getExternalStorage","getExternalStorageOutput"], () => require("./getExternalStorage"));
+
+export { GetExternalStoragesArgs, GetExternalStoragesResult, GetExternalStoragesOutputArgs } from "./getExternalStorages";
+export const getExternalStorages: typeof import("./getExternalStorages").getExternalStorages = null as any;
+export const getExternalStoragesOutput: typeof import("./getExternalStorages").getExternalStoragesOutput = null as any;
+utilities.lazyLoad(exports, ["getExternalStorages","getExternalStoragesOutput"], () => require("./getExternalStorages"));
 
 export { GetMemoriesArgs, GetMemoriesResult, GetMemoriesOutputArgs } from "./getMemories";
 export const getMemories: typeof import("./getMemories").getMemories = null as any;
@@ -280,6 +295,16 @@ export const getVaults: typeof import("./getVaults").getVaults = null as any;
 export const getVaultsOutput: typeof import("./getVaults").getVaultsOutput = null as any;
 utilities.lazyLoad(exports, ["getVaults","getVaultsOutput"], () => require("./getVaults"));
 
+export { GetWorkspaceArgs, GetWorkspaceResult, GetWorkspaceOutputArgs } from "./getWorkspace";
+export const getWorkspace: typeof import("./getWorkspace").getWorkspace = null as any;
+export const getWorkspaceOutput: typeof import("./getWorkspace").getWorkspaceOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkspace","getWorkspaceOutput"], () => require("./getWorkspace"));
+
+export { GetWorkspacesArgs, GetWorkspacesResult, GetWorkspacesOutputArgs } from "./getWorkspaces";
+export const getWorkspaces: typeof import("./getWorkspaces").getWorkspaces = null as any;
+export const getWorkspacesOutput: typeof import("./getWorkspaces").getWorkspacesOutput = null as any;
+utilities.lazyLoad(exports, ["getWorkspaces","getWorkspacesOutput"], () => require("./getWorkspaces"));
+
 export { MemoryArgs, MemoryState } from "./memory";
 export type Memory = import("./memory").Memory;
 export const Memory: typeof import("./memory").Memory = null as any;
@@ -340,6 +365,11 @@ export type VaultCredential = import("./vaultCredential").VaultCredential;
 export const VaultCredential: typeof import("./vaultCredential").VaultCredential = null as any;
 utilities.lazyLoad(exports, ["VaultCredential"], () => require("./vaultCredential"));
 
+export { WorkspaceArgs, WorkspaceState } from "./workspace";
+export type Workspace = import("./workspace").Workspace;
+export const Workspace: typeof import("./workspace").Workspace = null as any;
+utilities.lazyLoad(exports, ["Workspace"], () => require("./workspace"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -363,6 +393,8 @@ const _module = {
                 return new Deployment(name, <any>undefined, { urn })
             case "anthropic:beta/environment:Environment":
                 return new Environment(name, <any>undefined, { urn })
+            case "anthropic:beta/externalStorage:ExternalStorage":
+                return new ExternalStorage(name, <any>undefined, { urn })
             case "anthropic:beta/memory:Memory":
                 return new Memory(name, <any>undefined, { urn })
             case "anthropic:beta/memoryStore:MemoryStore":
@@ -387,6 +419,8 @@ const _module = {
                 return new Vault(name, <any>undefined, { urn })
             case "anthropic:beta/vaultCredential:VaultCredential":
                 return new VaultCredential(name, <any>undefined, { urn })
+            case "anthropic:beta/workspace:Workspace":
+                return new Workspace(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -401,6 +435,7 @@ pulumi.runtime.registerResourceModule("anthropic", "beta/claudeTagSlackChannel",
 pulumi.runtime.registerResourceModule("anthropic", "beta/claudeTagSlackWorkspace", _module)
 pulumi.runtime.registerResourceModule("anthropic", "beta/deployment", _module)
 pulumi.runtime.registerResourceModule("anthropic", "beta/environment", _module)
+pulumi.runtime.registerResourceModule("anthropic", "beta/externalStorage", _module)
 pulumi.runtime.registerResourceModule("anthropic", "beta/memory", _module)
 pulumi.runtime.registerResourceModule("anthropic", "beta/memoryStore", _module)
 pulumi.runtime.registerResourceModule("anthropic", "beta/organizationWebhook", _module)
@@ -413,3 +448,4 @@ pulumi.runtime.registerResourceModule("anthropic", "beta/tunnel", _module)
 pulumi.runtime.registerResourceModule("anthropic", "beta/tunnelCertificate", _module)
 pulumi.runtime.registerResourceModule("anthropic", "beta/vault", _module)
 pulumi.runtime.registerResourceModule("anthropic", "beta/vaultCredential", _module)
+pulumi.runtime.registerResourceModule("anthropic", "beta/workspace", _module)

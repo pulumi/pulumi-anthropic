@@ -2,12 +2,14 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
  * Whether the Compliance API is turned on for the organization.
  *
- * Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = "disabled"` before you remove the resource.
+ * Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = { disabled = {} }` before you remove the resource.
  *
  * ## Example Usage
  *
@@ -15,7 +17,9 @@ import * as utilities from "./utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as anthropic from "@pulumi/anthropic";
  *
- * const exampleComplianceSettings = new anthropic.ComplianceSettings("example_compliance_settings", {state: "enabled"});
+ * const exampleComplianceSettings = new anthropic.ComplianceSettings("example_compliance_settings", {state: {
+ *     enabled: {},
+ * }});
  * ```
  */
 export class ComplianceSettings extends pulumi.CustomResource {
@@ -58,10 +62,9 @@ export class ComplianceSettings extends pulumi.CustomResource {
     }
 
     /**
-     * Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-     * Available values: "enabled", "disabled".
+     * Desired state.
      */
-    declare public readonly state: pulumi.Output<string>;
+    declare public readonly state: pulumi.Output<outputs.ComplianceSettingsState>;
 
     /**
      * Create a ComplianceSettings resource with the given unique name, arguments, and options.
@@ -94,10 +97,9 @@ export class ComplianceSettings extends pulumi.CustomResource {
  */
 export interface ComplianceSettingsState {
     /**
-     * Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-     * Available values: "enabled", "disabled".
+     * Desired state.
      */
-    state?: pulumi.Input<string | undefined>;
+    state?: pulumi.Input<inputs.ComplianceSettingsState | undefined>;
 }
 
 /**
@@ -105,8 +107,7 @@ export interface ComplianceSettingsState {
  */
 export interface ComplianceSettingsArgs {
     /**
-     * Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-     * Available values: "enabled", "disabled".
+     * Desired state.
      */
-    state: pulumi.Input<string>;
+    state: pulumi.Input<inputs.ComplianceSettingsState>;
 }

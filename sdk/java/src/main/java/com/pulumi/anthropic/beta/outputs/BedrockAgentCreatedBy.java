@@ -3,8 +3,10 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.BedrockAgentCreatedByIamUserActor;
 import com.pulumi.anthropic.beta.outputs.BedrockAgentCreatedByPersonActor;
 import com.pulumi.anthropic.beta.outputs.BedrockAgentCreatedByRoleActor;
+import com.pulumi.anthropic.beta.outputs.BedrockAgentCreatedByRootUserActor;
 import com.pulumi.core.annotations.CustomType;
 import java.util.Objects;
 import java.util.Optional;
@@ -12,15 +14,23 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class BedrockAgentCreatedBy {
+    private @Nullable BedrockAgentCreatedByIamUserActor iamUserActor;
     private @Nullable BedrockAgentCreatedByPersonActor personActor;
     private @Nullable BedrockAgentCreatedByRoleActor roleActor;
+    private @Nullable BedrockAgentCreatedByRootUserActor rootUserActor;
 
     private BedrockAgentCreatedBy() {}
+    public Optional<BedrockAgentCreatedByIamUserActor> iamUserActor() {
+        return Optional.ofNullable(this.iamUserActor);
+    }
     public Optional<BedrockAgentCreatedByPersonActor> personActor() {
         return Optional.ofNullable(this.personActor);
     }
     public Optional<BedrockAgentCreatedByRoleActor> roleActor() {
         return Optional.ofNullable(this.roleActor);
+    }
+    public Optional<BedrockAgentCreatedByRootUserActor> rootUserActor() {
+        return Optional.ofNullable(this.rootUserActor);
     }
 
     public static Builder builder() {
@@ -32,15 +42,25 @@ public final class BedrockAgentCreatedBy {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable BedrockAgentCreatedByIamUserActor iamUserActor;
         private @Nullable BedrockAgentCreatedByPersonActor personActor;
         private @Nullable BedrockAgentCreatedByRoleActor roleActor;
+        private @Nullable BedrockAgentCreatedByRootUserActor rootUserActor;
         public Builder() {}
         public Builder(BedrockAgentCreatedBy defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.iamUserActor = defaults.iamUserActor;
     	      this.personActor = defaults.personActor;
     	      this.roleActor = defaults.roleActor;
+    	      this.rootUserActor = defaults.rootUserActor;
         }
 
+        @CustomType.Setter
+        public Builder iamUserActor(@Nullable BedrockAgentCreatedByIamUserActor iamUserActor) {
+
+            this.iamUserActor = iamUserActor;
+            return this;
+        }
         @CustomType.Setter
         public Builder personActor(@Nullable BedrockAgentCreatedByPersonActor personActor) {
 
@@ -53,10 +73,18 @@ public final class BedrockAgentCreatedBy {
             this.roleActor = roleActor;
             return this;
         }
+        @CustomType.Setter
+        public Builder rootUserActor(@Nullable BedrockAgentCreatedByRootUserActor rootUserActor) {
+
+            this.rootUserActor = rootUserActor;
+            return this;
+        }
         public BedrockAgentCreatedBy build() {
             final var _resultValue = new BedrockAgentCreatedBy();
+            _resultValue.iamUserActor = iamUserActor;
             _resultValue.personActor = personActor;
             _resultValue.roleActor = roleActor;
+            _resultValue.rootUserActor = rootUserActor;
             return _resultValue;
         }
     }

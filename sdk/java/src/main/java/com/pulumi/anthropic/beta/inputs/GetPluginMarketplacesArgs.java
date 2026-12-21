@@ -18,14 +18,14 @@ public final class GetPluginMarketplacesArgs extends com.pulumi.resources.Invoke
     public static final GetPluginMarketplacesArgs Empty = new GetPluginMarketplacesArgs();
 
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     @Import(name="betas")
     private @Nullable Output<List<String>> betas;
 
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     public Optional<Output<List<String>>> betas() {
@@ -125,7 +125,7 @@ public final class GetPluginMarketplacesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class GetPluginMarketplacesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class GetPluginMarketplacesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
          * 
          * @return builder
          * 

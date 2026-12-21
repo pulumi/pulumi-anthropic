@@ -5,6 +5,28 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface ComplianceSettingsState {
+    disabled?: outputs.ComplianceSettingsStateDisabled;
+    enabled?: outputs.ComplianceSettingsStateEnabled;
+}
+
+export interface ComplianceSettingsStateDisabled {
+}
+
+export interface ComplianceSettingsStateEnabled {
+}
+
+export interface ExternalKeyAttachment {
+    attached: outputs.ExternalKeyAttachmentAttached;
+    unattached: outputs.ExternalKeyAttachmentUnattached;
+}
+
+export interface ExternalKeyAttachmentAttached {
+}
+
+export interface ExternalKeyAttachmentUnattached {
+}
+
 export interface ExternalKeyProviderConfig {
     aws?: outputs.ExternalKeyProviderConfigAws;
     azure?: outputs.ExternalKeyProviderConfigAzure;
@@ -132,12 +154,27 @@ export interface FederationRuleTargetServiceAccount {
     serviceAccountName: string;
 }
 
+export interface GetComplianceSettingsState {
+    disabled: outputs.GetComplianceSettingsStateDisabled;
+    enabled: outputs.GetComplianceSettingsStateEnabled;
+}
+
+export interface GetComplianceSettingsStateDisabled {
+}
+
+export interface GetComplianceSettingsStateEnabled {
+}
+
 export interface GetEffectiveSpendLimitsItem {
     actor: outputs.GetEffectiveSpendLimitsItemActor;
     /**
      * Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
      */
     amount: string;
+    /**
+     * The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+     */
+    autoRaise: outputs.GetEffectiveSpendLimitsItemAutoRaise;
     /**
      * ISO 4217 code of the organization's billing currency; the unit for `amount` and `periodToDateSpend`.
      */
@@ -185,6 +222,42 @@ export interface GetEffectiveSpendLimitsItemActorUserActor {
      * Tagged ID of the user.
      */
     userId: string;
+}
+
+export interface GetEffectiveSpendLimitsItemAutoRaise {
+    /**
+     * RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+     */
+    expiresAt: string;
+    /**
+     * What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+     */
+    revertsTo: outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsTo;
+    /**
+     * Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+     */
+    spendLimitIncreaseRequestId: string;
+}
+
+export interface GetEffectiveSpendLimitsItemAutoRaiseRevertsTo {
+    /**
+     * Always `amount` for this variant.
+     */
+    amount: outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount;
+    /**
+     * Always `inherited` for this variant.
+     */
+    inherited: outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited;
+}
+
+export interface GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount {
+    /**
+     * The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+     */
+    amount: string;
+}
+
+export interface GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited {
 }
 
 export interface GetEffectiveSpendLimitsItemScope {
@@ -644,6 +717,10 @@ export interface GetModelsItem {
 
 export interface GetModelsItemCapabilities {
     /**
+     * Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+     */
+    asyncTools: outputs.GetModelsItemCapabilitiesAsyncTools;
+    /**
      * Whether the model supports the Batch API.
      */
     batch: outputs.GetModelsItemCapabilitiesBatch;
@@ -683,6 +760,13 @@ export interface GetModelsItemCapabilities {
      * Thinking capability and supported type configurations.
      */
     thinking: outputs.GetModelsItemCapabilitiesThinking;
+}
+
+export interface GetModelsItemCapabilitiesAsyncTools {
+    /**
+     * Whether this capability is supported by the model.
+     */
+    supported: boolean;
 }
 
 export interface GetModelsItemCapabilitiesBatch {
@@ -1159,6 +1243,23 @@ export interface GetRbacRolePermissionsItemResourceOrganization {
     organizationId: string;
 }
 
+export interface GetRbacRoleSource {
+    /**
+     * Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+     */
+    builtIn: outputs.GetRbacRoleSourceBuiltIn;
+    /**
+     * The organization's administrators can change and delete the RBAC Role.
+     */
+    custom: outputs.GetRbacRoleSourceCustom;
+}
+
+export interface GetRbacRoleSourceBuiltIn {
+}
+
+export interface GetRbacRoleSourceCustom {
+}
+
 export interface GetRbacRolesItem {
     /**
      * RFC 3339 datetime string indicating when the RBAC Role was created.
@@ -1174,13 +1275,29 @@ export interface GetRbacRolesItem {
     id: string;
     /**
      * Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-     * Available values: "builtIn", "custom".
      */
-    source: string;
+    source: outputs.GetRbacRolesItemSource;
     /**
      * RFC 3339 datetime string indicating when the RBAC Role was last updated.
      */
     updatedAt: string;
+}
+
+export interface GetRbacRolesItemSource {
+    /**
+     * Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+     */
+    builtIn: outputs.GetRbacRolesItemSourceBuiltIn;
+    /**
+     * The organization's administrators can change and delete the RBAC Role.
+     */
+    custom: outputs.GetRbacRolesItemSourceCustom;
+}
+
+export interface GetRbacRolesItemSourceBuiltIn {
+}
+
+export interface GetRbacRolesItemSourceCustom {
 }
 
 export interface GetServiceAccountsItem {
@@ -1213,7 +1330,7 @@ export interface GetServiceAccountsItem {
      */
     name: string;
     /**
-     * Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+     * Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
      * Available values: "admin", "developer".
      */
     organizationRole: string;
@@ -1275,6 +1392,239 @@ export interface GetSkillsItemSource {
      * Where the Skill comes from.
      */
     type: string;
+}
+
+export interface GetTelemetryDestinationDeliveryHealth {
+    /**
+     * The most recent results of the deliveries of spans to this destination.
+     */
+    traces: outputs.GetTelemetryDestinationDeliveryHealthTraces;
+}
+
+export interface GetTelemetryDestinationDeliveryHealthTraces {
+    /**
+     * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+     */
+    lastError: string;
+    /**
+     * Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+     */
+    lastErrorAt: string;
+    /**
+     * Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+     */
+    lastSuccessAt: string;
+}
+
+export interface GetTelemetryDestinationState {
+    disabled: outputs.GetTelemetryDestinationStateDisabled;
+    enabled: outputs.GetTelemetryDestinationStateEnabled;
+}
+
+export interface GetTelemetryDestinationStateDisabled {
+    /**
+     * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+     */
+    reason: outputs.GetTelemetryDestinationStateDisabledReason;
+}
+
+export interface GetTelemetryDestinationStateDisabledReason {
+    caller: outputs.GetTelemetryDestinationStateDisabledReasonCaller;
+    invalidAddress: outputs.GetTelemetryDestinationStateDisabledReasonInvalidAddress;
+    redirect: outputs.GetTelemetryDestinationStateDisabledReasonRedirect;
+    sustainedFailure: outputs.GetTelemetryDestinationStateDisabledReasonSustainedFailure;
+}
+
+export interface GetTelemetryDestinationStateDisabledReasonCaller {
+}
+
+export interface GetTelemetryDestinationStateDisabledReasonInvalidAddress {
+}
+
+export interface GetTelemetryDestinationStateDisabledReasonRedirect {
+}
+
+export interface GetTelemetryDestinationStateDisabledReasonSustainedFailure {
+}
+
+export interface GetTelemetryDestinationStateEnabled {
+}
+
+export interface GetTelemetryDestinationTraces {
+    /**
+     * What the exported spans contain.
+     * Available values: "metadataOnly", "content".
+     */
+    contentMode: string;
+    /**
+     * Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+     */
+    enabled: boolean;
+    /**
+     * The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+     */
+    endpointUrl: string;
+    /**
+     * The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+     *
+     * Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
+     */
+    maxContentBytes: number;
+}
+
+export interface GetTelemetryDestinationWorkspaces {
+    all: outputs.GetTelemetryDestinationWorkspacesAll;
+    exclude: outputs.GetTelemetryDestinationWorkspacesExclude;
+    include: outputs.GetTelemetryDestinationWorkspacesInclude;
+}
+
+export interface GetTelemetryDestinationWorkspacesAll {
+}
+
+export interface GetTelemetryDestinationWorkspacesExclude {
+}
+
+export interface GetTelemetryDestinationWorkspacesInclude {
+}
+
+export interface GetTelemetryDestinationsItem {
+    /**
+     * Time the destination was created.
+     */
+    createdAt: string;
+    /**
+     * The most recent delivery results for this destination.
+     */
+    deliveryHealth: outputs.GetTelemetryDestinationsItemDeliveryHealth;
+    /**
+     * Human-readable name for the destination. Null when none was set.
+     */
+    displayName: string;
+    /**
+     * The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
+     */
+    endpointUrl: string;
+    /**
+     * Names of the registered request headers. Header values are write-only and are never returned.
+     */
+    headerNames: string[];
+    /**
+     * The unique ID of the destination (`tdst_...`).
+     */
+    id: string;
+    /**
+     * Whether the destination receives deliveries.
+     *
+     * Terraform does not change `state`. To enable a destination again after the API disables it, use the Console or the API. `terraform apply -replace` also gives an enabled destination, but it deletes the old one first, so export stops if the API refuses the new one.
+     */
+    state: outputs.GetTelemetryDestinationsItemState;
+    /**
+     * The destination's settings for the traces it receives.
+     */
+    traces: outputs.GetTelemetryDestinationsItemTraces;
+    /**
+     * Time of the last change to the destination's configuration or state. Changes to `deliveryHealth` don't change it.
+     *
+     * An update that sets a header value always changes it, even when the value is the same as before. Adding or removing a single workspace on the destination's list doesn't change it. An update that changes the list does.
+     */
+    updatedAt: string;
+    /**
+     * Which of the organization's workspaces the destination covers.
+     */
+    workspaces: outputs.GetTelemetryDestinationsItemWorkspaces;
+}
+
+export interface GetTelemetryDestinationsItemDeliveryHealth {
+    /**
+     * The most recent results of the deliveries of spans to this destination.
+     */
+    traces: outputs.GetTelemetryDestinationsItemDeliveryHealthTraces;
+}
+
+export interface GetTelemetryDestinationsItemDeliveryHealthTraces {
+    /**
+     * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+     */
+    lastError: string;
+    /**
+     * Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+     */
+    lastErrorAt: string;
+    /**
+     * Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+     */
+    lastSuccessAt: string;
+}
+
+export interface GetTelemetryDestinationsItemState {
+    disabled: outputs.GetTelemetryDestinationsItemStateDisabled;
+    enabled: outputs.GetTelemetryDestinationsItemStateEnabled;
+}
+
+export interface GetTelemetryDestinationsItemStateDisabled {
+    /**
+     * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+     */
+    reason: outputs.GetTelemetryDestinationsItemStateDisabledReason;
+}
+
+export interface GetTelemetryDestinationsItemStateDisabledReason {
+    caller: outputs.GetTelemetryDestinationsItemStateDisabledReasonCaller;
+    invalidAddress: outputs.GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress;
+    redirect: outputs.GetTelemetryDestinationsItemStateDisabledReasonRedirect;
+    sustainedFailure: outputs.GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure;
+}
+
+export interface GetTelemetryDestinationsItemStateDisabledReasonCaller {
+}
+
+export interface GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress {
+}
+
+export interface GetTelemetryDestinationsItemStateDisabledReasonRedirect {
+}
+
+export interface GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure {
+}
+
+export interface GetTelemetryDestinationsItemStateEnabled {
+}
+
+export interface GetTelemetryDestinationsItemTraces {
+    /**
+     * What the exported spans contain.
+     * Available values: "metadataOnly", "content".
+     */
+    contentMode: string;
+    /**
+     * Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+     */
+    enabled: boolean;
+    /**
+     * The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+     */
+    endpointUrl: string;
+    /**
+     * The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+     *
+     * Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
+     */
+    maxContentBytes: number;
+}
+
+export interface GetTelemetryDestinationsItemWorkspaces {
+    all: outputs.GetTelemetryDestinationsItemWorkspacesAll;
+    exclude: outputs.GetTelemetryDestinationsItemWorkspacesExclude;
+    include: outputs.GetTelemetryDestinationsItemWorkspacesInclude;
+}
+
+export interface GetTelemetryDestinationsItemWorkspacesAll {
+}
+
+export interface GetTelemetryDestinationsItemWorkspacesExclude {
+}
+
+export interface GetTelemetryDestinationsItemWorkspacesInclude {
 }
 
 export interface GetWorkspaceDataResidency {
@@ -1398,9 +1748,8 @@ export interface GetWorkspaceRateLimitsItemLimit {
     orgLimit: number;
     /**
      * Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-     * Available values: "workspace", "organization".
      */
-    source: string;
+    source: outputs.GetWorkspaceRateLimitsItemLimitSource;
     /**
      * The limiter type (for example, `requestsPerMinute` or `inputTokensPerMinuteCacheAware`).
      */
@@ -1409,6 +1758,23 @@ export interface GetWorkspaceRateLimitsItemLimit {
      * The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
      */
     value: number;
+}
+
+export interface GetWorkspaceRateLimitsItemLimitSource {
+    /**
+     * Always `organization`: no workspace-level override is stored, so the organization's value applies.
+     */
+    organization: outputs.GetWorkspaceRateLimitsItemLimitSourceOrganization;
+    /**
+     * Always `workspace`: a workspace-level override is stored.
+     */
+    workspace: outputs.GetWorkspaceRateLimitsItemLimitSourceWorkspace;
+}
+
+export interface GetWorkspaceRateLimitsItemLimitSourceOrganization {
+}
+
+export interface GetWorkspaceRateLimitsItemLimitSourceWorkspace {
 }
 
 export interface GetWorkspacesItem {
@@ -1508,6 +1874,108 @@ export interface SkillFile {
     source?: string;
 }
 
+export interface TelemetryDestinationDeliveryHealth {
+    /**
+     * The most recent results of the deliveries of spans to this destination.
+     */
+    traces: outputs.TelemetryDestinationDeliveryHealthTraces;
+}
+
+export interface TelemetryDestinationDeliveryHealthTraces {
+    /**
+     * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+     */
+    lastError: string;
+    /**
+     * Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+     */
+    lastErrorAt: string;
+    /**
+     * Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+     */
+    lastSuccessAt: string;
+}
+
+export interface TelemetryDestinationState {
+    disabled: outputs.TelemetryDestinationStateDisabled;
+    enabled: outputs.TelemetryDestinationStateEnabled;
+}
+
+export interface TelemetryDestinationStateDisabled {
+    /**
+     * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+     */
+    reason: outputs.TelemetryDestinationStateDisabledReason;
+}
+
+export interface TelemetryDestinationStateDisabledReason {
+    caller: outputs.TelemetryDestinationStateDisabledReasonCaller;
+    invalidAddress: outputs.TelemetryDestinationStateDisabledReasonInvalidAddress;
+    redirect: outputs.TelemetryDestinationStateDisabledReasonRedirect;
+    sustainedFailure: outputs.TelemetryDestinationStateDisabledReasonSustainedFailure;
+}
+
+export interface TelemetryDestinationStateDisabledReasonCaller {
+}
+
+export interface TelemetryDestinationStateDisabledReasonInvalidAddress {
+}
+
+export interface TelemetryDestinationStateDisabledReasonRedirect {
+}
+
+export interface TelemetryDestinationStateDisabledReasonSustainedFailure {
+}
+
+export interface TelemetryDestinationStateEnabled {
+}
+
+export interface TelemetryDestinationTraces {
+    /**
+     * What the exported spans contain. Defaults to `metadataOnly` on create.
+     */
+    contentMode: string;
+    /**
+     * Whether the destination receives traces. Defaults to true on create. It cannot be null.
+     *
+     * In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+     */
+    enabled: boolean;
+    /**
+     * The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+     */
+    endpointUrl?: string;
+    /**
+     * The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+     *
+     * On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+     */
+    maxContentBytes?: number;
+}
+
+export interface TelemetryDestinationWorkspaces {
+    all?: outputs.TelemetryDestinationWorkspacesAll;
+    exclude?: outputs.TelemetryDestinationWorkspacesExclude;
+    include?: outputs.TelemetryDestinationWorkspacesInclude;
+}
+
+export interface TelemetryDestinationWorkspacesAll {
+}
+
+export interface TelemetryDestinationWorkspacesExclude {
+    /**
+     * The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+     */
+    workspaceIds?: string[];
+}
+
+export interface TelemetryDestinationWorkspacesInclude {
+    /**
+     * The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+     */
+    workspaceIds?: string[];
+}
+
 export interface WorkspaceDataResidency {
     /**
      * Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
@@ -1560,10 +2028,9 @@ export namespace beta {
 
     export interface AgentModel {
         /**
-         * How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-         * Available values: "low", "medium", "high", "xhigh", "max".
+         * How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
          */
-        effort: string;
+        effort: outputs.beta.AgentModelEffort;
         /**
          * The model that will power your agent.
          */
@@ -1577,6 +2044,29 @@ export namespace beta {
          * Available values: "standard", "fast".
          */
         speed: string;
+    }
+
+    export interface AgentModelEffort {
+        high?: outputs.beta.AgentModelEffortHigh;
+        low?: outputs.beta.AgentModelEffortLow;
+        max?: outputs.beta.AgentModelEffortMax;
+        medium?: outputs.beta.AgentModelEffortMedium;
+        xhigh?: outputs.beta.AgentModelEffortXhigh;
+    }
+
+    export interface AgentModelEffortHigh {
+    }
+
+    export interface AgentModelEffortLow {
+    }
+
+    export interface AgentModelEffortMax {
+    }
+
+    export interface AgentModelEffortMedium {
+    }
+
+    export interface AgentModelEffortXhigh {
     }
 
     export interface AgentMultiagent {
@@ -1662,13 +2152,23 @@ export namespace beta {
     export interface AgentMultiagentMultiagent20261001SubagentsEnabled {
         /**
          * Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-         * Available values: "enabled", "disabled".
          */
-        inlineAgents: string;
+        inlineAgents: outputs.beta.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgents;
         /**
          * Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `workflows.predefined_agents`, and an agent in one list is not added to the other.
          */
         predefinedAgents?: outputs.beta.AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent[];
+    }
+
+    export interface AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgents {
+        disabled?: outputs.beta.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabled;
+        enabled?: outputs.beta.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabled;
+    }
+
+    export interface AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabled {
+    }
+
+    export interface AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabled {
     }
 
     export interface AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent {
@@ -1704,13 +2204,23 @@ export namespace beta {
     export interface AgentMultiagentMultiagent20261001WorkflowsEnabled {
         /**
          * Whether a run's plan can define inline agents. Defaults to enabled.
-         * Available values: "enabled", "disabled".
          */
-        inlineAgents: string;
+        inlineAgents: outputs.beta.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents;
         /**
          * Predefined agents that a run's plan can use. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `subagents.predefined_agents`, and an agent in one list is not added to the other.
          */
         predefinedAgents?: outputs.beta.AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent[];
+    }
+
+    export interface AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents {
+        disabled?: outputs.beta.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabled;
+        enabled?: outputs.beta.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabled;
+    }
+
+    export interface AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabled {
+    }
+
+    export interface AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabled {
     }
 
     export interface AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent {
@@ -1797,9 +2307,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401ConfigBashPermissionPolicy;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigBashPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigEdit {
@@ -1809,9 +2333,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401ConfigEditPermissionPolicy;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigEditPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigGlob {
@@ -1821,9 +2359,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401ConfigGlobPermissionPolicy;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGlobPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigGrep {
@@ -1833,9 +2385,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401ConfigGrepPermissionPolicy;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGrepPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigRead {
@@ -1845,9 +2411,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401ConfigReadPermissionPolicy;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigReadPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigWebFetch {
@@ -1869,13 +2449,27 @@ export namespace beta {
         maxContentTokens?: number;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy;
         /**
          * Which sources contribute URLs the tool may fetch. Omit to allow every source.
          */
         urlSources?: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSources;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSources {
@@ -1889,9 +2483,8 @@ export namespace beta {
         serverToolResults?: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults;
         /**
          * Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-         * Available values: "all", "none".
          */
-        userInput?: string;
+        userInput?: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput;
     }
 
     export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults {
@@ -1976,6 +2569,17 @@ export namespace beta {
         name: string;
     }
 
+    export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput {
+        all?: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll;
+        none?: outputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone {
+    }
+
     export interface AgentToolAgentToolset20260401ConfigWebSearch {
         /**
          * Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
@@ -1991,13 +2595,27 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy;
         /**
          * Approximate user location for search result localization.
          */
         userLocation?: outputs.beta.AgentToolAgentToolset20260401ConfigWebSearchUserLocation;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigWebSearchUserLocation {
@@ -2026,9 +2644,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401ConfigWritePermissionPolicy;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWritePermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401DefaultConfig {
@@ -2037,10 +2669,24 @@ export namespace beta {
          */
         enabled: boolean;
         /**
-         * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
+         * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolAgentToolset20260401DefaultConfigPermissionPolicy;
+    }
+
+    export interface AgentToolAgentToolset20260401DefaultConfigPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto {
     }
 
     export interface AgentToolCustom {
@@ -2056,6 +2702,25 @@ export namespace beta {
          * Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
          */
         name?: string;
+        /**
+         * Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+         */
+        permissionPolicy: outputs.beta.AgentToolCustomPermissionPolicy;
+    }
+
+    export interface AgentToolCustomPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolCustomPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolCustomPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolCustomPermissionPolicyAuto;
+    }
+
+    export interface AgentToolCustomPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolCustomPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolCustomPermissionPolicyAuto {
     }
 
     export interface AgentToolMcpToolset {
@@ -2084,9 +2749,23 @@ export namespace beta {
         name: string;
         /**
          * Permission policy for this tool. Overrides the `defaultConfig` setting.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolMcpToolsetConfigPermissionPolicy;
+    }
+
+    export interface AgentToolMcpToolsetConfigPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolMcpToolsetConfigPermissionPolicyAuto;
+    }
+
+    export interface AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolMcpToolsetConfigPermissionPolicyAuto {
     }
 
     export interface AgentToolMcpToolsetDefaultConfig {
@@ -2095,15 +2774,42 @@ export namespace beta {
          */
         enabled: boolean;
         /**
-         * Default permission policy for tools from this server.
-         * Available values: "always*allow", "always*ask", "auto".
+         * Default permission policy for tools from this server. Defaults to always*ask.
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.AgentToolMcpToolsetDefaultConfigPermissionPolicy;
+    }
+
+    export interface AgentToolMcpToolsetDefaultConfigPermissionPolicy {
+        alwaysAllow?: outputs.beta.AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.AgentToolMcpToolsetDefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolMcpToolsetDefaultConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentCreatedBy {
+        iamUserActor: outputs.beta.BedrockAgentCreatedByIamUserActor;
         personActor: outputs.beta.BedrockAgentCreatedByPersonActor;
         roleActor: outputs.beta.BedrockAgentCreatedByRoleActor;
+        rootUserActor: outputs.beta.BedrockAgentCreatedByRootUserActor;
+    }
+
+    export interface BedrockAgentCreatedByIamUserActor {
+        /**
+         * The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+         */
+        arn: string;
+        /**
+         * The IAM user's unique ID.
+         */
+        iamUserId: string;
     }
 
     export interface BedrockAgentCreatedByPersonActor {
@@ -2126,6 +2832,13 @@ export namespace beta {
          * The IAM role's unique ID.
          */
         roleId: string;
+    }
+
+    export interface BedrockAgentCreatedByRootUserActor {
+        /**
+         * The root user's ARN.
+         */
+        arn: string;
     }
 
     export interface BedrockAgentExecutionIdentity {
@@ -2156,10 +2869,9 @@ export namespace beta {
 
     export interface BedrockAgentModel {
         /**
-         * How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-         * Available values: "low", "medium", "high", "xhigh", "max".
+         * How hard Claude works on each inference call. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
          */
-        effort: string;
+        effort: outputs.beta.BedrockAgentModelEffort;
         /**
          * The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.
          */
@@ -2173,6 +2885,29 @@ export namespace beta {
          * Available values: "standard", "fast".
          */
         speed: string;
+    }
+
+    export interface BedrockAgentModelEffort {
+        high?: outputs.beta.BedrockAgentModelEffortHigh;
+        low?: outputs.beta.BedrockAgentModelEffortLow;
+        max?: outputs.beta.BedrockAgentModelEffortMax;
+        medium?: outputs.beta.BedrockAgentModelEffortMedium;
+        xhigh?: outputs.beta.BedrockAgentModelEffortXhigh;
+    }
+
+    export interface BedrockAgentModelEffortHigh {
+    }
+
+    export interface BedrockAgentModelEffortLow {
+    }
+
+    export interface BedrockAgentModelEffortMax {
+    }
+
+    export interface BedrockAgentModelEffortMedium {
+    }
+
+    export interface BedrockAgentModelEffortXhigh {
     }
 
     export interface BedrockAgentMultiagent {
@@ -2271,9 +3006,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigEdit {
@@ -2283,9 +3032,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigGlob {
@@ -2295,9 +3058,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigGrep {
@@ -2307,9 +3084,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigRead {
@@ -2319,9 +3110,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigWebFetch {
@@ -2343,13 +3148,27 @@ export namespace beta {
         maxContentTokens?: number;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy;
         /**
          * Which sources contribute URLs the tool may fetch. Omit to allow every source.
          */
         urlSources?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSources;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSources {
@@ -2363,9 +3182,8 @@ export namespace beta {
         serverToolResults?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults;
         /**
          * Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-         * Available values: "all", "none".
          */
-        userInput?: string;
+        userInput?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput;
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults {
@@ -2450,6 +3268,17 @@ export namespace beta {
         name: string;
     }
 
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput {
+        all?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll;
+        none?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone {
+    }
+
     export interface BedrockAgentToolAgentToolset20260401ConfigWebSearch {
         /**
          * Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
@@ -2465,13 +3294,27 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy;
         /**
          * Approximate user location for search result localization.
          */
         userLocation?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation {
@@ -2500,9 +3343,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicy;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401DefaultConfig {
@@ -2512,9 +3369,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolCustom {
@@ -2530,6 +3401,25 @@ export namespace beta {
          * Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
          */
         name?: string;
+        /**
+         * Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always*allow.
+         */
+        permissionPolicy: outputs.beta.BedrockAgentToolCustomPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolCustomPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolCustomPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolCustomPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolCustomPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolCustomPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolCustomPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolCustomPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolMcpToolset {
@@ -2558,9 +3448,23 @@ export namespace beta {
         name: string;
         /**
          * Permission policy for this tool. Overrides the `defaultConfig` setting.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolMcpToolsetConfigPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolMcpToolsetConfigPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolMcpToolsetConfigPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolMcpToolsetConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolMcpToolsetDefaultConfig {
@@ -2570,9 +3474,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Default permission policy for tools from this server.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolMemoryToolset20261030 {
@@ -2598,14 +3516,28 @@ export namespace beta {
         name: string;
         /**
          * Permission policy for this tool. Overrides the default*config setting.
-         * Available values: "always*allow", "alwaysAsk", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy;
         /**
          * Optional. Must equal `name`.
          * Available values: "memory*list", "memory*read", "memory*search", "memory*write", "memory*str*replace", "memory*append", "memory*delete".
          */
         type: string;
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolMemoryToolset20261030DefaultConfig {
@@ -2615,9 +3547,23 @@ export namespace beta {
         enabled: boolean;
         /**
          * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicy;
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicy {
+        alwaysAllow?: outputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk?: outputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAsk;
+        auto?: outputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAuto {
     }
 
     export interface BedrockMemoryPrecondition {
@@ -2639,8 +3585,21 @@ export namespace beta {
     }
 
     export interface BedrockMemoryStoreCreatedBy {
+        iamUserActor: outputs.beta.BedrockMemoryStoreCreatedByIamUserActor;
         personActor: outputs.beta.BedrockMemoryStoreCreatedByPersonActor;
         roleActor: outputs.beta.BedrockMemoryStoreCreatedByRoleActor;
+        rootUserActor: outputs.beta.BedrockMemoryStoreCreatedByRootUserActor;
+    }
+
+    export interface BedrockMemoryStoreCreatedByIamUserActor {
+        /**
+         * The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+         */
+        arn: string;
+        /**
+         * The IAM user's unique ID.
+         */
+        iamUserId: string;
     }
 
     export interface BedrockMemoryStoreCreatedByPersonActor {
@@ -2665,6 +3624,13 @@ export namespace beta {
         roleId: string;
     }
 
+    export interface BedrockMemoryStoreCreatedByRootUserActor {
+        /**
+         * The root user's ARN.
+         */
+        arn: string;
+    }
+
     export interface ClaudeTagSlackChannelSettings {
         /**
          * Whether Claude is on. `true` on a channel turns Claude on in it even when its workspace stores `false`. Null clears it.
@@ -2676,9 +3642,8 @@ export namespace beta {
         environmentId?: string;
         /**
          * What Claude does in a channel while a Slack guest is in it. Null clears it.
-         * Available values: "allow", "restrict", "channelOnly".
          */
-        guestPolicy?: string;
+        guestPolicy?: outputs.beta.ClaudeTagSlackChannelSettingsGuestPolicy;
         /**
          * Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
          */
@@ -2689,9 +3654,42 @@ export namespace beta {
         model?: string;
         /**
          * How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-         * Available values: "automatic", "mentionOnly", "alwaysAwake", "thread".
          */
-        replyMode: string;
+        replyMode: outputs.beta.ClaudeTagSlackChannelSettingsReplyMode;
+    }
+
+    export interface ClaudeTagSlackChannelSettingsGuestPolicy {
+        allow?: outputs.beta.ClaudeTagSlackChannelSettingsGuestPolicyAllow;
+        channelOnly?: outputs.beta.ClaudeTagSlackChannelSettingsGuestPolicyChannelOnly;
+        restrict?: outputs.beta.ClaudeTagSlackChannelSettingsGuestPolicyRestrict;
+    }
+
+    export interface ClaudeTagSlackChannelSettingsGuestPolicyAllow {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsGuestPolicyChannelOnly {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsGuestPolicyRestrict {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyMode {
+        alwaysAwake?: outputs.beta.ClaudeTagSlackChannelSettingsReplyModeAlwaysAwake;
+        automatic?: outputs.beta.ClaudeTagSlackChannelSettingsReplyModeAutomatic;
+        mentionOnly?: outputs.beta.ClaudeTagSlackChannelSettingsReplyModeMentionOnly;
+        thread?: outputs.beta.ClaudeTagSlackChannelSettingsReplyModeThread;
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyModeAlwaysAwake {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyModeAutomatic {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyModeMentionOnly {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyModeThread {
     }
 
     export interface ClaudeTagSlackChannelSlack {
@@ -3067,9 +4065,8 @@ export namespace beta {
         environmentId?: string;
         /**
          * What Claude does in a channel while a Slack guest is in it. Null clears it.
-         * Available values: "allow", "restrict", "channelOnly".
          */
-        guestPolicy?: string;
+        guestPolicy?: outputs.beta.ClaudeTagSlackWorkspaceSettingsGuestPolicy;
         /**
          * Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
          */
@@ -3080,9 +4077,42 @@ export namespace beta {
         model?: string;
         /**
          * How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-         * Available values: "automatic", "mentionOnly", "alwaysAwake", "thread".
          */
-        replyMode: string;
+        replyMode: outputs.beta.ClaudeTagSlackWorkspaceSettingsReplyMode;
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsGuestPolicy {
+        allow?: outputs.beta.ClaudeTagSlackWorkspaceSettingsGuestPolicyAllow;
+        channelOnly?: outputs.beta.ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnly;
+        restrict?: outputs.beta.ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrict;
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsGuestPolicyAllow {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnly {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrict {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyMode {
+        alwaysAwake?: outputs.beta.ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwake;
+        automatic?: outputs.beta.ClaudeTagSlackWorkspaceSettingsReplyModeAutomatic;
+        mentionOnly?: outputs.beta.ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnly;
+        thread?: outputs.beta.ClaudeTagSlackWorkspaceSettingsReplyModeThread;
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwake {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyModeAutomatic {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnly {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyModeThread {
     }
 
     export interface ClaudeTagSlackWorkspaceSlack {
@@ -3458,6 +4488,17 @@ export namespace beta {
         version: number;
     }
 
+    export interface DeploymentAsyncTools {
+        disabled?: outputs.beta.DeploymentAsyncToolsDisabled;
+        enabled?: outputs.beta.DeploymentAsyncToolsEnabled;
+    }
+
+    export interface DeploymentAsyncToolsDisabled {
+    }
+
+    export interface DeploymentAsyncToolsEnabled {
+    }
+
     export interface DeploymentBudget {
         limit: outputs.beta.DeploymentBudgetLimit;
     }
@@ -3659,9 +4700,67 @@ export namespace beta {
     export interface DeploymentPausedReasonError {
         /**
          * The failed run's error.
-         * Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
          */
-        error: string;
+        error: outputs.beta.DeploymentPausedReasonErrorError;
+    }
+
+    export interface DeploymentPausedReasonErrorError {
+        agentArchivedError: outputs.beta.DeploymentPausedReasonErrorErrorAgentArchivedError;
+        environmentArchivedError: outputs.beta.DeploymentPausedReasonErrorErrorEnvironmentArchivedError;
+        environmentNotFoundError: outputs.beta.DeploymentPausedReasonErrorErrorEnvironmentNotFoundError;
+        fileNotFoundError: outputs.beta.DeploymentPausedReasonErrorErrorFileNotFoundError;
+        mcpEgressBlockedError: outputs.beta.DeploymentPausedReasonErrorErrorMcpEgressBlockedError;
+        memoryStoreArchivedError: outputs.beta.DeploymentPausedReasonErrorErrorMemoryStoreArchivedError;
+        organizationDisabledError: outputs.beta.DeploymentPausedReasonErrorErrorOrganizationDisabledError;
+        selfHostedResourcesUnsupportedError: outputs.beta.DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedError;
+        sessionResourceNotFoundError: outputs.beta.DeploymentPausedReasonErrorErrorSessionResourceNotFoundError;
+        skillNotFoundError: outputs.beta.DeploymentPausedReasonErrorErrorSkillNotFoundError;
+        unknownError: outputs.beta.DeploymentPausedReasonErrorErrorUnknownError;
+        vaultArchivedError: outputs.beta.DeploymentPausedReasonErrorErrorVaultArchivedError;
+        vaultNotFoundError: outputs.beta.DeploymentPausedReasonErrorErrorVaultNotFoundError;
+        workspaceArchivedError: outputs.beta.DeploymentPausedReasonErrorErrorWorkspaceArchivedError;
+    }
+
+    export interface DeploymentPausedReasonErrorErrorAgentArchivedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorEnvironmentArchivedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorEnvironmentNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorFileNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorMcpEgressBlockedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorMemoryStoreArchivedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorOrganizationDisabledError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorSessionResourceNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorSkillNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorUnknownError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorVaultArchivedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorVaultNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorWorkspaceArchivedError {
     }
 
     export interface DeploymentPausedReasonManual {
@@ -3852,6 +4951,88 @@ export namespace beta {
     export interface EnvironmentConfigSelfHosted {
     }
 
+    export interface ExternalStorageProviderConfig {
+        aws?: outputs.beta.ExternalStorageProviderConfigAws;
+        gcp?: outputs.beta.ExternalStorageProviderConfigGcp;
+    }
+
+    export interface ExternalStorageProviderConfigAws {
+        /**
+         * 12-digit ID of the AWS account that owns the bucket.
+         */
+        accountId?: string;
+        /**
+         * The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit.
+         */
+        bucketName?: string;
+        /**
+         * The bucket's AWS region. Activating the storage fails if Anthropic can't use buckets in that region.
+         */
+        region?: string;
+    }
+
+    export interface ExternalStorageProviderConfigGcp {
+        /**
+         * The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit. It can't start with `goog` or contain `google`.
+         */
+        bucketName?: string;
+        /**
+         * Project number, not project ID, of the Google Cloud project that holds the bucket.
+         */
+        projectNumber?: string;
+        /**
+         * The bucket's Google Cloud region, such as `us-east5`: one of the single regions that the setup guide lists. Dual-regions and multi-regions aren't supported.
+         */
+        region?: string;
+    }
+
+    export interface ExternalStorageStatus {
+        active: outputs.beta.ExternalStorageStatusActive;
+        available: outputs.beta.ExternalStorageStatusAvailable;
+        draining: outputs.beta.ExternalStorageStatusDraining;
+        pendingConfiguration: outputs.beta.ExternalStorageStatusPendingConfiguration;
+    }
+
+    export interface ExternalStorageStatusActive {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+    }
+
+    export interface ExternalStorageStatusAvailable {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+    }
+
+    export interface ExternalStorageStatusDraining {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+        /**
+         * True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+         */
+        removalStarted: boolean;
+    }
+
+    export interface ExternalStorageStatusPendingConfiguration {
+    }
+
     export interface GetAgentExecutionIdentity {
         awsRole: outputs.beta.GetAgentExecutionIdentityAwsRole;
         serviceAccount: outputs.beta.GetAgentExecutionIdentityServiceAccount;
@@ -3879,9 +5060,8 @@ export namespace beta {
     export interface GetAgentModel {
         /**
          * How hard Claude works on each inference call. One of `low`, `medium`, `high`, `xhigh`, `max`. Always present; resolved to the per-model default at save time when not supplied.
-         * Available values: "low", "medium", "high", "xhigh", "max".
          */
-        effort: string;
+        effort: outputs.beta.GetAgentModelEffort;
         /**
          * The model that will power your agent.
          */
@@ -3895,6 +5075,29 @@ export namespace beta {
          * Available values: "standard", "fast".
          */
         speed: string;
+    }
+
+    export interface GetAgentModelEffort {
+        high: outputs.beta.GetAgentModelEffortHigh;
+        low: outputs.beta.GetAgentModelEffortLow;
+        max: outputs.beta.GetAgentModelEffortMax;
+        medium: outputs.beta.GetAgentModelEffortMedium;
+        xhigh: outputs.beta.GetAgentModelEffortXhigh;
+    }
+
+    export interface GetAgentModelEffortHigh {
+    }
+
+    export interface GetAgentModelEffortLow {
+    }
+
+    export interface GetAgentModelEffortMax {
+    }
+
+    export interface GetAgentModelEffortMedium {
+    }
+
+    export interface GetAgentModelEffortXhigh {
     }
 
     export interface GetAgentMultiagent {
@@ -3967,13 +5170,23 @@ export namespace beta {
     export interface GetAgentMultiagentMultiagent20261001SubagentsEnabled {
         /**
          * Whether the agent can define inline agents, which are not saved, when it spawns session threads.
-         * Available values: "enabled", "disabled".
          */
-        inlineAgents: string;
+        inlineAgents: outputs.beta.GetAgentMultiagentMultiagent20261001SubagentsEnabledInlineAgents;
         /**
          * Predefined agents, which are saved agents that this agent can spawn as session threads, each resolved to a specific version.
          */
         predefinedAgents: outputs.beta.GetAgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent[];
+    }
+
+    export interface GetAgentMultiagentMultiagent20261001SubagentsEnabledInlineAgents {
+        disabled: outputs.beta.GetAgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabled;
+        enabled: outputs.beta.GetAgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabled;
+    }
+
+    export interface GetAgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabled {
+    }
+
+    export interface GetAgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabled {
     }
 
     export interface GetAgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent {
@@ -3992,13 +5205,23 @@ export namespace beta {
     export interface GetAgentMultiagentMultiagent20261001WorkflowsEnabled {
         /**
          * Whether a run's plan can define inline agents, which are not saved.
-         * Available values: "enabled", "disabled".
          */
-        inlineAgents: string;
+        inlineAgents: outputs.beta.GetAgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents;
         /**
          * Predefined agents, which are saved agents that a run's plan can use, each resolved to a specific version.
          */
         predefinedAgents: outputs.beta.GetAgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent[];
+    }
+
+    export interface GetAgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents {
+        disabled: outputs.beta.GetAgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabled;
+        enabled: outputs.beta.GetAgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabled;
+    }
+
+    export interface GetAgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabled {
+    }
+
+    export interface GetAgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabled {
     }
 
     export interface GetAgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent {
@@ -4050,45 +5273,115 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401ConfigBashPermissionPolicy;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigBashPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto {
     }
 
     export interface GetAgentToolAgentToolset20260401ConfigEdit {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401ConfigEditPermissionPolicy;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigEditPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto {
     }
 
     export interface GetAgentToolAgentToolset20260401ConfigGlob {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401ConfigGlobPermissionPolicy;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigGlobPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto {
     }
 
     export interface GetAgentToolAgentToolset20260401ConfigGrep {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401ConfigGrepPermissionPolicy;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigGrepPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto {
     }
 
     export interface GetAgentToolAgentToolset20260401ConfigRead {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401ConfigReadPermissionPolicy;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigReadPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto {
     }
 
     export interface GetAgentToolAgentToolset20260401ConfigWebFetch {
@@ -4098,13 +5391,27 @@ export namespace beta {
         maxContentTokens: number;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy;
         /**
          * Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source.
          */
         urlSources: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchUrlSources;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto {
     }
 
     export interface GetAgentToolAgentToolset20260401ConfigWebFetchUrlSources {
@@ -4118,9 +5425,8 @@ export namespace beta {
         serverToolResults: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults;
         /**
          * Whether URLs in the text of user messages may be fetched. Null when not set, which allows them.
-         * Available values: "all", "none".
          */
-        userInput: string;
+        userInput: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput;
     }
 
     export interface GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults {
@@ -4205,19 +5511,44 @@ export namespace beta {
         name: string;
     }
 
+    export interface GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput {
+        all: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll;
+        none: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone {
+    }
+
     export interface GetAgentToolAgentToolset20260401ConfigWebSearch {
         allowedDomains: string[];
         blockedDomains: string[];
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy;
         /**
          * Approximate user location for search result localization.
          */
         userLocation: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebSearchUserLocation;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto {
     }
 
     export interface GetAgentToolAgentToolset20260401ConfigWebSearchUserLocation {
@@ -4243,18 +5574,46 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401ConfigWritePermissionPolicy;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWritePermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto {
     }
 
     export interface GetAgentToolAgentToolset20260401DefaultConfig {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolAgentToolset20260401DefaultConfigPermissionPolicy;
+    }
+
+    export interface GetAgentToolAgentToolset20260401DefaultConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto {
     }
 
     export interface GetAgentToolCustom {
@@ -4264,6 +5623,25 @@ export namespace beta {
          */
         inputSchema: string;
         name: string;
+        /**
+         * Permission policy for this tool. Can be absent when none was set, which means always*allow.
+         */
+        permissionPolicy: outputs.beta.GetAgentToolCustomPermissionPolicy;
+    }
+
+    export interface GetAgentToolCustomPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolCustomPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolCustomPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolCustomPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolCustomPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolCustomPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolCustomPermissionPolicyAuto {
     }
 
     export interface GetAgentToolMcpToolset {
@@ -4280,18 +5658,46 @@ export namespace beta {
         name: string;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolMcpToolsetConfigPermissionPolicy;
+    }
+
+    export interface GetAgentToolMcpToolsetConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolMcpToolsetConfigPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolMcpToolsetConfigPermissionPolicyAuto {
     }
 
     export interface GetAgentToolMcpToolsetDefaultConfig {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentToolMcpToolsetDefaultConfigPermissionPolicy;
+    }
+
+    export interface GetAgentToolMcpToolsetDefaultConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentToolMcpToolsetDefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface GetAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentToolMcpToolsetDefaultConfigPermissionPolicyAuto {
     }
 
     export interface GetAgentsItem {
@@ -4360,9 +5766,8 @@ export namespace beta {
     export interface GetAgentsItemModel {
         /**
          * How hard Claude works on each inference call. One of `low`, `medium`, `high`, `xhigh`, `max`. Always present; resolved to the per-model default at save time when not supplied.
-         * Available values: "low", "medium", "high", "xhigh", "max".
          */
-        effort: string;
+        effort: outputs.beta.GetAgentsItemModelEffort;
         /**
          * The model that will power your agent.
          */
@@ -4376,6 +5781,29 @@ export namespace beta {
          * Available values: "standard", "fast".
          */
         speed: string;
+    }
+
+    export interface GetAgentsItemModelEffort {
+        high: outputs.beta.GetAgentsItemModelEffortHigh;
+        low: outputs.beta.GetAgentsItemModelEffortLow;
+        max: outputs.beta.GetAgentsItemModelEffortMax;
+        medium: outputs.beta.GetAgentsItemModelEffortMedium;
+        xhigh: outputs.beta.GetAgentsItemModelEffortXhigh;
+    }
+
+    export interface GetAgentsItemModelEffortHigh {
+    }
+
+    export interface GetAgentsItemModelEffortLow {
+    }
+
+    export interface GetAgentsItemModelEffortMax {
+    }
+
+    export interface GetAgentsItemModelEffortMedium {
+    }
+
+    export interface GetAgentsItemModelEffortXhigh {
     }
 
     export interface GetAgentsItemMultiagent {
@@ -4448,13 +5876,23 @@ export namespace beta {
     export interface GetAgentsItemMultiagentMultiagent20261001SubagentsEnabled {
         /**
          * Whether the agent can define inline agents, which are not saved, when it spawns session threads.
-         * Available values: "enabled", "disabled".
          */
-        inlineAgents: string;
+        inlineAgents: outputs.beta.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgents;
         /**
          * Predefined agents, which are saved agents that this agent can spawn as session threads, each resolved to a specific version.
          */
         predefinedAgents: outputs.beta.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent[];
+    }
+
+    export interface GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgents {
+        disabled: outputs.beta.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabled;
+        enabled: outputs.beta.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabled;
+    }
+
+    export interface GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabled {
+    }
+
+    export interface GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabled {
     }
 
     export interface GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent {
@@ -4473,13 +5911,23 @@ export namespace beta {
     export interface GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabled {
         /**
          * Whether a run's plan can define inline agents, which are not saved.
-         * Available values: "enabled", "disabled".
          */
-        inlineAgents: string;
+        inlineAgents: outputs.beta.GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgents;
         /**
          * Predefined agents, which are saved agents that a run's plan can use, each resolved to a specific version.
          */
         predefinedAgents: outputs.beta.GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent[];
+    }
+
+    export interface GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgents {
+        disabled: outputs.beta.GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabled;
+        enabled: outputs.beta.GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabled;
+    }
+
+    export interface GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabled {
+    }
+
+    export interface GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabled {
     }
 
     export interface GetAgentsItemMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent {
@@ -4531,45 +5979,115 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigBashPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigBashPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigBashPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigBashPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolAgentToolset20260401ConfigEdit {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigEditPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigEditPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigEditPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigEditPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolAgentToolset20260401ConfigGlob {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigGlobPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigGlobPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigGlobPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigGlobPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolAgentToolset20260401ConfigGrep {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigGrepPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigGrepPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigGrepPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigGrepPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolAgentToolset20260401ConfigRead {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigReadPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigReadPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigReadPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigReadPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetch {
@@ -4579,13 +6097,27 @@ export namespace beta {
         maxContentTokens: number;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchPermissionPolicy;
         /**
          * Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source.
          */
         urlSources: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources {
@@ -4599,9 +6131,8 @@ export namespace beta {
         serverToolResults: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults;
         /**
          * Whether URLs in the text of user messages may be fetched. Null when not set, which allows them.
-         * Available values: "all", "none".
          */
-        userInput: string;
+        userInput: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput;
     }
 
     export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults {
@@ -4686,19 +6217,44 @@ export namespace beta {
         name: string;
     }
 
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput {
+        all: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll;
+        none: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone {
+    }
+
     export interface GetAgentsItemToolAgentToolset20260401ConfigWebSearch {
         allowedDomains: string[];
         blockedDomains: string[];
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicy;
         /**
          * Approximate user location for search result localization.
          */
         userLocation: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebSearchUserLocation;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolAgentToolset20260401ConfigWebSearchUserLocation {
@@ -4724,18 +6280,46 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWritePermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWritePermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401ConfigWritePermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401ConfigWritePermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolAgentToolset20260401DefaultConfig {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolAgentToolset20260401DefaultConfigPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401DefaultConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolAgentToolset20260401DefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolAgentToolset20260401DefaultConfigPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolCustom {
@@ -4745,6 +6329,25 @@ export namespace beta {
          */
         inputSchema: string;
         name: string;
+        /**
+         * Permission policy for this tool. Can be absent when none was set, which means always*allow.
+         */
+        permissionPolicy: outputs.beta.GetAgentsItemToolCustomPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolCustomPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolCustomPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolCustomPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolCustomPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolCustomPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolCustomPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolCustomPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolMcpToolset {
@@ -4761,23 +6364,64 @@ export namespace beta {
         name: string;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolMcpToolsetConfigPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolMcpToolsetConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolMcpToolsetConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolMcpToolsetConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolMcpToolsetConfigPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolMcpToolsetConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolMcpToolsetConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolMcpToolsetConfigPermissionPolicyAuto {
     }
 
     export interface GetAgentsItemToolMcpToolsetDefaultConfig {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetAgentsItemToolMcpToolsetDefaultConfigPermissionPolicy;
+    }
+
+    export interface GetAgentsItemToolMcpToolsetDefaultConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetAgentsItemToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetAgentsItemToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetAgentsItemToolMcpToolsetDefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface GetAgentsItemToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetAgentsItemToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetAgentsItemToolMcpToolsetDefaultConfigPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentCreatedBy {
+        iamUserActor: outputs.beta.GetBedrockAgentCreatedByIamUserActor;
         personActor: outputs.beta.GetBedrockAgentCreatedByPersonActor;
         roleActor: outputs.beta.GetBedrockAgentCreatedByRoleActor;
+        rootUserActor: outputs.beta.GetBedrockAgentCreatedByRootUserActor;
+    }
+
+    export interface GetBedrockAgentCreatedByIamUserActor {
+        /**
+         * The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+         */
+        arn: string;
+        /**
+         * The IAM user's unique ID.
+         */
+        iamUserId: string;
     }
 
     export interface GetBedrockAgentCreatedByPersonActor {
@@ -4800,6 +6444,13 @@ export namespace beta {
          * The IAM role's unique ID.
          */
         roleId: string;
+    }
+
+    export interface GetBedrockAgentCreatedByRootUserActor {
+        /**
+         * The root user's ARN.
+         */
+        arn: string;
     }
 
     export interface GetBedrockAgentExecutionIdentity {
@@ -4831,9 +6482,8 @@ export namespace beta {
     export interface GetBedrockAgentModel {
         /**
          * How hard Claude works on each inference call. One of `low`, `medium`, `high`, `xhigh`, `max`. Always present; resolved to the per-model default at save time when not supplied.
-         * Available values: "low", "medium", "high", "xhigh", "max".
          */
-        effort: string;
+        effort: outputs.beta.GetBedrockAgentModelEffort;
         /**
          * The model that will power your agent.
          */
@@ -4847,6 +6497,29 @@ export namespace beta {
          * Available values: "standard", "fast".
          */
         speed: string;
+    }
+
+    export interface GetBedrockAgentModelEffort {
+        high: outputs.beta.GetBedrockAgentModelEffortHigh;
+        low: outputs.beta.GetBedrockAgentModelEffortLow;
+        max: outputs.beta.GetBedrockAgentModelEffortMax;
+        medium: outputs.beta.GetBedrockAgentModelEffortMedium;
+        xhigh: outputs.beta.GetBedrockAgentModelEffortXhigh;
+    }
+
+    export interface GetBedrockAgentModelEffortHigh {
+    }
+
+    export interface GetBedrockAgentModelEffortLow {
+    }
+
+    export interface GetBedrockAgentModelEffortMax {
+    }
+
+    export interface GetBedrockAgentModelEffortMedium {
+    }
+
+    export interface GetBedrockAgentModelEffortXhigh {
     }
 
     export interface GetBedrockAgentMultiagent {
@@ -4926,45 +6599,115 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401ConfigEdit {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401ConfigGlob {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401ConfigGrep {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401ConfigRead {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetch {
@@ -4974,13 +6717,27 @@ export namespace beta {
         maxContentTokens: number;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy;
         /**
          * Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source.
          */
         urlSources: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSources;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSources {
@@ -4994,9 +6751,8 @@ export namespace beta {
         serverToolResults: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults;
         /**
          * Whether URLs in the text of user messages may be fetched. Null when not set, which allows them.
-         * Available values: "all", "none".
          */
-        userInput: string;
+        userInput: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput;
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults {
@@ -5081,19 +6837,44 @@ export namespace beta {
         name: string;
     }
 
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput {
+        all: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll;
+        none: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone {
+    }
+
     export interface GetBedrockAgentToolAgentToolset20260401ConfigWebSearch {
         allowedDomains: string[];
         blockedDomains: string[];
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy;
         /**
          * Approximate user location for search result localization.
          */
         userLocation: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation {
@@ -5119,18 +6900,46 @@ export namespace beta {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolAgentToolset20260401DefaultConfig {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolCustom {
@@ -5140,6 +6949,25 @@ export namespace beta {
          */
         inputSchema: string;
         name: string;
+        /**
+         * Permission policy for this tool. Can be absent when none was set, which means always*allow.
+         */
+        permissionPolicy: outputs.beta.GetBedrockAgentToolCustomPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolCustomPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolCustomPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolCustomPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolCustomPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolCustomPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolCustomPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolCustomPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolMcpToolset {
@@ -5156,18 +6984,46 @@ export namespace beta {
         name: string;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolMcpToolsetConfigPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolMcpToolsetConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolMcpToolsetConfigPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolMcpToolsetConfigPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolMcpToolsetDefaultConfig {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentToolMemoryToolset20261030 {
@@ -5190,9 +7046,8 @@ export namespace beta {
         name: string;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy;
         /**
          * The same value as `name`.
          * Available values: "memory*list", "memory*read", "memory*search", "memory*write", "memory*str*replace", "memory*append", "memory*delete".
@@ -5200,13 +7055,42 @@ export namespace beta {
         type: string;
     }
 
+    export interface GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAuto {
+    }
+
     export interface GetBedrockAgentToolMemoryToolset20261030DefaultConfig {
         enabled: boolean;
         /**
          * Permission policy for tool execution.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy: string;
+        permissionPolicy: outputs.beta.GetBedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicy;
+    }
+
+    export interface GetBedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicy {
+        alwaysAllow: outputs.beta.GetBedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllow;
+        alwaysAsk: outputs.beta.GetBedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAsk;
+        auto: outputs.beta.GetBedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAuto;
+    }
+
+    export interface GetBedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface GetBedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface GetBedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAuto {
     }
 
     export interface GetBedrockAgentsItem {
@@ -5327,8 +7211,21 @@ export namespace beta {
     }
 
     export interface GetBedrockMemoryStoreCreatedBy {
+        iamUserActor: outputs.beta.GetBedrockMemoryStoreCreatedByIamUserActor;
         personActor: outputs.beta.GetBedrockMemoryStoreCreatedByPersonActor;
         roleActor: outputs.beta.GetBedrockMemoryStoreCreatedByRoleActor;
+        rootUserActor: outputs.beta.GetBedrockMemoryStoreCreatedByRootUserActor;
+    }
+
+    export interface GetBedrockMemoryStoreCreatedByIamUserActor {
+        /**
+         * The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+         */
+        arn: string;
+        /**
+         * The IAM user's unique ID.
+         */
+        iamUserId: string;
     }
 
     export interface GetBedrockMemoryStoreCreatedByPersonActor {
@@ -5351,6 +7248,13 @@ export namespace beta {
          * The IAM role's unique ID.
          */
         roleId: string;
+    }
+
+    export interface GetBedrockMemoryStoreCreatedByRootUserActor {
+        /**
+         * The root user's ARN.
+         */
+        arn: string;
     }
 
     export interface GetBedrockMemoryStoresItem {
@@ -5456,9 +7360,8 @@ export namespace beta {
         environmentId: string;
         /**
          * What Claude does in a channel while a Slack guest is in it. The nearest settings level that sets it decides.
-         * Available values: "allow", "restrict", "channelOnly".
          */
-        guestPolicy: string;
+        guestPolicy: outputs.beta.GetClaudeTagSlackChannelSettingsGuestPolicy;
         /**
          * Instructions for Claude. Instructions add up: the text of every settings level that sets it is joined, broadest first.
          */
@@ -5469,9 +7372,42 @@ export namespace beta {
         model: string;
         /**
          * How Claude takes part in the channel. Only a channel stores one, and no settings level passes one on, so it is always null on a workspace. Null on a channel means the channel stores none yet: Claude then follows the reply mode chosen in Slack, if one was, else `automatic`. A stored reply mode can be changed but never cleared.
-         * Available values: "automatic", "mention*only", "always*awake", "thread".
          */
-        replyMode: string;
+        replyMode: outputs.beta.GetClaudeTagSlackChannelSettingsReplyMode;
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsGuestPolicy {
+        allow: outputs.beta.GetClaudeTagSlackChannelSettingsGuestPolicyAllow;
+        channelOnly: outputs.beta.GetClaudeTagSlackChannelSettingsGuestPolicyChannelOnly;
+        restrict: outputs.beta.GetClaudeTagSlackChannelSettingsGuestPolicyRestrict;
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsGuestPolicyAllow {
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsGuestPolicyChannelOnly {
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsGuestPolicyRestrict {
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsReplyMode {
+        alwaysAwake: outputs.beta.GetClaudeTagSlackChannelSettingsReplyModeAlwaysAwake;
+        automatic: outputs.beta.GetClaudeTagSlackChannelSettingsReplyModeAutomatic;
+        mentionOnly: outputs.beta.GetClaudeTagSlackChannelSettingsReplyModeMentionOnly;
+        thread: outputs.beta.GetClaudeTagSlackChannelSettingsReplyModeThread;
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsReplyModeAlwaysAwake {
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsReplyModeAutomatic {
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsReplyModeMentionOnly {
+    }
+
+    export interface GetClaudeTagSlackChannelSettingsReplyModeThread {
     }
 
     export interface GetClaudeTagSlackChannelSlack {
@@ -5874,9 +7810,8 @@ export namespace beta {
         environmentId: string;
         /**
          * What Claude does in a channel while a Slack guest is in it. The nearest settings level that sets it decides.
-         * Available values: "allow", "restrict", "channelOnly".
          */
-        guestPolicy: string;
+        guestPolicy: outputs.beta.GetClaudeTagSlackChannelsItemSettingsGuestPolicy;
         /**
          * Instructions for Claude. Instructions add up: the text of every settings level that sets it is joined, broadest first.
          */
@@ -5887,9 +7822,42 @@ export namespace beta {
         model: string;
         /**
          * How Claude takes part in the channel. Only a channel stores one, and no settings level passes one on, so it is always null on a workspace. Null on a channel means the channel stores none yet: Claude then follows the reply mode chosen in Slack, if one was, else `automatic`. A stored reply mode can be changed but never cleared.
-         * Available values: "automatic", "mention*only", "always*awake", "thread".
          */
-        replyMode: string;
+        replyMode: outputs.beta.GetClaudeTagSlackChannelsItemSettingsReplyMode;
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsGuestPolicy {
+        allow: outputs.beta.GetClaudeTagSlackChannelsItemSettingsGuestPolicyAllow;
+        channelOnly: outputs.beta.GetClaudeTagSlackChannelsItemSettingsGuestPolicyChannelOnly;
+        restrict: outputs.beta.GetClaudeTagSlackChannelsItemSettingsGuestPolicyRestrict;
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsGuestPolicyAllow {
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsGuestPolicyChannelOnly {
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsGuestPolicyRestrict {
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsReplyMode {
+        alwaysAwake: outputs.beta.GetClaudeTagSlackChannelsItemSettingsReplyModeAlwaysAwake;
+        automatic: outputs.beta.GetClaudeTagSlackChannelsItemSettingsReplyModeAutomatic;
+        mentionOnly: outputs.beta.GetClaudeTagSlackChannelsItemSettingsReplyModeMentionOnly;
+        thread: outputs.beta.GetClaudeTagSlackChannelsItemSettingsReplyModeThread;
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsReplyModeAlwaysAwake {
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsReplyModeAutomatic {
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsReplyModeMentionOnly {
+    }
+
+    export interface GetClaudeTagSlackChannelsItemSettingsReplyModeThread {
     }
 
     export interface GetClaudeTagSlackChannelsItemSlack {
@@ -6272,9 +8240,8 @@ export namespace beta {
         environmentId: string;
         /**
          * What Claude does in a channel while a Slack guest is in it. The nearest settings level that sets it decides.
-         * Available values: "allow", "restrict", "channelOnly".
          */
-        guestPolicy: string;
+        guestPolicy: outputs.beta.GetClaudeTagSlackWorkspaceSettingsGuestPolicy;
         /**
          * Instructions for Claude. Instructions add up: the text of every settings level that sets it is joined, broadest first.
          */
@@ -6285,9 +8252,42 @@ export namespace beta {
         model: string;
         /**
          * How Claude takes part in the channel. Only a channel stores one, and no settings level passes one on, so it is always null on a workspace. Null on a channel means the channel stores none yet: Claude then follows the reply mode chosen in Slack, if one was, else `automatic`. A stored reply mode can be changed but never cleared.
-         * Available values: "automatic", "mention*only", "always*awake", "thread".
          */
-        replyMode: string;
+        replyMode: outputs.beta.GetClaudeTagSlackWorkspaceSettingsReplyMode;
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsGuestPolicy {
+        allow: outputs.beta.GetClaudeTagSlackWorkspaceSettingsGuestPolicyAllow;
+        channelOnly: outputs.beta.GetClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnly;
+        restrict: outputs.beta.GetClaudeTagSlackWorkspaceSettingsGuestPolicyRestrict;
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsGuestPolicyAllow {
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnly {
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsGuestPolicyRestrict {
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsReplyMode {
+        alwaysAwake: outputs.beta.GetClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwake;
+        automatic: outputs.beta.GetClaudeTagSlackWorkspaceSettingsReplyModeAutomatic;
+        mentionOnly: outputs.beta.GetClaudeTagSlackWorkspaceSettingsReplyModeMentionOnly;
+        thread: outputs.beta.GetClaudeTagSlackWorkspaceSettingsReplyModeThread;
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwake {
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsReplyModeAutomatic {
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsReplyModeMentionOnly {
+    }
+
+    export interface GetClaudeTagSlackWorkspaceSettingsReplyModeThread {
     }
 
     export interface GetClaudeTagSlackWorkspaceSlack {
@@ -6686,9 +8686,8 @@ export namespace beta {
         environmentId: string;
         /**
          * What Claude does in a channel while a Slack guest is in it. The nearest settings level that sets it decides.
-         * Available values: "allow", "restrict", "channelOnly".
          */
-        guestPolicy: string;
+        guestPolicy: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsGuestPolicy;
         /**
          * Instructions for Claude. Instructions add up: the text of every settings level that sets it is joined, broadest first.
          */
@@ -6699,9 +8698,42 @@ export namespace beta {
         model: string;
         /**
          * How Claude takes part in the channel. Only a channel stores one, and no settings level passes one on, so it is always null on a workspace. Null on a channel means the channel stores none yet: Claude then follows the reply mode chosen in Slack, if one was, else `automatic`. A stored reply mode can be changed but never cleared.
-         * Available values: "automatic", "mention*only", "always*awake", "thread".
          */
-        replyMode: string;
+        replyMode: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsReplyMode;
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsGuestPolicy {
+        allow: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsGuestPolicyAllow;
+        channelOnly: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsGuestPolicyChannelOnly;
+        restrict: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsGuestPolicyRestrict;
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsGuestPolicyAllow {
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsGuestPolicyChannelOnly {
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsGuestPolicyRestrict {
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsReplyMode {
+        alwaysAwake: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsReplyModeAlwaysAwake;
+        automatic: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsReplyModeAutomatic;
+        mentionOnly: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsReplyModeMentionOnly;
+        thread: outputs.beta.GetClaudeTagSlackWorkspacesItemSettingsReplyModeThread;
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsReplyModeAlwaysAwake {
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsReplyModeAutomatic {
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsReplyModeMentionOnly {
+    }
+
+    export interface GetClaudeTagSlackWorkspacesItemSettingsReplyModeThread {
     }
 
     export interface GetClaudeTagSlackWorkspacesItemSlack {
@@ -7067,6 +9099,17 @@ export namespace beta {
         version: number;
     }
 
+    export interface GetDeploymentAsyncTools {
+        disabled: outputs.beta.GetDeploymentAsyncToolsDisabled;
+        enabled: outputs.beta.GetDeploymentAsyncToolsEnabled;
+    }
+
+    export interface GetDeploymentAsyncToolsDisabled {
+    }
+
+    export interface GetDeploymentAsyncToolsEnabled {
+    }
+
     export interface GetDeploymentBudget {
         limit: outputs.beta.GetDeploymentBudgetLimit;
     }
@@ -7292,9 +9335,67 @@ export namespace beta {
     export interface GetDeploymentPausedReasonError {
         /**
          * The failed run's error.
-         * Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
          */
-        error: string;
+        error: outputs.beta.GetDeploymentPausedReasonErrorError;
+    }
+
+    export interface GetDeploymentPausedReasonErrorError {
+        agentArchivedError: outputs.beta.GetDeploymentPausedReasonErrorErrorAgentArchivedError;
+        environmentArchivedError: outputs.beta.GetDeploymentPausedReasonErrorErrorEnvironmentArchivedError;
+        environmentNotFoundError: outputs.beta.GetDeploymentPausedReasonErrorErrorEnvironmentNotFoundError;
+        fileNotFoundError: outputs.beta.GetDeploymentPausedReasonErrorErrorFileNotFoundError;
+        mcpEgressBlockedError: outputs.beta.GetDeploymentPausedReasonErrorErrorMcpEgressBlockedError;
+        memoryStoreArchivedError: outputs.beta.GetDeploymentPausedReasonErrorErrorMemoryStoreArchivedError;
+        organizationDisabledError: outputs.beta.GetDeploymentPausedReasonErrorErrorOrganizationDisabledError;
+        selfHostedResourcesUnsupportedError: outputs.beta.GetDeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedError;
+        sessionResourceNotFoundError: outputs.beta.GetDeploymentPausedReasonErrorErrorSessionResourceNotFoundError;
+        skillNotFoundError: outputs.beta.GetDeploymentPausedReasonErrorErrorSkillNotFoundError;
+        unknownError: outputs.beta.GetDeploymentPausedReasonErrorErrorUnknownError;
+        vaultArchivedError: outputs.beta.GetDeploymentPausedReasonErrorErrorVaultArchivedError;
+        vaultNotFoundError: outputs.beta.GetDeploymentPausedReasonErrorErrorVaultNotFoundError;
+        workspaceArchivedError: outputs.beta.GetDeploymentPausedReasonErrorErrorWorkspaceArchivedError;
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorAgentArchivedError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorEnvironmentArchivedError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorEnvironmentNotFoundError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorFileNotFoundError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorMcpEgressBlockedError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorMemoryStoreArchivedError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorOrganizationDisabledError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorSessionResourceNotFoundError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorSkillNotFoundError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorUnknownError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorVaultArchivedError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorVaultNotFoundError {
+    }
+
+    export interface GetDeploymentPausedReasonErrorErrorWorkspaceArchivedError {
     }
 
     export interface GetDeploymentPausedReasonManual {
@@ -7400,6 +9501,10 @@ export namespace beta {
          */
         archivedAt: string;
         /**
+         * Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+         */
+        asyncTools: outputs.beta.GetDeploymentsItemAsyncTools;
+        /**
          * Spend ceiling stamped onto each session created from this deployment. Absent when no budget is set.
          */
         budget: outputs.beta.GetDeploymentsItemBudget;
@@ -7461,6 +9566,17 @@ export namespace beta {
     export interface GetDeploymentsItemAgent {
         id: string;
         version: number;
+    }
+
+    export interface GetDeploymentsItemAsyncTools {
+        disabled: outputs.beta.GetDeploymentsItemAsyncToolsDisabled;
+        enabled: outputs.beta.GetDeploymentsItemAsyncToolsEnabled;
+    }
+
+    export interface GetDeploymentsItemAsyncToolsDisabled {
+    }
+
+    export interface GetDeploymentsItemAsyncToolsEnabled {
     }
 
     export interface GetDeploymentsItemBudget {
@@ -7664,9 +9780,67 @@ export namespace beta {
     export interface GetDeploymentsItemPausedReasonError {
         /**
          * The failed run's error.
-         * Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
          */
-        error: string;
+        error: outputs.beta.GetDeploymentsItemPausedReasonErrorError;
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorError {
+        agentArchivedError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorAgentArchivedError;
+        environmentArchivedError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorEnvironmentArchivedError;
+        environmentNotFoundError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorEnvironmentNotFoundError;
+        fileNotFoundError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorFileNotFoundError;
+        mcpEgressBlockedError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorMcpEgressBlockedError;
+        memoryStoreArchivedError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorMemoryStoreArchivedError;
+        organizationDisabledError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorOrganizationDisabledError;
+        selfHostedResourcesUnsupportedError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorSelfHostedResourcesUnsupportedError;
+        sessionResourceNotFoundError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorSessionResourceNotFoundError;
+        skillNotFoundError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorSkillNotFoundError;
+        unknownError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorUnknownError;
+        vaultArchivedError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorVaultArchivedError;
+        vaultNotFoundError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorVaultNotFoundError;
+        workspaceArchivedError: outputs.beta.GetDeploymentsItemPausedReasonErrorErrorWorkspaceArchivedError;
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorAgentArchivedError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorEnvironmentArchivedError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorEnvironmentNotFoundError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorFileNotFoundError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorMcpEgressBlockedError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorMemoryStoreArchivedError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorOrganizationDisabledError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorSelfHostedResourcesUnsupportedError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorSessionResourceNotFoundError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorSkillNotFoundError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorUnknownError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorVaultArchivedError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorVaultNotFoundError {
+    }
+
+    export interface GetDeploymentsItemPausedReasonErrorErrorWorkspaceArchivedError {
     }
 
     export interface GetDeploymentsItemPausedReasonManual {
@@ -7769,6 +9943,10 @@ export namespace beta {
          */
         amount: string;
         /**
+         * The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+         */
+        autoRaise: outputs.beta.GetEffectiveSpendLimitsItemAutoRaise;
+        /**
          * ISO 4217 code of the organization's billing currency; the unit for `amount` and `periodToDateSpend`.
          */
         currency: string;
@@ -7815,6 +9993,42 @@ export namespace beta {
          * Tagged ID of the user.
          */
         userId: string;
+    }
+
+    export interface GetEffectiveSpendLimitsItemAutoRaise {
+        /**
+         * RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+         */
+        expiresAt: string;
+        /**
+         * What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+         */
+        revertsTo: outputs.beta.GetEffectiveSpendLimitsItemAutoRaiseRevertsTo;
+        /**
+         * Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+         */
+        spendLimitIncreaseRequestId: string;
+    }
+
+    export interface GetEffectiveSpendLimitsItemAutoRaiseRevertsTo {
+        /**
+         * Always `amount` for this variant.
+         */
+        amount: outputs.beta.GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount;
+        /**
+         * Always `inherited` for this variant.
+         */
+        inherited: outputs.beta.GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited;
+    }
+
+    export interface GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount {
+        /**
+         * The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+         */
+        amount: string;
+    }
+
+    export interface GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited {
     }
 
     export interface GetEffectiveSpendLimitsItemScope {
@@ -8129,6 +10343,193 @@ export namespace beta {
     }
 
     export interface GetEnvironmentsItemConfigSelfHosted {
+    }
+
+    export interface GetExternalStorageProviderConfig {
+        aws: outputs.beta.GetExternalStorageProviderConfigAws;
+        gcp: outputs.beta.GetExternalStorageProviderConfigGcp;
+    }
+
+    export interface GetExternalStorageProviderConfigAws {
+        /**
+         * 12-digit ID of the AWS account that owns the bucket.
+         */
+        accountId: string;
+        /**
+         * The bucket's name, without `s3://`.
+         */
+        bucketName: string;
+        /**
+         * The bucket's AWS region.
+         */
+        region: string;
+    }
+
+    export interface GetExternalStorageProviderConfigGcp {
+        /**
+         * The bucket's name, without `gs://`.
+         */
+        bucketName: string;
+        /**
+         * Number of the Google Cloud project that holds the bucket.
+         */
+        projectNumber: string;
+        /**
+         * The bucket's Google Cloud region.
+         */
+        region: string;
+    }
+
+    export interface GetExternalStorageStatus {
+        active: outputs.beta.GetExternalStorageStatusActive;
+        available: outputs.beta.GetExternalStorageStatusAvailable;
+        draining: outputs.beta.GetExternalStorageStatusDraining;
+        pendingConfiguration: outputs.beta.GetExternalStorageStatusPendingConfiguration;
+    }
+
+    export interface GetExternalStorageStatusActive {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+    }
+
+    export interface GetExternalStorageStatusAvailable {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+    }
+
+    export interface GetExternalStorageStatusDraining {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+        /**
+         * True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+         */
+        removalStarted: boolean;
+    }
+
+    export interface GetExternalStorageStatusPendingConfiguration {
+    }
+
+    export interface GetExternalStoragesItem {
+        createdAt: string;
+        /**
+         * Human-friendly display name. Null if none was set.
+         */
+        displayName: string;
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        id: string;
+        providerConfig: outputs.beta.GetExternalStoragesItemProviderConfig;
+        /**
+         * The version of Anthropic's setup template whose IAM role names this storage was found to use at activation. Null if no version was recorded, as for storage not yet activated or not on S3.
+         */
+        setupTemplateVersion: string;
+        status: outputs.beta.GetExternalStoragesItemStatus;
+        updatedAt: string;
+        /**
+         * The user profile the storage is bound to, or null.
+         */
+        userProfileId: string;
+    }
+
+    export interface GetExternalStoragesItemProviderConfig {
+        aws: outputs.beta.GetExternalStoragesItemProviderConfigAws;
+        gcp: outputs.beta.GetExternalStoragesItemProviderConfigGcp;
+    }
+
+    export interface GetExternalStoragesItemProviderConfigAws {
+        /**
+         * 12-digit ID of the AWS account that owns the bucket.
+         */
+        accountId: string;
+        /**
+         * The bucket's name, without `s3://`.
+         */
+        bucketName: string;
+        /**
+         * The bucket's AWS region.
+         */
+        region: string;
+    }
+
+    export interface GetExternalStoragesItemProviderConfigGcp {
+        /**
+         * The bucket's name, without `gs://`.
+         */
+        bucketName: string;
+        /**
+         * Number of the Google Cloud project that holds the bucket.
+         */
+        projectNumber: string;
+        /**
+         * The bucket's Google Cloud region.
+         */
+        region: string;
+    }
+
+    export interface GetExternalStoragesItemStatus {
+        active: outputs.beta.GetExternalStoragesItemStatusActive;
+        available: outputs.beta.GetExternalStoragesItemStatusAvailable;
+        draining: outputs.beta.GetExternalStoragesItemStatusDraining;
+        pendingConfiguration: outputs.beta.GetExternalStoragesItemStatusPendingConfiguration;
+    }
+
+    export interface GetExternalStoragesItemStatusActive {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+    }
+
+    export interface GetExternalStoragesItemStatusAvailable {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+    }
+
+    export interface GetExternalStoragesItemStatusDraining {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy: boolean;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt: string;
+        /**
+         * True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+         */
+        removalStarted: boolean;
+    }
+
+    export interface GetExternalStoragesItemStatusPendingConfiguration {
     }
 
     export interface GetMemoriesItem {
@@ -8462,6 +10863,23 @@ export namespace beta {
         organizationId: string;
     }
 
+    export interface GetRbacRoleSource {
+        /**
+         * Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+         */
+        builtIn: outputs.beta.GetRbacRoleSourceBuiltIn;
+        /**
+         * The organization's administrators can change and delete the RBAC Role.
+         */
+        custom: outputs.beta.GetRbacRoleSourceCustom;
+    }
+
+    export interface GetRbacRoleSourceBuiltIn {
+    }
+
+    export interface GetRbacRoleSourceCustom {
+    }
+
     export interface GetRbacRolesItem {
         /**
          * RFC 3339 datetime string indicating when the RBAC Role was created.
@@ -8477,13 +10895,29 @@ export namespace beta {
         id: string;
         /**
          * Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-         * Available values: "builtIn", "custom".
          */
-        source: string;
+        source: outputs.beta.GetRbacRolesItemSource;
         /**
          * RFC 3339 datetime string indicating when the RBAC Role was last updated.
          */
         updatedAt: string;
+    }
+
+    export interface GetRbacRolesItemSource {
+        /**
+         * Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+         */
+        builtIn: outputs.beta.GetRbacRolesItemSourceBuiltIn;
+        /**
+         * The organization's administrators can change and delete the RBAC Role.
+         */
+        custom: outputs.beta.GetRbacRolesItemSourceCustom;
+    }
+
+    export interface GetRbacRolesItemSourceBuiltIn {
+    }
+
+    export interface GetRbacRolesItemSourceCustom {
     }
 
     export interface GetSkillFindOneBy {
@@ -8538,6 +10972,13 @@ export namespace beta {
 
     export interface GetTelemetryDestinationDeliveryHealth {
         /**
+         * The most recent results of the deliveries of spans to this destination.
+         */
+        traces: outputs.beta.GetTelemetryDestinationDeliveryHealthTraces;
+    }
+
+    export interface GetTelemetryDestinationDeliveryHealthTraces {
+        /**
          * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
          */
         lastError: string;
@@ -8559,9 +11000,27 @@ export namespace beta {
     export interface GetTelemetryDestinationStateDisabled {
         /**
          * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-         * Available values: "caller", "sustained*failure", "invalid*address", "redirect".
          */
-        reason: string;
+        reason: outputs.beta.GetTelemetryDestinationStateDisabledReason;
+    }
+
+    export interface GetTelemetryDestinationStateDisabledReason {
+        caller: outputs.beta.GetTelemetryDestinationStateDisabledReasonCaller;
+        invalidAddress: outputs.beta.GetTelemetryDestinationStateDisabledReasonInvalidAddress;
+        redirect: outputs.beta.GetTelemetryDestinationStateDisabledReasonRedirect;
+        sustainedFailure: outputs.beta.GetTelemetryDestinationStateDisabledReasonSustainedFailure;
+    }
+
+    export interface GetTelemetryDestinationStateDisabledReasonCaller {
+    }
+
+    export interface GetTelemetryDestinationStateDisabledReasonInvalidAddress {
+    }
+
+    export interface GetTelemetryDestinationStateDisabledReasonRedirect {
+    }
+
+    export interface GetTelemetryDestinationStateDisabledReasonSustainedFailure {
     }
 
     export interface GetTelemetryDestinationStateEnabled {
@@ -8587,6 +11046,21 @@ export namespace beta {
          * Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
          */
         maxContentBytes: number;
+    }
+
+    export interface GetTelemetryDestinationWorkspaces {
+        all: outputs.beta.GetTelemetryDestinationWorkspacesAll;
+        exclude: outputs.beta.GetTelemetryDestinationWorkspacesExclude;
+        include: outputs.beta.GetTelemetryDestinationWorkspacesInclude;
+    }
+
+    export interface GetTelemetryDestinationWorkspacesAll {
+    }
+
+    export interface GetTelemetryDestinationWorkspacesExclude {
+    }
+
+    export interface GetTelemetryDestinationWorkspacesInclude {
     }
 
     export interface GetTelemetryDestinationsItem {
@@ -8632,12 +11106,18 @@ export namespace beta {
         updatedAt: string;
         /**
          * Which of the organization's workspaces the destination covers.
-         * Available values: "all", "include", "exclude".
          */
-        workspaces: string;
+        workspaces: outputs.beta.GetTelemetryDestinationsItemWorkspaces;
     }
 
     export interface GetTelemetryDestinationsItemDeliveryHealth {
+        /**
+         * The most recent results of the deliveries of spans to this destination.
+         */
+        traces: outputs.beta.GetTelemetryDestinationsItemDeliveryHealthTraces;
+    }
+
+    export interface GetTelemetryDestinationsItemDeliveryHealthTraces {
         /**
          * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
          */
@@ -8660,9 +11140,27 @@ export namespace beta {
     export interface GetTelemetryDestinationsItemStateDisabled {
         /**
          * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-         * Available values: "caller", "sustained*failure", "invalid*address", "redirect".
          */
-        reason: string;
+        reason: outputs.beta.GetTelemetryDestinationsItemStateDisabledReason;
+    }
+
+    export interface GetTelemetryDestinationsItemStateDisabledReason {
+        caller: outputs.beta.GetTelemetryDestinationsItemStateDisabledReasonCaller;
+        invalidAddress: outputs.beta.GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress;
+        redirect: outputs.beta.GetTelemetryDestinationsItemStateDisabledReasonRedirect;
+        sustainedFailure: outputs.beta.GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure;
+    }
+
+    export interface GetTelemetryDestinationsItemStateDisabledReasonCaller {
+    }
+
+    export interface GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress {
+    }
+
+    export interface GetTelemetryDestinationsItemStateDisabledReasonRedirect {
+    }
+
+    export interface GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure {
     }
 
     export interface GetTelemetryDestinationsItemStateEnabled {
@@ -8688,6 +11186,21 @@ export namespace beta {
          * Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
          */
         maxContentBytes: number;
+    }
+
+    export interface GetTelemetryDestinationsItemWorkspaces {
+        all: outputs.beta.GetTelemetryDestinationsItemWorkspacesAll;
+        exclude: outputs.beta.GetTelemetryDestinationsItemWorkspacesExclude;
+        include: outputs.beta.GetTelemetryDestinationsItemWorkspacesInclude;
+    }
+
+    export interface GetTelemetryDestinationsItemWorkspacesAll {
+    }
+
+    export interface GetTelemetryDestinationsItemWorkspacesExclude {
+    }
+
+    export interface GetTelemetryDestinationsItemWorkspacesInclude {
     }
 
     export interface GetTunnelCertificatesItem {
@@ -8819,10 +11332,22 @@ export namespace beta {
          * Token endpoint URL used to refresh the access token.
          */
         tokenEndpoint: string;
-        /**
-         * Available values: "none", "client*secret*basic", "client*secret*post".
-         */
-        tokenEndpointAuth: string;
+        tokenEndpointAuth: outputs.beta.GetVaultCredentialAuthMcpOauthRefreshTokenEndpointAuth;
+    }
+
+    export interface GetVaultCredentialAuthMcpOauthRefreshTokenEndpointAuth {
+        clientSecretBasic: outputs.beta.GetVaultCredentialAuthMcpOauthRefreshTokenEndpointAuthClientSecretBasic;
+        clientSecretPost: outputs.beta.GetVaultCredentialAuthMcpOauthRefreshTokenEndpointAuthClientSecretPost;
+        none: outputs.beta.GetVaultCredentialAuthMcpOauthRefreshTokenEndpointAuthNone;
+    }
+
+    export interface GetVaultCredentialAuthMcpOauthRefreshTokenEndpointAuthClientSecretBasic {
+    }
+
+    export interface GetVaultCredentialAuthMcpOauthRefreshTokenEndpointAuthClientSecretPost {
+    }
+
+    export interface GetVaultCredentialAuthMcpOauthRefreshTokenEndpointAuthNone {
     }
 
     export interface GetVaultCredentialAuthStaticBearer {
@@ -8946,10 +11471,22 @@ export namespace beta {
          * Token endpoint URL used to refresh the access token.
          */
         tokenEndpoint: string;
-        /**
-         * Available values: "none", "client*secret*basic", "client*secret*post".
-         */
-        tokenEndpointAuth: string;
+        tokenEndpointAuth: outputs.beta.GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuth;
+    }
+
+    export interface GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuth {
+        clientSecretBasic: outputs.beta.GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuthClientSecretBasic;
+        clientSecretPost: outputs.beta.GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuthClientSecretPost;
+        none: outputs.beta.GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuthNone;
+    }
+
+    export interface GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuthClientSecretBasic {
+    }
+
+    export interface GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuthClientSecretPost {
+    }
+
+    export interface GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuthNone {
     }
 
     export interface GetVaultCredentialsItemAuthStaticBearer {
@@ -8986,6 +11523,230 @@ export namespace beta {
         updatedAt: string;
     }
 
+    export interface GetWorkspaceDataResidency {
+        /**
+         * Permitted inference geo values. 'unrestricted' means all geos are allowed.
+         * Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+         */
+        allowedInferenceGeos: string[];
+        /**
+         * Default inference geo applied when requests omit the parameter.
+         * Available values: "global", "us".
+         */
+        defaultInferenceGeo: string;
+        /**
+         * Geographic region for workspace data storage. Immutable after creation.
+         * Available values: "us".
+         */
+        workspaceGeo: string;
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacy {
+        /**
+         * The Workspace's human review setting. Human review is off only while this is `disabled` and Anthropic's approval stands.
+         */
+        humanReview: outputs.beta.GetWorkspaceInferenceDataPrivacyHumanReview;
+        /**
+         * Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `externalStorageId` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+         */
+        safeguardsStorage: outputs.beta.GetWorkspaceInferenceDataPrivacySafeguardsStorage;
+        /**
+         * Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them to the External Storage that `externalStorageId` names. `internal` means no External Storage, so no copies are made. A recent change may not have taken effect yet.
+         */
+        transcriptsStorage: outputs.beta.GetWorkspaceInferenceDataPrivacyTranscriptsStorage;
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacyHumanReview {
+        /**
+         * Available values: "disabled", "enabled".
+         */
+        type: string;
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacySafeguardsStorage {
+        external: outputs.beta.GetWorkspaceInferenceDataPrivacySafeguardsStorageExternal;
+        internal: outputs.beta.GetWorkspaceInferenceDataPrivacySafeguardsStorageInternal;
+        none: outputs.beta.GetWorkspaceInferenceDataPrivacySafeguardsStorageNone;
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacySafeguardsStorageExternal {
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        externalStorageId: string;
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacySafeguardsStorageInternal {
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacySafeguardsStorageNone {
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacyTranscriptsStorage {
+        external: outputs.beta.GetWorkspaceInferenceDataPrivacyTranscriptsStorageExternal;
+        internal: outputs.beta.GetWorkspaceInferenceDataPrivacyTranscriptsStorageInternal;
+        none: outputs.beta.GetWorkspaceInferenceDataPrivacyTranscriptsStorageNone;
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacyTranscriptsStorageExternal {
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        externalStorageId: string;
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacyTranscriptsStorageInternal {
+    }
+
+    export interface GetWorkspaceInferenceDataPrivacyTranscriptsStorageNone {
+    }
+
+    export interface GetWorkspacesItem {
+        /**
+         * RFC 3339 datetime string indicating when the Workspace was archived, or `null` if the Workspace is not archived.
+         */
+        archivedAt: string;
+        /**
+         * Identifier for this Workspace's encryption compartment. When you configure an
+         * AWS KMS customer-managed encryption key (CMEK) that isn't bound to a user
+         * profile, reference this value in your KMS key-policy condition so the key is
+         * scoped to this compartment. On GCP and Azure, Anthropic enforces the compartment
+         * binding automatically; you do not need to reference this value in your key
+         * configuration. See the CMEK integration guide for the required key
+         * configuration; unless your organization is on Claude Platform on AWS, it
+         * includes a separate value used during key validation. On Claude Platform on AWS
+         * there is no separate validation value: your organization's own key is validated
+         * against this Workspace's own value when it is attached, so if its key policy
+         * uses the compartment condition, add this value to it before attaching the key.
+         */
+        compartmentId: string;
+        /**
+         * RFC 3339 datetime string indicating when the Workspace was created.
+         */
+        createdAt: string;
+        /**
+         * Data residency configuration.
+         */
+        dataResidency: outputs.beta.GetWorkspacesItemDataResidency;
+        /**
+         * Hex color code representing the Workspace in the Anthropic Console.
+         */
+        displayColor: string;
+        /**
+         * ID of the customer-managed encryption key (CMEK) configuration to use for this
+         * Workspace. Setting this field requires CMEK to be enabled for your
+         * organization. When set, data stored for this Workspace is encrypted with the
+         * referenced key. Create key configurations with the External Keys API. On
+         * Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your
+         * organization's own key must be a single-Region key in the same Region as the
+         * Workspace. If that key is outside the Workspace's AWS account, it can be attached
+         * only by updating an active Workspace. On that platform the key is validated
+         * against this Workspace when it is attached, so a key-policy problem is reported
+         * as an error on this request. This field is write-once: once a key is attached to
+         * a Workspace it cannot be detached or replaced. To rotate key material, rotate
+         * the underlying key on your cloud KMS; the `externalKeyId` stays the same.
+         */
+        externalKeyId: string;
+        /**
+         * ID of the Workspace.
+         */
+        id: string;
+        /**
+         * Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Terraform reads it only if `betas` includes `efs-2026-10-01`, and each member only if your organization is enabled for it.
+         */
+        inferenceDataPrivacy: outputs.beta.GetWorkspacesItemInferenceDataPrivacy;
+        /**
+         * Name of the Workspace.
+         */
+        name: string;
+        /**
+         * User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
+         */
+        tags: {[key: string]: string};
+        /**
+         * ID of the user profile attached to the Workspace, or null if it has none. Every inference request through a Workspace that has a user profile must name that profile.
+         */
+        userProfileId: string;
+    }
+
+    export interface GetWorkspacesItemDataResidency {
+        /**
+         * Permitted inference geo values. 'unrestricted' means all geos are allowed.
+         * Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+         */
+        allowedInferenceGeos: string[];
+        /**
+         * Default inference geo applied when requests omit the parameter.
+         * Available values: "global", "us".
+         */
+        defaultInferenceGeo: string;
+        /**
+         * Geographic region for workspace data storage. Immutable after creation.
+         * Available values: "us".
+         */
+        workspaceGeo: string;
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacy {
+        /**
+         * The Workspace's human review setting. Human review is off only while this is `disabled` and Anthropic's approval stands.
+         */
+        humanReview: outputs.beta.GetWorkspacesItemInferenceDataPrivacyHumanReview;
+        /**
+         * Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `externalStorageId` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+         */
+        safeguardsStorage: outputs.beta.GetWorkspacesItemInferenceDataPrivacySafeguardsStorage;
+        /**
+         * Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them to the External Storage that `externalStorageId` names. `internal` means no External Storage, so no copies are made. A recent change may not have taken effect yet.
+         */
+        transcriptsStorage: outputs.beta.GetWorkspacesItemInferenceDataPrivacyTranscriptsStorage;
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacyHumanReview {
+        /**
+         * Available values: "disabled", "enabled".
+         */
+        type: string;
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacySafeguardsStorage {
+        external: outputs.beta.GetWorkspacesItemInferenceDataPrivacySafeguardsStorageExternal;
+        internal: outputs.beta.GetWorkspacesItemInferenceDataPrivacySafeguardsStorageInternal;
+        none: outputs.beta.GetWorkspacesItemInferenceDataPrivacySafeguardsStorageNone;
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacySafeguardsStorageExternal {
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        externalStorageId: string;
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacySafeguardsStorageInternal {
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacySafeguardsStorageNone {
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacyTranscriptsStorage {
+        external: outputs.beta.GetWorkspacesItemInferenceDataPrivacyTranscriptsStorageExternal;
+        internal: outputs.beta.GetWorkspacesItemInferenceDataPrivacyTranscriptsStorageInternal;
+        none: outputs.beta.GetWorkspacesItemInferenceDataPrivacyTranscriptsStorageNone;
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacyTranscriptsStorageExternal {
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        externalStorageId: string;
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacyTranscriptsStorageInternal {
+    }
+
+    export interface GetWorkspacesItemInferenceDataPrivacyTranscriptsStorageNone {
+    }
+
     export interface MemoryPrecondition {
         contentSha256: outputs.beta.MemoryPreconditionContentSha256;
     }
@@ -9010,6 +11771,42 @@ export namespace beta {
          * Path of a file on disk to upload, such as `"${path.module}/files/template.xlsx"`. Use it for binary or large files. State stores only the file's SHA-256. Set exactly one of `content` and `source`.
          */
         source?: string;
+    }
+
+    export interface SpendLimitAutoRaise {
+        /**
+         * RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+         */
+        expiresAt: string;
+        /**
+         * What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+         */
+        revertsTo: outputs.beta.SpendLimitAutoRaiseRevertsTo;
+        /**
+         * Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+         */
+        spendLimitIncreaseRequestId: string;
+    }
+
+    export interface SpendLimitAutoRaiseRevertsTo {
+        /**
+         * Always `amount` for this variant.
+         */
+        amount: outputs.beta.SpendLimitAutoRaiseRevertsToAmount;
+        /**
+         * Always `inherited` for this variant.
+         */
+        inherited: outputs.beta.SpendLimitAutoRaiseRevertsToInherited;
+    }
+
+    export interface SpendLimitAutoRaiseRevertsToAmount {
+        /**
+         * The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+         */
+        amount: string;
+    }
+
+    export interface SpendLimitAutoRaiseRevertsToInherited {
     }
 
     export interface SpendLimitScope {
@@ -9043,6 +11840,13 @@ export namespace beta {
 
     export interface TelemetryDestinationDeliveryHealth {
         /**
+         * The most recent results of the deliveries of spans to this destination.
+         */
+        traces: outputs.beta.TelemetryDestinationDeliveryHealthTraces;
+    }
+
+    export interface TelemetryDestinationDeliveryHealthTraces {
+        /**
          * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
          */
         lastError: string;
@@ -9064,9 +11868,27 @@ export namespace beta {
     export interface TelemetryDestinationStateDisabled {
         /**
          * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-         * Available values: "caller", "sustained*failure", "invalid*address", "redirect".
          */
-        reason: string;
+        reason: outputs.beta.TelemetryDestinationStateDisabledReason;
+    }
+
+    export interface TelemetryDestinationStateDisabledReason {
+        caller: outputs.beta.TelemetryDestinationStateDisabledReasonCaller;
+        invalidAddress: outputs.beta.TelemetryDestinationStateDisabledReasonInvalidAddress;
+        redirect: outputs.beta.TelemetryDestinationStateDisabledReasonRedirect;
+        sustainedFailure: outputs.beta.TelemetryDestinationStateDisabledReasonSustainedFailure;
+    }
+
+    export interface TelemetryDestinationStateDisabledReasonCaller {
+    }
+
+    export interface TelemetryDestinationStateDisabledReasonInvalidAddress {
+    }
+
+    export interface TelemetryDestinationStateDisabledReasonRedirect {
+    }
+
+    export interface TelemetryDestinationStateDisabledReasonSustainedFailure {
     }
 
     export interface TelemetryDestinationStateEnabled {
@@ -9290,6 +12112,85 @@ export namespace beta {
          * Terraform never stores `tokenWo`, so it cannot tell when the value changes. Set this to any number and change it whenever `tokenWo` changes: a change sends the configured `tokenWo` to the API in place. It is not sent to the API itself.
          */
         tokenWoVersion?: number;
+    }
+
+    export interface WorkspaceDataResidency {
+        /**
+         * Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
+         * Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+         */
+        allowedInferenceGeos: string[];
+        /**
+         * Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `"unrestricted"`.
+         * Available values: "global", "us".
+         */
+        defaultInferenceGeo: string;
+        /**
+         * Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
+         * Available values: "us".
+         * This value can only be set when the resource is created: a plan that changes it fails.
+         */
+        workspaceGeo: string;
+    }
+
+    export interface WorkspaceInferenceDataPrivacy {
+        /**
+         * Whether Anthropic's human review applies to the Workspace. `disabled` needs Anthropic's approval. If you leave this argument out, a new workspace gets `enabled` and an existing workspace keeps the value it has.
+         */
+        humanReview: outputs.beta.WorkspaceInferenceDataPrivacyHumanReview;
+        /**
+         * Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `externalStorageId` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. Organizations with zero data retention must use the Console to change to `internal`. For these organizations, `none` turns retention off and detaches this field's External Storage, while changing to `external` turns retention on. If an existing Workspace can't change to `external`, create a new one with that storage. If you leave this argument out, a new workspace gets `internal` (`none` with zero data retention) and an existing workspace keeps the value it has.
+         */
+        safeguardsStorage: outputs.beta.WorkspaceInferenceDataPrivacySafeguardsStorage;
+        /**
+         * Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them, once the attach takes effect, to the External Storage that `externalStorageId` names. `internal` means no External Storage, so no copies are made. If you leave this argument out, a new workspace gets `internal` and an existing workspace keeps the value it has.
+         */
+        transcriptsStorage: outputs.beta.WorkspaceInferenceDataPrivacyTranscriptsStorage;
+    }
+
+    export interface WorkspaceInferenceDataPrivacyHumanReview {
+        /**
+         * Available values: "disabled", "enabled".
+         */
+        type: string;
+    }
+
+    export interface WorkspaceInferenceDataPrivacySafeguardsStorage {
+        external?: outputs.beta.WorkspaceInferenceDataPrivacySafeguardsStorageExternal;
+        internal?: outputs.beta.WorkspaceInferenceDataPrivacySafeguardsStorageInternal;
+        none?: outputs.beta.WorkspaceInferenceDataPrivacySafeguardsStorageNone;
+    }
+
+    export interface WorkspaceInferenceDataPrivacySafeguardsStorageExternal {
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        externalStorageId?: string;
+    }
+
+    export interface WorkspaceInferenceDataPrivacySafeguardsStorageInternal {
+    }
+
+    export interface WorkspaceInferenceDataPrivacySafeguardsStorageNone {
+    }
+
+    export interface WorkspaceInferenceDataPrivacyTranscriptsStorage {
+        external?: outputs.beta.WorkspaceInferenceDataPrivacyTranscriptsStorageExternal;
+        internal?: outputs.beta.WorkspaceInferenceDataPrivacyTranscriptsStorageInternal;
+        none?: outputs.beta.WorkspaceInferenceDataPrivacyTranscriptsStorageNone;
+    }
+
+    export interface WorkspaceInferenceDataPrivacyTranscriptsStorageExternal {
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        externalStorageId?: string;
+    }
+
+    export interface WorkspaceInferenceDataPrivacyTranscriptsStorageInternal {
+    }
+
+    export interface WorkspaceInferenceDataPrivacyTranscriptsStorageNone {
     }
 
 }

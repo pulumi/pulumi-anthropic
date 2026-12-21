@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs;
 import com.pulumi.anthropic.beta.inputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -81,18 +82,16 @@ public final class AgentToolAgentToolset20260401ConfigWebFetchArgs extends com.p
 
     /**
      * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
     @Import(name="permissionPolicy")
-    private @Nullable Output<String> permissionPolicy;
+    private @Nullable Output<AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs> permissionPolicy;
 
     /**
      * @return Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<Output<String>> permissionPolicy() {
+    public Optional<Output<AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs>> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -246,24 +245,22 @@ public final class AgentToolAgentToolset20260401ConfigWebFetchArgs extends com.p
 
         /**
          * @param permissionPolicy Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(@Nullable Output<String> permissionPolicy) {
+        public Builder permissionPolicy(@Nullable Output<AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs> permissionPolicy) {
             $.permissionPolicy = permissionPolicy;
             return this;
         }
 
         /**
          * @param permissionPolicy Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyArgs permissionPolicy) {
             return permissionPolicy(Output.of(permissionPolicy));
         }
 

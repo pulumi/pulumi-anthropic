@@ -47,7 +47,7 @@ type LookupServiceAccountResult struct {
 	Id string `pulumi:"id"`
 	// Admin-chosen slug identifier.
 	Name string `pulumi:"name"`
-	// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+	// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 	// Available values: "admin", "developer".
 	OrganizationRole string `pulumi:"organizationRole"`
 	// ID of the service account.
@@ -123,7 +123,7 @@ func (o LookupServiceAccountResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceAccountResult) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 // Available values: "admin", "developer".
 func (o LookupServiceAccountResultOutput) OrganizationRole() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupServiceAccountResult) string { return v.OrganizationRole }).(pulumi.StringOutput)

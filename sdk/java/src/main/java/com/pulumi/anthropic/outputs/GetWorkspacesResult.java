@@ -42,6 +42,12 @@ public final class GetWorkspacesResult {
      * 
      */
     private @Nullable Integer maxItems;
+    /**
+     * @return Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     * 
+     */
+    private @Nullable List<String> userProfileIds;
 
     private GetWorkspacesResult() {}
     /**
@@ -80,6 +86,14 @@ public final class GetWorkspacesResult {
     public Optional<Integer> maxItems() {
         return Optional.ofNullable(this.maxItems);
     }
+    /**
+     * @return Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     * 
+     */
+    public List<String> userProfileIds() {
+        return this.userProfileIds == null ? List.of() : this.userProfileIds;
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -95,6 +109,7 @@ public final class GetWorkspacesResult {
         private Boolean includeDefault;
         private List<GetWorkspacesItem> items;
         private @Nullable Integer maxItems;
+        private @Nullable List<String> userProfileIds;
         public Builder() {}
         public Builder(GetWorkspacesResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -103,6 +118,7 @@ public final class GetWorkspacesResult {
     	      this.includeDefault = defaults.includeDefault;
     	      this.items = defaults.items;
     	      this.maxItems = defaults.maxItems;
+    	      this.userProfileIds = defaults.userProfileIds;
         }
 
         @CustomType.Setter
@@ -147,6 +163,15 @@ public final class GetWorkspacesResult {
             this.maxItems = maxItems;
             return this;
         }
+        @CustomType.Setter
+        public Builder userProfileIds(@Nullable List<String> userProfileIds) {
+
+            this.userProfileIds = userProfileIds;
+            return this;
+        }
+        public Builder userProfileIds(String... userProfileIds) {
+            return userProfileIds(List.of(userProfileIds));
+        }
         public GetWorkspacesResult build() {
             final var _resultValue = new GetWorkspacesResult();
             _resultValue.ids = ids;
@@ -154,6 +179,7 @@ public final class GetWorkspacesResult {
             _resultValue.includeDefault = includeDefault;
             _resultValue.items = items;
             _resultValue.maxItems = maxItems;
+            _resultValue.userProfileIds = userProfileIds;
             return _resultValue;
         }
     }

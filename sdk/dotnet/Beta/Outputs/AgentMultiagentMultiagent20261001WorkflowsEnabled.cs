@@ -15,9 +15,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Whether a run's plan can define inline agents. Defaults to enabled.
-        /// Available values: "enabled", "disabled".
         /// </summary>
-        public readonly string? InlineAgents;
+        public readonly Outputs.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents? InlineAgents;
         /// <summary>
         /// Predefined agents that a run's plan can use. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `subagents.predefined_agents`, and an agent in one list is not added to the other.
         /// </summary>
@@ -25,7 +24,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
         [OutputConstructor]
         private AgentMultiagentMultiagent20261001WorkflowsEnabled(
-            string? inlineAgents,
+            Outputs.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents? inlineAgents,
 
             ImmutableArray<Outputs.AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent> predefinedAgents)
         {

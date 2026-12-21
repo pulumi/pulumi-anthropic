@@ -78,6 +78,10 @@ export class SpendLimit extends pulumi.CustomResource {
      */
     declare public readonly amount: pulumi.Output<string>;
     /**
+     * Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+     */
+    declare public /*out*/ readonly autoRaise: pulumi.Output<outputs.beta.SpendLimitAutoRaise>;
+    /**
      * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      */
     declare public readonly betas: pulumi.Output<string[] | undefined>;
@@ -124,6 +128,7 @@ export class SpendLimit extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as SpendLimitState | undefined;
             resourceInputs["amount"] = state?.amount;
+            resourceInputs["autoRaise"] = state?.autoRaise;
             resourceInputs["betas"] = state?.betas;
             resourceInputs["createdAt"] = state?.createdAt;
             resourceInputs["currency"] = state?.currency;
@@ -143,6 +148,7 @@ export class SpendLimit extends pulumi.CustomResource {
             resourceInputs["betas"] = args?.betas;
             resourceInputs["period"] = args?.period;
             resourceInputs["scope"] = args?.scope;
+            resourceInputs["autoRaise"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["currency"] = undefined /*out*/;
             resourceInputs["isEnabled"] = undefined /*out*/;
@@ -161,6 +167,10 @@ export interface SpendLimitState {
      * Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
      */
     amount?: pulumi.Input<string | undefined>;
+    /**
+     * Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+     */
+    autoRaise?: pulumi.Input<inputs.beta.SpendLimitAutoRaise | undefined>;
     /**
      * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      */
