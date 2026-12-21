@@ -23,7 +23,7 @@ func GetTelemetryDestinations(ctx *pulumi.Context, args *GetTelemetryDestination
 
 // A collection of arguments for invoking getTelemetryDestinations.
 type GetTelemetryDestinationsArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
 	// Max items to fetch, default: 1000
 	MaxItems *int `pulumi:"maxItems"`
@@ -33,7 +33,7 @@ type GetTelemetryDestinationsArgs struct {
 
 // A collection of values returned by getTelemetryDestinations.
 type GetTelemetryDestinationsResult struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string                       `pulumi:"betas"`
 	Items []GetTelemetryDestinationsItem `pulumi:"items"`
 	// Max items to fetch, default: 1000
@@ -49,7 +49,7 @@ func GetTelemetryDestinationsOutput(ctx *pulumi.Context, args GetTelemetryDestin
 
 // A collection of arguments for invoking getTelemetryDestinations.
 type GetTelemetryDestinationsOutputArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
 	// Max items to fetch, default: 1000
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
@@ -76,7 +76,7 @@ func (o GetTelemetryDestinationsResultOutput) ToGetTelemetryDestinationsResultOu
 	return o
 }
 
-// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 func (o GetTelemetryDestinationsResultOutput) Betas() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTelemetryDestinationsResult) []string { return v.Betas }).(pulumi.StringArrayOutput)
 }

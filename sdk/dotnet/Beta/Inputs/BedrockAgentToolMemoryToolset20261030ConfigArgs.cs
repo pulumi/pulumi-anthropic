@@ -27,10 +27,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
         /// <summary>
         /// Permission policy for this tool. Overrides the default*config setting.
-        /// Available values: "always*allow", "AlwaysAsk", "auto".
         /// </summary>
         [Input("permissionPolicy")]
-        public Input<string>? PermissionPolicy { get; set; }
+        public Input<Inputs.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyArgs>? PermissionPolicy { get; set; }
 
         /// <summary>
         /// Optional. Must equal `Name`.

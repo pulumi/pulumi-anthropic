@@ -36,12 +36,11 @@ namespace Pulumi.Anthropic
     {
         /// <summary>
         /// Whether the Compliance API is enabled for this organization.
-        /// Available values: "enabled", "disabled".
         /// </summary>
-        public readonly string State;
+        public readonly Outputs.GetComplianceSettingsStateResult State;
 
         [OutputConstructor]
-        private GetComplianceSettingsResult(string state)
+        private GetComplianceSettingsResult(Outputs.GetComplianceSettingsStateResult state)
         {
             State = state;
         }

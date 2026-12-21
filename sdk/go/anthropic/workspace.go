@@ -91,7 +91,7 @@ type Workspace struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -169,7 +169,7 @@ type workspaceState struct {
 	Name *string `pulumi:"name"`
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags map[string]string `pulumi:"tags"`
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -218,7 +218,7 @@ type WorkspaceState struct {
 	Name pulumi.StringPtrInput
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags pulumi.StringMapInput
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -261,7 +261,7 @@ type workspaceArgs struct {
 	Name *string `pulumi:"name"`
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags map[string]string `pulumi:"tags"`
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -295,7 +295,7 @@ type WorkspaceArgs struct {
 	Name pulumi.StringPtrInput
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags pulumi.StringMapInput
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -457,7 +457,7 @@ func (o WorkspaceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 //
 // To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 //

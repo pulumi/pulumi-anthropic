@@ -6,6 +6,7 @@ package com.pulumi.anthropic;
 import com.pulumi.anthropic.ExternalKeyArgs;
 import com.pulumi.anthropic.Utilities;
 import com.pulumi.anthropic.inputs.ExternalKeyState;
+import com.pulumi.anthropic.outputs.ExternalKeyAttachment;
 import com.pulumi.anthropic.outputs.ExternalKeyProviderConfig;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
@@ -74,18 +75,16 @@ import javax.annotation.Nullable;
 public class ExternalKey extends com.pulumi.resources.CustomResource {
     /**
      * Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace&#39;s data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-     * Available values: &#34;attached&#34;, &#34;unattached&#34;.
      * 
      */
-    @Export(name="attachment", refs={String.class}, tree="[0]")
-    private Output<String> attachment;
+    @Export(name="attachment", refs={ExternalKeyAttachment.class}, tree="[0]")
+    private Output<ExternalKeyAttachment> attachment;
 
     /**
      * @return Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace&#39;s data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-     * Available values: &#34;attached&#34;, &#34;unattached&#34;.
      * 
      */
-    public Output<String> attachment() {
+    public Output<ExternalKeyAttachment> attachment() {
         return this.attachment;
     }
     @Export(name="createdAt", refs={String.class}, tree="[0]")

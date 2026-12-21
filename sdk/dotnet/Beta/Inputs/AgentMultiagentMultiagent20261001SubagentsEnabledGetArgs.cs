@@ -14,10 +14,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
     {
         /// <summary>
         /// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-        /// Available values: "enabled", "disabled".
         /// </summary>
         [Input("inlineAgents")]
-        public Input<string>? InlineAgents { get; set; }
+        public Input<Inputs.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsGetArgs>? InlineAgents { get; set; }
 
         [Input("predefinedAgents")]
         private InputList<Inputs.AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgentGetArgs>? _predefinedAgents;

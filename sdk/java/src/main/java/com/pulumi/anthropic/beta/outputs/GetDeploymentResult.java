@@ -4,6 +4,7 @@
 package com.pulumi.anthropic.beta.outputs;
 
 import com.pulumi.anthropic.beta.outputs.GetDeploymentAgent;
+import com.pulumi.anthropic.beta.outputs.GetDeploymentAsyncTools;
 import com.pulumi.anthropic.beta.outputs.GetDeploymentBudget;
 import com.pulumi.anthropic.beta.outputs.GetDeploymentFindOneBy;
 import com.pulumi.anthropic.beta.outputs.GetDeploymentInitialEvent;
@@ -31,6 +32,11 @@ public final class GetDeploymentResult {
      * 
      */
     private String archivedAt;
+    /**
+     * @return Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+     * 
+     */
+    private GetDeploymentAsyncTools asyncTools;
     /**
      * @return Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider&#39;s `betas`.
      * 
@@ -128,6 +134,13 @@ public final class GetDeploymentResult {
      */
     public String archivedAt() {
         return this.archivedAt;
+    }
+    /**
+     * @return Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+     * 
+     */
+    public GetDeploymentAsyncTools asyncTools() {
+        return this.asyncTools;
     }
     /**
      * @return Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider&#39;s `betas`.
@@ -257,6 +270,7 @@ public final class GetDeploymentResult {
     public static final class Builder {
         private GetDeploymentAgent agent;
         private String archivedAt;
+        private GetDeploymentAsyncTools asyncTools;
         private @Nullable List<String> betas;
         private GetDeploymentBudget budget;
         private String createdAt;
@@ -279,6 +293,7 @@ public final class GetDeploymentResult {
     	      Objects.requireNonNull(defaults);
     	      this.agent = defaults.agent;
     	      this.archivedAt = defaults.archivedAt;
+    	      this.asyncTools = defaults.asyncTools;
     	      this.betas = defaults.betas;
     	      this.budget = defaults.budget;
     	      this.createdAt = defaults.createdAt;
@@ -312,6 +327,14 @@ public final class GetDeploymentResult {
               throw new MissingRequiredPropertyException("GetDeploymentResult", "archivedAt");
             }
             this.archivedAt = archivedAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder asyncTools(GetDeploymentAsyncTools asyncTools) {
+            if (asyncTools == null) {
+              throw new MissingRequiredPropertyException("GetDeploymentResult", "asyncTools");
+            }
+            this.asyncTools = asyncTools;
             return this;
         }
         @CustomType.Setter
@@ -460,6 +483,7 @@ public final class GetDeploymentResult {
             final var _resultValue = new GetDeploymentResult();
             _resultValue.agent = agent;
             _resultValue.archivedAt = archivedAt;
+            _resultValue.asyncTools = asyncTools;
             _resultValue.betas = betas;
             _resultValue.budget = budget;
             _resultValue.createdAt = createdAt;

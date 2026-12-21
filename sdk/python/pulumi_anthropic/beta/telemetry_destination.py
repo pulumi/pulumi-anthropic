@@ -37,7 +37,7 @@ class TelemetryDestinationArgs:
                A workspace added to or removed from the list outside Terraform shows in the plan, and the apply undoes that change, which can start or stop that workspace's export. If the list is managed outside Terraform, set `lifecycle { ignore_changes = [workspaces] }`. A configuration can list at most 100 workspaces; to cover more, use `all`, or `exclude` with the workspaces to leave out.
                
                On Claude Platform on AWS, Terraform needs the `ListAccountTelemetryDestinationWorkspaces` action to read the list; without it, Terraform warns and does not see changes to the list. Terraform sees only the workspaces of your account and Region. An apply that changes `workspaces` can remove the others from the list, and the plan does not show that.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         :param pulumi.Input[_builtins.str] display_name: Human-readable name for the destination. Optional. 1 to 255 characters.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Request headers that the API sends with every delivery, typically your collector's authentication header (for example `authorization`).
@@ -99,7 +99,7 @@ class TelemetryDestinationArgs:
     @pulumi.getter
     def betas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         """
         return pulumi.get(self, "betas")
 
@@ -185,7 +185,7 @@ class _TelemetryDestinationState:
         """
         Input properties used for looking up and filtering TelemetryDestination resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         :param pulumi.Input[_builtins.str] created_at: Time the destination was created.
         :param pulumi.Input['TelemetryDestinationDeliveryHealthArgs'] delivery_health: The most recent delivery results for this destination.
         :param pulumi.Input[_builtins.str] display_name: Human-readable name for the destination. Optional. 1 to 255 characters.
@@ -246,7 +246,7 @@ class _TelemetryDestinationState:
     @pulumi.getter
     def betas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         """
         return pulumi.get(self, "betas")
 
@@ -449,7 +449,7 @@ class TelemetryDestination(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         :param pulumi.Input[_builtins.str] display_name: Human-readable name for the destination. Optional. 1 to 255 characters.
         :param pulumi.Input[_builtins.str] endpoint_url: The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
@@ -583,7 +583,7 @@ class TelemetryDestination(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         :param pulumi.Input[_builtins.str] created_at: Time the destination was created.
         :param pulumi.Input[Union['TelemetryDestinationDeliveryHealthArgs', 'TelemetryDestinationDeliveryHealthArgsDict', 'outputs.TelemetryDestinationDeliveryHealth']] delivery_health: The most recent delivery results for this destination.
         :param pulumi.Input[_builtins.str] display_name: Human-readable name for the destination. Optional. 1 to 255 characters.
@@ -667,7 +667,7 @@ class TelemetryDestination(pulumi.CustomResource):
     @pulumi.getter
     def betas(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+        Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         """
         return pulumi.get(self, "betas")
 

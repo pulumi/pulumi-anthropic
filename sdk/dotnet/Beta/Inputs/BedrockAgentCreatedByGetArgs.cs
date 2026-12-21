@@ -12,11 +12,17 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
     public sealed class BedrockAgentCreatedByGetArgs : global::Pulumi.ResourceArgs
     {
+        [Input("iamUserActor")]
+        public Input<Inputs.BedrockAgentCreatedByIamUserActorGetArgs>? IamUserActor { get; set; }
+
         [Input("personActor")]
         public Input<Inputs.BedrockAgentCreatedByPersonActorGetArgs>? PersonActor { get; set; }
 
         [Input("roleActor")]
         public Input<Inputs.BedrockAgentCreatedByRoleActorGetArgs>? RoleActor { get; set; }
+
+        [Input("rootUserActor")]
+        public Input<Inputs.BedrockAgentCreatedByRootUserActorGetArgs>? RootUserActor { get; set; }
 
         public BedrockAgentCreatedByGetArgs()
         {

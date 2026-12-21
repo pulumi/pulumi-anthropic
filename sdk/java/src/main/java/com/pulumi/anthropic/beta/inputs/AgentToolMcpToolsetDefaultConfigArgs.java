@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -32,19 +32,17 @@ public final class AgentToolMcpToolsetDefaultConfigArgs extends com.pulumi.resou
     }
 
     /**
-     * Default permission policy for tools from this server.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
+     * Default permission policy for tools from this server. Defaults to always*ask.
      * 
      */
     @Import(name="permissionPolicy")
-    private @Nullable Output<String> permissionPolicy;
+    private @Nullable Output<AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs> permissionPolicy;
 
     /**
-     * @return Default permission policy for tools from this server.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
+     * @return Default permission policy for tools from this server. Defaults to always*ask.
      * 
      */
-    public Optional<Output<String>> permissionPolicy() {
+    public Optional<Output<AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs>> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -95,25 +93,23 @@ public final class AgentToolMcpToolsetDefaultConfigArgs extends com.pulumi.resou
         }
 
         /**
-         * @param permissionPolicy Default permission policy for tools from this server.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
+         * @param permissionPolicy Default permission policy for tools from this server. Defaults to always*ask.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(@Nullable Output<String> permissionPolicy) {
+        public Builder permissionPolicy(@Nullable Output<AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs> permissionPolicy) {
             $.permissionPolicy = permissionPolicy;
             return this;
         }
 
         /**
-         * @param permissionPolicy Default permission policy for tools from this server.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
+         * @param permissionPolicy Default permission policy for tools from this server. Defaults to always*ask.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(AgentToolMcpToolsetDefaultConfigPermissionPolicyArgs permissionPolicy) {
             return permissionPolicy(Output.of(permissionPolicy));
         }
 
