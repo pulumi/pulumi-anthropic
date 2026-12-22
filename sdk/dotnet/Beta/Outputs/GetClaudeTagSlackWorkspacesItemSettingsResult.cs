@@ -23,9 +23,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string EnvironmentId;
         /// <summary>
         /// What Claude does in a channel while a Slack guest is in it. The nearest settings level that sets it decides.
-        /// Available values: "allow", "restrict", "ChannelOnly".
         /// </summary>
-        public readonly string GuestPolicy;
+        public readonly Outputs.GetClaudeTagSlackWorkspacesItemSettingsGuestPolicyResult GuestPolicy;
         /// <summary>
         /// Instructions for Claude. Instructions add up: the text of every settings level that sets it is joined, broadest first.
         /// </summary>
@@ -36,9 +35,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string Model;
         /// <summary>
         /// How Claude takes part in the channel. Only a channel stores one, and no settings level passes one on, so it is always null on a workspace. Null on a channel means the channel stores none yet: Claude then follows the reply mode chosen in Slack, if one was, else `Automatic`. A stored reply mode can be changed but never cleared.
-        /// Available values: "automatic", "mention*only", "always*awake", "thread".
         /// </summary>
-        public readonly string ReplyMode;
+        public readonly Outputs.GetClaudeTagSlackWorkspacesItemSettingsReplyModeResult ReplyMode;
 
         [OutputConstructor]
         private GetClaudeTagSlackWorkspacesItemSettingsResult(
@@ -46,13 +44,13 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string environmentId,
 
-            string guestPolicy,
+            Outputs.GetClaudeTagSlackWorkspacesItemSettingsGuestPolicyResult guestPolicy,
 
             string instructions,
 
             string model,
 
-            string replyMode)
+            Outputs.GetClaudeTagSlackWorkspacesItemSettingsReplyModeResult replyMode)
         {
             Enabled = enabled;
             EnvironmentId = environmentId;

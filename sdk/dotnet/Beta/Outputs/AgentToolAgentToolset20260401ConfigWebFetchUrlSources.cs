@@ -23,9 +23,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly Outputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults? ServerToolResults;
         /// <summary>
         /// Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-        /// Available values: "all", "none".
         /// </summary>
-        public readonly string? UserInput;
+        public readonly Outputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput? UserInput;
 
         [OutputConstructor]
         private AgentToolAgentToolset20260401ConfigWebFetchUrlSources(
@@ -33,7 +32,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             Outputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults? serverToolResults,
 
-            string? userInput)
+            Outputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput? userInput)
         {
             ClientToolResults = clientToolResults;
             ServerToolResults = serverToolResults;

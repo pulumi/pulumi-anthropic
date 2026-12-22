@@ -55,7 +55,7 @@ import (
 type TelemetryDestination struct {
 	pulumi.CustomResourceState
 
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 	Betas pulumi.StringArrayOutput `pulumi:"betas"`
 	// Time the destination was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
@@ -143,7 +143,7 @@ func GetTelemetryDestination(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering TelemetryDestination resources.
 type telemetryDestinationState struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 	Betas []string `pulumi:"betas"`
 	// Time the destination was created.
 	CreatedAt *string `pulumi:"createdAt"`
@@ -189,7 +189,7 @@ type telemetryDestinationState struct {
 }
 
 type TelemetryDestinationState struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 	Betas pulumi.StringArrayInput
 	// Time the destination was created.
 	CreatedAt pulumi.StringPtrInput
@@ -245,7 +245,7 @@ func TelemetryDestinationExists(ctx *pulumi.Context,
 }
 
 type telemetryDestinationArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 	Betas []string `pulumi:"betas"`
 	// Human-readable name for the destination. Optional. 1 to 255 characters.
 	DisplayName *string `pulumi:"displayName"`
@@ -278,7 +278,7 @@ type telemetryDestinationArgs struct {
 
 // The set of arguments for constructing a TelemetryDestination resource.
 type TelemetryDestinationArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 	Betas pulumi.StringArrayInput
 	// Human-readable name for the destination. Optional. 1 to 255 characters.
 	DisplayName pulumi.StringPtrInput
@@ -396,7 +396,7 @@ func (o TelemetryDestinationOutput) ToTelemetryDestinationOutputWithContext(ctx 
 	return o
 }
 
-// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 func (o TelemetryDestinationOutput) Betas() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *TelemetryDestination) pulumi.StringArrayOutput { return v.Betas }).(pulumi.StringArrayOutput)
 }

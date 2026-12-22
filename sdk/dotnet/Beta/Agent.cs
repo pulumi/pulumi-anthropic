@@ -27,7 +27,10 @@ namespace Pulumi.Anthropic.Beta
     ///         Model = new Anthropic.Beta.Inputs.AgentModelArgs
     ///         {
     ///             Id = "claude-opus-5-5",
-    ///             Effort = "high",
+    ///             Effort = new Anthropic.Beta.Inputs.AgentModelEffortArgs
+    ///             {
+    ///                 High = null,
+    ///             },
     ///             Speed = "standard",
     ///         },
     ///         Name = "My First Agent",

@@ -51,7 +51,7 @@ class GetPluginMarketplacesResult:
     @pulumi.getter
     def betas(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+        Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
         """
         return pulumi.get(self, "betas")
 
@@ -121,7 +121,7 @@ def get_plugin_marketplaces(betas: Optional[Sequence[_builtins.str]] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param _builtins.str organization_id: For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
     :param _builtins.str owner_type: `organization` for the organization's plugin marketplaces, `user` for members' personal plugin marketplaces.
@@ -154,7 +154,7 @@ def get_plugin_marketplaces_output(betas: pulumi.Input[Optional[Optional[Sequenc
     """
     Use this data source to access information about an existing resource.
 
-    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param _builtins.str organization_id: For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
     :param _builtins.str owner_type: `organization` for the organization's plugin marketplaces, `user` for members' personal plugin marketplaces.

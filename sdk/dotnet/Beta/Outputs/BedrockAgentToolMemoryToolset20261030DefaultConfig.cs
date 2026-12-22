@@ -19,15 +19,14 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly bool? Enabled;
         /// <summary>
         /// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicy? PermissionPolicy;
 
         [OutputConstructor]
         private BedrockAgentToolMemoryToolset20261030DefaultConfig(
             bool? enabled,
 
-            string? permissionPolicy)
+            Outputs.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicy? permissionPolicy)
         {
             Enabled = enabled;
             PermissionPolicy = permissionPolicy;

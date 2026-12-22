@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy;
 import com.pulumi.anthropic.beta.outputs.AgentToolAgentToolset20260401ConfigWebSearchUserLocation;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Boolean;
@@ -31,10 +32,9 @@ public final class AgentToolAgentToolset20260401ConfigWebSearch {
     private @Nullable Boolean enabled;
     /**
      * @return Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private @Nullable String permissionPolicy;
+    private @Nullable AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy permissionPolicy;
     /**
      * @return Approximate user location for search result localization.
      * 
@@ -65,10 +65,9 @@ public final class AgentToolAgentToolset20260401ConfigWebSearch {
     }
     /**
      * @return Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<String> permissionPolicy() {
+    public Optional<AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
     /**
@@ -91,7 +90,7 @@ public final class AgentToolAgentToolset20260401ConfigWebSearch {
         private @Nullable List<String> allowedDomains;
         private @Nullable List<String> blockedDomains;
         private @Nullable Boolean enabled;
-        private @Nullable String permissionPolicy;
+        private @Nullable AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy permissionPolicy;
         private @Nullable AgentToolAgentToolset20260401ConfigWebSearchUserLocation userLocation;
         public Builder() {}
         public Builder(AgentToolAgentToolset20260401ConfigWebSearch defaults) {
@@ -128,7 +127,7 @@ public final class AgentToolAgentToolset20260401ConfigWebSearch {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(@Nullable String permissionPolicy) {
+        public Builder permissionPolicy(@Nullable AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy permissionPolicy) {
 
             this.permissionPolicy = permissionPolicy;
             return this;

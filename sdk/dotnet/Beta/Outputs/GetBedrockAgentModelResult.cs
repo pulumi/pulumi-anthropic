@@ -15,9 +15,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// How hard Claude works on each inference call. One of `Low`, `Medium`, `High`, `Xhigh`, `Max`. Always present; resolved to the per-model default at save time when not supplied.
-        /// Available values: "low", "medium", "high", "xhigh", "max".
         /// </summary>
-        public readonly string Effort;
+        public readonly Outputs.GetBedrockAgentModelEffortResult Effort;
         /// <summary>
         /// The model that will power your agent.
         /// </summary>
@@ -34,7 +33,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
         [OutputConstructor]
         private GetBedrockAgentModelResult(
-            string effort,
+            Outputs.GetBedrockAgentModelEffortResult effort,
 
             string id,
 

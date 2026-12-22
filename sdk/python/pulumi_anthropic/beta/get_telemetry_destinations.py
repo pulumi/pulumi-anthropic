@@ -45,7 +45,7 @@ class GetTelemetryDestinationsResult:
     @pulumi.getter
     def betas(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+        Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
         """
         return pulumi.get(self, "betas")
 
@@ -90,7 +90,7 @@ def get_telemetry_destinations(betas: Optional[Sequence[_builtins.str]] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param Sequence[_builtins.str] workspace_ids: Return only the destinations that cover at least one of these workspaces (`wrkspc_...`).
     """
@@ -113,7 +113,7 @@ def get_telemetry_destinations_output(betas: pulumi.Input[Optional[Optional[Sequ
     """
     Use this data source to access information about an existing resource.
 
-    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
     :param _builtins.int max_items: Max items to fetch, default: 1000
     :param Sequence[_builtins.str] workspace_ids: Return only the destinations that cover at least one of these workspaces (`wrkspc_...`).
     """

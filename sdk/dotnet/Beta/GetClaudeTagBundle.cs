@@ -12,19 +12,19 @@ namespace Pulumi.Anthropic.Beta
     public static class GetClaudeTagBundle
     {
         /// <summary>
-        /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+        /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
         /// </summary>
         public static Task<GetClaudeTagBundleResult> InvokeAsync(GetClaudeTagBundleArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetClaudeTagBundleResult>("anthropic:beta/getClaudeTagBundle:getClaudeTagBundle", args ?? new GetClaudeTagBundleArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+        /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
         /// </summary>
         public static Output<GetClaudeTagBundleResult> Invoke(GetClaudeTagBundleInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetClaudeTagBundleResult>("anthropic:beta/getClaudeTagBundle:getClaudeTagBundle", args ?? new GetClaudeTagBundleInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+        /// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
         /// </summary>
         public static Output<GetClaudeTagBundleResult> Invoke(GetClaudeTagBundleInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetClaudeTagBundleResult>("anthropic:beta/getClaudeTagBundle:getClaudeTagBundle", args ?? new GetClaudeTagBundleInvokeArgs(), options.WithDefaults());

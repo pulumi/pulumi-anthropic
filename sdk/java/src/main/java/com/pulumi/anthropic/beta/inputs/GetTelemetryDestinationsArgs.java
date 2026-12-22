@@ -18,14 +18,14 @@ public final class GetTelemetryDestinationsArgs extends com.pulumi.resources.Inv
     public static final GetTelemetryDestinationsArgs Empty = new GetTelemetryDestinationsArgs();
 
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     @Import(name="betas")
     private @Nullable Output<List<String>> betas;
 
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     public Optional<Output<List<String>>> betas() {
@@ -89,7 +89,7 @@ public final class GetTelemetryDestinationsArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class GetTelemetryDestinationsArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class GetTelemetryDestinationsArgs extends com.pulumi.resources.Inv
         }
 
         /**
-         * @param betas Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+         * @param betas Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
          * 
          * @return builder
          * 

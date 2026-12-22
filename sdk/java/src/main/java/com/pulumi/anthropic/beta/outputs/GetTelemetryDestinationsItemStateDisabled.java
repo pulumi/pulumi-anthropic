@@ -3,27 +3,25 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationsItemStateDisabledReason;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.String;
 import java.util.Objects;
 
 @CustomType
 public final class GetTelemetryDestinationsItemStateDisabled {
     /**
      * @return Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-     * Available values: &#34;caller&#34;, &#34;sustained*failure&#34;, &#34;invalid*address&#34;, &#34;redirect&#34;.
      * 
      */
-    private String reason;
+    private GetTelemetryDestinationsItemStateDisabledReason reason;
 
     private GetTelemetryDestinationsItemStateDisabled() {}
     /**
      * @return Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-     * Available values: &#34;caller&#34;, &#34;sustained*failure&#34;, &#34;invalid*address&#34;, &#34;redirect&#34;.
      * 
      */
-    public String reason() {
+    public GetTelemetryDestinationsItemStateDisabledReason reason() {
         return this.reason;
     }
 
@@ -36,7 +34,7 @@ public final class GetTelemetryDestinationsItemStateDisabled {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String reason;
+        private GetTelemetryDestinationsItemStateDisabledReason reason;
         public Builder() {}
         public Builder(GetTelemetryDestinationsItemStateDisabled defaults) {
     	      Objects.requireNonNull(defaults);
@@ -44,7 +42,7 @@ public final class GetTelemetryDestinationsItemStateDisabled {
         }
 
         @CustomType.Setter
-        public Builder reason(String reason) {
+        public Builder reason(GetTelemetryDestinationsItemStateDisabledReason reason) {
             if (reason == null) {
               throw new MissingRequiredPropertyException("GetTelemetryDestinationsItemStateDisabled", "reason");
             }
