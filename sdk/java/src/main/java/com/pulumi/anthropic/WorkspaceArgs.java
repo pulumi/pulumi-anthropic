@@ -131,7 +131,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later; only deleting the user profile clears it.
+     * ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later, and it can&#39;t be deleted until every Workspace that has it is archived.
      * 
      * To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
      * 
@@ -143,7 +143,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> userProfileId;
 
     /**
-     * @return ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later; only deleting the user profile clears it.
+     * @return ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later, and it can&#39;t be deleted until every Workspace that has it is archived.
      * 
      * To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
      * 
@@ -334,7 +334,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userProfileId ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later; only deleting the user profile clears it.
+         * @param userProfileId ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later, and it can&#39;t be deleted until every Workspace that has it is archived.
          * 
          * To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
          * 
@@ -350,7 +350,7 @@ public final class WorkspaceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userProfileId ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later; only deleting the user profile clears it.
+         * @param userProfileId ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later, and it can&#39;t be deleted until every Workspace that has it is archived.
          * 
          * To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
          * 

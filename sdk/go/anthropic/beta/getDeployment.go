@@ -37,6 +37,8 @@ type LookupDeploymentResult struct {
 	Agent GetDeploymentAgent `pulumi:"agent"`
 	// Time the deployment was archived. Null if not archived.
 	ArchivedAt string `pulumi:"archivedAt"`
+	// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+	AsyncTools GetDeploymentAsyncTools `pulumi:"asyncTools"`
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`.
 	Betas []string `pulumi:"betas"`
 	// Spend ceiling stamped onto each session created from this deployment. Absent when no budget is set.
@@ -114,6 +116,11 @@ func (o LookupDeploymentResultOutput) Agent() GetDeploymentAgentOutput {
 // Time the deployment was archived. Null if not archived.
 func (o LookupDeploymentResultOutput) ArchivedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupDeploymentResult) string { return v.ArchivedAt }).(pulumi.StringOutput)
+}
+
+// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+func (o LookupDeploymentResultOutput) AsyncTools() GetDeploymentAsyncToolsOutput {
+	return o.ApplyT(func(v LookupDeploymentResult) GetDeploymentAsyncTools { return v.AsyncTools }).(GetDeploymentAsyncToolsOutput)
 }
 
 // Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`.

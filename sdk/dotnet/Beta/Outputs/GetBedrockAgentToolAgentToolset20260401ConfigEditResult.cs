@@ -16,15 +16,14 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly bool Enabled;
         /// <summary>
         /// Permission policy for tool execution.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string PermissionPolicy;
+        public readonly Outputs.GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyResult PermissionPolicy;
 
         [OutputConstructor]
         private GetBedrockAgentToolAgentToolset20260401ConfigEditResult(
             bool enabled,
 
-            string permissionPolicy)
+            Outputs.GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyResult permissionPolicy)
         {
             Enabled = enabled;
             PermissionPolicy = permissionPolicy;

@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetAgentToolMcpToolsetConfigPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
@@ -15,10 +16,9 @@ public final class GetAgentToolMcpToolsetConfig {
     private String name;
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private String permissionPolicy;
+    private GetAgentToolMcpToolsetConfigPermissionPolicy permissionPolicy;
 
     private GetAgentToolMcpToolsetConfig() {}
     public Boolean enabled() {
@@ -29,10 +29,9 @@ public final class GetAgentToolMcpToolsetConfig {
     }
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public String permissionPolicy() {
+    public GetAgentToolMcpToolsetConfigPermissionPolicy permissionPolicy() {
         return this.permissionPolicy;
     }
 
@@ -47,7 +46,7 @@ public final class GetAgentToolMcpToolsetConfig {
     public static final class Builder {
         private Boolean enabled;
         private String name;
-        private String permissionPolicy;
+        private GetAgentToolMcpToolsetConfigPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(GetAgentToolMcpToolsetConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -73,7 +72,7 @@ public final class GetAgentToolMcpToolsetConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(GetAgentToolMcpToolsetConfigPermissionPolicy permissionPolicy) {
             if (permissionPolicy == null) {
               throw new MissingRequiredPropertyException("GetAgentToolMcpToolsetConfig", "permissionPolicy");
             }

@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy;
 import com.pulumi.anthropic.beta.outputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSources;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Boolean;
@@ -37,10 +38,9 @@ public final class AgentToolAgentToolset20260401ConfigWebFetch {
     private @Nullable Integer maxContentTokens;
     /**
      * @return Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private @Nullable String permissionPolicy;
+    private @Nullable AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy permissionPolicy;
     /**
      * @return Which sources contribute URLs the tool may fetch. Omit to allow every source.
      * 
@@ -78,10 +78,9 @@ public final class AgentToolAgentToolset20260401ConfigWebFetch {
     }
     /**
      * @return Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<String> permissionPolicy() {
+    public Optional<AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
     /**
@@ -105,7 +104,7 @@ public final class AgentToolAgentToolset20260401ConfigWebFetch {
         private @Nullable List<String> blockedDomains;
         private @Nullable Boolean enabled;
         private @Nullable Integer maxContentTokens;
-        private @Nullable String permissionPolicy;
+        private @Nullable AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy permissionPolicy;
         private @Nullable AgentToolAgentToolset20260401ConfigWebFetchUrlSources urlSources;
         public Builder() {}
         public Builder(AgentToolAgentToolset20260401ConfigWebFetch defaults) {
@@ -149,7 +148,7 @@ public final class AgentToolAgentToolset20260401ConfigWebFetch {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(@Nullable String permissionPolicy) {
+        public Builder permissionPolicy(@Nullable AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy permissionPolicy) {
 
             this.permissionPolicy = permissionPolicy;
             return this;

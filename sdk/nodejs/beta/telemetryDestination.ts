@@ -73,7 +73,7 @@ export class TelemetryDestination extends pulumi.CustomResource {
     }
 
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      */
     declare public readonly betas: pulumi.Output<string[] | undefined>;
     /**
@@ -198,7 +198,7 @@ export class TelemetryDestination extends pulumi.CustomResource {
  */
 export interface TelemetryDestinationState {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      */
     betas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -271,7 +271,7 @@ export interface TelemetryDestinationState {
  */
 export interface TelemetryDestinationArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      */
     betas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

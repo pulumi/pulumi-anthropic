@@ -21,7 +21,7 @@ export function getTelemetryDestinations(args?: GetTelemetryDestinationsArgs, op
  */
 export interface GetTelemetryDestinationsArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     betas?: string[];
     /**
@@ -39,7 +39,7 @@ export interface GetTelemetryDestinationsArgs {
  */
 export interface GetTelemetryDestinationsResult {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     readonly betas?: string[];
     readonly items: outputs.beta.GetTelemetryDestinationsItem[];
@@ -67,7 +67,7 @@ export function getTelemetryDestinationsOutput(args?: GetTelemetryDestinationsOu
  */
 export interface GetTelemetryDestinationsOutputArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     betas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

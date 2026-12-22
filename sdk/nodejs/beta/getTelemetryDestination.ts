@@ -22,7 +22,7 @@ export function getTelemetryDestination(args: GetTelemetryDestinationArgs, opts?
  */
 export interface GetTelemetryDestinationArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     betas?: string[];
     /**
@@ -36,7 +36,7 @@ export interface GetTelemetryDestinationArgs {
  */
 export interface GetTelemetryDestinationResult {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     readonly betas?: string[];
     /**
@@ -64,7 +64,7 @@ export interface GetTelemetryDestinationResult {
     readonly state: outputs.beta.GetTelemetryDestinationState;
     readonly traces: outputs.beta.GetTelemetryDestinationTraces;
     readonly updatedAt: string;
-    readonly workspaces: string;
+    readonly workspaces: outputs.beta.GetTelemetryDestinationWorkspaces;
 }
 /**
  * An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace's spans go to every enabled destination that covers it.
@@ -82,7 +82,7 @@ export function getTelemetryDestinationOutput(args: GetTelemetryDestinationOutpu
  */
 export interface GetTelemetryDestinationOutputArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     betas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

@@ -14,6 +14,7 @@ export function getWorkspaces(args?: GetWorkspacesArgs, opts?: pulumi.InvokeOpti
         "includeArchived": args.includeArchived,
         "includeDefault": args.includeDefault,
         "maxItems": args.maxItems,
+        "userProfileIds": args.userProfileIds,
     }, opts);
 }
 
@@ -38,6 +39,11 @@ export interface GetWorkspacesArgs {
      * Max items to fetch, default: 1000
      */
     maxItems?: number;
+    /**
+     * Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn't accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     */
+    userProfileIds?: string[];
 }
 
 /**
@@ -65,6 +71,11 @@ export interface GetWorkspacesResult {
      * Max items to fetch, default: 1000
      */
     readonly maxItems?: number;
+    /**
+     * Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn't accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     */
+    readonly userProfileIds?: string[];
 }
 export function getWorkspacesOutput(args?: GetWorkspacesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetWorkspacesResult> {
     args = args || {};
@@ -74,6 +85,7 @@ export function getWorkspacesOutput(args?: GetWorkspacesOutputArgs, opts?: pulum
         "includeArchived": args.includeArchived,
         "includeDefault": args.includeDefault,
         "maxItems": args.maxItems,
+        "userProfileIds": args.userProfileIds,
     }, opts);
 }
 
@@ -98,4 +110,9 @@ export interface GetWorkspacesOutputArgs {
      * Max items to fetch, default: 1000
      */
     maxItems?: pulumi.Input<number | undefined>;
+    /**
+     * Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn't accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     */
+    userProfileIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }
