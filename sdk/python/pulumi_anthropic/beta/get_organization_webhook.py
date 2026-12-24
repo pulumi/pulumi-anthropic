@@ -195,7 +195,7 @@ def get_organization_webhook(betas: Optional[Sequence[_builtins.str]] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         url=pulumi.get(__ret__, 'url'),
         webhook_endpoint_id=pulumi.get(__ret__, 'webhook_endpoint_id'))
-def get_organization_webhook_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_organization_webhook_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                     webhook_endpoint_id: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationWebhookResult]:
     """

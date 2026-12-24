@@ -303,9 +303,9 @@ def get_deployment(betas: Optional[Sequence[_builtins.str]] = None,
         status=pulumi.get(__ret__, 'status'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         vault_ids=pulumi.get(__ret__, 'vault_ids'))
-def get_deployment_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                          deployment_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                          find_one_by: pulumi.Input[Optional[Optional[Union['GetDeploymentFindOneByArgs', 'GetDeploymentFindOneByArgsDict', 'outputs.GetDeploymentFindOneByResult']]]] = None,
+def get_deployment_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                          deployment_id: pulumi.Input[Optional[_builtins.str]] = None,
+                          find_one_by: pulumi.Input[Optional[Union['GetDeploymentFindOneByArgs', 'GetDeploymentFindOneByArgsDict', 'outputs.GetDeploymentFindOneByResult']]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDeploymentResult]:
     """
     A deployment is a configured instance of an agent — it binds the agent to everything needed to run it autonomously: an environment, credentials, initial events, and an optional schedule.

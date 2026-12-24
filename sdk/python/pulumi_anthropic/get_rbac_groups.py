@@ -77,7 +77,7 @@ def get_rbac_groups(max_items: Optional[_builtins.int] = None,
     return AwaitableGetRbacGroupsResult(
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'))
-def get_rbac_groups_output(max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_rbac_groups_output(max_items: pulumi.Input[Optional[_builtins.int]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRbacGroupsResult]:
     """
     Use this data source to access information about an existing resource.

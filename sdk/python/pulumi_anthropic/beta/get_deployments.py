@@ -175,13 +175,13 @@ def get_deployments(agent_id: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'),
         status=pulumi.get(__ret__, 'status'))
-def get_deployments_output(agent_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                           created_at_gte: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           created_at_lte: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           include_archived: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                           max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                           status: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_deployments_output(agent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                           betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                           created_at_gte: pulumi.Input[Optional[_builtins.str]] = None,
+                           created_at_lte: pulumi.Input[Optional[_builtins.str]] = None,
+                           include_archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                           max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                           status: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDeploymentsResult]:
     """
     Use this data source to access information about an existing resource.

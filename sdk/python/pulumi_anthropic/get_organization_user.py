@@ -143,8 +143,8 @@ def get_organization_user(find_one_by: Optional[Union['GetOrganizationUserFindOn
         name=pulumi.get(__ret__, 'name'),
         role=pulumi.get(__ret__, 'role'),
         user_id=pulumi.get(__ret__, 'user_id'))
-def get_organization_user_output(find_one_by: pulumi.Input[Optional[Optional[Union['GetOrganizationUserFindOneByArgs', 'GetOrganizationUserFindOneByArgsDict', 'outputs.GetOrganizationUserFindOneByResult']]]] = None,
-                                 user_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_organization_user_output(find_one_by: pulumi.Input[Optional[Union['GetOrganizationUserFindOneByArgs', 'GetOrganizationUserFindOneByArgsDict', 'outputs.GetOrganizationUserFindOneByResult']]] = None,
+                                 user_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationUserResult]:
     """
     Use this data source to access information about an existing resource.

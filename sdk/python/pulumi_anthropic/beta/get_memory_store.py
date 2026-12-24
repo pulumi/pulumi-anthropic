@@ -153,7 +153,7 @@ def get_memory_store(betas: Optional[Sequence[_builtins.str]] = None,
         metadata=pulumi.get(__ret__, 'metadata'),
         name=pulumi.get(__ret__, 'name'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_memory_store_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_memory_store_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                             memory_store_id: pulumi.Input[Optional[_builtins.str]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMemoryStoreResult]:
     """

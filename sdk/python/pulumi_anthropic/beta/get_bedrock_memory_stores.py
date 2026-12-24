@@ -157,12 +157,12 @@ def get_bedrock_memory_stores(betas: Optional[Sequence[_builtins.str]] = None,
         include_archived=pulumi.get(__ret__, 'include_archived'),
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'))
-def get_bedrock_memory_stores_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                     created_at_gte: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     created_at_lte: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     created_by_me: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     include_archived: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_bedrock_memory_stores_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                     created_at_gte: pulumi.Input[Optional[_builtins.str]] = None,
+                                     created_at_lte: pulumi.Input[Optional[_builtins.str]] = None,
+                                     created_by_me: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     include_archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBedrockMemoryStoresResult]:
     """
     Use this data source to access information about an existing resource.

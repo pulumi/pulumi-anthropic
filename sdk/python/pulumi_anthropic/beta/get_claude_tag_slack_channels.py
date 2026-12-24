@@ -141,10 +141,10 @@ def get_claude_tag_slack_channels(betas: Optional[Sequence[_builtins.str]] = Non
         max_items=pulumi.get(__ret__, 'max_items'),
         slack_channel_id=pulumi.get(__ret__, 'slack_channel_id'),
         slack_workspace_id=pulumi.get(__ret__, 'slack_workspace_id'))
-def get_claude_tag_slack_channels_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                         include_inherited: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                         max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                         slack_channel_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_claude_tag_slack_channels_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                         include_inherited: pulumi.Input[Optional[_builtins.bool]] = None,
+                                         max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                         slack_channel_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          slack_workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClaudeTagSlackChannelsResult]:
     """

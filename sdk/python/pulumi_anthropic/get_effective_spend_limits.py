@@ -113,9 +113,9 @@ def get_effective_spend_limits(max_items: Optional[_builtins.int] = None,
         max_items=pulumi.get(__ret__, 'max_items'),
         periods=pulumi.get(__ret__, 'periods'),
         user_ids=pulumi.get(__ret__, 'user_ids'))
-def get_effective_spend_limits_output(max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                      periods: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                      user_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_effective_spend_limits_output(max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                      periods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                      user_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEffectiveSpendLimitsResult]:
     """
     Use this data source to access information about an existing resource.

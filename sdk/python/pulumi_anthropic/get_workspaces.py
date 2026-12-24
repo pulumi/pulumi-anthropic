@@ -127,10 +127,10 @@ def get_workspaces(ids: Optional[Sequence[_builtins.str]] = None,
         include_default=pulumi.get(__ret__, 'include_default'),
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'))
-def get_workspaces_output(ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                          include_archived: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                          include_default: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                          max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_workspaces_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                          include_archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                          include_default: pulumi.Input[Optional[_builtins.bool]] = None,
+                          max_items: pulumi.Input[Optional[_builtins.int]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspacesResult]:
     """
     Use this data source to access information about an existing resource.

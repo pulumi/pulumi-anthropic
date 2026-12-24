@@ -210,11 +210,11 @@ def get_bedrock_memory(betas: Optional[Sequence[_builtins.str]] = None,
         path=pulumi.get(__ret__, 'path'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         view=pulumi.get(__ret__, 'view'))
-def get_bedrock_memory_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                              find_one_by: pulumi.Input[Optional[Optional[Union['GetBedrockMemoryFindOneByArgs', 'GetBedrockMemoryFindOneByArgsDict', 'outputs.GetBedrockMemoryFindOneByResult']]]] = None,
-                              memory_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_bedrock_memory_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                              find_one_by: pulumi.Input[Optional[Union['GetBedrockMemoryFindOneByArgs', 'GetBedrockMemoryFindOneByArgsDict', 'outputs.GetBedrockMemoryFindOneByResult']]] = None,
+                              memory_id: pulumi.Input[Optional[_builtins.str]] = None,
                               memory_store_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              view: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                              view: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBedrockMemoryResult]:
     """
     A text document at a path inside a memory store.

@@ -111,9 +111,9 @@ def get_rate_limits(group_type: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'),
         model=pulumi.get(__ret__, 'model'))
-def get_rate_limits_output(group_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                           max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                           model: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_rate_limits_output(group_type: pulumi.Input[Optional[_builtins.str]] = None,
+                           max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                           model: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRateLimitsResult]:
     """
     Use this data source to access information about an existing resource.

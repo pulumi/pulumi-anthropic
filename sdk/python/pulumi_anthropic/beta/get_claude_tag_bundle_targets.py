@@ -109,9 +109,9 @@ def get_claude_tag_bundle_targets(betas: Optional[Sequence[_builtins.str]] = Non
         bundle_id=pulumi.get(__ret__, 'bundle_id'),
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'))
-def get_claude_tag_bundle_targets_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_claude_tag_bundle_targets_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                          bundle_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                         max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClaudeTagBundleTargetsResult]:
     """
     Use this data source to access information about an existing resource.

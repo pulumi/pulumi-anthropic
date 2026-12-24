@@ -813,11 +813,11 @@ class WorkspaceDataResidencyArgs:
 
 
 class GetFederationRuleFindOneByArgsDict(TypedDict):
-    include_archived: _builtins.bool
+    include_archived: pulumi.Input[_builtins.bool]
     """
     Include archived resources. Defaults to false.
     """
-    issuer_id: NotRequired[_builtins.str]
+    issuer_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter to rules referencing this federation issuer.
     """
@@ -825,11 +825,11 @@ class GetFederationRuleFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetFederationRuleFindOneByArgs:
     def __init__(__self__, *,
-                 include_archived: _builtins.bool,
-                 issuer_id: Optional[_builtins.str] = None):
+                 include_archived: pulumi.Input[_builtins.bool],
+                 issuer_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.bool include_archived: Include archived resources. Defaults to false.
-        :param _builtins.str issuer_id: Filter to rules referencing this federation issuer.
+        :param pulumi.Input[_builtins.bool] include_archived: Include archived resources. Defaults to false.
+        :param pulumi.Input[_builtins.str] issuer_id: Filter to rules referencing this federation issuer.
         """
         pulumi.set(__self__, "include_archived", include_archived)
         if issuer_id is not None:
@@ -837,35 +837,35 @@ class GetFederationRuleFindOneByArgs:
 
     @_builtins.property
     @pulumi.getter(name="includeArchived")
-    def include_archived(self) -> _builtins.bool:
+    def include_archived(self) -> pulumi.Input[_builtins.bool]:
         """
         Include archived resources. Defaults to false.
         """
         return pulumi.get(self, "include_archived")
 
     @include_archived.setter
-    def include_archived(self, value: _builtins.bool):
+    def include_archived(self, value: pulumi.Input[_builtins.bool]):
         pulumi.set(self, "include_archived", value)
 
     @_builtins.property
     @pulumi.getter(name="issuerId")
-    def issuer_id(self) -> Optional[_builtins.str]:
+    def issuer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter to rules referencing this federation issuer.
         """
         return pulumi.get(self, "issuer_id")
 
     @issuer_id.setter
-    def issuer_id(self, value: Optional[_builtins.str]):
+    def issuer_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "issuer_id", value)
 
 
 class GetOrganizationUserFindOneByArgsDict(TypedDict):
-    email: NotRequired[_builtins.str]
+    email: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by user email.
     """
-    roles: NotRequired[Sequence[_builtins.str]]
+    roles: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
     Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
     """
@@ -873,11 +873,11 @@ class GetOrganizationUserFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetOrganizationUserFindOneByArgs:
     def __init__(__self__, *,
-                 email: Optional[_builtins.str] = None,
-                 roles: Optional[Sequence[_builtins.str]] = None):
+                 email: pulumi.Input[Optional[_builtins.str]] = None,
+                 roles: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param _builtins.str email: Filter by user email.
-        :param Sequence[_builtins.str] roles: Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
+        :param pulumi.Input[_builtins.str] email: Filter by user email.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] roles: Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
         """
         if email is not None:
             pulumi.set(__self__, "email", email)
@@ -886,31 +886,31 @@ class GetOrganizationUserFindOneByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def email(self) -> Optional[_builtins.str]:
+    def email(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by user email.
         """
         return pulumi.get(self, "email")
 
     @email.setter
-    def email(self, value: Optional[_builtins.str]):
+    def email(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "email", value)
 
     @_builtins.property
     @pulumi.getter
-    def roles(self) -> Optional[Sequence[_builtins.str]]:
+    def roles(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
         """
         return pulumi.get(self, "roles")
 
     @roles.setter
-    def roles(self, value: Optional[Sequence[_builtins.str]]):
+    def roles(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "roles", value)
 
 
 class GetSkillFindOneByArgsDict(TypedDict):
-    source: NotRequired[_builtins.str]
+    source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter skills by source.
     """
@@ -918,23 +918,23 @@ class GetSkillFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetSkillFindOneByArgs:
     def __init__(__self__, *,
-                 source: Optional[_builtins.str] = None):
+                 source: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str source: Filter skills by source.
+        :param pulumi.Input[_builtins.str] source: Filter skills by source.
         """
         if source is not None:
             pulumi.set(__self__, "source", source)
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> Optional[_builtins.str]:
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter skills by source.
         """
         return pulumi.get(self, "source")
 
     @source.setter
-    def source(self, value: Optional[_builtins.str]):
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
 
 

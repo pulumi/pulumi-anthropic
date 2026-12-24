@@ -93,7 +93,7 @@ def get_rbac_role_permissions(max_items: Optional[_builtins.int] = None,
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'),
         rbac_role_id=pulumi.get(__ret__, 'rbac_role_id'))
-def get_rbac_role_permissions_output(max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_rbac_role_permissions_output(max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                      rbac_role_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRbacRolePermissionsResult]:
     """

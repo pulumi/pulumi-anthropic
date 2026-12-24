@@ -175,10 +175,10 @@ def get_claude_tag_slack_workspace(betas: Optional[Sequence[_builtins.str]] = No
         slack=pulumi.get(__ret__, 'slack'),
         sources=pulumi.get(__ret__, 'sources'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_claude_tag_slack_workspace_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                          find_one_by: pulumi.Input[Optional[Optional[Union['GetClaudeTagSlackWorkspaceFindOneByArgs', 'GetClaudeTagSlackWorkspaceFindOneByArgsDict', 'outputs.GetClaudeTagSlackWorkspaceFindOneByResult']]]] = None,
-                                          id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                          include_inherited: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_claude_tag_slack_workspace_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                          find_one_by: pulumi.Input[Optional[Union['GetClaudeTagSlackWorkspaceFindOneByArgs', 'GetClaudeTagSlackWorkspaceFindOneByArgsDict', 'outputs.GetClaudeTagSlackWorkspaceFindOneByResult']]] = None,
+                                          id: pulumi.Input[Optional[_builtins.str]] = None,
+                                          include_inherited: pulumi.Input[Optional[_builtins.bool]] = None,
                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClaudeTagSlackWorkspaceResult]:
     """
     A Slack workspace the organization has connected, itself or through its Slack Enterprise Grid, with the settings it stores or, with `include_inherited`, the settings that apply in it.

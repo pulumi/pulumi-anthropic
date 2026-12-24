@@ -42,7 +42,7 @@ import (
 //						UserMessage: &beta.DeploymentInitialEventUserMessageArgs{
 //							Content: []map[string]map[string]string{
 //								{
-//									"text": {
+//									"text": map[string]string{
 //										"text": "Compile yesterday's orders into report.md.",
 //									},
 //								},

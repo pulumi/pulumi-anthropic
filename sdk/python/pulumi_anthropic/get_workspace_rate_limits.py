@@ -127,9 +127,9 @@ def get_workspace_rate_limits(group_type: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'),
         workspace_id=pulumi.get(__ret__, 'workspace_id'))
-def get_workspace_rate_limits_output(group_type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     include_inherited: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                     max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_workspace_rate_limits_output(group_type: pulumi.Input[Optional[_builtins.str]] = None,
+                                     include_inherited: pulumi.Input[Optional[_builtins.bool]] = None,
+                                     max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                      workspace_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspaceRateLimitsResult]:
     """
