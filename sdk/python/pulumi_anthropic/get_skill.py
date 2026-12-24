@@ -137,8 +137,8 @@ def get_skill(find_one_by: Optional[Union['GetSkillFindOneByArgs', 'GetSkillFind
         skill_id=pulumi.get(__ret__, 'skill_id'),
         source=pulumi.get(__ret__, 'source'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
-def get_skill_output(find_one_by: pulumi.Input[Optional[Optional[Union['GetSkillFindOneByArgs', 'GetSkillFindOneByArgsDict', 'outputs.GetSkillFindOneByResult']]]] = None,
-                     skill_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_skill_output(find_one_by: pulumi.Input[Optional[Union['GetSkillFindOneByArgs', 'GetSkillFindOneByArgsDict', 'outputs.GetSkillFindOneByResult']]] = None,
+                     skill_id: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSkillResult]:
     """
     Use this data source to access information about an existing resource.

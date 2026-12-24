@@ -308,8 +308,8 @@ def get_federation_rule(federation_rule_id: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         updated_by_actor_id=pulumi.get(__ret__, 'updated_by_actor_id'),
         workspace_ids=pulumi.get(__ret__, 'workspace_ids'))
-def get_federation_rule_output(federation_rule_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                               find_one_by: pulumi.Input[Optional[Optional[Union['GetFederationRuleFindOneByArgs', 'GetFederationRuleFindOneByArgsDict', 'outputs.GetFederationRuleFindOneByResult']]]] = None,
+def get_federation_rule_output(federation_rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                               find_one_by: pulumi.Input[Optional[Union['GetFederationRuleFindOneByArgs', 'GetFederationRuleFindOneByArgsDict', 'outputs.GetFederationRuleFindOneByResult']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFederationRuleResult]:
     """
     Authorization rule binding an external OIDC identity to Anthropic.

@@ -13161,17 +13161,17 @@ class VaultCredentialAuthStaticBearerArgs:
 
 
 class GetBedrockMemoryFindOneByArgsDict(TypedDict):
-    depth: NotRequired[_builtins.int]
+    depth: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
     """
-    path_prefix: NotRequired[_builtins.str]
+    path_prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
 
     Omit it to list the whole store. The prefix must end with `/` and matches whole segments, so `/notes/` matches `/notes/todo.md` but not `/notes-archive/todo.md`.
     """
-    view: NotRequired[_builtins.str]
+    view: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
     """
@@ -13179,15 +13179,15 @@ class GetBedrockMemoryFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetBedrockMemoryFindOneByArgs:
     def __init__(__self__, *,
-                 depth: Optional[_builtins.int] = None,
-                 path_prefix: Optional[_builtins.str] = None,
-                 view: Optional[_builtins.str] = None):
+                 depth: pulumi.Input[Optional[_builtins.int]] = None,
+                 path_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 view: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int depth: How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
-        :param _builtins.str path_prefix: Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
+        :param pulumi.Input[_builtins.int] depth: How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
+        :param pulumi.Input[_builtins.str] path_prefix: Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
                
                Omit it to list the whole store. The prefix must end with `/` and matches whole segments, so `/notes/` matches `/notes/todo.md` but not `/notes-archive/todo.md`.
-        :param _builtins.str view: Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
+        :param pulumi.Input[_builtins.str] view: Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
         """
         if depth is not None:
             pulumi.set(__self__, "depth", depth)
@@ -13198,19 +13198,19 @@ class GetBedrockMemoryFindOneByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def depth(self) -> Optional[_builtins.int]:
+    def depth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
         """
         return pulumi.get(self, "depth")
 
     @depth.setter
-    def depth(self, value: Optional[_builtins.int]):
+    def depth(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "depth", value)
 
     @_builtins.property
     @pulumi.getter(name="pathPrefix")
-    def path_prefix(self) -> Optional[_builtins.str]:
+    def path_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
 
@@ -13219,28 +13219,28 @@ class GetBedrockMemoryFindOneByArgs:
         return pulumi.get(self, "path_prefix")
 
     @path_prefix.setter
-    def path_prefix(self, value: Optional[_builtins.str]):
+    def path_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path_prefix", value)
 
     @_builtins.property
     @pulumi.getter
-    def view(self) -> Optional[_builtins.str]:
+    def view(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
         """
         return pulumi.get(self, "view")
 
     @view.setter
-    def view(self, value: Optional[_builtins.str]):
+    def view(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "view", value)
 
 
 class GetClaudeTagSlackChannelFindOneByArgsDict(TypedDict):
-    slack_workspace_id: _builtins.str
+    slack_workspace_id: pulumi.Input[_builtins.str]
     """
     The Slack workspace whose channels to list: Slack's identifier for it, as in the channel object's `slack.workspace_id`, not the workspace object's `id`.
     """
-    slack_channel_id: NotRequired[_builtins.str]
+    slack_channel_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack's identifier for one channel of that workspace, as in the channel object's `slack.channel_id`. It is not the channel object's `id`. With it `data` holds that channel alone, or nothing when the channel is not set up.
     """
@@ -13248,11 +13248,11 @@ class GetClaudeTagSlackChannelFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetClaudeTagSlackChannelFindOneByArgs:
     def __init__(__self__, *,
-                 slack_workspace_id: _builtins.str,
-                 slack_channel_id: Optional[_builtins.str] = None):
+                 slack_workspace_id: pulumi.Input[_builtins.str],
+                 slack_channel_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str slack_workspace_id: The Slack workspace whose channels to list: Slack's identifier for it, as in the channel object's `slack.workspace_id`, not the workspace object's `id`.
-        :param _builtins.str slack_channel_id: Slack's identifier for one channel of that workspace, as in the channel object's `slack.channel_id`. It is not the channel object's `id`. With it `data` holds that channel alone, or nothing when the channel is not set up.
+        :param pulumi.Input[_builtins.str] slack_workspace_id: The Slack workspace whose channels to list: Slack's identifier for it, as in the channel object's `slack.workspace_id`, not the workspace object's `id`.
+        :param pulumi.Input[_builtins.str] slack_channel_id: Slack's identifier for one channel of that workspace, as in the channel object's `slack.channel_id`. It is not the channel object's `id`. With it `data` holds that channel alone, or nothing when the channel is not set up.
         """
         pulumi.set(__self__, "slack_workspace_id", slack_workspace_id)
         if slack_channel_id is not None:
@@ -13260,31 +13260,31 @@ class GetClaudeTagSlackChannelFindOneByArgs:
 
     @_builtins.property
     @pulumi.getter(name="slackWorkspaceId")
-    def slack_workspace_id(self) -> _builtins.str:
+    def slack_workspace_id(self) -> pulumi.Input[_builtins.str]:
         """
         The Slack workspace whose channels to list: Slack's identifier for it, as in the channel object's `slack.workspace_id`, not the workspace object's `id`.
         """
         return pulumi.get(self, "slack_workspace_id")
 
     @slack_workspace_id.setter
-    def slack_workspace_id(self, value: _builtins.str):
+    def slack_workspace_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "slack_workspace_id", value)
 
     @_builtins.property
     @pulumi.getter(name="slackChannelId")
-    def slack_channel_id(self) -> Optional[_builtins.str]:
+    def slack_channel_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack's identifier for one channel of that workspace, as in the channel object's `slack.channel_id`. It is not the channel object's `id`. With it `data` holds that channel alone, or nothing when the channel is not set up.
         """
         return pulumi.get(self, "slack_channel_id")
 
     @slack_channel_id.setter
-    def slack_channel_id(self, value: Optional[_builtins.str]):
+    def slack_channel_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slack_channel_id", value)
 
 
 class GetClaudeTagSlackWorkspaceFindOneByArgsDict(TypedDict):
-    slack_workspace_id: NotRequired[_builtins.str]
+    slack_workspace_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Slack's identifier for one workspace, as in the workspace object's `slack.workspace_id`, not its `id`. With it `data` holds that workspace alone, or nothing when it is not set up.
     """
@@ -13292,44 +13292,44 @@ class GetClaudeTagSlackWorkspaceFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetClaudeTagSlackWorkspaceFindOneByArgs:
     def __init__(__self__, *,
-                 slack_workspace_id: Optional[_builtins.str] = None):
+                 slack_workspace_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str slack_workspace_id: Slack's identifier for one workspace, as in the workspace object's `slack.workspace_id`, not its `id`. With it `data` holds that workspace alone, or nothing when it is not set up.
+        :param pulumi.Input[_builtins.str] slack_workspace_id: Slack's identifier for one workspace, as in the workspace object's `slack.workspace_id`, not its `id`. With it `data` holds that workspace alone, or nothing when it is not set up.
         """
         if slack_workspace_id is not None:
             pulumi.set(__self__, "slack_workspace_id", slack_workspace_id)
 
     @_builtins.property
     @pulumi.getter(name="slackWorkspaceId")
-    def slack_workspace_id(self) -> Optional[_builtins.str]:
+    def slack_workspace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Slack's identifier for one workspace, as in the workspace object's `slack.workspace_id`, not its `id`. With it `data` holds that workspace alone, or nothing when it is not set up.
         """
         return pulumi.get(self, "slack_workspace_id")
 
     @slack_workspace_id.setter
-    def slack_workspace_id(self, value: Optional[_builtins.str]):
+    def slack_workspace_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slack_workspace_id", value)
 
 
 class GetDeploymentFindOneByArgsDict(TypedDict):
-    agent_id: NotRequired[_builtins.str]
+    agent_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by agent ID.
     """
-    created_at_gte: NotRequired[_builtins.str]
+    created_at_gte: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return deployments created at or after this time (inclusive).
     """
-    created_at_lte: NotRequired[_builtins.str]
+    created_at_lte: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return deployments created at or before this time (inclusive).
     """
-    include_archived: NotRequired[_builtins.bool]
+    include_archived: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     When true, includes archived deployments. Default: false (exclude archived).
     """
-    status: NotRequired[_builtins.str]
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `include_archived` instead; the two cannot be combined.
     Available values: "active", "paused".
@@ -13338,17 +13338,17 @@ class GetDeploymentFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetDeploymentFindOneByArgs:
     def __init__(__self__, *,
-                 agent_id: Optional[_builtins.str] = None,
-                 created_at_gte: Optional[_builtins.str] = None,
-                 created_at_lte: Optional[_builtins.str] = None,
-                 include_archived: Optional[_builtins.bool] = None,
-                 status: Optional[_builtins.str] = None):
+                 agent_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_at_gte: pulumi.Input[Optional[_builtins.str]] = None,
+                 created_at_lte: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_archived: pulumi.Input[Optional[_builtins.bool]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str agent_id: Filter by agent ID.
-        :param _builtins.str created_at_gte: Return deployments created at or after this time (inclusive).
-        :param _builtins.str created_at_lte: Return deployments created at or before this time (inclusive).
-        :param _builtins.bool include_archived: When true, includes archived deployments. Default: false (exclude archived).
-        :param _builtins.str status: Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `include_archived` instead; the two cannot be combined.
+        :param pulumi.Input[_builtins.str] agent_id: Filter by agent ID.
+        :param pulumi.Input[_builtins.str] created_at_gte: Return deployments created at or after this time (inclusive).
+        :param pulumi.Input[_builtins.str] created_at_lte: Return deployments created at or before this time (inclusive).
+        :param pulumi.Input[_builtins.bool] include_archived: When true, includes archived deployments. Default: false (exclude archived).
+        :param pulumi.Input[_builtins.str] status: Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `include_archived` instead; the two cannot be combined.
                Available values: "active", "paused".
         """
         if agent_id is not None:
@@ -13364,55 +13364,55 @@ class GetDeploymentFindOneByArgs:
 
     @_builtins.property
     @pulumi.getter(name="agentId")
-    def agent_id(self) -> Optional[_builtins.str]:
+    def agent_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by agent ID.
         """
         return pulumi.get(self, "agent_id")
 
     @agent_id.setter
-    def agent_id(self, value: Optional[_builtins.str]):
+    def agent_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "agent_id", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAtGte")
-    def created_at_gte(self) -> Optional[_builtins.str]:
+    def created_at_gte(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return deployments created at or after this time (inclusive).
         """
         return pulumi.get(self, "created_at_gte")
 
     @created_at_gte.setter
-    def created_at_gte(self, value: Optional[_builtins.str]):
+    def created_at_gte(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at_gte", value)
 
     @_builtins.property
     @pulumi.getter(name="createdAtLte")
-    def created_at_lte(self) -> Optional[_builtins.str]:
+    def created_at_lte(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return deployments created at or before this time (inclusive).
         """
         return pulumi.get(self, "created_at_lte")
 
     @created_at_lte.setter
-    def created_at_lte(self, value: Optional[_builtins.str]):
+    def created_at_lte(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "created_at_lte", value)
 
     @_builtins.property
     @pulumi.getter(name="includeArchived")
-    def include_archived(self) -> Optional[_builtins.bool]:
+    def include_archived(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         When true, includes archived deployments. Default: false (exclude archived).
         """
         return pulumi.get(self, "include_archived")
 
     @include_archived.setter
-    def include_archived(self, value: Optional[_builtins.bool]):
+    def include_archived(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_archived", value)
 
     @_builtins.property
     @pulumi.getter
-    def status(self) -> Optional[_builtins.str]:
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `include_archived` instead; the two cannot be combined.
         Available values: "active", "paused".
@@ -13420,22 +13420,22 @@ class GetDeploymentFindOneByArgs:
         return pulumi.get(self, "status")
 
     @status.setter
-    def status(self, value: Optional[_builtins.str]):
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "status", value)
 
 
 class GetMemoryFindOneByArgsDict(TypedDict):
-    depth: NotRequired[_builtins.int]
+    depth: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
     """
-    path_prefix: NotRequired[_builtins.str]
+    path_prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
 
     Omit it to list the whole store. The prefix must end with `/` and matches whole segments, so `/notes/` matches `/notes/todo.md` but not `/notes-archive/todo.md`.
     """
-    view: NotRequired[_builtins.str]
+    view: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
     """
@@ -13443,15 +13443,15 @@ class GetMemoryFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetMemoryFindOneByArgs:
     def __init__(__self__, *,
-                 depth: Optional[_builtins.int] = None,
-                 path_prefix: Optional[_builtins.str] = None,
-                 view: Optional[_builtins.str] = None):
+                 depth: pulumi.Input[Optional[_builtins.int]] = None,
+                 path_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 view: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.int depth: How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
-        :param _builtins.str path_prefix: Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
+        :param pulumi.Input[_builtins.int] depth: How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
+        :param pulumi.Input[_builtins.str] path_prefix: Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
                
                Omit it to list the whole store. The prefix must end with `/` and matches whole segments, so `/notes/` matches `/notes/todo.md` but not `/notes-archive/todo.md`.
-        :param _builtins.str view: Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
+        :param pulumi.Input[_builtins.str] view: Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
         """
         if depth is not None:
             pulumi.set(__self__, "depth", depth)
@@ -13462,19 +13462,19 @@ class GetMemoryFindOneByArgs:
 
     @_builtins.property
     @pulumi.getter
-    def depth(self) -> Optional[_builtins.int]:
+    def depth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         How far below `path_prefix` to list. Defaults to `0`, which lists every memory below the prefix.
         """
         return pulumi.get(self, "depth")
 
     @depth.setter
-    def depth(self, value: Optional[_builtins.int]):
+    def depth(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "depth", value)
 
     @_builtins.property
     @pulumi.getter(name="pathPrefix")
-    def path_prefix(self) -> Optional[_builtins.str]:
+    def path_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Return only memories whose path starts with this prefix, such as `/notes/`. This value appears in request URLs. Do not include secrets or personally identifiable information.
 
@@ -13483,24 +13483,24 @@ class GetMemoryFindOneByArgs:
         return pulumi.get(self, "path_prefix")
 
     @path_prefix.setter
-    def path_prefix(self, value: Optional[_builtins.str]):
+    def path_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "path_prefix", value)
 
     @_builtins.property
     @pulumi.getter
-    def view(self) -> Optional[_builtins.str]:
+    def view(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations.
         """
         return pulumi.get(self, "view")
 
     @view.setter
-    def view(self, value: Optional[_builtins.str]):
+    def view(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "view", value)
 
 
 class GetSkillFindOneByArgsDict(TypedDict):
-    source: NotRequired[_builtins.str]
+    source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Filter skills by source.
     """
@@ -13508,23 +13508,23 @@ class GetSkillFindOneByArgsDict(TypedDict):
 @pulumi.input_type
 class GetSkillFindOneByArgs:
     def __init__(__self__, *,
-                 source: Optional[_builtins.str] = None):
+                 source: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str source: Filter skills by source.
+        :param pulumi.Input[_builtins.str] source: Filter skills by source.
         """
         if source is not None:
             pulumi.set(__self__, "source", source)
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> Optional[_builtins.str]:
+    def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Filter skills by source.
         """
         return pulumi.get(self, "source")
 
     @source.setter
-    def source(self, value: Optional[_builtins.str]):
+    def source(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "source", value)
 
 

@@ -149,7 +149,7 @@ def get_tunnel(betas: Optional[Sequence[_builtins.str]] = None,
         domain=pulumi.get(__ret__, 'domain'),
         id=pulumi.get(__ret__, 'id'),
         tunnel_id=pulumi.get(__ret__, 'tunnel_id'))
-def get_tunnel_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_tunnel_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                       tunnel_id: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTunnelResult]:
     """

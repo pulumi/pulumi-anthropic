@@ -77,7 +77,7 @@ def get_rbac_roles(max_items: Optional[_builtins.int] = None,
     return AwaitableGetRbacRolesResult(
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'))
-def get_rbac_roles_output(max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_rbac_roles_output(max_items: pulumi.Input[Optional[_builtins.int]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRbacRolesResult]:
     """
     Use this data source to access information about an existing resource.

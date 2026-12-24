@@ -193,7 +193,7 @@ def get_telemetry_destination(betas: Optional[Sequence[_builtins.str]] = None,
         traces=pulumi.get(__ret__, 'traces'),
         updated_at=pulumi.get(__ret__, 'updated_at'),
         workspaces=pulumi.get(__ret__, 'workspaces'))
-def get_telemetry_destination_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_telemetry_destination_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                      destination_id: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTelemetryDestinationResult]:
     """

@@ -216,9 +216,9 @@ def get_plugin_marketplace(betas: Optional[Sequence[_builtins.str]] = None,
         owner=pulumi.get(__ret__, 'owner'),
         source=pulumi.get(__ret__, 'source'),
         sync_status=pulumi.get(__ret__, 'sync_status'))
-def get_plugin_marketplace_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_plugin_marketplace_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                   marketplace_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  organization_id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                  organization_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPluginMarketplaceResult]:
     """
     Use this data source to access information about an existing resource.

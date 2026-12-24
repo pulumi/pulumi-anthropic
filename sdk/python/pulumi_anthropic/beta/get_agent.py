@@ -259,8 +259,8 @@ def get_agent(agent_id: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         version=pulumi.get(__ret__, 'version'))
 def get_agent_output(agent_id: pulumi.Input[Optional[_builtins.str]] = None,
-                     betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                     version: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                     betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                     version: pulumi.Input[Optional[_builtins.int]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAgentResult]:
     """
     A Managed Agents `agent`.

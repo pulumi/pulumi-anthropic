@@ -142,12 +142,12 @@ def get_bedrock_memories(betas: Optional[Sequence[_builtins.str]] = None,
         memory_store_id=pulumi.get(__ret__, 'memory_store_id'),
         path_prefix=pulumi.get(__ret__, 'path_prefix'),
         view=pulumi.get(__ret__, 'view'))
-def get_bedrock_memories_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                depth: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def get_bedrock_memories_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                depth: pulumi.Input[Optional[_builtins.int]] = None,
+                                max_items: pulumi.Input[Optional[_builtins.int]] = None,
                                 memory_store_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                path_prefix: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                view: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                path_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                                view: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBedrockMemoriesResult]:
     """
     Use this data source to access information about an existing resource.

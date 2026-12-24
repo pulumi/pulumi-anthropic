@@ -111,9 +111,9 @@ def get_organization_webhooks(betas: Optional[Sequence[_builtins.str]] = None,
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'),
         order=pulumi.get(__ret__, 'order'))
-def get_organization_webhooks_output(betas: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                     max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                     order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_organization_webhooks_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                     max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                     order: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationWebhooksResult]:
     """
     Use this data source to access information about an existing resource.

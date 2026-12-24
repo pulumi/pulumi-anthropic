@@ -106,9 +106,9 @@ def get_organization_users(email: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'),
         roles=pulumi.get(__ret__, 'roles'))
-def get_organization_users_output(email: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                  roles: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+def get_organization_users_output(email: pulumi.Input[Optional[_builtins.str]] = None,
+                                  max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                                  roles: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetOrganizationUsersResult]:
     """
     Use this data source to access information about an existing resource.

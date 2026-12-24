@@ -90,8 +90,8 @@ def get_skills(max_items: Optional[_builtins.int] = None,
         items=pulumi.get(__ret__, 'items'),
         max_items=pulumi.get(__ret__, 'max_items'),
         source=pulumi.get(__ret__, 'source'))
-def get_skills_output(max_items: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                      source: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_skills_output(max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                      source: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSkillsResult]:
     """
     Use this data source to access information about an existing resource.
