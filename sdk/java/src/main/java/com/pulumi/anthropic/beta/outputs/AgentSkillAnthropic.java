@@ -18,6 +18,7 @@ public final class AgentSkillAnthropic {
     private @Nullable String skillId;
     /**
      * @return Version to pin. Defaults to latest if omitted.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     private @Nullable String version;
@@ -32,6 +33,7 @@ public final class AgentSkillAnthropic {
     }
     /**
      * @return Version to pin. Defaults to latest if omitted.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     public Optional<String> version() {

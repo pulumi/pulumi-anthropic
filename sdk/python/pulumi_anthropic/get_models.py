@@ -50,7 +50,7 @@ class GetModelsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -81,7 +81,7 @@ def get_models(max_items: Optional[_builtins.int] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param Sequence[_builtins.str] model_lifecycles: Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly.
            An empty list matches nothing.
     """
@@ -101,7 +101,7 @@ def get_models_output(max_items: pulumi.Input[Optional[_builtins.int]] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param Sequence[_builtins.str] model_lifecycles: Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly.
            An empty list matches nothing.
     """

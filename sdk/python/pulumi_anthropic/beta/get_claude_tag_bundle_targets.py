@@ -69,7 +69,7 @@ class GetClaudeTagBundleTargetsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -95,7 +95,7 @@ def get_claude_tag_bundle_targets(betas: Optional[Sequence[_builtins.str]] = Non
 
     :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `experimental-claude-tag-2026-10-21` (always sent) and the provider's `betas`.
     :param _builtins.str bundle_id: The Bundle's identifier, starting with `capp_`.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['betas'] = betas
@@ -118,7 +118,7 @@ def get_claude_tag_bundle_targets_output(betas: pulumi.Input[Optional[Sequence[p
 
     :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `experimental-claude-tag-2026-10-21` (always sent) and the provider's `betas`.
     :param _builtins.str bundle_id: The Bundle's identifier, starting with `capp_`.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['betas'] = betas

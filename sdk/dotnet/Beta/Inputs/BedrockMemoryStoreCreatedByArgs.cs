@@ -12,11 +12,17 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
     public sealed class BedrockMemoryStoreCreatedByArgs : global::Pulumi.ResourceArgs
     {
+        [Input("iamUserActor")]
+        public Input<Inputs.BedrockMemoryStoreCreatedByIamUserActorArgs>? IamUserActor { get; set; }
+
         [Input("personActor")]
         public Input<Inputs.BedrockMemoryStoreCreatedByPersonActorArgs>? PersonActor { get; set; }
 
         [Input("roleActor")]
         public Input<Inputs.BedrockMemoryStoreCreatedByRoleActorArgs>? RoleActor { get; set; }
+
+        [Input("rootUserActor")]
+        public Input<Inputs.BedrockMemoryStoreCreatedByRootUserActorArgs>? RootUserActor { get; set; }
 
         public BedrockMemoryStoreCreatedByArgs()
         {

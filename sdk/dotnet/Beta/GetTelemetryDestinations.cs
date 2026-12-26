@@ -28,7 +28,7 @@ namespace Pulumi.Anthropic.Beta
         private List<string>? _betas;
 
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public List<string> Betas
         {
@@ -37,7 +37,7 @@ namespace Pulumi.Anthropic.Beta
         }
 
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public int? MaxItems { get; set; }
@@ -66,7 +66,7 @@ namespace Pulumi.Anthropic.Beta
         private InputList<string>? _betas;
 
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public InputList<string> Betas
         {
@@ -75,7 +75,7 @@ namespace Pulumi.Anthropic.Beta
         }
 
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public Input<int>? MaxItems { get; set; }
@@ -103,12 +103,12 @@ namespace Pulumi.Anthropic.Beta
     public sealed class GetTelemetryDestinationsResult
     {
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public readonly ImmutableArray<string> Betas;
         public readonly ImmutableArray<Outputs.GetTelemetryDestinationsItemResult> Items;
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         public readonly int? MaxItems;
         /// <summary>

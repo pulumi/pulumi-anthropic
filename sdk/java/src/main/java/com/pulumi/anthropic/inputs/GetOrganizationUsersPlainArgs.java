@@ -32,14 +32,14 @@ public final class GetOrganizationUsersPlainArgs extends com.pulumi.resources.In
     }
 
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     @Import(name="maxItems")
     private @Nullable Integer maxItems;
 
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     public Optional<Integer> maxItems() {
@@ -99,7 +99,7 @@ public final class GetOrganizationUsersPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param maxItems Max items to fetch, default: 1000
+         * @param maxItems Maximum number of items to fetch. If unset or 0, all items are fetched.
          * 
          * @return builder
          * 

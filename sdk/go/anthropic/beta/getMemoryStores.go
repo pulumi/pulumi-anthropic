@@ -31,7 +31,7 @@ type GetMemoryStoresArgs struct {
 	CreatedAtLte *string `pulumi:"createdAtLte"`
 	// When `true`, archived stores are included in the results. Defaults to `false` (archived stores are excluded).
 	IncludeArchived *bool `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -47,7 +47,7 @@ type GetMemoryStoresResult struct {
 	IncludeArchived *bool `pulumi:"includeArchived"`
 	// The items returned by the data source
 	Items []GetMemoryStoresItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -66,7 +66,7 @@ type GetMemoryStoresOutputArgs struct {
 	CreatedAtLte pulumi.StringPtrInput `pulumi:"createdAtLte"`
 	// When `true`, archived stores are included in the results. Defaults to `false` (archived stores are excluded).
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -114,7 +114,7 @@ func (o GetMemoryStoresResultOutput) Items() GetMemoryStoresItemArrayOutput {
 	return o.ApplyT(func(v GetMemoryStoresResult) []GetMemoryStoresItem { return v.Items }).(GetMemoryStoresItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetMemoryStoresResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetMemoryStoresResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

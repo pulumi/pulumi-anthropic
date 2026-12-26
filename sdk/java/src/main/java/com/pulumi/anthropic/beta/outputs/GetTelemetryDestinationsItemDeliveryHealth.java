@@ -3,50 +3,26 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationsItemDeliveryHealthTraces;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.String;
 import java.util.Objects;
 
 @CustomType
 public final class GetTelemetryDestinationsItemDeliveryHealth {
     /**
-     * @return A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+     * @return The most recent results of the deliveries of spans to this destination.
      * 
      */
-    private String lastError;
-    /**
-     * @return Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
-     * 
-     */
-    private String lastErrorAt;
-    /**
-     * @return Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-     * 
-     */
-    private String lastSuccessAt;
+    private GetTelemetryDestinationsItemDeliveryHealthTraces traces;
 
     private GetTelemetryDestinationsItemDeliveryHealth() {}
     /**
-     * @return A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+     * @return The most recent results of the deliveries of spans to this destination.
      * 
      */
-    public String lastError() {
-        return this.lastError;
-    }
-    /**
-     * @return Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
-     * 
-     */
-    public String lastErrorAt() {
-        return this.lastErrorAt;
-    }
-    /**
-     * @return Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
-     * 
-     */
-    public String lastSuccessAt() {
-        return this.lastSuccessAt;
+    public GetTelemetryDestinationsItemDeliveryHealthTraces traces() {
+        return this.traces;
     }
 
     public static Builder builder() {
@@ -58,46 +34,24 @@ public final class GetTelemetryDestinationsItemDeliveryHealth {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String lastError;
-        private String lastErrorAt;
-        private String lastSuccessAt;
+        private GetTelemetryDestinationsItemDeliveryHealthTraces traces;
         public Builder() {}
         public Builder(GetTelemetryDestinationsItemDeliveryHealth defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.lastError = defaults.lastError;
-    	      this.lastErrorAt = defaults.lastErrorAt;
-    	      this.lastSuccessAt = defaults.lastSuccessAt;
+    	      this.traces = defaults.traces;
         }
 
         @CustomType.Setter
-        public Builder lastError(String lastError) {
-            if (lastError == null) {
-              throw new MissingRequiredPropertyException("GetTelemetryDestinationsItemDeliveryHealth", "lastError");
+        public Builder traces(GetTelemetryDestinationsItemDeliveryHealthTraces traces) {
+            if (traces == null) {
+              throw new MissingRequiredPropertyException("GetTelemetryDestinationsItemDeliveryHealth", "traces");
             }
-            this.lastError = lastError;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder lastErrorAt(String lastErrorAt) {
-            if (lastErrorAt == null) {
-              throw new MissingRequiredPropertyException("GetTelemetryDestinationsItemDeliveryHealth", "lastErrorAt");
-            }
-            this.lastErrorAt = lastErrorAt;
-            return this;
-        }
-        @CustomType.Setter
-        public Builder lastSuccessAt(String lastSuccessAt) {
-            if (lastSuccessAt == null) {
-              throw new MissingRequiredPropertyException("GetTelemetryDestinationsItemDeliveryHealth", "lastSuccessAt");
-            }
-            this.lastSuccessAt = lastSuccessAt;
+            this.traces = traces;
             return this;
         }
         public GetTelemetryDestinationsItemDeliveryHealth build() {
             final var _resultValue = new GetTelemetryDestinationsItemDeliveryHealth();
-            _resultValue.lastError = lastError;
-            _resultValue.lastErrorAt = lastErrorAt;
-            _resultValue.lastSuccessAt = lastSuccessAt;
+            _resultValue.traces = traces;
             return _resultValue;
         }
     }

@@ -18,7 +18,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
         /// </summary>
         public readonly string? Id;
         /// <summary>
-        /// The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `Id` changes.
+        /// The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `Id` changes, and removing it keeps the current version. To follow new versions, set it to the agent's `Version`.
         /// </summary>
         public readonly int? Version;
 

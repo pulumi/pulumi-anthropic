@@ -30,7 +30,7 @@ export interface GetClaudeTagSlackWorkspacesArgs {
      */
     includeInherited?: boolean;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
     /**
@@ -56,7 +56,7 @@ export interface GetClaudeTagSlackWorkspacesResult {
      */
     readonly items: outputs.beta.GetClaudeTagSlackWorkspacesItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
     /**
@@ -88,7 +88,7 @@ export interface GetClaudeTagSlackWorkspacesOutputArgs {
      */
     includeInherited?: pulumi.Input<boolean | undefined>;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
     /**

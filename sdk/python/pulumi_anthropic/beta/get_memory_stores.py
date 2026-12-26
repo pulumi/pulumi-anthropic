@@ -91,7 +91,7 @@ class GetMemoryStoresResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -123,7 +123,7 @@ def get_memory_stores(betas: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str created_at_gte: Return only memory stores created at or after this time (inclusive).
     :param _builtins.str created_at_lte: Return only memory stores created at or before this time (inclusive).
     :param _builtins.bool include_archived: When `true`, archived stores are included in the results. Defaults to `false` (archived stores are excluded).
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['betas'] = betas
@@ -154,7 +154,7 @@ def get_memory_stores_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[
     :param _builtins.str created_at_gte: Return only memory stores created at or after this time (inclusive).
     :param _builtins.str created_at_lte: Return only memory stores created at or before this time (inclusive).
     :param _builtins.bool include_archived: When `true`, archived stores are included in the results. Defaults to `false` (archived stores are excluded).
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['betas'] = betas

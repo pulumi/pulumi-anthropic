@@ -85,7 +85,7 @@ namespace Pulumi.Anthropic
         public Output<string?> Profile { get; private set; } = null!;
 
         /// <summary>
-        /// The `wrkspc_...` ID of the workspace to manage. Required when `Platform` is `Aws` or `GoogleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `Platform` is `Bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `Default` (used when unset). The provider doesn't check that the project exists.
+        /// The `wrkspc_...` ID of the workspace to manage. Required when `Platform` is `Aws` or `GoogleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `Platform` is `Bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `Default` (used when unset). The provider doesn't check that the project exists.
         /// </summary>
         [Output("workspaceId")]
         public Output<string?> WorkspaceId { get; private set; } = null!;
@@ -228,7 +228,7 @@ namespace Pulumi.Anthropic
         public Input<string>? Profile { get; set; }
 
         /// <summary>
-        /// The `wrkspc_...` ID of the workspace to manage. Required when `Platform` is `Aws` or `GoogleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `Platform` is `Bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `Default` (used when unset). The provider doesn't check that the project exists.
+        /// The `wrkspc_...` ID of the workspace to manage. Required when `Platform` is `Aws` or `GoogleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `Platform` is `Bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `Default` (used when unset). The provider doesn't check that the project exists.
         /// </summary>
         [Input("workspaceId")]
         public Input<string>? WorkspaceId { get; set; }

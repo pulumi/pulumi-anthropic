@@ -18,9 +18,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly bool Enabled;
         /// <summary>
         /// Permission policy for tool execution.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string PermissionPolicy;
+        public readonly Outputs.GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicyResult PermissionPolicy;
         /// <summary>
         /// Approximate user location for search result localization.
         /// </summary>
@@ -34,7 +33,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             bool enabled,
 
-            string permissionPolicy,
+            Outputs.GetAgentsItemToolAgentToolset20260401ConfigWebSearchPermissionPolicyResult permissionPolicy,
 
             Outputs.GetAgentsItemToolAgentToolset20260401ConfigWebSearchUserLocationResult userLocation)
         {

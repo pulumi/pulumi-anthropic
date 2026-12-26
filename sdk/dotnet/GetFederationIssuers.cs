@@ -31,7 +31,7 @@ namespace Pulumi.Anthropic
         public bool? IncludeArchived { get; set; }
 
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public int? MaxItems { get; set; }
@@ -51,7 +51,7 @@ namespace Pulumi.Anthropic
         public Input<bool>? IncludeArchived { get; set; }
 
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public Input<int>? MaxItems { get; set; }
@@ -75,7 +75,7 @@ namespace Pulumi.Anthropic
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFederationIssuersItemResult> Items;
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         public readonly int? MaxItems;
 

@@ -59,6 +59,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `Jti` claim; tokens without one are accepted without single-use enforcement.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Output("checkJti")]
         public Output<bool> CheckJti { get; private set; } = null!;
@@ -89,6 +90,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// How signing keys are obtained. Defaults to OIDC discovery.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Output("jwks")]
         public Output<Outputs.FederationIssuerJwks> Jwks { get; private set; } = null!;
@@ -101,6 +103,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `Iat` and `Exp`; a missing `Iat` is rejected.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Output("maxJwtLifetimeSeconds")]
         public Output<int> MaxJwtLifetimeSeconds { get; private set; } = null!;
@@ -177,6 +180,7 @@ namespace Pulumi.Anthropic
     {
         /// <summary>
         /// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `Jti` claim; tokens without one are accepted without single-use enforcement.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("checkJti")]
         public Input<bool>? CheckJti { get; set; }
@@ -195,12 +199,14 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// How signing keys are obtained. Defaults to OIDC discovery.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("jwks")]
         public Input<Inputs.FederationIssuerJwksArgs>? Jwks { get; set; }
 
         /// <summary>
         /// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `Iat` and `Exp`; a missing `Iat` is rejected.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("maxJwtLifetimeSeconds")]
         public Input<int>? MaxJwtLifetimeSeconds { get; set; }
@@ -233,6 +239,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `Jti` claim; tokens without one are accepted without single-use enforcement.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("checkJti")]
         public Input<bool>? CheckJti { get; set; }
@@ -263,6 +270,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// How signing keys are obtained. Defaults to OIDC discovery.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("jwks")]
         public Input<Inputs.FederationIssuerJwksGetArgs>? Jwks { get; set; }
@@ -275,6 +283,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `Iat` and `Exp`; a missing `Iat` is rejected.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("maxJwtLifetimeSeconds")]
         public Input<int>? MaxJwtLifetimeSeconds { get; set; }

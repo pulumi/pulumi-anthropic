@@ -69,6 +69,7 @@ type Workspace struct {
 	// RFC 3339 datetime string indicating when the Workspace was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+	// Removing it from the configuration keeps the current value.
 	DataResidency WorkspaceDataResidencyOutput `pulumi:"dataResidency"`
 	// Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection pulumi.BoolOutput `pulumi:"deletionProtection"`
@@ -91,7 +92,7 @@ type Workspace struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -147,6 +148,7 @@ type workspaceState struct {
 	// RFC 3339 datetime string indicating when the Workspace was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+	// Removing it from the configuration keeps the current value.
 	DataResidency *WorkspaceDataResidency `pulumi:"dataResidency"`
 	// Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
@@ -169,7 +171,7 @@ type workspaceState struct {
 	Name *string `pulumi:"name"`
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags map[string]string `pulumi:"tags"`
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -196,6 +198,7 @@ type WorkspaceState struct {
 	// RFC 3339 datetime string indicating when the Workspace was created.
 	CreatedAt pulumi.StringPtrInput
 	// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+	// Removing it from the configuration keeps the current value.
 	DataResidency WorkspaceDataResidencyPtrInput
 	// Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection pulumi.BoolPtrInput
@@ -218,7 +221,7 @@ type WorkspaceState struct {
 	Name pulumi.StringPtrInput
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags pulumi.StringMapInput
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -239,6 +242,7 @@ func WorkspaceExists(ctx *pulumi.Context,
 
 type workspaceArgs struct {
 	// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+	// Removing it from the configuration keeps the current value.
 	DataResidency *WorkspaceDataResidency `pulumi:"dataResidency"`
 	// Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
@@ -261,7 +265,7 @@ type workspaceArgs struct {
 	Name *string `pulumi:"name"`
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags map[string]string `pulumi:"tags"`
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -273,6 +277,7 @@ type workspaceArgs struct {
 // The set of arguments for constructing a Workspace resource.
 type WorkspaceArgs struct {
 	// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+	// Removing it from the configuration keeps the current value.
 	DataResidency WorkspaceDataResidencyPtrInput
 	// Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection pulumi.BoolPtrInput
@@ -295,7 +300,7 @@ type WorkspaceArgs struct {
 	Name pulumi.StringPtrInput
 	// User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
 	Tags pulumi.StringMapInput
-	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+	// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 	//
 	// To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 	//
@@ -417,6 +422,7 @@ func (o WorkspaceOutput) CreatedAt() pulumi.StringOutput {
 }
 
 // Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+// Removing it from the configuration keeps the current value.
 func (o WorkspaceOutput) DataResidency() WorkspaceDataResidencyOutput {
 	return o.ApplyT(func(v *Workspace) WorkspaceDataResidencyOutput { return v.DataResidency }).(WorkspaceDataResidencyOutput)
 }
@@ -457,7 +463,7 @@ func (o WorkspaceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Workspace) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 //
 // To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 //

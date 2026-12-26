@@ -93,14 +93,14 @@ public final class GetDeploymentsPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     @Import(name="maxItems")
     private @Nullable Integer maxItems;
 
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     public Optional<Integer> maxItems() {
@@ -220,7 +220,7 @@ public final class GetDeploymentsPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param maxItems Max items to fetch, default: 1000
+         * @param maxItems Maximum number of items to fetch. If unset or 0, all items are fetched.
          * 
          * @return builder
          * 

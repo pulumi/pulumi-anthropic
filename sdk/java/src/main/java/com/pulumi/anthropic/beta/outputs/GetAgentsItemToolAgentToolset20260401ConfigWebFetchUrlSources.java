@@ -5,9 +5,9 @@ package com.pulumi.anthropic.beta.outputs;
 
 import com.pulumi.anthropic.beta.outputs.GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults;
 import com.pulumi.anthropic.beta.outputs.GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults;
+import com.pulumi.anthropic.beta.outputs.GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.String;
 import java.util.Objects;
 
 @CustomType
@@ -24,10 +24,9 @@ public final class GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources
     private GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults serverToolResults;
     /**
      * @return Whether URLs in the text of user messages may be fetched. Null when not set, which allows them.
-     * Available values: &#34;all&#34;, &#34;none&#34;.
      * 
      */
-    private String userInput;
+    private GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput userInput;
 
     private GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources() {}
     /**
@@ -46,10 +45,9 @@ public final class GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources
     }
     /**
      * @return Whether URLs in the text of user messages may be fetched. Null when not set, which allows them.
-     * Available values: &#34;all&#34;, &#34;none&#34;.
      * 
      */
-    public String userInput() {
+    public GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput userInput() {
         return this.userInput;
     }
 
@@ -64,7 +62,7 @@ public final class GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources
     public static final class Builder {
         private GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults clientToolResults;
         private GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults serverToolResults;
-        private String userInput;
+        private GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput userInput;
         public Builder() {}
         public Builder(GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources defaults) {
     	      Objects.requireNonNull(defaults);
@@ -90,7 +88,7 @@ public final class GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources
             return this;
         }
         @CustomType.Setter
-        public Builder userInput(String userInput) {
+        public Builder userInput(GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput userInput) {
             if (userInput == null) {
               throw new MissingRequiredPropertyException("GetAgentsItemToolAgentToolset20260401ConfigWebFetchUrlSources", "userInput");
             }

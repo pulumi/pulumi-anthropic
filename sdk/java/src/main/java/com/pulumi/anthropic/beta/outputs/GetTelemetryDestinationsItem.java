@@ -6,6 +6,7 @@ package com.pulumi.anthropic.beta.outputs;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationsItemDeliveryHealth;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationsItemState;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationsItemTraces;
+import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationsItemWorkspaces;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -65,10 +66,9 @@ public final class GetTelemetryDestinationsItem {
     private String updatedAt;
     /**
      * @return Which of the organization&#39;s workspaces the destination covers.
-     * Available values: &#34;all&#34;, &#34;include&#34;, &#34;exclude&#34;.
      * 
      */
-    private String workspaces;
+    private GetTelemetryDestinationsItemWorkspaces workspaces;
 
     private GetTelemetryDestinationsItem() {}
     /**
@@ -140,10 +140,9 @@ public final class GetTelemetryDestinationsItem {
     }
     /**
      * @return Which of the organization&#39;s workspaces the destination covers.
-     * Available values: &#34;all&#34;, &#34;include&#34;, &#34;exclude&#34;.
      * 
      */
-    public String workspaces() {
+    public GetTelemetryDestinationsItemWorkspaces workspaces() {
         return this.workspaces;
     }
 
@@ -165,7 +164,7 @@ public final class GetTelemetryDestinationsItem {
         private GetTelemetryDestinationsItemState state;
         private GetTelemetryDestinationsItemTraces traces;
         private String updatedAt;
-        private String workspaces;
+        private GetTelemetryDestinationsItemWorkspaces workspaces;
         public Builder() {}
         public Builder(GetTelemetryDestinationsItem defaults) {
     	      Objects.requireNonNull(defaults);
@@ -257,7 +256,7 @@ public final class GetTelemetryDestinationsItem {
             return this;
         }
         @CustomType.Setter
-        public Builder workspaces(String workspaces) {
+        public Builder workspaces(GetTelemetryDestinationsItemWorkspaces workspaces) {
             if (workspaces == null) {
               throw new MissingRequiredPropertyException("GetTelemetryDestinationsItem", "workspaces");
             }

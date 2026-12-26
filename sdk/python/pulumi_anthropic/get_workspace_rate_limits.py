@@ -73,7 +73,7 @@ class GetWorkspaceRateLimitsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -110,7 +110,7 @@ def get_workspace_rate_limits(group_type: Optional[_builtins.str] = None,
     :param _builtins.str group_type: Filter by group type.
            Available values: "batch", "files", "model*group", "skills", "token*count", "web_search".
     :param _builtins.bool include_inherited: Also list the limiter values the workspace inherits from the organization, including groups with no workspace-level override.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param _builtins.str workspace_id: The ID of the workspace.
     """
     __args__ = dict()
@@ -138,7 +138,7 @@ def get_workspace_rate_limits_output(group_type: pulumi.Input[Optional[_builtins
     :param _builtins.str group_type: Filter by group type.
            Available values: "batch", "files", "model*group", "skills", "token*count", "web_search".
     :param _builtins.bool include_inherited: Also list the limiter values the workspace inherits from the organization, including groups with no workspace-level override.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param _builtins.str workspace_id: The ID of the workspace.
     """
     __args__ = dict()

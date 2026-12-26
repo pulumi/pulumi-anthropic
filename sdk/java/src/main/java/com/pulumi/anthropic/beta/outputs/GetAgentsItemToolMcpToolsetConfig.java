@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetAgentsItemToolMcpToolsetConfigPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
@@ -15,10 +16,9 @@ public final class GetAgentsItemToolMcpToolsetConfig {
     private String name;
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private String permissionPolicy;
+    private GetAgentsItemToolMcpToolsetConfigPermissionPolicy permissionPolicy;
 
     private GetAgentsItemToolMcpToolsetConfig() {}
     public Boolean enabled() {
@@ -29,10 +29,9 @@ public final class GetAgentsItemToolMcpToolsetConfig {
     }
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public String permissionPolicy() {
+    public GetAgentsItemToolMcpToolsetConfigPermissionPolicy permissionPolicy() {
         return this.permissionPolicy;
     }
 
@@ -47,7 +46,7 @@ public final class GetAgentsItemToolMcpToolsetConfig {
     public static final class Builder {
         private Boolean enabled;
         private String name;
-        private String permissionPolicy;
+        private GetAgentsItemToolMcpToolsetConfigPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(GetAgentsItemToolMcpToolsetConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -73,7 +72,7 @@ public final class GetAgentsItemToolMcpToolsetConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(GetAgentsItemToolMcpToolsetConfigPermissionPolicy permissionPolicy) {
             if (permissionPolicy == null) {
               throw new MissingRequiredPropertyException("GetAgentsItemToolMcpToolsetConfig", "permissionPolicy");
             }

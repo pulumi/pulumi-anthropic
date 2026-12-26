@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+ * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
  */
 export function getClaudeTagBundle(args: GetClaudeTagBundleArgs, opts?: pulumi.InvokeOptions): Promise<GetClaudeTagBundleResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -46,11 +46,11 @@ export interface GetClaudeTagBundleResult {
      */
     readonly createdAt: string;
     /**
-     * What the Bundle is for. Null when it has none. Read-only.
+     * What the Bundle is for. Null when it has none.
      */
     readonly description: string;
     /**
-     * The Bundle's name. Always set. Read-only.
+     * The Bundle's name. Always set.
      */
     readonly displayName: string;
     /**
@@ -67,7 +67,7 @@ export interface GetClaudeTagBundleResult {
     readonly updatedAt: string;
 }
 /**
- * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+ * A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
  */
 export function getClaudeTagBundleOutput(args: GetClaudeTagBundleOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetClaudeTagBundleResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

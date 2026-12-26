@@ -15,19 +15,19 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+        /// Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>
-        /// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
+        /// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.AgentToolAgentToolset20260401DefaultConfigPermissionPolicy? PermissionPolicy;
 
         [OutputConstructor]
         private AgentToolAgentToolset20260401DefaultConfig(
             bool? enabled,
 
-            string? permissionPolicy)
+            Outputs.AgentToolAgentToolset20260401DefaultConfigPermissionPolicy? permissionPolicy)
         {
             Enabled = enabled;
             PermissionPolicy = permissionPolicy;

@@ -53,7 +53,7 @@ class GetEffectiveSpendLimitsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -95,7 +95,7 @@ def get_effective_spend_limits(max_items: Optional[_builtins.int] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param Sequence[_builtins.str] periods: Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
            An empty list matches nothing.
     :param Sequence[_builtins.str] user_ids: Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
@@ -120,7 +120,7 @@ def get_effective_spend_limits_output(max_items: pulumi.Input[Optional[_builtins
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param Sequence[_builtins.str] periods: Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
            An empty list matches nothing.
     :param Sequence[_builtins.str] user_ids: Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.

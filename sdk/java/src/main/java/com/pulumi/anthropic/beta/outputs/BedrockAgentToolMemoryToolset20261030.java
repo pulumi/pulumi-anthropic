@@ -20,6 +20,7 @@ public final class BedrockAgentToolMemoryToolset20261030 {
     private @Nullable List<BedrockAgentToolMemoryToolset20261030Config> configs;
     /**
      * @return Default configuration applied to all tools in this set. Defaults: `enabled` true, `permissionPolicy` `alwaysAllow`.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     private @Nullable BedrockAgentToolMemoryToolset20261030DefaultConfig defaultConfig;
@@ -34,6 +35,7 @@ public final class BedrockAgentToolMemoryToolset20261030 {
     }
     /**
      * @return Default configuration applied to all tools in this set. Defaults: `enabled` true, `permissionPolicy` `alwaysAllow`.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     public Optional<BedrockAgentToolMemoryToolset20261030DefaultConfig> defaultConfig() {

@@ -27,7 +27,7 @@ type GetClaudeTagBundleTargetsArgs struct {
 	Betas []string `pulumi:"betas"`
 	// The Bundle's identifier, starting with `capp_`.
 	BundleId string `pulumi:"bundleId"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -39,7 +39,7 @@ type GetClaudeTagBundleTargetsResult struct {
 	BundleId string `pulumi:"bundleId"`
 	// The items returned by the data source
 	Items []GetClaudeTagBundleTargetsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -54,7 +54,7 @@ type GetClaudeTagBundleTargetsOutputArgs struct {
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
 	// The Bundle's identifier, starting with `capp_`.
 	BundleId pulumi.StringInput `pulumi:"bundleId"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -92,7 +92,7 @@ func (o GetClaudeTagBundleTargetsResultOutput) Items() GetClaudeTagBundleTargets
 	return o.ApplyT(func(v GetClaudeTagBundleTargetsResult) []GetClaudeTagBundleTargetsItem { return v.Items }).(GetClaudeTagBundleTargetsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetClaudeTagBundleTargetsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetClaudeTagBundleTargetsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

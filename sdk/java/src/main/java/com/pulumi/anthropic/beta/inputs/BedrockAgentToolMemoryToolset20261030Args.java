@@ -34,6 +34,7 @@ public final class BedrockAgentToolMemoryToolset20261030Args extends com.pulumi.
 
     /**
      * Default configuration applied to all tools in this set. Defaults: `enabled` true, `permissionPolicy` `alwaysAllow`.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     @Import(name="defaultConfig")
@@ -41,6 +42,7 @@ public final class BedrockAgentToolMemoryToolset20261030Args extends com.pulumi.
 
     /**
      * @return Default configuration applied to all tools in this set. Defaults: `enabled` true, `permissionPolicy` `alwaysAllow`.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     public Optional<Output<BedrockAgentToolMemoryToolset20261030DefaultConfigArgs>> defaultConfig() {
@@ -105,6 +107,7 @@ public final class BedrockAgentToolMemoryToolset20261030Args extends com.pulumi.
 
         /**
          * @param defaultConfig Default configuration applied to all tools in this set. Defaults: `enabled` true, `permissionPolicy` `alwaysAllow`.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          * 
          * @return builder
          * 
@@ -116,6 +119,7 @@ public final class BedrockAgentToolMemoryToolset20261030Args extends com.pulumi.
 
         /**
          * @param defaultConfig Default configuration applied to all tools in this set. Defaults: `enabled` true, `permissionPolicy` `alwaysAllow`.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          * 
          * @return builder
          * 

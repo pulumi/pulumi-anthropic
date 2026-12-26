@@ -14,7 +14,7 @@ import (
 
 // Whether the Compliance API is turned on for the organization.
 //
-// Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = "disabled"` before you remove the resource.
+// Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = { disabled = {} }` before you remove the resource.
 //
 // ## Example Usage
 //
@@ -31,7 +31,9 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := anthropic.NewComplianceSettings(ctx, "example_compliance_settings", &anthropic.ComplianceSettingsArgs{
-//				State: pulumi.String("enabled"),
+//				State: &anthropic.ComplianceSettingsStateTypeArgs{
+//					Enabled: &anthropic.ComplianceSettingsStateEnabledArgs{},
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -44,9 +46,8 @@ import (
 type ComplianceSettings struct {
 	pulumi.CustomResourceState
 
-	// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	State pulumi.StringOutput `pulumi:"state"`
+	// Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
+	State ComplianceSettingsStateTypeOutput `pulumi:"state"`
 }
 
 // NewComplianceSettings registers a new resource with the given unique name, arguments, and options.
@@ -82,15 +83,13 @@ func GetComplianceSettings(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ComplianceSettings resources.
 type complianceSettingsState struct {
-	// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	State *string `pulumi:"state"`
+	// Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
+	State *ComplianceSettingsStateType `pulumi:"state"`
 }
 
 type ComplianceSettingsState struct {
-	// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	State pulumi.StringPtrInput
+	// Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
+	State ComplianceSettingsStateTypePtrInput
 }
 
 func (ComplianceSettingsState) ElementType() reflect.Type {
@@ -104,16 +103,14 @@ func ComplianceSettingsExists(ctx *pulumi.Context,
 }
 
 type complianceSettingsArgs struct {
-	// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	State string `pulumi:"state"`
+	// Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
+	State ComplianceSettingsStateType `pulumi:"state"`
 }
 
 // The set of arguments for constructing a ComplianceSettings resource.
 type ComplianceSettingsArgs struct {
-	// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-	// Available values: "enabled", "disabled".
-	State pulumi.StringInput
+	// Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
+	State ComplianceSettingsStateTypeInput
 }
 
 func (ComplianceSettingsArgs) ElementType() reflect.Type {
@@ -203,10 +200,9 @@ func (o ComplianceSettingsOutput) ToComplianceSettingsOutputWithContext(ctx cont
 	return o
 }
 
-// Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-// Available values: "enabled", "disabled".
-func (o ComplianceSettingsOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v *ComplianceSettings) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
+// Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
+func (o ComplianceSettingsOutput) State() ComplianceSettingsStateTypeOutput {
+	return o.ApplyT(func(v *ComplianceSettings) ComplianceSettingsStateTypeOutput { return v.State }).(ComplianceSettingsStateTypeOutput)
 }
 
 type ComplianceSettingsArrayOutput struct{ *pulumi.OutputState }

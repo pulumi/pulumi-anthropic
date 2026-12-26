@@ -47,7 +47,7 @@ class GetSkillsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -77,7 +77,7 @@ def get_skills(max_items: Optional[_builtins.int] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param _builtins.str source: Filter skills by source.
     """
     __args__ = dict()
@@ -96,7 +96,7 @@ def get_skills_output(max_items: pulumi.Input[Optional[_builtins.int]] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param _builtins.str source: Filter skills by source.
     """
     __args__ = dict()

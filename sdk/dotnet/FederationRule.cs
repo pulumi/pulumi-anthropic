@@ -151,6 +151,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Output("tokenLifetimeSeconds")]
         public Output<int> TokenLifetimeSeconds { get; private set; } = null!;
@@ -276,6 +277,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("tokenLifetimeSeconds")]
         public Input<int>? TokenLifetimeSeconds { get; set; }
@@ -375,6 +377,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("tokenLifetimeSeconds")]
         public Input<int>? TokenLifetimeSeconds { get; set; }

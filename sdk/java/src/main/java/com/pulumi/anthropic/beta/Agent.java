@@ -39,6 +39,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.anthropic.beta.Agent;
  * import com.pulumi.anthropic.beta.AgentArgs;
  * import com.pulumi.anthropic.beta.inputs.AgentModelArgs;
+ * import com.pulumi.anthropic.beta.inputs.AgentModelEffortArgs;
+ * import com.pulumi.anthropic.beta.inputs.AgentModelEffortHighArgs;
  * import com.pulumi.anthropic.beta.inputs.AgentMultiagentArgs;
  * import com.pulumi.anthropic.beta.inputs.AgentMultiagentMultiagent20261001Args;
  * import com.pulumi.anthropic.beta.inputs.AgentMultiagentMultiagent20261001WorkflowsArgs;
@@ -61,7 +63,10 @@ import javax.annotation.Nullable;
  *         var exampleBetaAgent = new Agent("exampleBetaAgent", AgentArgs.builder()
  *             .model(AgentModelArgs.builder()
  *                 .id("claude-opus-5-5")
- *                 .effort("high")
+ *                 .effort(AgentModelEffortArgs.builder()
+ *                     .high(AgentModelEffortHighArgs.builder()
+ *                         .build())
+ *                     .build())
  *                 .speed("standard")
  *                 .build())
  *             .name("My First Agent")

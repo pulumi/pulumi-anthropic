@@ -23,7 +23,7 @@ func GetEffectiveSpendLimits(ctx *pulumi.Context, args *GetEffectiveSpendLimitsA
 
 // A collection of arguments for invoking getEffectiveSpendLimits.
 type GetEffectiveSpendLimitsArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
 	// An empty list matches nothing.
@@ -37,7 +37,7 @@ type GetEffectiveSpendLimitsArgs struct {
 type GetEffectiveSpendLimitsResult struct {
 	// The items returned by the data source
 	Items []GetEffectiveSpendLimitsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
 	// An empty list matches nothing.
@@ -54,7 +54,7 @@ func GetEffectiveSpendLimitsOutput(ctx *pulumi.Context, args GetEffectiveSpendLi
 
 // A collection of arguments for invoking getEffectiveSpendLimits.
 type GetEffectiveSpendLimitsOutputArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
 	// An empty list matches nothing.
@@ -88,7 +88,7 @@ func (o GetEffectiveSpendLimitsResultOutput) Items() GetEffectiveSpendLimitsItem
 	return o.ApplyT(func(v GetEffectiveSpendLimitsResult) []GetEffectiveSpendLimitsItem { return v.Items }).(GetEffectiveSpendLimitsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetEffectiveSpendLimitsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetEffectiveSpendLimitsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

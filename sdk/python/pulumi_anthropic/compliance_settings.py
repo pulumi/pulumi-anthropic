@@ -13,59 +13,57 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['ComplianceSettingsArgs', 'ComplianceSettings']
 
 @pulumi.input_type
 class ComplianceSettingsArgs:
     def __init__(__self__, *,
-                 state: pulumi.Input[_builtins.str]):
+                 state: pulumi.Input['ComplianceSettingsStateArgs']):
         """
         The set of arguments for constructing a ComplianceSettings resource.
 
-        :param pulumi.Input[_builtins.str] state: Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-               Available values: "enabled", "disabled".
+        :param pulumi.Input['ComplianceSettingsStateArgs'] state: Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
         """
         pulumi.set(__self__, "state", state)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> pulumi.Input[_builtins.str]:
+    def state(self) -> pulumi.Input['ComplianceSettingsStateArgs']:
         """
-        Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-        Available values: "enabled", "disabled".
+        Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: pulumi.Input[_builtins.str]):
+    def state(self, value: pulumi.Input['ComplianceSettingsStateArgs']):
         pulumi.set(self, "state", value)
 
 
 @pulumi.input_type
 class _ComplianceSettingsState:
     def __init__(__self__, *,
-                 state: pulumi.Input[Optional[_builtins.str]] = None):
+                 state: pulumi.Input[Optional['ComplianceSettingsStateArgs']] = None):
         """
         Input properties used for looking up and filtering ComplianceSettings resources.
 
-        :param pulumi.Input[_builtins.str] state: Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-               Available values: "enabled", "disabled".
+        :param pulumi.Input['ComplianceSettingsStateArgs'] state: Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
         """
         if state is not None:
             pulumi.set(__self__, "state", state)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def state(self) -> pulumi.Input[Optional['ComplianceSettingsStateArgs']]:
         """
-        Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-        Available values: "enabled", "disabled".
+        Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def state(self, value: pulumi.Input[Optional['ComplianceSettingsStateArgs']]):
         pulumi.set(self, "state", value)
 
 
@@ -75,12 +73,12 @@ class ComplianceSettings(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional[Union['ComplianceSettingsStateArgs', 'ComplianceSettingsStateArgsDict', 'outputs.ComplianceSettingsState']]] = None,
                  __props__=None):
         """
         Whether the Compliance API is turned on for the organization.
 
-        Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = "disabled"` before you remove the resource.
+        Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = { disabled = {} }` before you remove the resource.
 
         ## Example Usage
 
@@ -88,14 +86,15 @@ class ComplianceSettings(pulumi.CustomResource):
         import pulumi
         import pulumi_anthropic as anthropic
 
-        example_compliance_settings = anthropic.ComplianceSettings("example_compliance_settings", state="enabled")
+        example_compliance_settings = anthropic.ComplianceSettings("example_compliance_settings", state={
+            "enabled": {},
+        })
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] state: Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-               Available values: "enabled", "disabled".
+        :param pulumi.Input[Union['ComplianceSettingsStateArgs', 'ComplianceSettingsStateArgsDict', 'outputs.ComplianceSettingsState']] state: Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
         """
         ...
     @overload
@@ -106,7 +105,7 @@ class ComplianceSettings(pulumi.CustomResource):
         """
         Whether the Compliance API is turned on for the organization.
 
-        Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = "disabled"` before you remove the resource.
+        Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = { disabled = {} }` before you remove the resource.
 
         ## Example Usage
 
@@ -114,7 +113,9 @@ class ComplianceSettings(pulumi.CustomResource):
         import pulumi
         import pulumi_anthropic as anthropic
 
-        example_compliance_settings = anthropic.ComplianceSettings("example_compliance_settings", state="enabled")
+        example_compliance_settings = anthropic.ComplianceSettings("example_compliance_settings", state={
+            "enabled": {},
+        })
         ```
 
 
@@ -133,7 +134,7 @@ class ComplianceSettings(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
-                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional[Union['ComplianceSettingsStateArgs', 'ComplianceSettingsStateArgsDict', 'outputs.ComplianceSettingsState']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -156,7 +157,7 @@ class ComplianceSettings(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            state: pulumi.Input[Optional[_builtins.str]] = None) -> 'ComplianceSettings':
+            state: pulumi.Input[Optional[Union['ComplianceSettingsStateArgs', 'ComplianceSettingsStateArgsDict', 'outputs.ComplianceSettingsState']]] = None) -> 'ComplianceSettings':
         """
         Get an existing ComplianceSettings resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -164,8 +165,7 @@ class ComplianceSettings(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] state: Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-               Available values: "enabled", "disabled".
+        :param pulumi.Input[Union['ComplianceSettingsStateArgs', 'ComplianceSettingsStateArgsDict', 'outputs.ComplianceSettingsState']] state: Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -177,17 +177,16 @@ class ComplianceSettings(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            state: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
+            state: pulumi.Input[Optional[Union['ComplianceSettingsStateArgs', 'ComplianceSettingsStateArgsDict', 'outputs.ComplianceSettingsState']]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["state"] = state
         return pulumi.runtime.exists_resource(None, 'anthropic:index/complianceSettings:ComplianceSettings', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> pulumi.Output[_builtins.str]:
+    def state(self) -> pulumi.Output['outputs.ComplianceSettingsState']:
         """
-        Desired state. Accepts the string shorthand "enabled" or "disabled" in place of the object form; the response always returns the canonical object form.
-        Available values: "enabled", "disabled".
+        Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can't be recovered.
         """
         return pulumi.get(self, "state")
 

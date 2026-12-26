@@ -15,9 +15,9 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-        /// Available values: "enabled", "disabled".
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
-        public readonly string? InlineAgents;
+        public readonly Outputs.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgents? InlineAgents;
         /// <summary>
         /// Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `workflows.predefined_agents`, and an agent in one list is not added to the other.
         /// </summary>
@@ -25,7 +25,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
         [OutputConstructor]
         private AgentMultiagentMultiagent20261001SubagentsEnabled(
-            string? inlineAgents,
+            Outputs.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgents? inlineAgents,
 
             ImmutableArray<Outputs.AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent> predefinedAgents)
         {

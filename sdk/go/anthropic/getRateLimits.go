@@ -26,7 +26,7 @@ type GetRateLimitsArgs struct {
 	// Filter by group type.
 	// Available values: "batch", "files", "model*group", "skills", "token*count", "webSearch".
 	GroupType *string `pulumi:"groupType"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter to the single entry containing this model. Accepts full model names and aliases. Returns 404 if the model is not found or has no rate limits for this organization.
 	Model *string `pulumi:"model"`
@@ -39,7 +39,7 @@ type GetRateLimitsResult struct {
 	GroupType *string `pulumi:"groupType"`
 	// The items returned by the data source
 	Items []GetRateLimitsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter to the single entry containing this model. Accepts full model names and aliases. Returns 404 if the model is not found or has no rate limits for this organization.
 	Model *string `pulumi:"model"`
@@ -55,7 +55,7 @@ type GetRateLimitsOutputArgs struct {
 	// Filter by group type.
 	// Available values: "batch", "files", "model*group", "skills", "token*count", "webSearch".
 	GroupType pulumi.StringPtrInput `pulumi:"groupType"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Filter to the single entry containing this model. Accepts full model names and aliases. Returns 404 if the model is not found or has no rate limits for this organization.
 	Model pulumi.StringPtrInput `pulumi:"model"`
@@ -91,7 +91,7 @@ func (o GetRateLimitsResultOutput) Items() GetRateLimitsItemArrayOutput {
 	return o.ApplyT(func(v GetRateLimitsResult) []GetRateLimitsItem { return v.Items }).(GetRateLimitsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetRateLimitsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRateLimitsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

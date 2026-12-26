@@ -144,6 +144,7 @@ public final class FederationRuleArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="tokenLifetimeSeconds")
@@ -151,6 +152,7 @@ public final class FederationRuleArgs extends com.pulumi.resources.ResourceArgs 
 
     /**
      * @return Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<Integer>> tokenLifetimeSeconds() {
@@ -377,6 +379,7 @@ public final class FederationRuleArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param tokenLifetimeSeconds Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -388,6 +391,7 @@ public final class FederationRuleArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param tokenLifetimeSeconds Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 

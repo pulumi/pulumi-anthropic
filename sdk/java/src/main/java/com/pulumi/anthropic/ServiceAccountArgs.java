@@ -66,6 +66,7 @@ public final class ServiceAccountArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * Org-level role. Defaults to `developer`.
      * Available values: &#34;admin&#34;, &#34;developer&#34;.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="organizationRole")
@@ -74,6 +75,7 @@ public final class ServiceAccountArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * @return Org-level role. Defaults to `developer`.
      * Available values: &#34;admin&#34;, &#34;developer&#34;.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<String>> organizationRole() {
@@ -175,6 +177,7 @@ public final class ServiceAccountArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param organizationRole Org-level role. Defaults to `developer`.
          * Available values: &#34;admin&#34;, &#34;developer&#34;.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -187,6 +190,7 @@ public final class ServiceAccountArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param organizationRole Org-level role. Defaults to `developer`.
          * Available values: &#34;admin&#34;, &#34;developer&#34;.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 

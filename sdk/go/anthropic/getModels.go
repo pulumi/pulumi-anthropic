@@ -23,7 +23,7 @@ func GetModels(ctx *pulumi.Context, args *GetModelsArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking getModels.
 type GetModelsArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly.
 	// An empty list matches nothing.
@@ -34,7 +34,7 @@ type GetModelsArgs struct {
 type GetModelsResult struct {
 	// The items returned by the data source
 	Items []GetModelsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly.
 	// An empty list matches nothing.
@@ -48,7 +48,7 @@ func GetModelsOutput(ctx *pulumi.Context, args GetModelsOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking getModels.
 type GetModelsOutputArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly.
 	// An empty list matches nothing.
@@ -79,7 +79,7 @@ func (o GetModelsResultOutput) Items() GetModelsItemArrayOutput {
 	return o.ApplyT(func(v GetModelsResult) []GetModelsItem { return v.Items }).(GetModelsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetModelsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetModelsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

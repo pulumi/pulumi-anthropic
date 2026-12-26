@@ -27,7 +27,7 @@ type GetTunnelCertificatesArgs struct {
 	Betas []string `pulumi:"betas"`
 	// Whether to include archived certificates in the results. Defaults to false.
 	IncludeArchived *bool `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// ID of the tunnel (`tnl_...`).
 	TunnelId string `pulumi:"tunnelId"`
@@ -41,7 +41,7 @@ type GetTunnelCertificatesResult struct {
 	IncludeArchived *bool `pulumi:"includeArchived"`
 	// The items returned by the data source
 	Items []GetTunnelCertificatesItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// ID of the tunnel (`tnl_...`).
 	TunnelId string `pulumi:"tunnelId"`
@@ -58,7 +58,7 @@ type GetTunnelCertificatesOutputArgs struct {
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
 	// Whether to include archived certificates in the results. Defaults to false.
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// ID of the tunnel (`tnl_...`).
 	TunnelId pulumi.StringInput `pulumi:"tunnelId"`
@@ -98,7 +98,7 @@ func (o GetTunnelCertificatesResultOutput) Items() GetTunnelCertificatesItemArra
 	return o.ApplyT(func(v GetTunnelCertificatesResult) []GetTunnelCertificatesItem { return v.Items }).(GetTunnelCertificatesItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetTunnelCertificatesResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetTunnelCertificatesResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+// A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 func GetClaudeTagBundle(ctx *pulumi.Context, args *GetClaudeTagBundleArgs, opts ...pulumi.InvokeOption) (*GetClaudeTagBundleResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetClaudeTagBundleResult
@@ -38,9 +38,9 @@ type GetClaudeTagBundleResult struct {
 	BundleId string `pulumi:"bundleId"`
 	// Time the Bundle was created.
 	CreatedAt string `pulumi:"createdAt"`
-	// What the Bundle is for. Null when it has none. Read-only.
+	// What the Bundle is for. Null when it has none.
 	Description string `pulumi:"description"`
-	// The Bundle's name. Always set. Read-only.
+	// The Bundle's name. Always set.
 	DisplayName string `pulumi:"displayName"`
 	// The Bundle's identifier, starting with `capp_`.
 	Id string `pulumi:"id"`
@@ -97,12 +97,12 @@ func (o GetClaudeTagBundleResultOutput) CreatedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClaudeTagBundleResult) string { return v.CreatedAt }).(pulumi.StringOutput)
 }
 
-// What the Bundle is for. Null when it has none. Read-only.
+// What the Bundle is for. Null when it has none.
 func (o GetClaudeTagBundleResultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClaudeTagBundleResult) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The Bundle's name. Always set. Read-only.
+// The Bundle's name. Always set.
 func (o GetClaudeTagBundleResultOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClaudeTagBundleResult) string { return v.DisplayName }).(pulumi.StringOutput)
 }
