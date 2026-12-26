@@ -30,6 +30,12 @@ namespace Pulumi.Anthropic.Beta.Inputs
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// Permission policy for this tool, evaluated by the server for each call. The decision is in `EvaluatedPermission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow.
+        /// </summary>
+        [Input("permissionPolicy")]
+        public Input<Inputs.AgentToolCustomPermissionPolicyGetArgs>? PermissionPolicy { get; set; }
+
         public AgentToolCustomGetArgs()
         {
         }

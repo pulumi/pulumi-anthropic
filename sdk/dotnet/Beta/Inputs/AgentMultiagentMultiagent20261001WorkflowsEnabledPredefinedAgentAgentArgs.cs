@@ -19,7 +19,7 @@ namespace Pulumi.Anthropic.Beta.Inputs
         public Input<string>? Id { get; set; }
 
         /// <summary>
-        /// The specific `Agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+        /// The specific `Agent` version to use. If you omit it, it stays at the version that was latest when you added the agent, and removing it keeps the current version. An omitted version moves to the latest when `Id` or the entry's position in a list changes. To follow new versions, set it to the agent's `Version`. Must be at least 1 if specified.
         /// </summary>
         [Input("version")]
         public Input<int>? Version { get; set; }

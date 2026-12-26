@@ -39,7 +39,7 @@ export interface GetMemoryStoresArgs {
      */
     includeArchived?: boolean;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
 }
@@ -69,7 +69,7 @@ export interface GetMemoryStoresResult {
      */
     readonly items: outputs.beta.GetMemoryStoresItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
 }
@@ -106,7 +106,7 @@ export interface GetMemoryStoresOutputArgs {
      */
     includeArchived?: pulumi.Input<boolean | undefined>;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
 }

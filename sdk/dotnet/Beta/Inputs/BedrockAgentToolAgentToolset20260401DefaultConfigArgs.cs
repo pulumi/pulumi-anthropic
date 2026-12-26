@@ -14,16 +14,16 @@ namespace Pulumi.Anthropic.Beta.Inputs
     {
         /// <summary>
         /// Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+        /// Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
         /// Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
         [Input("permissionPolicy")]
-        public Input<string>? PermissionPolicy { get; set; }
+        public Input<Inputs.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyArgs>? PermissionPolicy { get; set; }
 
         public BedrockAgentToolAgentToolset20260401DefaultConfigArgs()
         {

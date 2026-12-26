@@ -27,7 +27,7 @@ class GetWorkspacesResult:
     """
     A collection of values returned by getWorkspaces.
     """
-    def __init__(__self__, ids=None, include_archived=None, include_default=None, items=None, max_items=None):
+    def __init__(__self__, ids=None, include_archived=None, include_default=None, items=None, max_items=None, user_profile_ids=None):
         if ids and not isinstance(ids, list):
             raise TypeError("Expected argument 'ids' to be a list")
         pulumi.set(__self__, "ids", ids)
@@ -43,6 +43,9 @@ class GetWorkspacesResult:
         if max_items and not isinstance(max_items, int):
             raise TypeError("Expected argument 'max_items' to be a int")
         pulumi.set(__self__, "max_items", max_items)
+        if user_profile_ids and not isinstance(user_profile_ids, list):
+            raise TypeError("Expected argument 'user_profile_ids' to be a list")
+        pulumi.set(__self__, "user_profile_ids", user_profile_ids)
 
     @_builtins.property
     @pulumi.getter
@@ -81,9 +84,18 @@ class GetWorkspacesResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
+
+    @_builtins.property
+    @pulumi.getter(name="userProfileIds")
+    def user_profile_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
+        An empty list matches nothing.
+        """
+        return pulumi.get(self, "user_profile_ids")
 
 
 class AwaitableGetWorkspacesResult(GetWorkspacesResult):
@@ -96,13 +108,15 @@ class AwaitableGetWorkspacesResult(GetWorkspacesResult):
             include_archived=self.include_archived,
             include_default=self.include_default,
             items=self.items,
-            max_items=self.max_items)
+            max_items=self.max_items,
+            user_profile_ids=self.user_profile_ids)
 
 
 def get_workspaces(ids: Optional[Sequence[_builtins.str]] = None,
                    include_archived: Optional[_builtins.bool] = None,
                    include_default: Optional[_builtins.bool] = None,
                    max_items: Optional[_builtins.int] = None,
+                   user_profile_ids: Optional[Sequence[_builtins.str]] = None,
                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetWorkspacesResult:
     """
     Use this data source to access information about an existing resource.
@@ -111,13 +125,16 @@ def get_workspaces(ids: Optional[Sequence[_builtins.str]] = None,
            An empty list matches nothing.
     :param _builtins.bool include_archived: Whether to include Workspaces that have been archived in the response
     :param _builtins.bool include_default: Whether to include the organization's default Workspace in the response
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
+    :param Sequence[_builtins.str] user_profile_ids: Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
+           An empty list matches nothing.
     """
     __args__ = dict()
     __args__['ids'] = ids
     __args__['includeArchived'] = include_archived
     __args__['includeDefault'] = include_default
     __args__['maxItems'] = max_items
+    __args__['userProfileIds'] = user_profile_ids
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('anthropic:index/getWorkspaces:getWorkspaces', __args__, opts=opts, typ=GetWorkspacesResult).value
 
@@ -126,11 +143,13 @@ def get_workspaces(ids: Optional[Sequence[_builtins.str]] = None,
         include_archived=pulumi.get(__ret__, 'include_archived'),
         include_default=pulumi.get(__ret__, 'include_default'),
         items=pulumi.get(__ret__, 'items'),
-        max_items=pulumi.get(__ret__, 'max_items'))
+        max_items=pulumi.get(__ret__, 'max_items'),
+        user_profile_ids=pulumi.get(__ret__, 'user_profile_ids'))
 def get_workspaces_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                           include_archived: pulumi.Input[Optional[_builtins.bool]] = None,
                           include_default: pulumi.Input[Optional[_builtins.bool]] = None,
                           max_items: pulumi.Input[Optional[_builtins.int]] = None,
+                          user_profile_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetWorkspacesResult]:
     """
     Use this data source to access information about an existing resource.
@@ -139,13 +158,16 @@ def get_workspaces_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_buil
            An empty list matches nothing.
     :param _builtins.bool include_archived: Whether to include Workspaces that have been archived in the response
     :param _builtins.bool include_default: Whether to include the organization's default Workspace in the response
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
+    :param Sequence[_builtins.str] user_profile_ids: Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
+           An empty list matches nothing.
     """
     __args__ = dict()
     __args__['ids'] = ids
     __args__['includeArchived'] = include_archived
     __args__['includeDefault'] = include_default
     __args__['maxItems'] = max_items
+    __args__['userProfileIds'] = user_profile_ids
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('anthropic:index/getWorkspaces:getWorkspaces', __args__, opts=opts, typ=GetWorkspacesResult)
     return __ret__.apply(lambda __response__: GetWorkspacesResult(
@@ -153,4 +175,5 @@ def get_workspaces_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_buil
         include_archived=pulumi.get(__response__, 'include_archived'),
         include_default=pulumi.get(__response__, 'include_default'),
         items=pulumi.get(__response__, 'items'),
-        max_items=pulumi.get(__response__, 'max_items')))
+        max_items=pulumi.get(__response__, 'max_items'),
+        user_profile_ids=pulumi.get(__response__, 'user_profile_ids')))

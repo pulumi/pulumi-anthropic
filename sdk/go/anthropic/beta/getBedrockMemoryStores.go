@@ -33,7 +33,7 @@ type GetBedrockMemoryStoresArgs struct {
 	CreatedByMe *bool `pulumi:"createdByMe"`
 	// Include archived stores in results. Defaults to false.
 	IncludeArchived *bool `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -51,7 +51,7 @@ type GetBedrockMemoryStoresResult struct {
 	IncludeArchived *bool `pulumi:"includeArchived"`
 	// The items returned by the data source
 	Items []GetBedrockMemoryStoresItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -72,7 +72,7 @@ type GetBedrockMemoryStoresOutputArgs struct {
 	CreatedByMe pulumi.BoolPtrInput `pulumi:"createdByMe"`
 	// Include archived stores in results. Defaults to false.
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -125,7 +125,7 @@ func (o GetBedrockMemoryStoresResultOutput) Items() GetBedrockMemoryStoresItemAr
 	return o.ApplyT(func(v GetBedrockMemoryStoresResult) []GetBedrockMemoryStoresItem { return v.Items }).(GetBedrockMemoryStoresItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetBedrockMemoryStoresResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetBedrockMemoryStoresResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

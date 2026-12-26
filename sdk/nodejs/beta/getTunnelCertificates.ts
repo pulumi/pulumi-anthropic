@@ -29,7 +29,7 @@ export interface GetTunnelCertificatesArgs {
      */
     includeArchived?: boolean;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
     /**
@@ -55,7 +55,7 @@ export interface GetTunnelCertificatesResult {
      */
     readonly items: outputs.beta.GetTunnelCertificatesItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
     /**
@@ -86,7 +86,7 @@ export interface GetTunnelCertificatesOutputArgs {
      */
     includeArchived?: pulumi.Input<boolean | undefined>;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
     /**

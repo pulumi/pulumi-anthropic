@@ -197,14 +197,14 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
+     * The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn&#39;t scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
      * 
      */
     @Import(name="workspaceId")
     private @Nullable Output<String> workspaceId;
 
     /**
-     * @return The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
+     * @return The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn&#39;t scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
      * 
      */
     public Optional<Output<String>> workspaceId() {
@@ -510,7 +510,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceId The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
+         * @param workspaceId The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn&#39;t scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
          * 
          * @return builder
          * 
@@ -521,7 +521,7 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceId The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
+         * @param workspaceId The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn&#39;t scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn&#39;t check that the project exists.
          * 
          * @return builder
          * 

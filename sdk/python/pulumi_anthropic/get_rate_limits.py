@@ -62,7 +62,7 @@ class GetRateLimitsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -96,7 +96,7 @@ def get_rate_limits(group_type: Optional[_builtins.str] = None,
 
     :param _builtins.str group_type: Filter by group type.
            Available values: "batch", "files", "model*group", "skills", "token*count", "web_search".
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param _builtins.str model: Filter to the single entry containing this model. Accepts full model names and aliases. Returns 404 if the model is not found or has no rate limits for this organization.
     """
     __args__ = dict()
@@ -120,7 +120,7 @@ def get_rate_limits_output(group_type: pulumi.Input[Optional[_builtins.str]] = N
 
     :param _builtins.str group_type: Filter by group type.
            Available values: "batch", "files", "model*group", "skills", "token*count", "web_search".
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param _builtins.str model: Filter to the single entry containing this model. Accepts full model names and aliases. Returns 404 if the model is not found or has no rate limits for this organization.
     """
     __args__ = dict()

@@ -27,7 +27,7 @@ type GetClaudeTagSlackChannelsArgs struct {
 	Betas []string `pulumi:"betas"`
 	// When `true`, `settings` holds what applies in each channel once the settings levels above it are taken into account, and every member of `sources` names the level a value comes from. When `false` or left out, `settings` holds what each channel itself stores.
 	IncludeInherited *bool `pulumi:"includeInherited"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Slack's identifier for one channel of that workspace, as in the channel object's `slack.channel_id`. It is not the channel object's `id`. With it `data` holds that channel alone, or nothing when the channel is not set up.
 	SlackChannelId *string `pulumi:"slackChannelId"`
@@ -43,7 +43,7 @@ type GetClaudeTagSlackChannelsResult struct {
 	IncludeInherited *bool `pulumi:"includeInherited"`
 	// The items returned by the data source
 	Items []GetClaudeTagSlackChannelsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Slack's identifier for one channel of that workspace, as in the channel object's `slack.channel_id`. It is not the channel object's `id`. With it `data` holds that channel alone, or nothing when the channel is not set up.
 	SlackChannelId *string `pulumi:"slackChannelId"`
@@ -62,7 +62,7 @@ type GetClaudeTagSlackChannelsOutputArgs struct {
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
 	// When `true`, `settings` holds what applies in each channel once the settings levels above it are taken into account, and every member of `sources` names the level a value comes from. When `false` or left out, `settings` holds what each channel itself stores.
 	IncludeInherited pulumi.BoolPtrInput `pulumi:"includeInherited"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Slack's identifier for one channel of that workspace, as in the channel object's `slack.channel_id`. It is not the channel object's `id`. With it `data` holds that channel alone, or nothing when the channel is not set up.
 	SlackChannelId pulumi.StringPtrInput `pulumi:"slackChannelId"`
@@ -104,7 +104,7 @@ func (o GetClaudeTagSlackChannelsResultOutput) Items() GetClaudeTagSlackChannels
 	return o.ApplyT(func(v GetClaudeTagSlackChannelsResult) []GetClaudeTagSlackChannelsItem { return v.Items }).(GetClaudeTagSlackChannelsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetClaudeTagSlackChannelsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetClaudeTagSlackChannelsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

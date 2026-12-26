@@ -28,7 +28,7 @@ export interface GetClaudeTagBundleTargetsArgs {
      */
     bundleId: string;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
 }
@@ -50,7 +50,7 @@ export interface GetClaudeTagBundleTargetsResult {
      */
     readonly items: outputs.beta.GetClaudeTagBundleTargetsItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
 }
@@ -76,7 +76,7 @@ export interface GetClaudeTagBundleTargetsOutputArgs {
      */
     bundleId: pulumi.Input<string>;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
 }

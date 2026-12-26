@@ -25,7 +25,7 @@ func GetFederationIssuers(ctx *pulumi.Context, args *GetFederationIssuersArgs, o
 type GetFederationIssuersArgs struct {
 	// Include archived resources. Defaults to false.
 	IncludeArchived *bool `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -35,7 +35,7 @@ type GetFederationIssuersResult struct {
 	IncludeArchived bool `pulumi:"includeArchived"`
 	// The items returned by the data source
 	Items []GetFederationIssuersItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -48,7 +48,7 @@ func GetFederationIssuersOutput(ctx *pulumi.Context, args GetFederationIssuersOu
 type GetFederationIssuersOutputArgs struct {
 	// Include archived resources. Defaults to false.
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -81,7 +81,7 @@ func (o GetFederationIssuersResultOutput) Items() GetFederationIssuersItemArrayO
 	return o.ApplyT(func(v GetFederationIssuersResult) []GetFederationIssuersItem { return v.Items }).(GetFederationIssuersItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetFederationIssuersResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetFederationIssuersResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

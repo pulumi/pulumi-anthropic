@@ -19,6 +19,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
     /**
      * Permitted inference geo values. Defaults to &#39;unrestricted&#39; if omitted, which allows all geos. Use the string &#39;unrestricted&#39; to allow all geos, or a list of specific geos.
      * Here the API value &#34;unrestricted&#34; is the one-element list `[&#34;unrestricted&#34;]`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="allowedInferenceGeos")
@@ -27,6 +28,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
     /**
      * @return Permitted inference geo values. Defaults to &#39;unrestricted&#39; if omitted, which allows all geos. Use the string &#39;unrestricted&#39; to allow all geos, or a list of specific geos.
      * Here the API value &#34;unrestricted&#34; is the one-element list `[&#34;unrestricted&#34;]`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<List<String>>> allowedInferenceGeos() {
@@ -36,6 +38,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
     /**
      * Default inference geo applied when requests omit the parameter. Defaults to &#39;global&#39; if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `&#34;unrestricted&#34;`.
      * Available values: &#34;global&#34;, &#34;us&#34;.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="defaultInferenceGeo")
@@ -44,6 +47,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
     /**
      * @return Default inference geo applied when requests omit the parameter. Defaults to &#39;global&#39; if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `&#34;unrestricted&#34;`.
      * Available values: &#34;global&#34;, &#34;us&#34;.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<String>> defaultInferenceGeo() {
@@ -98,6 +102,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
         /**
          * @param allowedInferenceGeos Permitted inference geo values. Defaults to &#39;unrestricted&#39; if omitted, which allows all geos. Use the string &#39;unrestricted&#39; to allow all geos, or a list of specific geos.
          * Here the API value &#34;unrestricted&#34; is the one-element list `[&#34;unrestricted&#34;]`.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -110,6 +115,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
         /**
          * @param allowedInferenceGeos Permitted inference geo values. Defaults to &#39;unrestricted&#39; if omitted, which allows all geos. Use the string &#39;unrestricted&#39; to allow all geos, or a list of specific geos.
          * Here the API value &#34;unrestricted&#34; is the one-element list `[&#34;unrestricted&#34;]`.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -121,6 +127,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
         /**
          * @param allowedInferenceGeos Permitted inference geo values. Defaults to &#39;unrestricted&#39; if omitted, which allows all geos. Use the string &#39;unrestricted&#39; to allow all geos, or a list of specific geos.
          * Here the API value &#34;unrestricted&#34; is the one-element list `[&#34;unrestricted&#34;]`.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -132,6 +139,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
         /**
          * @param defaultInferenceGeo Default inference geo applied when requests omit the parameter. Defaults to &#39;global&#39; if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `&#34;unrestricted&#34;`.
          * Available values: &#34;global&#34;, &#34;us&#34;.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -144,6 +152,7 @@ public final class WorkspaceDataResidencyArgs extends com.pulumi.resources.Resou
         /**
          * @param defaultInferenceGeo Default inference geo applied when requests omit the parameter. Defaults to &#39;global&#39; if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `&#34;unrestricted&#34;`.
          * Available values: &#34;global&#34;, &#34;us&#34;.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 

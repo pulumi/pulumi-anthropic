@@ -25,7 +25,7 @@ func GetOrganizationUsers(ctx *pulumi.Context, args *GetOrganizationUsersArgs, o
 type GetOrganizationUsersArgs struct {
 	// Filter by user email.
 	Email *string `pulumi:"email"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
 	Roles []string `pulumi:"roles"`
@@ -36,7 +36,7 @@ type GetOrganizationUsersResult struct {
 	// Filter by user email.
 	Email *string                    `pulumi:"email"`
 	Items []GetOrganizationUsersItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
 	Roles []string `pulumi:"roles"`
@@ -51,7 +51,7 @@ func GetOrganizationUsersOutput(ctx *pulumi.Context, args GetOrganizationUsersOu
 type GetOrganizationUsersOutputArgs struct {
 	// Filter by user email.
 	Email pulumi.StringPtrInput `pulumi:"email"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
 	Roles pulumi.StringArrayInput `pulumi:"roles"`
@@ -85,7 +85,7 @@ func (o GetOrganizationUsersResultOutput) Items() GetOrganizationUsersItemArrayO
 	return o.ApplyT(func(v GetOrganizationUsersResult) []GetOrganizationUsersItem { return v.Items }).(GetOrganizationUsersItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetOrganizationUsersResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetOrganizationUsersResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

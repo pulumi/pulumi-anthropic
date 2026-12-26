@@ -3,8 +3,10 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.BedrockAgentCreatedByIamUserActorArgs;
 import com.pulumi.anthropic.beta.inputs.BedrockAgentCreatedByPersonActorArgs;
 import com.pulumi.anthropic.beta.inputs.BedrockAgentCreatedByRoleActorArgs;
+import com.pulumi.anthropic.beta.inputs.BedrockAgentCreatedByRootUserActorArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.util.Objects;
@@ -15,6 +17,13 @@ import javax.annotation.Nullable;
 public final class BedrockAgentCreatedByArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final BedrockAgentCreatedByArgs Empty = new BedrockAgentCreatedByArgs();
+
+    @Import(name="iamUserActor")
+    private @Nullable Output<BedrockAgentCreatedByIamUserActorArgs> iamUserActor;
+
+    public Optional<Output<BedrockAgentCreatedByIamUserActorArgs>> iamUserActor() {
+        return Optional.ofNullable(this.iamUserActor);
+    }
 
     @Import(name="personActor")
     private @Nullable Output<BedrockAgentCreatedByPersonActorArgs> personActor;
@@ -30,11 +39,20 @@ public final class BedrockAgentCreatedByArgs extends com.pulumi.resources.Resour
         return Optional.ofNullable(this.roleActor);
     }
 
+    @Import(name="rootUserActor")
+    private @Nullable Output<BedrockAgentCreatedByRootUserActorArgs> rootUserActor;
+
+    public Optional<Output<BedrockAgentCreatedByRootUserActorArgs>> rootUserActor() {
+        return Optional.ofNullable(this.rootUserActor);
+    }
+
     private BedrockAgentCreatedByArgs() {}
 
     private BedrockAgentCreatedByArgs(BedrockAgentCreatedByArgs $) {
+        this.iamUserActor = $.iamUserActor;
         this.personActor = $.personActor;
         this.roleActor = $.roleActor;
+        this.rootUserActor = $.rootUserActor;
     }
 
     public static Builder builder() {
@@ -55,6 +73,15 @@ public final class BedrockAgentCreatedByArgs extends com.pulumi.resources.Resour
             $ = new BedrockAgentCreatedByArgs(Objects.requireNonNull(defaults));
         }
 
+        public Builder iamUserActor(@Nullable Output<BedrockAgentCreatedByIamUserActorArgs> iamUserActor) {
+            $.iamUserActor = iamUserActor;
+            return this;
+        }
+
+        public Builder iamUserActor(BedrockAgentCreatedByIamUserActorArgs iamUserActor) {
+            return iamUserActor(Output.of(iamUserActor));
+        }
+
         public Builder personActor(@Nullable Output<BedrockAgentCreatedByPersonActorArgs> personActor) {
             $.personActor = personActor;
             return this;
@@ -71,6 +98,15 @@ public final class BedrockAgentCreatedByArgs extends com.pulumi.resources.Resour
 
         public Builder roleActor(BedrockAgentCreatedByRoleActorArgs roleActor) {
             return roleActor(Output.of(roleActor));
+        }
+
+        public Builder rootUserActor(@Nullable Output<BedrockAgentCreatedByRootUserActorArgs> rootUserActor) {
+            $.rootUserActor = rootUserActor;
+            return this;
+        }
+
+        public Builder rootUserActor(BedrockAgentCreatedByRootUserActorArgs rootUserActor) {
+            return rootUserActor(Output.of(rootUserActor));
         }
 
         public BedrockAgentCreatedByArgs build() {

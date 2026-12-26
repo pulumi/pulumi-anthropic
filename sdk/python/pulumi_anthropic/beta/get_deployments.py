@@ -105,7 +105,7 @@ class GetDeploymentsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -151,7 +151,7 @@ def get_deployments(agent_id: Optional[_builtins.str] = None,
     :param _builtins.str created_at_gte: Return deployments created at or after this time (inclusive).
     :param _builtins.str created_at_lte: Return deployments created at or before this time (inclusive).
     :param _builtins.bool include_archived: When true, includes archived deployments. Default: false (exclude archived).
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param _builtins.str status: Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `include_archived` instead; the two cannot be combined.
            Available values: "active", "paused".
     """
@@ -191,7 +191,7 @@ def get_deployments_output(agent_id: pulumi.Input[Optional[_builtins.str]] = Non
     :param _builtins.str created_at_gte: Return deployments created at or after this time (inclusive).
     :param _builtins.str created_at_lte: Return deployments created at or before this time (inclusive).
     :param _builtins.bool include_archived: When true, includes archived deployments. Default: false (exclude archived).
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param _builtins.str status: Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `include_archived` instead; the two cannot be combined.
            Available values: "active", "paused".
     """

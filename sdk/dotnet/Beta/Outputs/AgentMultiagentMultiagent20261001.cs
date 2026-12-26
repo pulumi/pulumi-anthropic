@@ -15,14 +15,17 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Whether the session's primary thread can consult an advisor model. Defaults to disabled.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         public readonly Outputs.AgentMultiagentMultiagent20261001Advisor? Advisor;
         /// <summary>
         /// Whether the agent can spawn session threads. Defaults to enabled.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         public readonly Outputs.AgentMultiagentMultiagent20261001Subagents? Subagents;
         /// <summary>
         /// Whether the agent can start workflow runs. Defaults to enabled.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         public readonly Outputs.AgentMultiagentMultiagent20261001Workflows? Workflows;
 

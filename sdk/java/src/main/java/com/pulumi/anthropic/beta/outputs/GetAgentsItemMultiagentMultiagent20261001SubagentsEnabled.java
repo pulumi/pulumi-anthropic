@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgents;
 import com.pulumi.anthropic.beta.outputs.GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
-import java.lang.String;
 import java.util.List;
 import java.util.Objects;
 
@@ -14,10 +14,9 @@ import java.util.Objects;
 public final class GetAgentsItemMultiagentMultiagent20261001SubagentsEnabled {
     /**
      * @return Whether the agent can define inline agents, which are not saved, when it spawns session threads.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    private String inlineAgents;
+    private GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgents inlineAgents;
     /**
      * @return Predefined agents, which are saved agents that this agent can spawn as session threads, each resolved to a specific version.
      * 
@@ -27,10 +26,9 @@ public final class GetAgentsItemMultiagentMultiagent20261001SubagentsEnabled {
     private GetAgentsItemMultiagentMultiagent20261001SubagentsEnabled() {}
     /**
      * @return Whether the agent can define inline agents, which are not saved, when it spawns session threads.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
      * 
      */
-    public String inlineAgents() {
+    public GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgents inlineAgents() {
         return this.inlineAgents;
     }
     /**
@@ -50,7 +48,7 @@ public final class GetAgentsItemMultiagentMultiagent20261001SubagentsEnabled {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String inlineAgents;
+        private GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgents inlineAgents;
         private List<GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent> predefinedAgents;
         public Builder() {}
         public Builder(GetAgentsItemMultiagentMultiagent20261001SubagentsEnabled defaults) {
@@ -60,7 +58,7 @@ public final class GetAgentsItemMultiagentMultiagent20261001SubagentsEnabled {
         }
 
         @CustomType.Setter
-        public Builder inlineAgents(String inlineAgents) {
+        public Builder inlineAgents(GetAgentsItemMultiagentMultiagent20261001SubagentsEnabledInlineAgents inlineAgents) {
             if (inlineAgents == null) {
               throw new MissingRequiredPropertyException("GetAgentsItemMultiagentMultiagent20261001SubagentsEnabled", "inlineAgents");
             }

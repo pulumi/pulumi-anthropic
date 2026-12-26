@@ -23,9 +23,9 @@ func GetPluginMarketplaces(ctx *pulumi.Context, args *GetPluginMarketplacesArgs,
 
 // A collection of arguments for invoking getPluginMarketplaces.
 type GetPluginMarketplacesArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organizationId`.
 	OrganizationId *string `pulumi:"organizationId"`
@@ -39,11 +39,11 @@ type GetPluginMarketplacesArgs struct {
 
 // A collection of values returned by getPluginMarketplaces.
 type GetPluginMarketplacesResult struct {
-	// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
 	// The items returned by the data source
 	Items []GetPluginMarketplacesItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organizationId`.
 	OrganizationId *string `pulumi:"organizationId"`
@@ -62,9 +62,9 @@ func GetPluginMarketplacesOutput(ctx *pulumi.Context, args GetPluginMarketplaces
 
 // A collection of arguments for invoking getPluginMarketplaces.
 type GetPluginMarketplacesOutputArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organizationId`.
 	OrganizationId pulumi.StringPtrInput `pulumi:"organizationId"`
@@ -95,7 +95,7 @@ func (o GetPluginMarketplacesResultOutput) ToGetPluginMarketplacesResultOutputWi
 	return o
 }
 
-// Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 func (o GetPluginMarketplacesResultOutput) Betas() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPluginMarketplacesResult) []string { return v.Betas }).(pulumi.StringArrayOutput)
 }
@@ -105,7 +105,7 @@ func (o GetPluginMarketplacesResultOutput) Items() GetPluginMarketplacesItemArra
 	return o.ApplyT(func(v GetPluginMarketplacesResult) []GetPluginMarketplacesItem { return v.Items }).(GetPluginMarketplacesItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetPluginMarketplacesResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPluginMarketplacesResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

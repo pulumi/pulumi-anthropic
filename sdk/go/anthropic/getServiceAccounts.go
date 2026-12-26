@@ -25,7 +25,7 @@ func GetServiceAccounts(ctx *pulumi.Context, args *GetServiceAccountsArgs, opts 
 type GetServiceAccountsArgs struct {
 	// Include archived resources. Defaults to false.
 	IncludeArchived *bool `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -35,7 +35,7 @@ type GetServiceAccountsResult struct {
 	IncludeArchived bool `pulumi:"includeArchived"`
 	// The items returned by the data source
 	Items []GetServiceAccountsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -48,7 +48,7 @@ func GetServiceAccountsOutput(ctx *pulumi.Context, args GetServiceAccountsOutput
 type GetServiceAccountsOutputArgs struct {
 	// Include archived resources. Defaults to false.
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -81,7 +81,7 @@ func (o GetServiceAccountsResultOutput) Items() GetServiceAccountsItemArrayOutpu
 	return o.ApplyT(func(v GetServiceAccountsResult) []GetServiceAccountsItem { return v.Items }).(GetServiceAccountsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetServiceAccountsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetServiceAccountsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

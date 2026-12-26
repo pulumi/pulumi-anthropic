@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -49,18 +50,16 @@ public final class BedrockAgentToolMcpToolsetConfigArgs extends com.pulumi.resou
 
     /**
      * Permission policy for this tool. Overrides the `defaultConfig` setting.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
     @Import(name="permissionPolicy")
-    private @Nullable Output<String> permissionPolicy;
+    private @Nullable Output<BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs> permissionPolicy;
 
     /**
      * @return Permission policy for this tool. Overrides the `defaultConfig` setting.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<Output<String>> permissionPolicy() {
+    public Optional<Output<BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs>> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -134,24 +133,22 @@ public final class BedrockAgentToolMcpToolsetConfigArgs extends com.pulumi.resou
 
         /**
          * @param permissionPolicy Permission policy for this tool. Overrides the `defaultConfig` setting.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(@Nullable Output<String> permissionPolicy) {
+        public Builder permissionPolicy(@Nullable Output<BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs> permissionPolicy) {
             $.permissionPolicy = permissionPolicy;
             return this;
         }
 
         /**
          * @param permissionPolicy Permission policy for this tool. Overrides the `defaultConfig` setting.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(BedrockAgentToolMcpToolsetConfigPermissionPolicyArgs permissionPolicy) {
             return permissionPolicy(Output.of(permissionPolicy));
         }
 

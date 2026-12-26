@@ -18,11 +18,11 @@ namespace Pulumi.Anthropic.Beta.Outputs
         /// </summary>
         public readonly string CreatedAt;
         /// <summary>
-        /// What the Bundle is for. Null when it has none. Read-only.
+        /// What the Bundle is for. Null when it has none.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The Bundle's name. Always set. Read-only.
+        /// The Bundle's name. Always set.
         /// </summary>
         public readonly string DisplayName;
         /// <summary>

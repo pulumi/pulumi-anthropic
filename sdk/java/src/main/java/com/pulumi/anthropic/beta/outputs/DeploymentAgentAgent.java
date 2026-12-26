@@ -18,7 +18,7 @@ public final class DeploymentAgentAgent {
      */
     private @Nullable String id;
     /**
-     * @return The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes.
+     * @return The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes, and removing it keeps the current version. To follow new versions, set it to the agent&#39;s `version`.
      * 
      */
     private @Nullable Integer version;
@@ -32,7 +32,7 @@ public final class DeploymentAgentAgent {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes.
+     * @return The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes, and removing it keeps the current version. To follow new versions, set it to the agent&#39;s `version`.
      * 
      */
     public Optional<Integer> version() {

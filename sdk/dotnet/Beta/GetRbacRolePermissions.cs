@@ -25,7 +25,7 @@ namespace Pulumi.Anthropic.Beta
     public sealed class GetRbacRolePermissionsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public int? MaxItems { get; set; }
@@ -45,7 +45,7 @@ namespace Pulumi.Anthropic.Beta
     public sealed class GetRbacRolePermissionsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public Input<int>? MaxItems { get; set; }
@@ -71,7 +71,7 @@ namespace Pulumi.Anthropic.Beta
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRbacRolePermissionsItemResult> Items;
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         public readonly int? MaxItems;
         /// <summary>

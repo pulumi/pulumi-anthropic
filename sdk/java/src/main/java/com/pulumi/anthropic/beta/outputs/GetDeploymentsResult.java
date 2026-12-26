@@ -47,7 +47,7 @@ public final class GetDeploymentsResult {
      */
     private List<GetDeploymentsItem> items;
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     private @Nullable Integer maxItems;
@@ -102,7 +102,7 @@ public final class GetDeploymentsResult {
         return this.items;
     }
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     public Optional<Integer> maxItems() {

@@ -103,6 +103,7 @@ type FederationRule struct {
 	// Identity that tokens minted via this rule act as. Currently always a `serviceAccount` target.
 	Target FederationRuleTargetOutput `pulumi:"target"`
 	// Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+	// Removing it from the configuration keeps the current value.
 	TokenLifetimeSeconds pulumi.IntOutput `pulumi:"tokenLifetimeSeconds"`
 	// When this rule was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -184,6 +185,7 @@ type federationRuleState struct {
 	// Identity that tokens minted via this rule act as. Currently always a `serviceAccount` target.
 	Target *FederationRuleTarget `pulumi:"target"`
 	// Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+	// Removing it from the configuration keeps the current value.
 	TokenLifetimeSeconds *int `pulumi:"tokenLifetimeSeconds"`
 	// When this rule was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -224,6 +226,7 @@ type FederationRuleState struct {
 	// Identity that tokens minted via this rule act as. Currently always a `serviceAccount` target.
 	Target FederationRuleTargetPtrInput
 	// Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+	// Removing it from the configuration keeps the current value.
 	TokenLifetimeSeconds pulumi.IntPtrInput
 	// When this rule was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -264,6 +267,7 @@ type federationRuleArgs struct {
 	// Identity that tokens minted via this rule act as. Currently always a `serviceAccount` target.
 	Target FederationRuleTarget `pulumi:"target"`
 	// Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+	// Removing it from the configuration keeps the current value.
 	TokenLifetimeSeconds *int `pulumi:"tokenLifetimeSeconds"`
 	// ID of the workspace to enable this rule in. Required unless `appliesToAllWorkspaces` is `true`. Changing it disables the rule in the old workspace. Removing it leaves the rule's workspaces as they are. To add workspaces, use `FederationRuleWorkspace`.
 	WorkspaceId *string `pulumi:"workspaceId"`
@@ -289,6 +293,7 @@ type FederationRuleArgs struct {
 	// Identity that tokens minted via this rule act as. Currently always a `serviceAccount` target.
 	Target FederationRuleTargetInput
 	// Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+	// Removing it from the configuration keeps the current value.
 	TokenLifetimeSeconds pulumi.IntPtrInput
 	// ID of the workspace to enable this rule in. Required unless `appliesToAllWorkspaces` is `true`. Changing it disables the rule in the old workspace. Removing it leaves the rule's workspaces as they are. To add workspaces, use `FederationRuleWorkspace`.
 	WorkspaceId pulumi.StringPtrInput
@@ -448,6 +453,7 @@ func (o FederationRuleOutput) Target() FederationRuleTargetOutput {
 }
 
 // Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+// Removing it from the configuration keeps the current value.
 func (o FederationRuleOutput) TokenLifetimeSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v *FederationRule) pulumi.IntOutput { return v.TokenLifetimeSeconds }).(pulumi.IntOutput)
 }

@@ -32,6 +32,7 @@ class ServiceAccountArgs:
                Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         :param pulumi.Input[_builtins.str] organization_role: Org-level role. Defaults to `developer`.
                Available values: "admin", "developer".
+               Removing it from the configuration keeps the current value.
         """
         if deletion_protection is not None:
             pulumi.set(__self__, "deletion_protection", deletion_protection)
@@ -85,6 +86,7 @@ class ServiceAccountArgs:
         """
         Org-level role. Defaults to `developer`.
         Available values: "admin", "developer".
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "organization_role")
 
@@ -119,6 +121,7 @@ class _ServiceAccountState:
                Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         :param pulumi.Input[_builtins.str] organization_role: Org-level role. Defaults to `developer`.
                Available values: "admin", "developer".
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] updated_at: When this service account was last updated.
         :param pulumi.Input[_builtins.str] updated_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that last updated this service account.
         """
@@ -234,6 +237,7 @@ class _ServiceAccountState:
         """
         Org-level role. Defaults to `developer`.
         Available values: "admin", "developer".
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "organization_role")
 
@@ -309,6 +313,7 @@ class ServiceAccount(pulumi.CustomResource):
                Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         :param pulumi.Input[_builtins.str] organization_role: Org-level role. Defaults to `developer`.
                Available values: "admin", "developer".
+               Removing it from the configuration keeps the current value.
         """
         ...
     @overload
@@ -415,6 +420,7 @@ class ServiceAccount(pulumi.CustomResource):
                Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         :param pulumi.Input[_builtins.str] organization_role: Org-level role. Defaults to `developer`.
                Available values: "admin", "developer".
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] updated_at: When this service account was last updated.
         :param pulumi.Input[_builtins.str] updated_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that last updated this service account.
         """
@@ -523,6 +529,7 @@ class ServiceAccount(pulumi.CustomResource):
         """
         Org-level role. Defaults to `developer`.
         Available values: "admin", "developer".
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "organization_role")
 

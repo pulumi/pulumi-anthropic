@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -18,6 +18,7 @@ public final class BedrockAgentToolMemoryToolset20261030DefaultConfigArgs extend
 
     /**
      * Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     @Import(name="enabled")
@@ -25,6 +26,7 @@ public final class BedrockAgentToolMemoryToolset20261030DefaultConfigArgs extend
 
     /**
      * @return Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -33,18 +35,16 @@ public final class BedrockAgentToolMemoryToolset20261030DefaultConfigArgs extend
 
     /**
      * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
     @Import(name="permissionPolicy")
-    private @Nullable Output<String> permissionPolicy;
+    private @Nullable Output<BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs> permissionPolicy;
 
     /**
      * @return Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<Output<String>> permissionPolicy() {
+    public Optional<Output<BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs>> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -75,6 +75,7 @@ public final class BedrockAgentToolMemoryToolset20261030DefaultConfigArgs extend
 
         /**
          * @param enabled Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          * 
          * @return builder
          * 
@@ -86,6 +87,7 @@ public final class BedrockAgentToolMemoryToolset20261030DefaultConfigArgs extend
 
         /**
          * @param enabled Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          * 
          * @return builder
          * 
@@ -96,24 +98,22 @@ public final class BedrockAgentToolMemoryToolset20261030DefaultConfigArgs extend
 
         /**
          * @param permissionPolicy Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(@Nullable Output<String> permissionPolicy) {
+        public Builder permissionPolicy(@Nullable Output<BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs> permissionPolicy) {
             $.permissionPolicy = permissionPolicy;
             return this;
         }
 
         /**
          * @param permissionPolicy Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyArgs permissionPolicy) {
             return permissionPolicy(Output.of(permissionPolicy));
         }
 

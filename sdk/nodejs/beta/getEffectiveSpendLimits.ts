@@ -21,7 +21,7 @@ export function getEffectiveSpendLimits(args?: GetEffectiveSpendLimitsArgs, opts
  */
 export interface GetEffectiveSpendLimitsArgs {
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
     /**
@@ -45,7 +45,7 @@ export interface GetEffectiveSpendLimitsResult {
      */
     readonly items: outputs.beta.GetEffectiveSpendLimitsItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
     /**
@@ -74,7 +74,7 @@ export function getEffectiveSpendLimitsOutput(args?: GetEffectiveSpendLimitsOutp
  */
 export interface GetEffectiveSpendLimitsOutputArgs {
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
     /**

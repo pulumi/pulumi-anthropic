@@ -69,7 +69,7 @@ class GetTunnelsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -95,7 +95,7 @@ def get_tunnels(betas: Optional[Sequence[_builtins.str]] = None,
 
     :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `mcp-tunnels-2026-06-22` (always sent) and the provider's `betas`.
     :param _builtins.bool include_archived: Whether to include archived tunnels in the results. Defaults to false.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['betas'] = betas
@@ -118,7 +118,7 @@ def get_tunnels_output(betas: pulumi.Input[Optional[Sequence[pulumi.Input[_built
 
     :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `mcp-tunnels-2026-06-22` (always sent) and the provider's `betas`.
     :param _builtins.bool include_archived: Whether to include archived tunnels in the results. Defaults to false.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['betas'] = betas

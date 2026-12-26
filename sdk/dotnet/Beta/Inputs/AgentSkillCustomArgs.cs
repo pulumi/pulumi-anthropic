@@ -20,6 +20,7 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
         /// <summary>
         /// Version to pin. Defaults to latest if omitted.
+        /// Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }

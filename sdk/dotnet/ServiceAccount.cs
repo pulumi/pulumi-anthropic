@@ -90,6 +90,7 @@ namespace Pulumi.Anthropic
         /// <summary>
         /// Org-level role. Defaults to `Developer`.
         /// Available values: "admin", "developer".
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Output("organizationRole")]
         public Output<string> OrganizationRole { get; private set; } = null!;
@@ -174,6 +175,7 @@ namespace Pulumi.Anthropic
         /// <summary>
         /// Org-level role. Defaults to `Developer`.
         /// Available values: "admin", "developer".
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("organizationRole")]
         public Input<string>? OrganizationRole { get; set; }
@@ -232,6 +234,7 @@ namespace Pulumi.Anthropic
         /// <summary>
         /// Org-level role. Defaults to `Developer`.
         /// Available values: "admin", "developer".
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("organizationRole")]
         public Input<string>? OrganizationRole { get; set; }

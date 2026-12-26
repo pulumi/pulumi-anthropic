@@ -19,7 +19,7 @@ export function getRbacRolePermissions(args: GetRbacRolePermissionsArgs, opts?: 
  */
 export interface GetRbacRolePermissionsArgs {
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
     /**
@@ -37,7 +37,7 @@ export interface GetRbacRolePermissionsResult {
      */
     readonly items: outputs.beta.GetRbacRolePermissionsItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
     /**
@@ -58,7 +58,7 @@ export function getRbacRolePermissionsOutput(args: GetRbacRolePermissionsOutputA
  */
 export interface GetRbacRolePermissionsOutputArgs {
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
     /**

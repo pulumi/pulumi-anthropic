@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetSkillsResult {
     private List<GetSkillsItem> items;
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     private @Nullable Integer maxItems;
@@ -32,7 +32,7 @@ public final class GetSkillsResult {
         return this.items;
     }
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     public Optional<Integer> maxItems() {

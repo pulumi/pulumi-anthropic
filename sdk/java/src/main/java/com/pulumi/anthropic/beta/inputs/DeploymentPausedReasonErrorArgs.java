@@ -3,9 +3,9 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.DeploymentPausedReasonErrorErrorArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,18 +17,16 @@ public final class DeploymentPausedReasonErrorArgs extends com.pulumi.resources.
 
     /**
      * The failed run&#39;s error.
-     * Available values: &#34;environment*archived*error&#34;, &#34;agent*archived*error&#34;, &#34;environment*not*found*error&#34;, &#34;vault*not*found*error&#34;, &#34;file*not*found*error&#34;, &#34;session*resource*not*found*error&#34;, &#34;workspace*archived*error&#34;, &#34;organization*disabled*error&#34;, &#34;memory*store*archived*error&#34;, &#34;skill*not*found*error&#34;, &#34;vault*archived*error&#34;, &#34;unknown*error&#34;, &#34;self*hosted*resources*unsupported*error&#34;, &#34;mcp*egress*blocked_error&#34;.
      * 
      */
     @Import(name="error")
-    private @Nullable Output<String> error;
+    private @Nullable Output<DeploymentPausedReasonErrorErrorArgs> error;
 
     /**
      * @return The failed run&#39;s error.
-     * Available values: &#34;environment*archived*error&#34;, &#34;agent*archived*error&#34;, &#34;environment*not*found*error&#34;, &#34;vault*not*found*error&#34;, &#34;file*not*found*error&#34;, &#34;session*resource*not*found*error&#34;, &#34;workspace*archived*error&#34;, &#34;organization*disabled*error&#34;, &#34;memory*store*archived*error&#34;, &#34;skill*not*found*error&#34;, &#34;vault*archived*error&#34;, &#34;unknown*error&#34;, &#34;self*hosted*resources*unsupported*error&#34;, &#34;mcp*egress*blocked_error&#34;.
      * 
      */
-    public Optional<Output<String>> error() {
+    public Optional<Output<DeploymentPausedReasonErrorErrorArgs>> error() {
         return Optional.ofNullable(this.error);
     }
 
@@ -58,24 +56,22 @@ public final class DeploymentPausedReasonErrorArgs extends com.pulumi.resources.
 
         /**
          * @param error The failed run&#39;s error.
-         * Available values: &#34;environment*archived*error&#34;, &#34;agent*archived*error&#34;, &#34;environment*not*found*error&#34;, &#34;vault*not*found*error&#34;, &#34;file*not*found*error&#34;, &#34;session*resource*not*found*error&#34;, &#34;workspace*archived*error&#34;, &#34;organization*disabled*error&#34;, &#34;memory*store*archived*error&#34;, &#34;skill*not*found*error&#34;, &#34;vault*archived*error&#34;, &#34;unknown*error&#34;, &#34;self*hosted*resources*unsupported*error&#34;, &#34;mcp*egress*blocked_error&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder error(@Nullable Output<String> error) {
+        public Builder error(@Nullable Output<DeploymentPausedReasonErrorErrorArgs> error) {
             $.error = error;
             return this;
         }
 
         /**
          * @param error The failed run&#39;s error.
-         * Available values: &#34;environment*archived*error&#34;, &#34;agent*archived*error&#34;, &#34;environment*not*found*error&#34;, &#34;vault*not*found*error&#34;, &#34;file*not*found*error&#34;, &#34;session*resource*not*found*error&#34;, &#34;workspace*archived*error&#34;, &#34;organization*disabled*error&#34;, &#34;memory*store*archived*error&#34;, &#34;skill*not*found*error&#34;, &#34;vault*archived*error&#34;, &#34;unknown*error&#34;, &#34;self*hosted*resources*unsupported*error&#34;, &#34;mcp*egress*blocked_error&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder error(String error) {
+        public Builder error(DeploymentPausedReasonErrorErrorArgs error) {
             return error(Output.of(error));
         }
 

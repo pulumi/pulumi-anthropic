@@ -25,7 +25,7 @@ func GetSkills(ctx *pulumi.Context, args *GetSkillsArgs, opts ...pulumi.InvokeOp
 type GetSkillsArgs struct {
 	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter skills by source.
 	Source *string `pulumi:"source"`
@@ -36,7 +36,7 @@ type GetSkillsResult struct {
 	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string        `pulumi:"betas"`
 	Items []GetSkillsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter skills by source.
 	Source *string `pulumi:"source"`
@@ -51,7 +51,7 @@ func GetSkillsOutput(ctx *pulumi.Context, args GetSkillsOutputArgs, opts ...pulu
 type GetSkillsOutputArgs struct {
 	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Filter skills by source.
 	Source pulumi.StringPtrInput `pulumi:"source"`
@@ -85,7 +85,7 @@ func (o GetSkillsResultOutput) Items() GetSkillsItemArrayOutput {
 	return o.ApplyT(func(v GetSkillsResult) []GetSkillsItem { return v.Items }).(GetSkillsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetSkillsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetSkillsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

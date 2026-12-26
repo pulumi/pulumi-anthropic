@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuth;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -30,11 +31,7 @@ public final class GetVaultCredentialsItemAuthMcpOauthRefresh {
      * 
      */
     private String tokenEndpoint;
-    /**
-     * @return Available values: &#34;none&#34;, &#34;client*secret*basic&#34;, &#34;client*secret*post&#34;.
-     * 
-     */
-    private String tokenEndpointAuth;
+    private GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuth tokenEndpointAuth;
 
     private GetVaultCredentialsItemAuthMcpOauthRefresh() {}
     /**
@@ -65,11 +62,7 @@ public final class GetVaultCredentialsItemAuthMcpOauthRefresh {
     public String tokenEndpoint() {
         return this.tokenEndpoint;
     }
-    /**
-     * @return Available values: &#34;none&#34;, &#34;client*secret*basic&#34;, &#34;client*secret*post&#34;.
-     * 
-     */
-    public String tokenEndpointAuth() {
+    public GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuth tokenEndpointAuth() {
         return this.tokenEndpointAuth;
     }
 
@@ -86,7 +79,7 @@ public final class GetVaultCredentialsItemAuthMcpOauthRefresh {
         private String resource;
         private String scope;
         private String tokenEndpoint;
-        private String tokenEndpointAuth;
+        private GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuth tokenEndpointAuth;
         public Builder() {}
         public Builder(GetVaultCredentialsItemAuthMcpOauthRefresh defaults) {
     	      Objects.requireNonNull(defaults);
@@ -130,7 +123,7 @@ public final class GetVaultCredentialsItemAuthMcpOauthRefresh {
             return this;
         }
         @CustomType.Setter
-        public Builder tokenEndpointAuth(String tokenEndpointAuth) {
+        public Builder tokenEndpointAuth(GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuth tokenEndpointAuth) {
             if (tokenEndpointAuth == null) {
               throw new MissingRequiredPropertyException("GetVaultCredentialsItemAuthMcpOauthRefresh", "tokenEndpointAuth");
             }

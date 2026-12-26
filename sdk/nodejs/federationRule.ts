@@ -147,6 +147,7 @@ export class FederationRule extends pulumi.CustomResource {
     declare public readonly target: pulumi.Output<outputs.FederationRuleTarget>;
     /**
      * Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+     * Removing it from the configuration keeps the current value.
      */
     declare public readonly tokenLifetimeSeconds: pulumi.Output<number>;
     /**
@@ -294,6 +295,7 @@ export interface FederationRuleState {
     target?: pulumi.Input<inputs.FederationRuleTarget | undefined>;
     /**
      * Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+     * Removing it from the configuration keeps the current value.
      */
     tokenLifetimeSeconds?: pulumi.Input<number | undefined>;
     /**
@@ -353,6 +355,7 @@ export interface FederationRuleArgs {
     target: pulumi.Input<inputs.FederationRuleTarget>;
     /**
      * Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+     * Removing it from the configuration keeps the current value.
      */
     tokenLifetimeSeconds?: pulumi.Input<number | undefined>;
     /**

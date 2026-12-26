@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.AgentToolCustomPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.String;
 import java.util.Objects;
@@ -26,6 +27,11 @@ public final class AgentToolCustom {
      * 
      */
     private @Nullable String name;
+    /**
+     * @return Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call&#39;s `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow.
+     * 
+     */
+    private @Nullable AgentToolCustomPermissionPolicy permissionPolicy;
 
     private AgentToolCustom() {}
     /**
@@ -49,6 +55,13 @@ public final class AgentToolCustom {
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
+    /**
+     * @return Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call&#39;s `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow.
+     * 
+     */
+    public Optional<AgentToolCustomPermissionPolicy> permissionPolicy() {
+        return Optional.ofNullable(this.permissionPolicy);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -62,12 +75,14 @@ public final class AgentToolCustom {
         private @Nullable String description;
         private @Nullable String inputSchema;
         private @Nullable String name;
+        private @Nullable AgentToolCustomPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(AgentToolCustom defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.description = defaults.description;
     	      this.inputSchema = defaults.inputSchema;
     	      this.name = defaults.name;
+    	      this.permissionPolicy = defaults.permissionPolicy;
         }
 
         @CustomType.Setter
@@ -88,11 +103,18 @@ public final class AgentToolCustom {
             this.name = name;
             return this;
         }
+        @CustomType.Setter
+        public Builder permissionPolicy(@Nullable AgentToolCustomPermissionPolicy permissionPolicy) {
+
+            this.permissionPolicy = permissionPolicy;
+            return this;
+        }
         public AgentToolCustom build() {
             final var _resultValue = new AgentToolCustom();
             _resultValue.description = description;
             _resultValue.inputSchema = inputSchema;
             _resultValue.name = name;
+            _resultValue.permissionPolicy = permissionPolicy;
             return _resultValue;
         }
     }

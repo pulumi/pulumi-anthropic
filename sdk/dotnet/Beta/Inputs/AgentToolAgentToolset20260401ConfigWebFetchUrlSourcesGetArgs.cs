@@ -26,10 +26,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
         /// <summary>
         /// Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-        /// Available values: "all", "none".
         /// </summary>
         [Input("userInput")]
-        public Input<string>? UserInput { get; set; }
+        public Input<Inputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputGetArgs>? UserInput { get; set; }
 
         public AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesGetArgs()
         {

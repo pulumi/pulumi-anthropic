@@ -16,6 +16,12 @@ from . import _utilities
 from . import outputs
 
 __all__ = [
+    'ComplianceSettingsState',
+    'ComplianceSettingsStateDisabled',
+    'ComplianceSettingsStateEnabled',
+    'ExternalKeyAttachment',
+    'ExternalKeyAttachmentAttached',
+    'ExternalKeyAttachmentUnattached',
     'ExternalKeyProviderConfig',
     'ExternalKeyProviderConfigAws',
     'ExternalKeyProviderConfigAzure',
@@ -29,11 +35,33 @@ __all__ = [
     'FederationRuleTarget',
     'FederationRuleTargetServiceAccount',
     'SkillFile',
+    'TelemetryDestinationDeliveryHealth',
+    'TelemetryDestinationDeliveryHealthTraces',
+    'TelemetryDestinationState',
+    'TelemetryDestinationStateDisabled',
+    'TelemetryDestinationStateDisabledReason',
+    'TelemetryDestinationStateDisabledReasonCaller',
+    'TelemetryDestinationStateDisabledReasonInvalidAddress',
+    'TelemetryDestinationStateDisabledReasonRedirect',
+    'TelemetryDestinationStateDisabledReasonSustainedFailure',
+    'TelemetryDestinationStateEnabled',
+    'TelemetryDestinationTraces',
+    'TelemetryDestinationWorkspaces',
+    'TelemetryDestinationWorkspacesAll',
+    'TelemetryDestinationWorkspacesExclude',
+    'TelemetryDestinationWorkspacesInclude',
     'WorkspaceDataResidency',
+    'GetComplianceSettingsStateResult',
+    'GetComplianceSettingsStateDisabledResult',
+    'GetComplianceSettingsStateEnabledResult',
     'GetEffectiveSpendLimitsItemResult',
     'GetEffectiveSpendLimitsItemActorResult',
     'GetEffectiveSpendLimitsItemActorScopedApiKeyActorResult',
     'GetEffectiveSpendLimitsItemActorUserActorResult',
+    'GetEffectiveSpendLimitsItemAutoRaiseResult',
+    'GetEffectiveSpendLimitsItemAutoRaiseRevertsToResult',
+    'GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountResult',
+    'GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedResult',
     'GetEffectiveSpendLimitsItemScopeResult',
     'GetEffectiveSpendLimitsItemScopeOrganizationResult',
     'GetEffectiveSpendLimitsItemScopeOrganizationServiceResult',
@@ -71,6 +99,7 @@ __all__ = [
     'GetFederationRulesItemTargetServiceAccountResult',
     'GetModelsItemResult',
     'GetModelsItemCapabilitiesResult',
+    'GetModelsItemCapabilitiesAsyncToolsResult',
     'GetModelsItemCapabilitiesBatchResult',
     'GetModelsItemCapabilitiesCitationsResult',
     'GetModelsItemCapabilitiesCodeExecutionResult',
@@ -115,12 +144,49 @@ __all__ = [
     'GetRbacRolePermissionsItemResourceConnectorScopeResult',
     'GetRbacRolePermissionsItemResourceConnectorToolResult',
     'GetRbacRolePermissionsItemResourceOrganizationResult',
+    'GetRbacRoleSourceResult',
+    'GetRbacRoleSourceBuiltInResult',
+    'GetRbacRoleSourceCustomResult',
     'GetRbacRolesItemResult',
+    'GetRbacRolesItemSourceResult',
+    'GetRbacRolesItemSourceBuiltInResult',
+    'GetRbacRolesItemSourceCustomResult',
     'GetServiceAccountsItemResult',
     'GetSkillFindOneByResult',
     'GetSkillSourceResult',
     'GetSkillsItemResult',
     'GetSkillsItemSourceResult',
+    'GetTelemetryDestinationDeliveryHealthResult',
+    'GetTelemetryDestinationDeliveryHealthTracesResult',
+    'GetTelemetryDestinationStateResult',
+    'GetTelemetryDestinationStateDisabledResult',
+    'GetTelemetryDestinationStateDisabledReasonResult',
+    'GetTelemetryDestinationStateDisabledReasonCallerResult',
+    'GetTelemetryDestinationStateDisabledReasonInvalidAddressResult',
+    'GetTelemetryDestinationStateDisabledReasonRedirectResult',
+    'GetTelemetryDestinationStateDisabledReasonSustainedFailureResult',
+    'GetTelemetryDestinationStateEnabledResult',
+    'GetTelemetryDestinationTracesResult',
+    'GetTelemetryDestinationWorkspacesResult',
+    'GetTelemetryDestinationWorkspacesAllResult',
+    'GetTelemetryDestinationWorkspacesExcludeResult',
+    'GetTelemetryDestinationWorkspacesIncludeResult',
+    'GetTelemetryDestinationsItemResult',
+    'GetTelemetryDestinationsItemDeliveryHealthResult',
+    'GetTelemetryDestinationsItemDeliveryHealthTracesResult',
+    'GetTelemetryDestinationsItemStateResult',
+    'GetTelemetryDestinationsItemStateDisabledResult',
+    'GetTelemetryDestinationsItemStateDisabledReasonResult',
+    'GetTelemetryDestinationsItemStateDisabledReasonCallerResult',
+    'GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressResult',
+    'GetTelemetryDestinationsItemStateDisabledReasonRedirectResult',
+    'GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureResult',
+    'GetTelemetryDestinationsItemStateEnabledResult',
+    'GetTelemetryDestinationsItemTracesResult',
+    'GetTelemetryDestinationsItemWorkspacesResult',
+    'GetTelemetryDestinationsItemWorkspacesAllResult',
+    'GetTelemetryDestinationsItemWorkspacesExcludeResult',
+    'GetTelemetryDestinationsItemWorkspacesIncludeResult',
     'GetWorkspaceDataResidencyResult',
     'GetWorkspaceRateLimitsItemResult',
     'GetWorkspaceRateLimitsItemGroupResult',
@@ -131,9 +197,78 @@ __all__ = [
     'GetWorkspaceRateLimitsItemGroupTokenCountResult',
     'GetWorkspaceRateLimitsItemGroupWebSearchResult',
     'GetWorkspaceRateLimitsItemLimitResult',
+    'GetWorkspaceRateLimitsItemLimitSourceResult',
+    'GetWorkspaceRateLimitsItemLimitSourceOrganizationResult',
+    'GetWorkspaceRateLimitsItemLimitSourceWorkspaceResult',
     'GetWorkspacesItemResult',
     'GetWorkspacesItemDataResidencyResult',
 ]
+
+@pulumi.output_type
+class ComplianceSettingsState(dict):
+    def __init__(__self__, *,
+                 disabled: Optional['outputs.ComplianceSettingsStateDisabled'] = None,
+                 enabled: Optional['outputs.ComplianceSettingsStateEnabled'] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> Optional['outputs.ComplianceSettingsStateDisabled']:
+        return pulumi.get(self, "disabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional['outputs.ComplianceSettingsStateEnabled']:
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class ComplianceSettingsStateDisabled(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class ComplianceSettingsStateEnabled(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class ExternalKeyAttachment(dict):
+    def __init__(__self__, *,
+                 attached: Optional['outputs.ExternalKeyAttachmentAttached'] = None,
+                 unattached: Optional['outputs.ExternalKeyAttachmentUnattached'] = None):
+        if attached is not None:
+            pulumi.set(__self__, "attached", attached)
+        if unattached is not None:
+            pulumi.set(__self__, "unattached", unattached)
+
+    @_builtins.property
+    @pulumi.getter
+    def attached(self) -> Optional['outputs.ExternalKeyAttachmentAttached']:
+        return pulumi.get(self, "attached")
+
+    @_builtins.property
+    @pulumi.getter
+    def unattached(self) -> Optional['outputs.ExternalKeyAttachmentUnattached']:
+        return pulumi.get(self, "unattached")
+
+
+@pulumi.output_type
+class ExternalKeyAttachmentAttached(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class ExternalKeyAttachmentUnattached(dict):
+    def __init__(__self__):
+        pass
+
 
 @pulumi.output_type
 class ExternalKeyProviderConfig(dict):
@@ -747,6 +882,406 @@ class SkillFile(dict):
 
 
 @pulumi.output_type
+class TelemetryDestinationDeliveryHealth(dict):
+    def __init__(__self__, *,
+                 traces: Optional['outputs.TelemetryDestinationDeliveryHealthTraces'] = None):
+        """
+        :param 'TelemetryDestinationDeliveryHealthTracesArgs' traces: The most recent results of the deliveries of spans to this destination.
+        """
+        if traces is not None:
+            pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def traces(self) -> Optional['outputs.TelemetryDestinationDeliveryHealthTraces']:
+        """
+        The most recent results of the deliveries of spans to this destination.
+        """
+        return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class TelemetryDestinationDeliveryHealthTraces(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lastError":
+            suggest = "last_error"
+        elif key == "lastErrorAt":
+            suggest = "last_error_at"
+        elif key == "lastSuccessAt":
+            suggest = "last_success_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TelemetryDestinationDeliveryHealthTraces. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TelemetryDestinationDeliveryHealthTraces.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TelemetryDestinationDeliveryHealthTraces.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 last_error: Optional[_builtins.str] = None,
+                 last_error_at: Optional[_builtins.str] = None,
+                 last_success_at: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str last_error: A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        :param _builtins.str last_error_at: Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        :param _builtins.str last_success_at: Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        if last_error is not None:
+            pulumi.set(__self__, "last_error", last_error)
+        if last_error_at is not None:
+            pulumi.set(__self__, "last_error_at", last_error_at)
+        if last_success_at is not None:
+            pulumi.set(__self__, "last_success_at", last_success_at)
+
+    @_builtins.property
+    @pulumi.getter(name="lastError")
+    def last_error(self) -> Optional[_builtins.str]:
+        """
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        """
+        return pulumi.get(self, "last_error")
+
+    @_builtins.property
+    @pulumi.getter(name="lastErrorAt")
+    def last_error_at(self) -> Optional[_builtins.str]:
+        """
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        """
+        return pulumi.get(self, "last_error_at")
+
+    @_builtins.property
+    @pulumi.getter(name="lastSuccessAt")
+    def last_success_at(self) -> Optional[_builtins.str]:
+        """
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        return pulumi.get(self, "last_success_at")
+
+
+@pulumi.output_type
+class TelemetryDestinationState(dict):
+    def __init__(__self__, *,
+                 disabled: Optional['outputs.TelemetryDestinationStateDisabled'] = None,
+                 enabled: Optional['outputs.TelemetryDestinationStateEnabled'] = None):
+        if disabled is not None:
+            pulumi.set(__self__, "disabled", disabled)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> Optional['outputs.TelemetryDestinationStateDisabled']:
+        return pulumi.get(self, "disabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional['outputs.TelemetryDestinationStateEnabled']:
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class TelemetryDestinationStateDisabled(dict):
+    def __init__(__self__, *,
+                 reason: Optional['outputs.TelemetryDestinationStateDisabledReason'] = None):
+        """
+        :param 'TelemetryDestinationStateDisabledReasonArgs' reason: Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+        """
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> Optional['outputs.TelemetryDestinationStateDisabledReason']:
+        """
+        Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+        """
+        return pulumi.get(self, "reason")
+
+
+@pulumi.output_type
+class TelemetryDestinationStateDisabledReason(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "invalidAddress":
+            suggest = "invalid_address"
+        elif key == "sustainedFailure":
+            suggest = "sustained_failure"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TelemetryDestinationStateDisabledReason. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TelemetryDestinationStateDisabledReason.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TelemetryDestinationStateDisabledReason.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 caller: Optional['outputs.TelemetryDestinationStateDisabledReasonCaller'] = None,
+                 invalid_address: Optional['outputs.TelemetryDestinationStateDisabledReasonInvalidAddress'] = None,
+                 redirect: Optional['outputs.TelemetryDestinationStateDisabledReasonRedirect'] = None,
+                 sustained_failure: Optional['outputs.TelemetryDestinationStateDisabledReasonSustainedFailure'] = None):
+        if caller is not None:
+            pulumi.set(__self__, "caller", caller)
+        if invalid_address is not None:
+            pulumi.set(__self__, "invalid_address", invalid_address)
+        if redirect is not None:
+            pulumi.set(__self__, "redirect", redirect)
+        if sustained_failure is not None:
+            pulumi.set(__self__, "sustained_failure", sustained_failure)
+
+    @_builtins.property
+    @pulumi.getter
+    def caller(self) -> Optional['outputs.TelemetryDestinationStateDisabledReasonCaller']:
+        return pulumi.get(self, "caller")
+
+    @_builtins.property
+    @pulumi.getter(name="invalidAddress")
+    def invalid_address(self) -> Optional['outputs.TelemetryDestinationStateDisabledReasonInvalidAddress']:
+        return pulumi.get(self, "invalid_address")
+
+    @_builtins.property
+    @pulumi.getter
+    def redirect(self) -> Optional['outputs.TelemetryDestinationStateDisabledReasonRedirect']:
+        return pulumi.get(self, "redirect")
+
+    @_builtins.property
+    @pulumi.getter(name="sustainedFailure")
+    def sustained_failure(self) -> Optional['outputs.TelemetryDestinationStateDisabledReasonSustainedFailure']:
+        return pulumi.get(self, "sustained_failure")
+
+
+@pulumi.output_type
+class TelemetryDestinationStateDisabledReasonCaller(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class TelemetryDestinationStateDisabledReasonInvalidAddress(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class TelemetryDestinationStateDisabledReasonRedirect(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class TelemetryDestinationStateDisabledReasonSustainedFailure(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class TelemetryDestinationStateEnabled(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class TelemetryDestinationTraces(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "contentMode":
+            suggest = "content_mode"
+        elif key == "endpointUrl":
+            suggest = "endpoint_url"
+        elif key == "maxContentBytes":
+            suggest = "max_content_bytes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TelemetryDestinationTraces. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TelemetryDestinationTraces.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TelemetryDestinationTraces.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 content_mode: Optional[_builtins.str] = None,
+                 enabled: Optional[_builtins.bool] = None,
+                 endpoint_url: Optional[_builtins.str] = None,
+                 max_content_bytes: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str content_mode: What the exported spans contain. Defaults to `metadata_only` on create.
+        :param _builtins.bool enabled: Whether the destination receives traces. Defaults to true on create. It cannot be null.
+               
+               In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+        :param _builtins.str endpoint_url: The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+        :param _builtins.int max_content_bytes: The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+               
+               On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+        """
+        if content_mode is not None:
+            pulumi.set(__self__, "content_mode", content_mode)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if endpoint_url is not None:
+            pulumi.set(__self__, "endpoint_url", endpoint_url)
+        if max_content_bytes is not None:
+            pulumi.set(__self__, "max_content_bytes", max_content_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="contentMode")
+    def content_mode(self) -> Optional[_builtins.str]:
+        """
+        What the exported spans contain. Defaults to `metadata_only` on create.
+        """
+        return pulumi.get(self, "content_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether the destination receives traces. Defaults to true on create. It cannot be null.
+
+        In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointUrl")
+    def endpoint_url(self) -> Optional[_builtins.str]:
+        """
+        The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+        """
+        return pulumi.get(self, "endpoint_url")
+
+    @_builtins.property
+    @pulumi.getter(name="maxContentBytes")
+    def max_content_bytes(self) -> Optional[_builtins.int]:
+        """
+        The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+
+        On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+        """
+        return pulumi.get(self, "max_content_bytes")
+
+
+@pulumi.output_type
+class TelemetryDestinationWorkspaces(dict):
+    def __init__(__self__, *,
+                 all: Optional['outputs.TelemetryDestinationWorkspacesAll'] = None,
+                 exclude: Optional['outputs.TelemetryDestinationWorkspacesExclude'] = None,
+                 include: Optional['outputs.TelemetryDestinationWorkspacesInclude'] = None):
+        if all is not None:
+            pulumi.set(__self__, "all", all)
+        if exclude is not None:
+            pulumi.set(__self__, "exclude", exclude)
+        if include is not None:
+            pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> Optional['outputs.TelemetryDestinationWorkspacesAll']:
+        return pulumi.get(self, "all")
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> Optional['outputs.TelemetryDestinationWorkspacesExclude']:
+        return pulumi.get(self, "exclude")
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> Optional['outputs.TelemetryDestinationWorkspacesInclude']:
+        return pulumi.get(self, "include")
+
+
+@pulumi.output_type
+class TelemetryDestinationWorkspacesAll(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class TelemetryDestinationWorkspacesExclude(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "workspaceIds":
+            suggest = "workspace_ids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TelemetryDestinationWorkspacesExclude. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TelemetryDestinationWorkspacesExclude.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TelemetryDestinationWorkspacesExclude.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 workspace_ids: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] workspace_ids: The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+        """
+        if workspace_ids is not None:
+            pulumi.set(__self__, "workspace_ids", workspace_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceIds")
+    def workspace_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+        """
+        return pulumi.get(self, "workspace_ids")
+
+
+@pulumi.output_type
+class TelemetryDestinationWorkspacesInclude(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "workspaceIds":
+            suggest = "workspace_ids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TelemetryDestinationWorkspacesInclude. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TelemetryDestinationWorkspacesInclude.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TelemetryDestinationWorkspacesInclude.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 workspace_ids: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] workspace_ids: The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+        """
+        if workspace_ids is not None:
+            pulumi.set(__self__, "workspace_ids", workspace_ids)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceIds")
+    def workspace_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+        """
+        return pulumi.get(self, "workspace_ids")
+
+
+@pulumi.output_type
 class WorkspaceDataResidency(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -776,8 +1311,10 @@ class WorkspaceDataResidency(dict):
         """
         :param Sequence[_builtins.str] allowed_inference_geos: Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
                Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+               Removing it from the configuration keeps the current value.
         :param _builtins.str default_inference_geo: Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
                Available values: "global", "us".
+               Removing it from the configuration keeps the current value.
         :param _builtins.str workspace_geo: Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
                Available values: "us".
                This value can only be set when the resource is created: a plan that changes it fails.
@@ -795,6 +1332,7 @@ class WorkspaceDataResidency(dict):
         """
         Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
         Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "allowed_inference_geos")
 
@@ -804,6 +1342,7 @@ class WorkspaceDataResidency(dict):
         """
         Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowed_inference_geos` unless `allowed_inference_geos` is `"unrestricted"`.
         Available values: "global", "us".
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "default_inference_geo")
 
@@ -819,10 +1358,42 @@ class WorkspaceDataResidency(dict):
 
 
 @pulumi.output_type
+class GetComplianceSettingsStateResult(dict):
+    def __init__(__self__, *,
+                 disabled: 'outputs.GetComplianceSettingsStateDisabledResult',
+                 enabled: 'outputs.GetComplianceSettingsStateEnabledResult'):
+        pulumi.set(__self__, "disabled", disabled)
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> 'outputs.GetComplianceSettingsStateDisabledResult':
+        return pulumi.get(self, "disabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> 'outputs.GetComplianceSettingsStateEnabledResult':
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class GetComplianceSettingsStateDisabledResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetComplianceSettingsStateEnabledResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
 class GetEffectiveSpendLimitsItemResult(dict):
     def __init__(__self__, *,
                  actor: 'outputs.GetEffectiveSpendLimitsItemActorResult',
                  amount: _builtins.str,
+                 auto_raise: 'outputs.GetEffectiveSpendLimitsItemAutoRaiseResult',
                  currency: _builtins.str,
                  period: _builtins.str,
                  period_to_date_spend: _builtins.str,
@@ -831,6 +1402,7 @@ class GetEffectiveSpendLimitsItemResult(dict):
                  spend_limit_id: _builtins.str):
         """
         :param _builtins.str amount: Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+        :param 'GetEffectiveSpendLimitsItemAutoRaiseArgs' auto_raise: The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
         :param _builtins.str currency: ISO 4217 code of the organization's billing currency; the unit for `amount` and `period_to_date_spend`.
         :param _builtins.str period: Period this row's effective limit and spend are reported for.
                Available values: "daily", "monthly", "weekly".
@@ -838,6 +1410,7 @@ class GetEffectiveSpendLimitsItemResult(dict):
         """
         pulumi.set(__self__, "actor", actor)
         pulumi.set(__self__, "amount", amount)
+        pulumi.set(__self__, "auto_raise", auto_raise)
         pulumi.set(__self__, "currency", currency)
         pulumi.set(__self__, "period", period)
         pulumi.set(__self__, "period_to_date_spend", period_to_date_spend)
@@ -857,6 +1430,14 @@ class GetEffectiveSpendLimitsItemResult(dict):
         Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
         """
         return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter(name="autoRaise")
+    def auto_raise(self) -> 'outputs.GetEffectiveSpendLimitsItemAutoRaiseResult':
+        """
+        The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+        """
+        return pulumi.get(self, "auto_raise")
 
     @_builtins.property
     @pulumi.getter
@@ -985,6 +1566,99 @@ class GetEffectiveSpendLimitsItemActorUserActorResult(dict):
         Tagged ID of the user.
         """
         return pulumi.get(self, "user_id")
+
+
+@pulumi.output_type
+class GetEffectiveSpendLimitsItemAutoRaiseResult(dict):
+    def __init__(__self__, *,
+                 expires_at: _builtins.str,
+                 reverts_to: 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToResult',
+                 spend_limit_increase_request_id: _builtins.str):
+        """
+        :param _builtins.str expires_at: RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+        :param 'GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs' reverts_to: What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+        :param _builtins.str spend_limit_increase_request_id: Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+        """
+        pulumi.set(__self__, "expires_at", expires_at)
+        pulumi.set(__self__, "reverts_to", reverts_to)
+        pulumi.set(__self__, "spend_limit_increase_request_id", spend_limit_increase_request_id)
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> _builtins.str:
+        """
+        RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @_builtins.property
+    @pulumi.getter(name="revertsTo")
+    def reverts_to(self) -> 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToResult':
+        """
+        What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+        """
+        return pulumi.get(self, "reverts_to")
+
+    @_builtins.property
+    @pulumi.getter(name="spendLimitIncreaseRequestId")
+    def spend_limit_increase_request_id(self) -> _builtins.str:
+        """
+        Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+        """
+        return pulumi.get(self, "spend_limit_increase_request_id")
+
+
+@pulumi.output_type
+class GetEffectiveSpendLimitsItemAutoRaiseRevertsToResult(dict):
+    def __init__(__self__, *,
+                 amount: 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountResult',
+                 inherited: 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedResult'):
+        """
+        :param 'GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs' amount: Always `amount` for this variant.
+        :param 'GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs' inherited: Always `inherited` for this variant.
+        """
+        pulumi.set(__self__, "amount", amount)
+        pulumi.set(__self__, "inherited", inherited)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountResult':
+        """
+        Always `amount` for this variant.
+        """
+        return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter
+    def inherited(self) -> 'outputs.GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedResult':
+        """
+        Always `inherited` for this variant.
+        """
+        return pulumi.get(self, "inherited")
+
+
+@pulumi.output_type
+class GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountResult(dict):
+    def __init__(__self__, *,
+                 amount: _builtins.str):
+        """
+        :param _builtins.str amount: The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+        """
+        pulumi.set(__self__, "amount", amount)
+
+    @_builtins.property
+    @pulumi.getter
+    def amount(self) -> _builtins.str:
+        """
+        The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+        """
+        return pulumi.get(self, "amount")
+
+
+@pulumi.output_type
+class GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedResult(dict):
+    def __init__(__self__):
+        pass
 
 
 @pulumi.output_type
@@ -2266,6 +2940,7 @@ class GetModelsItemResult(dict):
 @pulumi.output_type
 class GetModelsItemCapabilitiesResult(dict):
     def __init__(__self__, *,
+                 async_tools: 'outputs.GetModelsItemCapabilitiesAsyncToolsResult',
                  batch: 'outputs.GetModelsItemCapabilitiesBatchResult',
                  citations: 'outputs.GetModelsItemCapabilitiesCitationsResult',
                  code_execution: 'outputs.GetModelsItemCapabilitiesCodeExecutionResult',
@@ -2277,6 +2952,7 @@ class GetModelsItemCapabilitiesResult(dict):
                  structured_outputs: 'outputs.GetModelsItemCapabilitiesStructuredOutputsResult',
                  thinking: 'outputs.GetModelsItemCapabilitiesThinkingResult'):
         """
+        :param 'GetModelsItemCapabilitiesAsyncToolsArgs' async_tools: Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
         :param 'GetModelsItemCapabilitiesBatchArgs' batch: Whether the model supports the Batch API.
         :param 'GetModelsItemCapabilitiesCitationsArgs' citations: Whether the model supports citation generation.
         :param 'GetModelsItemCapabilitiesCodeExecutionArgs' code_execution: Whether code that the model runs in the code execution tool can call the request's other tools, as in programmatic tool calling and dynamic filtering for web search and web fetch. Support for the code execution tool itself is in `server_tools.code_execution`.
@@ -2288,6 +2964,7 @@ class GetModelsItemCapabilitiesResult(dict):
         :param 'GetModelsItemCapabilitiesStructuredOutputsArgs' structured_outputs: Whether the model supports structured output / JSON mode / strict tool schemas.
         :param 'GetModelsItemCapabilitiesThinkingArgs' thinking: Thinking capability and supported type configurations.
         """
+        pulumi.set(__self__, "async_tools", async_tools)
         pulumi.set(__self__, "batch", batch)
         pulumi.set(__self__, "citations", citations)
         pulumi.set(__self__, "code_execution", code_execution)
@@ -2298,6 +2975,14 @@ class GetModelsItemCapabilitiesResult(dict):
         pulumi.set(__self__, "server_tools", server_tools)
         pulumi.set(__self__, "structured_outputs", structured_outputs)
         pulumi.set(__self__, "thinking", thinking)
+
+    @_builtins.property
+    @pulumi.getter(name="asyncTools")
+    def async_tools(self) -> 'outputs.GetModelsItemCapabilitiesAsyncToolsResult':
+        """
+        Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+        """
+        return pulumi.get(self, "async_tools")
 
     @_builtins.property
     @pulumi.getter
@@ -2378,6 +3063,24 @@ class GetModelsItemCapabilitiesResult(dict):
         Thinking capability and supported type configurations.
         """
         return pulumi.get(self, "thinking")
+
+
+@pulumi.output_type
+class GetModelsItemCapabilitiesAsyncToolsResult(dict):
+    def __init__(__self__, *,
+                 supported: _builtins.bool):
+        """
+        :param _builtins.bool supported: Whether this capability is supported by the model.
+        """
+        pulumi.set(__self__, "supported", supported)
+
+    @_builtins.property
+    @pulumi.getter
+    def supported(self) -> _builtins.bool:
+        """
+        Whether this capability is supported by the model.
+        """
+        return pulumi.get(self, "supported")
 
 
 @pulumi.output_type
@@ -3626,19 +4329,59 @@ class GetRbacRolePermissionsItemResourceOrganizationResult(dict):
 
 
 @pulumi.output_type
+class GetRbacRoleSourceResult(dict):
+    def __init__(__self__, *,
+                 built_in: 'outputs.GetRbacRoleSourceBuiltInResult',
+                 custom: 'outputs.GetRbacRoleSourceCustomResult'):
+        """
+        :param 'GetRbacRoleSourceBuiltInArgs' built_in: Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+        :param 'GetRbacRoleSourceCustomArgs' custom: The organization's administrators can change and delete the RBAC Role.
+        """
+        pulumi.set(__self__, "built_in", built_in)
+        pulumi.set(__self__, "custom", custom)
+
+    @_builtins.property
+    @pulumi.getter(name="builtIn")
+    def built_in(self) -> 'outputs.GetRbacRoleSourceBuiltInResult':
+        """
+        Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+        """
+        return pulumi.get(self, "built_in")
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> 'outputs.GetRbacRoleSourceCustomResult':
+        """
+        The organization's administrators can change and delete the RBAC Role.
+        """
+        return pulumi.get(self, "custom")
+
+
+@pulumi.output_type
+class GetRbacRoleSourceBuiltInResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetRbacRoleSourceCustomResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
 class GetRbacRolesItemResult(dict):
     def __init__(__self__, *,
                  created_at: _builtins.str,
                  display_name: _builtins.str,
                  id: _builtins.str,
-                 source: _builtins.str,
+                 source: 'outputs.GetRbacRolesItemSourceResult',
                  updated_at: _builtins.str):
         """
         :param _builtins.str created_at: RFC 3339 datetime string indicating when the RBAC Role was created.
         :param _builtins.str display_name: Name of the RBAC Role. For a built-in role, this is Anthropic's name for the access that the role grants. Anthropic may change this name, so to keep a lasting reference to a role, store its `id`.
         :param _builtins.str id: ID of the RBAC Role.
-        :param _builtins.str source: Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`.
-               Available values: "built_in", "custom".
+        :param 'GetRbacRolesItemSourceArgs' source: Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`.
         :param _builtins.str updated_at: RFC 3339 datetime string indicating when the RBAC Role was last updated.
         """
         pulumi.set(__self__, "created_at", created_at)
@@ -3673,10 +4416,9 @@ class GetRbacRolesItemResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> _builtins.str:
+    def source(self) -> 'outputs.GetRbacRolesItemSourceResult':
         """
         Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`.
-        Available values: "built_in", "custom".
         """
         return pulumi.get(self, "source")
 
@@ -3687,6 +4429,47 @@ class GetRbacRolesItemResult(dict):
         RFC 3339 datetime string indicating when the RBAC Role was last updated.
         """
         return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class GetRbacRolesItemSourceResult(dict):
+    def __init__(__self__, *,
+                 built_in: 'outputs.GetRbacRolesItemSourceBuiltInResult',
+                 custom: 'outputs.GetRbacRolesItemSourceCustomResult'):
+        """
+        :param 'GetRbacRolesItemSourceBuiltInArgs' built_in: Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+        :param 'GetRbacRolesItemSourceCustomArgs' custom: The organization's administrators can change and delete the RBAC Role.
+        """
+        pulumi.set(__self__, "built_in", built_in)
+        pulumi.set(__self__, "custom", custom)
+
+    @_builtins.property
+    @pulumi.getter(name="builtIn")
+    def built_in(self) -> 'outputs.GetRbacRolesItemSourceBuiltInResult':
+        """
+        Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+        """
+        return pulumi.get(self, "built_in")
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> 'outputs.GetRbacRolesItemSourceCustomResult':
+        """
+        The organization's administrators can change and delete the RBAC Role.
+        """
+        return pulumi.get(self, "custom")
+
+
+@pulumi.output_type
+class GetRbacRolesItemSourceBuiltInResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetRbacRolesItemSourceCustomResult(dict):
+    def __init__(__self__):
+        pass
 
 
 @pulumi.output_type
@@ -3710,7 +4493,7 @@ class GetServiceAccountsItemResult(dict):
         :param _builtins.str description: Optional free-text description.
         :param _builtins.str id: Tagged ID of the service account.
         :param _builtins.str name: Admin-chosen slug identifier.
-        :param _builtins.str organization_role: Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+        :param _builtins.str organization_role: Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
                Available values: "admin", "developer".
         :param _builtins.str updated_at: When this service account was last updated.
         :param _builtins.str updated_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that last updated this service account.
@@ -3786,7 +4569,7 @@ class GetServiceAccountsItemResult(dict):
     @pulumi.getter(name="organizationRole")
     def organization_role(self) -> _builtins.str:
         """
-        Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+        Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
         Available values: "admin", "developer".
         """
         return pulumi.get(self, "organization_role")
@@ -3938,6 +4721,649 @@ class GetSkillsItemSourceResult(dict):
         Where the Skill comes from.
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationDeliveryHealthResult(dict):
+    def __init__(__self__, *,
+                 traces: 'outputs.GetTelemetryDestinationDeliveryHealthTracesResult'):
+        """
+        :param 'GetTelemetryDestinationDeliveryHealthTracesArgs' traces: The most recent results of the deliveries of spans to this destination.
+        """
+        pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def traces(self) -> 'outputs.GetTelemetryDestinationDeliveryHealthTracesResult':
+        """
+        The most recent results of the deliveries of spans to this destination.
+        """
+        return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationDeliveryHealthTracesResult(dict):
+    def __init__(__self__, *,
+                 last_error: _builtins.str,
+                 last_error_at: _builtins.str,
+                 last_success_at: _builtins.str):
+        """
+        :param _builtins.str last_error: A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        :param _builtins.str last_error_at: Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        :param _builtins.str last_success_at: Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        pulumi.set(__self__, "last_error", last_error)
+        pulumi.set(__self__, "last_error_at", last_error_at)
+        pulumi.set(__self__, "last_success_at", last_success_at)
+
+    @_builtins.property
+    @pulumi.getter(name="lastError")
+    def last_error(self) -> _builtins.str:
+        """
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        """
+        return pulumi.get(self, "last_error")
+
+    @_builtins.property
+    @pulumi.getter(name="lastErrorAt")
+    def last_error_at(self) -> _builtins.str:
+        """
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        """
+        return pulumi.get(self, "last_error_at")
+
+    @_builtins.property
+    @pulumi.getter(name="lastSuccessAt")
+    def last_success_at(self) -> _builtins.str:
+        """
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        return pulumi.get(self, "last_success_at")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationStateResult(dict):
+    def __init__(__self__, *,
+                 disabled: 'outputs.GetTelemetryDestinationStateDisabledResult',
+                 enabled: 'outputs.GetTelemetryDestinationStateEnabledResult'):
+        pulumi.set(__self__, "disabled", disabled)
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> 'outputs.GetTelemetryDestinationStateDisabledResult':
+        return pulumi.get(self, "disabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> 'outputs.GetTelemetryDestinationStateEnabledResult':
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationStateDisabledResult(dict):
+    def __init__(__self__, *,
+                 reason: 'outputs.GetTelemetryDestinationStateDisabledReasonResult'):
+        """
+        :param 'GetTelemetryDestinationStateDisabledReasonArgs' reason: Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+        """
+        pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> 'outputs.GetTelemetryDestinationStateDisabledReasonResult':
+        """
+        Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+        """
+        return pulumi.get(self, "reason")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationStateDisabledReasonResult(dict):
+    def __init__(__self__, *,
+                 caller: 'outputs.GetTelemetryDestinationStateDisabledReasonCallerResult',
+                 invalid_address: 'outputs.GetTelemetryDestinationStateDisabledReasonInvalidAddressResult',
+                 redirect: 'outputs.GetTelemetryDestinationStateDisabledReasonRedirectResult',
+                 sustained_failure: 'outputs.GetTelemetryDestinationStateDisabledReasonSustainedFailureResult'):
+        pulumi.set(__self__, "caller", caller)
+        pulumi.set(__self__, "invalid_address", invalid_address)
+        pulumi.set(__self__, "redirect", redirect)
+        pulumi.set(__self__, "sustained_failure", sustained_failure)
+
+    @_builtins.property
+    @pulumi.getter
+    def caller(self) -> 'outputs.GetTelemetryDestinationStateDisabledReasonCallerResult':
+        return pulumi.get(self, "caller")
+
+    @_builtins.property
+    @pulumi.getter(name="invalidAddress")
+    def invalid_address(self) -> 'outputs.GetTelemetryDestinationStateDisabledReasonInvalidAddressResult':
+        return pulumi.get(self, "invalid_address")
+
+    @_builtins.property
+    @pulumi.getter
+    def redirect(self) -> 'outputs.GetTelemetryDestinationStateDisabledReasonRedirectResult':
+        return pulumi.get(self, "redirect")
+
+    @_builtins.property
+    @pulumi.getter(name="sustainedFailure")
+    def sustained_failure(self) -> 'outputs.GetTelemetryDestinationStateDisabledReasonSustainedFailureResult':
+        return pulumi.get(self, "sustained_failure")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationStateDisabledReasonCallerResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationStateDisabledReasonInvalidAddressResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationStateDisabledReasonRedirectResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationStateDisabledReasonSustainedFailureResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationStateEnabledResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationTracesResult(dict):
+    def __init__(__self__, *,
+                 content_mode: _builtins.str,
+                 enabled: _builtins.bool,
+                 endpoint_url: _builtins.str,
+                 max_content_bytes: _builtins.int):
+        """
+        :param _builtins.str content_mode: What the exported spans contain.
+               Available values: "metadata_only", "content".
+        :param _builtins.bool enabled: Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+        :param _builtins.str endpoint_url: The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+        :param _builtins.int max_content_bytes: The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+               
+               Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`.
+        """
+        pulumi.set(__self__, "content_mode", content_mode)
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "endpoint_url", endpoint_url)
+        pulumi.set(__self__, "max_content_bytes", max_content_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="contentMode")
+    def content_mode(self) -> _builtins.str:
+        """
+        What the exported spans contain.
+        Available values: "metadata_only", "content".
+        """
+        return pulumi.get(self, "content_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointUrl")
+    def endpoint_url(self) -> _builtins.str:
+        """
+        The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+        """
+        return pulumi.get(self, "endpoint_url")
+
+    @_builtins.property
+    @pulumi.getter(name="maxContentBytes")
+    def max_content_bytes(self) -> _builtins.int:
+        """
+        The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+
+        Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`.
+        """
+        return pulumi.get(self, "max_content_bytes")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationWorkspacesResult(dict):
+    def __init__(__self__, *,
+                 all: 'outputs.GetTelemetryDestinationWorkspacesAllResult',
+                 exclude: 'outputs.GetTelemetryDestinationWorkspacesExcludeResult',
+                 include: 'outputs.GetTelemetryDestinationWorkspacesIncludeResult'):
+        pulumi.set(__self__, "all", all)
+        pulumi.set(__self__, "exclude", exclude)
+        pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> 'outputs.GetTelemetryDestinationWorkspacesAllResult':
+        return pulumi.get(self, "all")
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> 'outputs.GetTelemetryDestinationWorkspacesExcludeResult':
+        return pulumi.get(self, "exclude")
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> 'outputs.GetTelemetryDestinationWorkspacesIncludeResult':
+        return pulumi.get(self, "include")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationWorkspacesAllResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationWorkspacesExcludeResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationWorkspacesIncludeResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemResult(dict):
+    def __init__(__self__, *,
+                 created_at: _builtins.str,
+                 delivery_health: 'outputs.GetTelemetryDestinationsItemDeliveryHealthResult',
+                 display_name: _builtins.str,
+                 endpoint_url: _builtins.str,
+                 header_names: Sequence[_builtins.str],
+                 id: _builtins.str,
+                 state: 'outputs.GetTelemetryDestinationsItemStateResult',
+                 traces: 'outputs.GetTelemetryDestinationsItemTracesResult',
+                 updated_at: _builtins.str,
+                 workspaces: 'outputs.GetTelemetryDestinationsItemWorkspacesResult'):
+        """
+        :param _builtins.str created_at: Time the destination was created.
+        :param 'GetTelemetryDestinationsItemDeliveryHealthArgs' delivery_health: The most recent delivery results for this destination.
+        :param _builtins.str display_name: Human-readable name for the destination. Null when none was set.
+        :param _builtins.str endpoint_url: The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
+        :param Sequence[_builtins.str] header_names: Names of the registered request headers. Header values are write-only and are never returned.
+        :param _builtins.str id: The unique ID of the destination (`tdst_...`).
+        :param 'GetTelemetryDestinationsItemStateArgs' state: Whether the destination receives deliveries.
+               
+               Terraform does not change `state`. To enable a destination again after the API disables it, use the Console or the API. `terraform apply -replace` also gives an enabled destination, but it deletes the old one first, so export stops if the API refuses the new one.
+        :param 'GetTelemetryDestinationsItemTracesArgs' traces: The destination's settings for the traces it receives.
+        :param _builtins.str updated_at: Time of the last change to the destination's configuration or state. Changes to `delivery_health` don't change it.
+               
+               An update that sets a header value always changes it, even when the value is the same as before. Adding or removing a single workspace on the destination's list doesn't change it. An update that changes the list does.
+        :param 'GetTelemetryDestinationsItemWorkspacesArgs' workspaces: Which of the organization's workspaces the destination covers.
+        """
+        pulumi.set(__self__, "created_at", created_at)
+        pulumi.set(__self__, "delivery_health", delivery_health)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "endpoint_url", endpoint_url)
+        pulumi.set(__self__, "header_names", header_names)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "state", state)
+        pulumi.set(__self__, "traces", traces)
+        pulumi.set(__self__, "updated_at", updated_at)
+        pulumi.set(__self__, "workspaces", workspaces)
+
+    @_builtins.property
+    @pulumi.getter(name="createdAt")
+    def created_at(self) -> _builtins.str:
+        """
+        Time the destination was created.
+        """
+        return pulumi.get(self, "created_at")
+
+    @_builtins.property
+    @pulumi.getter(name="deliveryHealth")
+    def delivery_health(self) -> 'outputs.GetTelemetryDestinationsItemDeliveryHealthResult':
+        """
+        The most recent delivery results for this destination.
+        """
+        return pulumi.get(self, "delivery_health")
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        Human-readable name for the destination. Null when none was set.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointUrl")
+    def endpoint_url(self) -> _builtins.str:
+        """
+        The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
+        """
+        return pulumi.get(self, "endpoint_url")
+
+    @_builtins.property
+    @pulumi.getter(name="headerNames")
+    def header_names(self) -> Sequence[_builtins.str]:
+        """
+        Names of the registered request headers. Header values are write-only and are never returned.
+        """
+        return pulumi.get(self, "header_names")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        The unique ID of the destination (`tdst_...`).
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> 'outputs.GetTelemetryDestinationsItemStateResult':
+        """
+        Whether the destination receives deliveries.
+
+        Terraform does not change `state`. To enable a destination again after the API disables it, use the Console or the API. `terraform apply -replace` also gives an enabled destination, but it deletes the old one first, so export stops if the API refuses the new one.
+        """
+        return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter
+    def traces(self) -> 'outputs.GetTelemetryDestinationsItemTracesResult':
+        """
+        The destination's settings for the traces it receives.
+        """
+        return pulumi.get(self, "traces")
+
+    @_builtins.property
+    @pulumi.getter(name="updatedAt")
+    def updated_at(self) -> _builtins.str:
+        """
+        Time of the last change to the destination's configuration or state. Changes to `delivery_health` don't change it.
+
+        An update that sets a header value always changes it, even when the value is the same as before. Adding or removing a single workspace on the destination's list doesn't change it. An update that changes the list does.
+        """
+        return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspaces(self) -> 'outputs.GetTelemetryDestinationsItemWorkspacesResult':
+        """
+        Which of the organization's workspaces the destination covers.
+        """
+        return pulumi.get(self, "workspaces")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemDeliveryHealthResult(dict):
+    def __init__(__self__, *,
+                 traces: 'outputs.GetTelemetryDestinationsItemDeliveryHealthTracesResult'):
+        """
+        :param 'GetTelemetryDestinationsItemDeliveryHealthTracesArgs' traces: The most recent results of the deliveries of spans to this destination.
+        """
+        pulumi.set(__self__, "traces", traces)
+
+    @_builtins.property
+    @pulumi.getter
+    def traces(self) -> 'outputs.GetTelemetryDestinationsItemDeliveryHealthTracesResult':
+        """
+        The most recent results of the deliveries of spans to this destination.
+        """
+        return pulumi.get(self, "traces")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemDeliveryHealthTracesResult(dict):
+    def __init__(__self__, *,
+                 last_error: _builtins.str,
+                 last_error_at: _builtins.str,
+                 last_success_at: _builtins.str):
+        """
+        :param _builtins.str last_error: A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        :param _builtins.str last_error_at: Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        :param _builtins.str last_success_at: Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        pulumi.set(__self__, "last_error", last_error)
+        pulumi.set(__self__, "last_error_at", last_error_at)
+        pulumi.set(__self__, "last_success_at", last_success_at)
+
+    @_builtins.property
+    @pulumi.getter(name="lastError")
+    def last_error(self) -> _builtins.str:
+        """
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+        """
+        return pulumi.get(self, "last_error")
+
+    @_builtins.property
+    @pulumi.getter(name="lastErrorAt")
+    def last_error_at(self) -> _builtins.str:
+        """
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+        """
+        return pulumi.get(self, "last_error_at")
+
+    @_builtins.property
+    @pulumi.getter(name="lastSuccessAt")
+    def last_success_at(self) -> _builtins.str:
+        """
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+        """
+        return pulumi.get(self, "last_success_at")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemStateResult(dict):
+    def __init__(__self__, *,
+                 disabled: 'outputs.GetTelemetryDestinationsItemStateDisabledResult',
+                 enabled: 'outputs.GetTelemetryDestinationsItemStateEnabledResult'):
+        pulumi.set(__self__, "disabled", disabled)
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def disabled(self) -> 'outputs.GetTelemetryDestinationsItemStateDisabledResult':
+        return pulumi.get(self, "disabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> 'outputs.GetTelemetryDestinationsItemStateEnabledResult':
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemStateDisabledResult(dict):
+    def __init__(__self__, *,
+                 reason: 'outputs.GetTelemetryDestinationsItemStateDisabledReasonResult'):
+        """
+        :param 'GetTelemetryDestinationsItemStateDisabledReasonArgs' reason: Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+        """
+        pulumi.set(__self__, "reason", reason)
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> 'outputs.GetTelemetryDestinationsItemStateDisabledReasonResult':
+        """
+        Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+        """
+        return pulumi.get(self, "reason")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemStateDisabledReasonResult(dict):
+    def __init__(__self__, *,
+                 caller: 'outputs.GetTelemetryDestinationsItemStateDisabledReasonCallerResult',
+                 invalid_address: 'outputs.GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressResult',
+                 redirect: 'outputs.GetTelemetryDestinationsItemStateDisabledReasonRedirectResult',
+                 sustained_failure: 'outputs.GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureResult'):
+        pulumi.set(__self__, "caller", caller)
+        pulumi.set(__self__, "invalid_address", invalid_address)
+        pulumi.set(__self__, "redirect", redirect)
+        pulumi.set(__self__, "sustained_failure", sustained_failure)
+
+    @_builtins.property
+    @pulumi.getter
+    def caller(self) -> 'outputs.GetTelemetryDestinationsItemStateDisabledReasonCallerResult':
+        return pulumi.get(self, "caller")
+
+    @_builtins.property
+    @pulumi.getter(name="invalidAddress")
+    def invalid_address(self) -> 'outputs.GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressResult':
+        return pulumi.get(self, "invalid_address")
+
+    @_builtins.property
+    @pulumi.getter
+    def redirect(self) -> 'outputs.GetTelemetryDestinationsItemStateDisabledReasonRedirectResult':
+        return pulumi.get(self, "redirect")
+
+    @_builtins.property
+    @pulumi.getter(name="sustainedFailure")
+    def sustained_failure(self) -> 'outputs.GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureResult':
+        return pulumi.get(self, "sustained_failure")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemStateDisabledReasonCallerResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemStateDisabledReasonRedirectResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemStateEnabledResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemTracesResult(dict):
+    def __init__(__self__, *,
+                 content_mode: _builtins.str,
+                 enabled: _builtins.bool,
+                 endpoint_url: _builtins.str,
+                 max_content_bytes: _builtins.int):
+        """
+        :param _builtins.str content_mode: What the exported spans contain.
+               Available values: "metadata_only", "content".
+        :param _builtins.bool enabled: Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+        :param _builtins.str endpoint_url: The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+        :param _builtins.int max_content_bytes: The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+               
+               Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`.
+        """
+        pulumi.set(__self__, "content_mode", content_mode)
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "endpoint_url", endpoint_url)
+        pulumi.set(__self__, "max_content_bytes", max_content_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="contentMode")
+    def content_mode(self) -> _builtins.str:
+        """
+        What the exported spans contain.
+        Available values: "metadata_only", "content".
+        """
+        return pulumi.get(self, "content_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="endpointUrl")
+    def endpoint_url(self) -> _builtins.str:
+        """
+        The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+        """
+        return pulumi.get(self, "endpoint_url")
+
+    @_builtins.property
+    @pulumi.getter(name="maxContentBytes")
+    def max_content_bytes(self) -> _builtins.int:
+        """
+        The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+
+        Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `content_mode` is `metadata_only` keeps this value. It applies once `content_mode` is `content`.
+        """
+        return pulumi.get(self, "max_content_bytes")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemWorkspacesResult(dict):
+    def __init__(__self__, *,
+                 all: 'outputs.GetTelemetryDestinationsItemWorkspacesAllResult',
+                 exclude: 'outputs.GetTelemetryDestinationsItemWorkspacesExcludeResult',
+                 include: 'outputs.GetTelemetryDestinationsItemWorkspacesIncludeResult'):
+        pulumi.set(__self__, "all", all)
+        pulumi.set(__self__, "exclude", exclude)
+        pulumi.set(__self__, "include", include)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> 'outputs.GetTelemetryDestinationsItemWorkspacesAllResult':
+        return pulumi.get(self, "all")
+
+    @_builtins.property
+    @pulumi.getter
+    def exclude(self) -> 'outputs.GetTelemetryDestinationsItemWorkspacesExcludeResult':
+        return pulumi.get(self, "exclude")
+
+    @_builtins.property
+    @pulumi.getter
+    def include(self) -> 'outputs.GetTelemetryDestinationsItemWorkspacesIncludeResult':
+        return pulumi.get(self, "include")
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemWorkspacesAllResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemWorkspacesExcludeResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetTelemetryDestinationsItemWorkspacesIncludeResult(dict):
+    def __init__(__self__):
+        pass
 
 
 @pulumi.output_type
@@ -4244,13 +5670,12 @@ class GetWorkspaceRateLimitsItemGroupWebSearchResult(dict):
 class GetWorkspaceRateLimitsItemLimitResult(dict):
     def __init__(__self__, *,
                  org_limit: _builtins.int,
-                 source: _builtins.str,
+                 source: 'outputs.GetWorkspaceRateLimitsItemLimitSourceResult',
                  type: _builtins.str,
                  value: _builtins.int):
         """
         :param _builtins.int org_limit: The organization-level value for the same limiter type, for reference. `null` when the organization has no limit configured for this limiter type.
-        :param _builtins.str source: Where `value` comes from. `organization` values are listed only when `include_inherited` is `true`, and then `value` equals `org_limit`.
-               Available values: "workspace", "organization".
+        :param 'GetWorkspaceRateLimitsItemLimitSourceArgs' source: Where `value` comes from. `organization` values are listed only when `include_inherited` is `true`, and then `value` equals `org_limit`.
         :param _builtins.str type: The limiter type (for example, `requests_per_minute` or `input_tokens_per_minute_cache_aware`).
         :param _builtins.int value: The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
         """
@@ -4269,10 +5694,9 @@ class GetWorkspaceRateLimitsItemLimitResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> _builtins.str:
+    def source(self) -> 'outputs.GetWorkspaceRateLimitsItemLimitSourceResult':
         """
         Where `value` comes from. `organization` values are listed only when `include_inherited` is `true`, and then `value` equals `org_limit`.
-        Available values: "workspace", "organization".
         """
         return pulumi.get(self, "source")
 
@@ -4291,6 +5715,47 @@ class GetWorkspaceRateLimitsItemLimitResult(dict):
         The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetWorkspaceRateLimitsItemLimitSourceResult(dict):
+    def __init__(__self__, *,
+                 organization: 'outputs.GetWorkspaceRateLimitsItemLimitSourceOrganizationResult',
+                 workspace: 'outputs.GetWorkspaceRateLimitsItemLimitSourceWorkspaceResult'):
+        """
+        :param 'GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs' organization: Always `organization`: no workspace-level override is stored, so the organization's value applies.
+        :param 'GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs' workspace: Always `workspace`: a workspace-level override is stored.
+        """
+        pulumi.set(__self__, "organization", organization)
+        pulumi.set(__self__, "workspace", workspace)
+
+    @_builtins.property
+    @pulumi.getter
+    def organization(self) -> 'outputs.GetWorkspaceRateLimitsItemLimitSourceOrganizationResult':
+        """
+        Always `organization`: no workspace-level override is stored, so the organization's value applies.
+        """
+        return pulumi.get(self, "organization")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspace(self) -> 'outputs.GetWorkspaceRateLimitsItemLimitSourceWorkspaceResult':
+        """
+        Always `workspace`: a workspace-level override is stored.
+        """
+        return pulumi.get(self, "workspace")
+
+
+@pulumi.output_type
+class GetWorkspaceRateLimitsItemLimitSourceOrganizationResult(dict):
+    def __init__(__self__):
+        pass
+
+
+@pulumi.output_type
+class GetWorkspaceRateLimitsItemLimitSourceWorkspaceResult(dict):
+    def __init__(__self__):
+        pass
 
 
 @pulumi.output_type

@@ -58,7 +58,7 @@ class GetServiceAccountsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -81,7 +81,7 @@ def get_service_accounts(include_archived: Optional[_builtins.bool] = None,
     Use this data source to access information about an existing resource.
 
     :param _builtins.bool include_archived: Include archived resources. Defaults to false.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['includeArchived'] = include_archived
@@ -100,7 +100,7 @@ def get_service_accounts_output(include_archived: pulumi.Input[Optional[_builtin
     Use this data source to access information about an existing resource.
 
     :param _builtins.bool include_archived: Include archived resources. Defaults to false.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['includeArchived'] = include_archived

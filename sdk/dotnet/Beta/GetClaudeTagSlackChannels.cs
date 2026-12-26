@@ -43,7 +43,7 @@ namespace Pulumi.Anthropic.Beta
         public bool? IncludeInherited { get; set; }
 
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public int? MaxItems { get; set; }
@@ -87,7 +87,7 @@ namespace Pulumi.Anthropic.Beta
         public Input<bool>? IncludeInherited { get; set; }
 
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public Input<int>? MaxItems { get; set; }
@@ -127,7 +127,7 @@ namespace Pulumi.Anthropic.Beta
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClaudeTagSlackChannelsItemResult> Items;
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         public readonly int? MaxItems;
         /// <summary>

@@ -280,6 +280,7 @@ public class FederationRule extends com.pulumi.resources.CustomResource {
     }
     /**
      * Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Export(name="tokenLifetimeSeconds", refs={Integer.class}, tree="[0]")
@@ -287,6 +288,7 @@ public class FederationRule extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Output<Integer> tokenLifetimeSeconds() {

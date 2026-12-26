@@ -21,11 +21,11 @@ export function getTelemetryDestinations(args?: GetTelemetryDestinationsArgs, op
  */
 export interface GetTelemetryDestinationsArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     betas?: string[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
     /**
@@ -39,12 +39,12 @@ export interface GetTelemetryDestinationsArgs {
  */
 export interface GetTelemetryDestinationsResult {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     readonly betas?: string[];
     readonly items: outputs.beta.GetTelemetryDestinationsItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
     /**
@@ -67,11 +67,11 @@ export function getTelemetryDestinationsOutput(args?: GetTelemetryDestinationsOu
  */
 export interface GetTelemetryDestinationsOutputArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     betas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
     /**
