@@ -19,6 +19,7 @@ public final class EnvironmentConfigCloudNetworkingLimitedArgs extends com.pulum
 
     /**
      * Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowedHosts` array. Defaults to `false`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="allowMcpServers")
@@ -26,6 +27,7 @@ public final class EnvironmentConfigCloudNetworkingLimitedArgs extends com.pulum
 
     /**
      * @return Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowedHosts` array. Defaults to `false`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<Boolean>> allowMcpServers() {
@@ -34,6 +36,7 @@ public final class EnvironmentConfigCloudNetworkingLimitedArgs extends com.pulum
 
     /**
      * Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowedHosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="allowPackageManagers")
@@ -41,6 +44,7 @@ public final class EnvironmentConfigCloudNetworkingLimitedArgs extends com.pulum
 
     /**
      * @return Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowedHosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<Boolean>> allowPackageManagers() {
@@ -90,6 +94,7 @@ public final class EnvironmentConfigCloudNetworkingLimitedArgs extends com.pulum
 
         /**
          * @param allowMcpServers Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowedHosts` array. Defaults to `false`.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -101,6 +106,7 @@ public final class EnvironmentConfigCloudNetworkingLimitedArgs extends com.pulum
 
         /**
          * @param allowMcpServers Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowedHosts` array. Defaults to `false`.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -111,6 +117,7 @@ public final class EnvironmentConfigCloudNetworkingLimitedArgs extends com.pulum
 
         /**
          * @param allowPackageManagers Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowedHosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -122,6 +129,7 @@ public final class EnvironmentConfigCloudNetworkingLimitedArgs extends com.pulum
 
         /**
          * @param allowPackageManagers Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowedHosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 

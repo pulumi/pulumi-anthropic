@@ -69,6 +69,7 @@ type ServiceAccount struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Org-level role. Defaults to `developer`.
 	// Available values: "admin", "developer".
+	// Removing it from the configuration keeps the current value.
 	OrganizationRole pulumi.StringOutput `pulumi:"organizationRole"`
 	// When this service account was last updated.
 	UpdatedAt pulumi.StringOutput `pulumi:"updatedAt"`
@@ -123,6 +124,7 @@ type serviceAccountState struct {
 	Name *string `pulumi:"name"`
 	// Org-level role. Defaults to `developer`.
 	// Available values: "admin", "developer".
+	// Removing it from the configuration keeps the current value.
 	OrganizationRole *string `pulumi:"organizationRole"`
 	// When this service account was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
@@ -148,6 +150,7 @@ type ServiceAccountState struct {
 	Name pulumi.StringPtrInput
 	// Org-level role. Defaults to `developer`.
 	// Available values: "admin", "developer".
+	// Removing it from the configuration keeps the current value.
 	OrganizationRole pulumi.StringPtrInput
 	// When this service account was last updated.
 	UpdatedAt pulumi.StringPtrInput
@@ -175,6 +178,7 @@ type serviceAccountArgs struct {
 	Name *string `pulumi:"name"`
 	// Org-level role. Defaults to `developer`.
 	// Available values: "admin", "developer".
+	// Removing it from the configuration keeps the current value.
 	OrganizationRole *string `pulumi:"organizationRole"`
 }
 
@@ -189,6 +193,7 @@ type ServiceAccountArgs struct {
 	Name pulumi.StringPtrInput
 	// Org-level role. Defaults to `developer`.
 	// Available values: "admin", "developer".
+	// Removing it from the configuration keeps the current value.
 	OrganizationRole pulumi.StringPtrInput
 }
 
@@ -317,6 +322,7 @@ func (o ServiceAccountOutput) Name() pulumi.StringOutput {
 
 // Org-level role. Defaults to `developer`.
 // Available values: "admin", "developer".
+// Removing it from the configuration keeps the current value.
 func (o ServiceAccountOutput) OrganizationRole() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceAccount) pulumi.StringOutput { return v.OrganizationRole }).(pulumi.StringOutput)
 }

@@ -46,7 +46,7 @@ public final class GetServiceAccountsItem {
      */
     private String name;
     /**
-     * @return Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+     * @return Org-level role. A token with `org:admin` scope can do only what the service account&#39;s roles allow. Rules granting `org:admin` are managed in the Console.
      * Available values: &#34;admin&#34;, &#34;developer&#34;.
      * 
      */
@@ -113,7 +113,7 @@ public final class GetServiceAccountsItem {
         return this.name;
     }
     /**
-     * @return Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+     * @return Org-level role. A token with `org:admin` scope can do only what the service account&#39;s roles allow. Rules granting `org:admin` are managed in the Console.
      * Available values: &#34;admin&#34;, &#34;developer&#34;.
      * 
      */

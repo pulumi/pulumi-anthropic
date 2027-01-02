@@ -3,9 +3,9 @@
 
 package com.pulumi.anthropic.inputs;
 
+import com.pulumi.anthropic.inputs.ComplianceSettingsStateArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -16,19 +16,17 @@ public final class ComplianceSettingsState extends com.pulumi.resources.Resource
     public static final ComplianceSettingsState Empty = new ComplianceSettingsState();
 
     /**
-     * Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+     * Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can&#39;t be recovered.
      * 
      */
     @Import(name="state")
-    private @Nullable Output<String> state;
+    private @Nullable Output<ComplianceSettingsStateArgs> state;
 
     /**
-     * @return Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+     * @return Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can&#39;t be recovered.
      * 
      */
-    public Optional<Output<String>> state() {
+    public Optional<Output<ComplianceSettingsStateArgs>> state() {
         return Optional.ofNullable(this.state);
     }
 
@@ -57,25 +55,23 @@ public final class ComplianceSettingsState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param state Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-         * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+         * @param state Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can&#39;t be recovered.
          * 
          * @return builder
          * 
          */
-        public Builder state(@Nullable Output<String> state) {
+        public Builder state(@Nullable Output<ComplianceSettingsStateArgs> state) {
             $.state = state;
             return this;
         }
 
         /**
-         * @param state Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-         * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+         * @param state Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can&#39;t be recovered.
          * 
          * @return builder
          * 
          */
-        public Builder state(String state) {
+        public Builder state(ComplianceSettingsStateArgs state) {
             return state(Output.of(state));
         }
 

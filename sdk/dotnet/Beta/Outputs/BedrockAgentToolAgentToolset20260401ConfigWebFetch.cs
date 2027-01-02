@@ -31,9 +31,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly int? MaxContentTokens;
         /// <summary>
         /// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy? PermissionPolicy;
         /// <summary>
         /// Which sources contribute URLs the tool may fetch. Omit to allow every source.
         /// </summary>
@@ -49,7 +48,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             int? maxContentTokens,
 
-            string? permissionPolicy,
+            Outputs.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy? permissionPolicy,
 
             Outputs.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSources? urlSources)
         {

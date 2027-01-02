@@ -27,9 +27,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly bool? Enabled;
         /// <summary>
         /// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy? PermissionPolicy;
         /// <summary>
         /// Approximate user location for search result localization.
         /// </summary>
@@ -43,7 +42,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             bool? enabled,
 
-            string? permissionPolicy,
+            Outputs.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy? permissionPolicy,
 
             Outputs.BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation? userLocation)
         {

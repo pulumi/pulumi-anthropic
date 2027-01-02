@@ -19,6 +19,10 @@ namespace Pulumi.Anthropic.Outputs
         /// </summary>
         public readonly string Amount;
         /// <summary>
+        /// The `AutoRaise` of the limit that `SpendLimitId` identifies: `Null` unless `Source` is the member's own per-user limit (type `User`) and that limit has an automatic raise.
+        /// </summary>
+        public readonly Outputs.GetEffectiveSpendLimitsItemAutoRaiseResult AutoRaise;
+        /// <summary>
         /// ISO 4217 code of the organization's billing currency; the unit for `Amount` and `PeriodToDateSpend`.
         /// </summary>
         public readonly string Currency;
@@ -41,6 +45,8 @@ namespace Pulumi.Anthropic.Outputs
 
             string amount,
 
+            Outputs.GetEffectiveSpendLimitsItemAutoRaiseResult autoRaise,
+
             string currency,
 
             string period,
@@ -55,6 +61,7 @@ namespace Pulumi.Anthropic.Outputs
         {
             Actor = actor;
             Amount = amount;
+            AutoRaise = autoRaise;
             Currency = currency;
             Period = period;
             PeriodToDateSpend = periodToDateSpend;

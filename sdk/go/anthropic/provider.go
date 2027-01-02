@@ -40,7 +40,7 @@ type Provider struct {
 	Platform pulumi.StringPtrOutput `pulumi:"platform"`
 	// The name of an `ant` CLI or workload identity federation profile. The block uses this profile and ignores `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. Conflicts with `apiKey`, `authToken`, and `baseUrl`. Applies only when `platform` is `anthropic`.
 	Profile pulumi.StringPtrOutput `pulumi:"profile"`
-	// The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+	// The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
 	WorkspaceId pulumi.StringPtrOutput `pulumi:"workspaceId"`
 }
 
@@ -96,7 +96,7 @@ type providerArgs struct {
 	Platform *string `pulumi:"platform"`
 	// The name of an `ant` CLI or workload identity federation profile. The block uses this profile and ignores `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. Conflicts with `apiKey`, `authToken`, and `baseUrl`. Applies only when `platform` is `anthropic`.
 	Profile *string `pulumi:"profile"`
-	// The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+	// The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
 	WorkspaceId *string `pulumi:"workspaceId"`
 }
 
@@ -126,7 +126,7 @@ type ProviderArgs struct {
 	Platform pulumi.StringPtrInput
 	// The name of an `ant` CLI or workload identity federation profile. The block uses this profile and ignores `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. Conflicts with `apiKey`, `authToken`, and `baseUrl`. Applies only when `platform` is `anthropic`.
 	Profile pulumi.StringPtrInput
-	// The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+	// The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
 	WorkspaceId pulumi.StringPtrInput
 }
 
@@ -245,7 +245,7 @@ func (o ProviderOutput) Profile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.Profile }).(pulumi.StringPtrOutput)
 }
 
-// The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+// The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
 func (o ProviderOutput) WorkspaceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.WorkspaceId }).(pulumi.StringPtrOutput)
 }

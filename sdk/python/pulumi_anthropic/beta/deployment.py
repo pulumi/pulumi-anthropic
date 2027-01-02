@@ -24,6 +24,7 @@ class DeploymentArgs:
                  agent: pulumi.Input['DeploymentAgentArgs'],
                  environment_id: pulumi.Input[_builtins.str],
                  initial_events: pulumi.Input[Sequence[pulumi.Input['DeploymentInitialEventArgs']]],
+                 async_tools: pulumi.Input[Optional['DeploymentAsyncToolsArgs']] = None,
                  betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  budget: pulumi.Input[Optional['DeploymentBudgetArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -38,6 +39,7 @@ class DeploymentArgs:
         :param pulumi.Input['DeploymentAgentArgs'] agent: Agent to deploy, given as an `agent` object with the agent's `id` and an optional `version`. The agent must exist and not be archived.
         :param pulumi.Input[_builtins.str] environment_id: ID of the `environment` defining the container configuration for sessions created from this deployment.
         :param pulumi.Input[Sequence[pulumi.Input['DeploymentInitialEventArgs']]] initial_events: Events to send to each session immediately after creation. At least 1, maximum 50.
+        :param pulumi.Input['DeploymentAsyncToolsArgs'] async_tools: Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
         :param pulumi.Input['DeploymentBudgetArgs'] budget: Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
         :param pulumi.Input[_builtins.str] description: Description of what the deployment does.
@@ -50,6 +52,8 @@ class DeploymentArgs:
         pulumi.set(__self__, "agent", agent)
         pulumi.set(__self__, "environment_id", environment_id)
         pulumi.set(__self__, "initial_events", initial_events)
+        if async_tools is not None:
+            pulumi.set(__self__, "async_tools", async_tools)
         if betas is not None:
             pulumi.set(__self__, "betas", betas)
         if budget is not None:
@@ -102,6 +106,18 @@ class DeploymentArgs:
     @initial_events.setter
     def initial_events(self, value: pulumi.Input[Sequence[pulumi.Input['DeploymentInitialEventArgs']]]):
         pulumi.set(self, "initial_events", value)
+
+    @_builtins.property
+    @pulumi.getter(name="asyncTools")
+    def async_tools(self) -> pulumi.Input[Optional['DeploymentAsyncToolsArgs']]:
+        """
+        Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+        """
+        return pulumi.get(self, "async_tools")
+
+    @async_tools.setter
+    def async_tools(self, value: pulumi.Input[Optional['DeploymentAsyncToolsArgs']]):
+        pulumi.set(self, "async_tools", value)
 
     @_builtins.property
     @pulumi.getter
@@ -205,6 +221,7 @@ class _DeploymentState:
     def __init__(__self__, *,
                  agent: pulumi.Input[Optional['DeploymentAgentArgs']] = None,
                  archived_at: pulumi.Input[Optional[_builtins.str]] = None,
+                 async_tools: pulumi.Input[Optional['DeploymentAsyncToolsArgs']] = None,
                  betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  budget: pulumi.Input[Optional['DeploymentBudgetArgs']] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -224,6 +241,7 @@ class _DeploymentState:
 
         :param pulumi.Input['DeploymentAgentArgs'] agent: Agent to deploy, given as an `agent` object with the agent's `id` and an optional `version`. The agent must exist and not be archived.
         :param pulumi.Input[_builtins.str] archived_at: Time the deployment was archived. Null if not archived.
+        :param pulumi.Input['DeploymentAsyncToolsArgs'] async_tools: Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
         :param pulumi.Input['DeploymentBudgetArgs'] budget: Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
         :param pulumi.Input[_builtins.str] created_at: Time the deployment was created.
@@ -244,6 +262,8 @@ class _DeploymentState:
             pulumi.set(__self__, "agent", agent)
         if archived_at is not None:
             pulumi.set(__self__, "archived_at", archived_at)
+        if async_tools is not None:
+            pulumi.set(__self__, "async_tools", async_tools)
         if betas is not None:
             pulumi.set(__self__, "betas", betas)
         if budget is not None:
@@ -296,6 +316,18 @@ class _DeploymentState:
     @archived_at.setter
     def archived_at(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "archived_at", value)
+
+    @_builtins.property
+    @pulumi.getter(name="asyncTools")
+    def async_tools(self) -> pulumi.Input[Optional['DeploymentAsyncToolsArgs']]:
+        """
+        Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+        """
+        return pulumi.get(self, "async_tools")
+
+    @async_tools.setter
+    def async_tools(self, value: pulumi.Input[Optional['DeploymentAsyncToolsArgs']]):
+        pulumi.set(self, "async_tools", value)
 
     @_builtins.property
     @pulumi.getter
@@ -474,6 +506,7 @@ class Deployment(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  agent: pulumi.Input[Optional[Union['DeploymentAgentArgs', 'DeploymentAgentArgsDict', 'outputs.DeploymentAgent']]] = None,
+                 async_tools: pulumi.Input[Optional[Union['DeploymentAsyncToolsArgs', 'DeploymentAsyncToolsArgsDict', 'outputs.DeploymentAsyncTools']]] = None,
                  betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  budget: pulumi.Input[Optional[Union['DeploymentBudgetArgs', 'DeploymentBudgetArgsDict', 'outputs.DeploymentBudget']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -533,6 +566,7 @@ class Deployment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['DeploymentAgentArgs', 'DeploymentAgentArgsDict', 'outputs.DeploymentAgent']] agent: Agent to deploy, given as an `agent` object with the agent's `id` and an optional `version`. The agent must exist and not be archived.
+        :param pulumi.Input[Union['DeploymentAsyncToolsArgs', 'DeploymentAsyncToolsArgsDict', 'outputs.DeploymentAsyncTools']] async_tools: Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
         :param pulumi.Input[Union['DeploymentBudgetArgs', 'DeploymentBudgetArgsDict', 'outputs.DeploymentBudget']] budget: Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
         :param pulumi.Input[_builtins.str] description: Description of what the deployment does.
@@ -611,6 +645,7 @@ class Deployment(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  agent: pulumi.Input[Optional[Union['DeploymentAgentArgs', 'DeploymentAgentArgsDict', 'outputs.DeploymentAgent']]] = None,
+                 async_tools: pulumi.Input[Optional[Union['DeploymentAsyncToolsArgs', 'DeploymentAsyncToolsArgsDict', 'outputs.DeploymentAsyncTools']]] = None,
                  betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  budget: pulumi.Input[Optional[Union['DeploymentBudgetArgs', 'DeploymentBudgetArgsDict', 'outputs.DeploymentBudget']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
@@ -633,6 +668,7 @@ class Deployment(pulumi.CustomResource):
             if agent is None and not opts.urn:
                 raise TypeError("Missing required property 'agent'")
             __props__.__dict__["agent"] = agent
+            __props__.__dict__["async_tools"] = async_tools
             __props__.__dict__["betas"] = betas
             __props__.__dict__["budget"] = budget
             __props__.__dict__["description"] = description
@@ -664,6 +700,7 @@ class Deployment(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             agent: pulumi.Input[Optional[Union['DeploymentAgentArgs', 'DeploymentAgentArgsDict', 'outputs.DeploymentAgent']]] = None,
             archived_at: pulumi.Input[Optional[_builtins.str]] = None,
+            async_tools: pulumi.Input[Optional[Union['DeploymentAsyncToolsArgs', 'DeploymentAsyncToolsArgsDict', 'outputs.DeploymentAsyncTools']]] = None,
             betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             budget: pulumi.Input[Optional[Union['DeploymentBudgetArgs', 'DeploymentBudgetArgsDict', 'outputs.DeploymentBudget']]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -687,6 +724,7 @@ class Deployment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['DeploymentAgentArgs', 'DeploymentAgentArgsDict', 'outputs.DeploymentAgent']] agent: Agent to deploy, given as an `agent` object with the agent's `id` and an optional `version`. The agent must exist and not be archived.
         :param pulumi.Input[_builtins.str] archived_at: Time the deployment was archived. Null if not archived.
+        :param pulumi.Input[Union['DeploymentAsyncToolsArgs', 'DeploymentAsyncToolsArgsDict', 'outputs.DeploymentAsyncTools']] async_tools: Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
         :param pulumi.Input[Union['DeploymentBudgetArgs', 'DeploymentBudgetArgsDict', 'outputs.DeploymentBudget']] budget: Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
         :param pulumi.Input[_builtins.str] created_at: Time the deployment was created.
@@ -709,6 +747,7 @@ class Deployment(pulumi.CustomResource):
 
         __props__.__dict__["agent"] = agent
         __props__.__dict__["archived_at"] = archived_at
+        __props__.__dict__["async_tools"] = async_tools
         __props__.__dict__["betas"] = betas
         __props__.__dict__["budget"] = budget
         __props__.__dict__["created_at"] = created_at
@@ -730,6 +769,7 @@ class Deployment(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             agent: pulumi.Input[Optional[Union['DeploymentAgentArgs', 'DeploymentAgentArgsDict', 'outputs.DeploymentAgent']]] = None,
             archived_at: pulumi.Input[Optional[_builtins.str]] = None,
+            async_tools: pulumi.Input[Optional[Union['DeploymentAsyncToolsArgs', 'DeploymentAsyncToolsArgsDict', 'outputs.DeploymentAsyncTools']]] = None,
             betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             budget: pulumi.Input[Optional[Union['DeploymentBudgetArgs', 'DeploymentBudgetArgsDict', 'outputs.DeploymentBudget']]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
@@ -747,6 +787,7 @@ class Deployment(pulumi.CustomResource):
         __props__: dict = {}
         __props__["agent"] = agent
         __props__["archivedAt"] = archived_at
+        __props__["asyncTools"] = async_tools
         __props__["betas"] = betas
         __props__["budget"] = budget
         __props__["createdAt"] = created_at
@@ -778,6 +819,14 @@ class Deployment(pulumi.CustomResource):
         Time the deployment was archived. Null if not archived.
         """
         return pulumi.get(self, "archived_at")
+
+    @_builtins.property
+    @pulumi.getter(name="asyncTools")
+    def async_tools(self) -> pulumi.Output['outputs.DeploymentAsyncTools']:
+        """
+        Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+        """
+        return pulumi.get(self, "async_tools")
 
     @_builtins.property
     @pulumi.getter

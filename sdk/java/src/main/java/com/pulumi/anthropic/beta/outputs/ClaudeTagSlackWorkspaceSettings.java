@@ -3,6 +3,8 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.ClaudeTagSlackWorkspaceSettingsGuestPolicy;
+import com.pulumi.anthropic.beta.outputs.ClaudeTagSlackWorkspaceSettingsReplyMode;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Boolean;
 import java.lang.String;
@@ -24,10 +26,9 @@ public final class ClaudeTagSlackWorkspaceSettings {
     private @Nullable String environmentId;
     /**
      * @return What Claude does in a channel while a Slack guest is in it. Null clears it.
-     * Available values: &#34;allow&#34;, &#34;restrict&#34;, &#34;channelOnly&#34;.
      * 
      */
-    private @Nullable String guestPolicy;
+    private @Nullable ClaudeTagSlackWorkspaceSettingsGuestPolicy guestPolicy;
     /**
      * @return Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
      * 
@@ -40,10 +41,9 @@ public final class ClaudeTagSlackWorkspaceSettings {
     private @Nullable String model;
     /**
      * @return How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude&#39;s default behavior sends `automatic`.
-     * Available values: &#34;automatic&#34;, &#34;mentionOnly&#34;, &#34;alwaysAwake&#34;, &#34;thread&#34;.
      * 
      */
-    private @Nullable String replyMode;
+    private @Nullable ClaudeTagSlackWorkspaceSettingsReplyMode replyMode;
 
     private ClaudeTagSlackWorkspaceSettings() {}
     /**
@@ -62,10 +62,9 @@ public final class ClaudeTagSlackWorkspaceSettings {
     }
     /**
      * @return What Claude does in a channel while a Slack guest is in it. Null clears it.
-     * Available values: &#34;allow&#34;, &#34;restrict&#34;, &#34;channelOnly&#34;.
      * 
      */
-    public Optional<String> guestPolicy() {
+    public Optional<ClaudeTagSlackWorkspaceSettingsGuestPolicy> guestPolicy() {
         return Optional.ofNullable(this.guestPolicy);
     }
     /**
@@ -84,10 +83,9 @@ public final class ClaudeTagSlackWorkspaceSettings {
     }
     /**
      * @return How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude&#39;s default behavior sends `automatic`.
-     * Available values: &#34;automatic&#34;, &#34;mentionOnly&#34;, &#34;alwaysAwake&#34;, &#34;thread&#34;.
      * 
      */
-    public Optional<String> replyMode() {
+    public Optional<ClaudeTagSlackWorkspaceSettingsReplyMode> replyMode() {
         return Optional.ofNullable(this.replyMode);
     }
 
@@ -102,10 +100,10 @@ public final class ClaudeTagSlackWorkspaceSettings {
     public static final class Builder {
         private @Nullable Boolean enabled;
         private @Nullable String environmentId;
-        private @Nullable String guestPolicy;
+        private @Nullable ClaudeTagSlackWorkspaceSettingsGuestPolicy guestPolicy;
         private @Nullable String instructions;
         private @Nullable String model;
-        private @Nullable String replyMode;
+        private @Nullable ClaudeTagSlackWorkspaceSettingsReplyMode replyMode;
         public Builder() {}
         public Builder(ClaudeTagSlackWorkspaceSettings defaults) {
     	      Objects.requireNonNull(defaults);
@@ -130,7 +128,7 @@ public final class ClaudeTagSlackWorkspaceSettings {
             return this;
         }
         @CustomType.Setter
-        public Builder guestPolicy(@Nullable String guestPolicy) {
+        public Builder guestPolicy(@Nullable ClaudeTagSlackWorkspaceSettingsGuestPolicy guestPolicy) {
 
             this.guestPolicy = guestPolicy;
             return this;
@@ -148,7 +146,7 @@ public final class ClaudeTagSlackWorkspaceSettings {
             return this;
         }
         @CustomType.Setter
-        public Builder replyMode(@Nullable String replyMode) {
+        public Builder replyMode(@Nullable ClaudeTagSlackWorkspaceSettingsReplyMode replyMode) {
 
             this.replyMode = replyMode;
             return this;

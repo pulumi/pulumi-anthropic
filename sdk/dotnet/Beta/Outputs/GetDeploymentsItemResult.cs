@@ -22,6 +22,10 @@ namespace Pulumi.Anthropic.Beta.Outputs
         /// </summary>
         public readonly string ArchivedAt;
         /// <summary>
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+        /// </summary>
+        public readonly Outputs.GetDeploymentsItemAsyncToolsResult AsyncTools;
+        /// <summary>
         /// Spend ceiling stamped onto each session created from this deployment. Absent when no budget is set.
         /// </summary>
         public readonly Outputs.GetDeploymentsItemBudgetResult Budget;
@@ -85,6 +89,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string archivedAt,
 
+            Outputs.GetDeploymentsItemAsyncToolsResult asyncTools,
+
             Outputs.GetDeploymentsItemBudgetResult budget,
 
             string createdAt,
@@ -115,6 +121,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
         {
             Agent = agent;
             ArchivedAt = archivedAt;
+            AsyncTools = asyncTools;
             Budget = budget;
             CreatedAt = createdAt;
             Description = description;

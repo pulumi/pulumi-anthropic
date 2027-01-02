@@ -13,6 +13,774 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ComplianceSettingsStateType struct {
+	Disabled *ComplianceSettingsStateDisabled `pulumi:"disabled"`
+	Enabled  *ComplianceSettingsStateEnabled  `pulumi:"enabled"`
+}
+
+// ComplianceSettingsStateTypeInput is an input type that accepts ComplianceSettingsStateTypeArgs and ComplianceSettingsStateTypeOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateTypeInput` via:
+//
+//	ComplianceSettingsStateTypeArgs{...}
+type ComplianceSettingsStateTypeInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateTypeOutput() ComplianceSettingsStateTypeOutput
+	ToComplianceSettingsStateTypeOutputWithContext(context.Context) ComplianceSettingsStateTypeOutput
+}
+
+type ComplianceSettingsStateTypeArgs struct {
+	Disabled ComplianceSettingsStateDisabledPtrInput `pulumi:"disabled"`
+	Enabled  ComplianceSettingsStateEnabledPtrInput  `pulumi:"enabled"`
+}
+
+func (ComplianceSettingsStateTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateType)(nil)).Elem()
+}
+
+func (i ComplianceSettingsStateTypeArgs) ToComplianceSettingsStateTypeOutput() ComplianceSettingsStateTypeOutput {
+	return i.ToComplianceSettingsStateTypeOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateTypeArgs) ToComplianceSettingsStateTypeOutputWithContext(ctx context.Context) ComplianceSettingsStateTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateTypeOutput)
+}
+
+func (i ComplianceSettingsStateTypeArgs) ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput {
+	return i.ToComplianceSettingsStateTypePtrOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateTypeArgs) ToComplianceSettingsStateTypePtrOutputWithContext(ctx context.Context) ComplianceSettingsStateTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateTypeOutput).ToComplianceSettingsStateTypePtrOutputWithContext(ctx)
+}
+
+// ComplianceSettingsStateTypePtrInput is an input type that accepts ComplianceSettingsStateTypeArgs, ComplianceSettingsStateTypePtr and ComplianceSettingsStateTypePtrOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateTypePtrInput` via:
+//
+//	        ComplianceSettingsStateTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ComplianceSettingsStateTypePtrInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput
+	ToComplianceSettingsStateTypePtrOutputWithContext(context.Context) ComplianceSettingsStateTypePtrOutput
+}
+
+type complianceSettingsStateTypePtrType ComplianceSettingsStateTypeArgs
+
+func ComplianceSettingsStateTypePtr(v *ComplianceSettingsStateTypeArgs) ComplianceSettingsStateTypePtrInput {
+	return (*complianceSettingsStateTypePtrType)(v)
+}
+
+func (*complianceSettingsStateTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateType)(nil)).Elem()
+}
+
+func (i *complianceSettingsStateTypePtrType) ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput {
+	return i.ToComplianceSettingsStateTypePtrOutputWithContext(context.Background())
+}
+
+func (i *complianceSettingsStateTypePtrType) ToComplianceSettingsStateTypePtrOutputWithContext(ctx context.Context) ComplianceSettingsStateTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateTypePtrOutput)
+}
+
+type ComplianceSettingsStateTypeOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateType)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateTypeOutput) ToComplianceSettingsStateTypeOutput() ComplianceSettingsStateTypeOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateTypeOutput) ToComplianceSettingsStateTypeOutputWithContext(ctx context.Context) ComplianceSettingsStateTypeOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateTypeOutput) ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput {
+	return o.ToComplianceSettingsStateTypePtrOutputWithContext(context.Background())
+}
+
+func (o ComplianceSettingsStateTypeOutput) ToComplianceSettingsStateTypePtrOutputWithContext(ctx context.Context) ComplianceSettingsStateTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComplianceSettingsStateType) *ComplianceSettingsStateType {
+		return &v
+	}).(ComplianceSettingsStateTypePtrOutput)
+}
+
+func (o ComplianceSettingsStateTypeOutput) Disabled() ComplianceSettingsStateDisabledPtrOutput {
+	return o.ApplyT(func(v ComplianceSettingsStateType) *ComplianceSettingsStateDisabled { return v.Disabled }).(ComplianceSettingsStateDisabledPtrOutput)
+}
+
+func (o ComplianceSettingsStateTypeOutput) Enabled() ComplianceSettingsStateEnabledPtrOutput {
+	return o.ApplyT(func(v ComplianceSettingsStateType) *ComplianceSettingsStateEnabled { return v.Enabled }).(ComplianceSettingsStateEnabledPtrOutput)
+}
+
+type ComplianceSettingsStateTypePtrOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateType)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) ToComplianceSettingsStateTypePtrOutput() ComplianceSettingsStateTypePtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) ToComplianceSettingsStateTypePtrOutputWithContext(ctx context.Context) ComplianceSettingsStateTypePtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) Elem() ComplianceSettingsStateTypeOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateType) ComplianceSettingsStateType {
+		if v != nil {
+			return *v
+		}
+		var ret ComplianceSettingsStateType
+		return ret
+	}).(ComplianceSettingsStateTypeOutput)
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) Disabled() ComplianceSettingsStateDisabledPtrOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateType) *ComplianceSettingsStateDisabled {
+		if v == nil {
+			return nil
+		}
+		return v.Disabled
+	}).(ComplianceSettingsStateDisabledPtrOutput)
+}
+
+func (o ComplianceSettingsStateTypePtrOutput) Enabled() ComplianceSettingsStateEnabledPtrOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateType) *ComplianceSettingsStateEnabled {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(ComplianceSettingsStateEnabledPtrOutput)
+}
+
+type ComplianceSettingsStateDisabled struct {
+}
+
+// ComplianceSettingsStateDisabledInput is an input type that accepts ComplianceSettingsStateDisabledArgs and ComplianceSettingsStateDisabledOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateDisabledInput` via:
+//
+//	ComplianceSettingsStateDisabledArgs{...}
+type ComplianceSettingsStateDisabledInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateDisabledOutput() ComplianceSettingsStateDisabledOutput
+	ToComplianceSettingsStateDisabledOutputWithContext(context.Context) ComplianceSettingsStateDisabledOutput
+}
+
+type ComplianceSettingsStateDisabledArgs struct {
+}
+
+func (ComplianceSettingsStateDisabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (i ComplianceSettingsStateDisabledArgs) ToComplianceSettingsStateDisabledOutput() ComplianceSettingsStateDisabledOutput {
+	return i.ToComplianceSettingsStateDisabledOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateDisabledArgs) ToComplianceSettingsStateDisabledOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateDisabledOutput)
+}
+
+func (i ComplianceSettingsStateDisabledArgs) ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput {
+	return i.ToComplianceSettingsStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateDisabledArgs) ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateDisabledOutput).ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx)
+}
+
+// ComplianceSettingsStateDisabledPtrInput is an input type that accepts ComplianceSettingsStateDisabledArgs, ComplianceSettingsStateDisabledPtr and ComplianceSettingsStateDisabledPtrOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateDisabledPtrInput` via:
+//
+//	        ComplianceSettingsStateDisabledArgs{...}
+//
+//	or:
+//
+//	        nil
+type ComplianceSettingsStateDisabledPtrInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput
+	ToComplianceSettingsStateDisabledPtrOutputWithContext(context.Context) ComplianceSettingsStateDisabledPtrOutput
+}
+
+type complianceSettingsStateDisabledPtrType ComplianceSettingsStateDisabledArgs
+
+func ComplianceSettingsStateDisabledPtr(v *ComplianceSettingsStateDisabledArgs) ComplianceSettingsStateDisabledPtrInput {
+	return (*complianceSettingsStateDisabledPtrType)(v)
+}
+
+func (*complianceSettingsStateDisabledPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (i *complianceSettingsStateDisabledPtrType) ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput {
+	return i.ToComplianceSettingsStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (i *complianceSettingsStateDisabledPtrType) ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateDisabledPtrOutput)
+}
+
+type ComplianceSettingsStateDisabledOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateDisabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateDisabledOutput) ToComplianceSettingsStateDisabledOutput() ComplianceSettingsStateDisabledOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateDisabledOutput) ToComplianceSettingsStateDisabledOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateDisabledOutput) ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput {
+	return o.ToComplianceSettingsStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (o ComplianceSettingsStateDisabledOutput) ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComplianceSettingsStateDisabled) *ComplianceSettingsStateDisabled {
+		return &v
+	}).(ComplianceSettingsStateDisabledPtrOutput)
+}
+
+type ComplianceSettingsStateDisabledPtrOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateDisabledPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateDisabledPtrOutput) ToComplianceSettingsStateDisabledPtrOutput() ComplianceSettingsStateDisabledPtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateDisabledPtrOutput) ToComplianceSettingsStateDisabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateDisabledPtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateDisabledPtrOutput) Elem() ComplianceSettingsStateDisabledOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateDisabled) ComplianceSettingsStateDisabled {
+		if v != nil {
+			return *v
+		}
+		var ret ComplianceSettingsStateDisabled
+		return ret
+	}).(ComplianceSettingsStateDisabledOutput)
+}
+
+type ComplianceSettingsStateEnabled struct {
+}
+
+// ComplianceSettingsStateEnabledInput is an input type that accepts ComplianceSettingsStateEnabledArgs and ComplianceSettingsStateEnabledOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateEnabledInput` via:
+//
+//	ComplianceSettingsStateEnabledArgs{...}
+type ComplianceSettingsStateEnabledInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateEnabledOutput() ComplianceSettingsStateEnabledOutput
+	ToComplianceSettingsStateEnabledOutputWithContext(context.Context) ComplianceSettingsStateEnabledOutput
+}
+
+type ComplianceSettingsStateEnabledArgs struct {
+}
+
+func (ComplianceSettingsStateEnabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (i ComplianceSettingsStateEnabledArgs) ToComplianceSettingsStateEnabledOutput() ComplianceSettingsStateEnabledOutput {
+	return i.ToComplianceSettingsStateEnabledOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateEnabledArgs) ToComplianceSettingsStateEnabledOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateEnabledOutput)
+}
+
+func (i ComplianceSettingsStateEnabledArgs) ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput {
+	return i.ToComplianceSettingsStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (i ComplianceSettingsStateEnabledArgs) ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateEnabledOutput).ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx)
+}
+
+// ComplianceSettingsStateEnabledPtrInput is an input type that accepts ComplianceSettingsStateEnabledArgs, ComplianceSettingsStateEnabledPtr and ComplianceSettingsStateEnabledPtrOutput values.
+// You can construct a concrete instance of `ComplianceSettingsStateEnabledPtrInput` via:
+//
+//	        ComplianceSettingsStateEnabledArgs{...}
+//
+//	or:
+//
+//	        nil
+type ComplianceSettingsStateEnabledPtrInput interface {
+	pulumi.Input
+
+	ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput
+	ToComplianceSettingsStateEnabledPtrOutputWithContext(context.Context) ComplianceSettingsStateEnabledPtrOutput
+}
+
+type complianceSettingsStateEnabledPtrType ComplianceSettingsStateEnabledArgs
+
+func ComplianceSettingsStateEnabledPtr(v *ComplianceSettingsStateEnabledArgs) ComplianceSettingsStateEnabledPtrInput {
+	return (*complianceSettingsStateEnabledPtrType)(v)
+}
+
+func (*complianceSettingsStateEnabledPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (i *complianceSettingsStateEnabledPtrType) ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput {
+	return i.ToComplianceSettingsStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (i *complianceSettingsStateEnabledPtrType) ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ComplianceSettingsStateEnabledPtrOutput)
+}
+
+type ComplianceSettingsStateEnabledOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateEnabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateEnabledOutput) ToComplianceSettingsStateEnabledOutput() ComplianceSettingsStateEnabledOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateEnabledOutput) ToComplianceSettingsStateEnabledOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateEnabledOutput) ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput {
+	return o.ToComplianceSettingsStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (o ComplianceSettingsStateEnabledOutput) ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComplianceSettingsStateEnabled) *ComplianceSettingsStateEnabled {
+		return &v
+	}).(ComplianceSettingsStateEnabledPtrOutput)
+}
+
+type ComplianceSettingsStateEnabledPtrOutput struct{ *pulumi.OutputState }
+
+func (ComplianceSettingsStateEnabledPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (o ComplianceSettingsStateEnabledPtrOutput) ToComplianceSettingsStateEnabledPtrOutput() ComplianceSettingsStateEnabledPtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateEnabledPtrOutput) ToComplianceSettingsStateEnabledPtrOutputWithContext(ctx context.Context) ComplianceSettingsStateEnabledPtrOutput {
+	return o
+}
+
+func (o ComplianceSettingsStateEnabledPtrOutput) Elem() ComplianceSettingsStateEnabledOutput {
+	return o.ApplyT(func(v *ComplianceSettingsStateEnabled) ComplianceSettingsStateEnabled {
+		if v != nil {
+			return *v
+		}
+		var ret ComplianceSettingsStateEnabled
+		return ret
+	}).(ComplianceSettingsStateEnabledOutput)
+}
+
+type ExternalKeyAttachment struct {
+	Attached   *ExternalKeyAttachmentAttached   `pulumi:"attached"`
+	Unattached *ExternalKeyAttachmentUnattached `pulumi:"unattached"`
+}
+
+// ExternalKeyAttachmentInput is an input type that accepts ExternalKeyAttachmentArgs and ExternalKeyAttachmentOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentInput` via:
+//
+//	ExternalKeyAttachmentArgs{...}
+type ExternalKeyAttachmentInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentOutput() ExternalKeyAttachmentOutput
+	ToExternalKeyAttachmentOutputWithContext(context.Context) ExternalKeyAttachmentOutput
+}
+
+type ExternalKeyAttachmentArgs struct {
+	Attached   ExternalKeyAttachmentAttachedPtrInput   `pulumi:"attached"`
+	Unattached ExternalKeyAttachmentUnattachedPtrInput `pulumi:"unattached"`
+}
+
+func (ExternalKeyAttachmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachment)(nil)).Elem()
+}
+
+func (i ExternalKeyAttachmentArgs) ToExternalKeyAttachmentOutput() ExternalKeyAttachmentOutput {
+	return i.ToExternalKeyAttachmentOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentArgs) ToExternalKeyAttachmentOutputWithContext(ctx context.Context) ExternalKeyAttachmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentOutput)
+}
+
+func (i ExternalKeyAttachmentArgs) ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput {
+	return i.ToExternalKeyAttachmentPtrOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentArgs) ToExternalKeyAttachmentPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentOutput).ToExternalKeyAttachmentPtrOutputWithContext(ctx)
+}
+
+// ExternalKeyAttachmentPtrInput is an input type that accepts ExternalKeyAttachmentArgs, ExternalKeyAttachmentPtr and ExternalKeyAttachmentPtrOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentPtrInput` via:
+//
+//	        ExternalKeyAttachmentArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExternalKeyAttachmentPtrInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput
+	ToExternalKeyAttachmentPtrOutputWithContext(context.Context) ExternalKeyAttachmentPtrOutput
+}
+
+type externalKeyAttachmentPtrType ExternalKeyAttachmentArgs
+
+func ExternalKeyAttachmentPtr(v *ExternalKeyAttachmentArgs) ExternalKeyAttachmentPtrInput {
+	return (*externalKeyAttachmentPtrType)(v)
+}
+
+func (*externalKeyAttachmentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachment)(nil)).Elem()
+}
+
+func (i *externalKeyAttachmentPtrType) ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput {
+	return i.ToExternalKeyAttachmentPtrOutputWithContext(context.Background())
+}
+
+func (i *externalKeyAttachmentPtrType) ToExternalKeyAttachmentPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentPtrOutput)
+}
+
+type ExternalKeyAttachmentOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachment)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentOutput) ToExternalKeyAttachmentOutput() ExternalKeyAttachmentOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentOutput) ToExternalKeyAttachmentOutputWithContext(ctx context.Context) ExternalKeyAttachmentOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentOutput) ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput {
+	return o.ToExternalKeyAttachmentPtrOutputWithContext(context.Background())
+}
+
+func (o ExternalKeyAttachmentOutput) ToExternalKeyAttachmentPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExternalKeyAttachment) *ExternalKeyAttachment {
+		return &v
+	}).(ExternalKeyAttachmentPtrOutput)
+}
+
+func (o ExternalKeyAttachmentOutput) Attached() ExternalKeyAttachmentAttachedPtrOutput {
+	return o.ApplyT(func(v ExternalKeyAttachment) *ExternalKeyAttachmentAttached { return v.Attached }).(ExternalKeyAttachmentAttachedPtrOutput)
+}
+
+func (o ExternalKeyAttachmentOutput) Unattached() ExternalKeyAttachmentUnattachedPtrOutput {
+	return o.ApplyT(func(v ExternalKeyAttachment) *ExternalKeyAttachmentUnattached { return v.Unattached }).(ExternalKeyAttachmentUnattachedPtrOutput)
+}
+
+type ExternalKeyAttachmentPtrOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachment)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentPtrOutput) ToExternalKeyAttachmentPtrOutput() ExternalKeyAttachmentPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentPtrOutput) ToExternalKeyAttachmentPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentPtrOutput) Elem() ExternalKeyAttachmentOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachment) ExternalKeyAttachment {
+		if v != nil {
+			return *v
+		}
+		var ret ExternalKeyAttachment
+		return ret
+	}).(ExternalKeyAttachmentOutput)
+}
+
+func (o ExternalKeyAttachmentPtrOutput) Attached() ExternalKeyAttachmentAttachedPtrOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachment) *ExternalKeyAttachmentAttached {
+		if v == nil {
+			return nil
+		}
+		return v.Attached
+	}).(ExternalKeyAttachmentAttachedPtrOutput)
+}
+
+func (o ExternalKeyAttachmentPtrOutput) Unattached() ExternalKeyAttachmentUnattachedPtrOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachment) *ExternalKeyAttachmentUnattached {
+		if v == nil {
+			return nil
+		}
+		return v.Unattached
+	}).(ExternalKeyAttachmentUnattachedPtrOutput)
+}
+
+type ExternalKeyAttachmentAttached struct {
+}
+
+// ExternalKeyAttachmentAttachedInput is an input type that accepts ExternalKeyAttachmentAttachedArgs and ExternalKeyAttachmentAttachedOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentAttachedInput` via:
+//
+//	ExternalKeyAttachmentAttachedArgs{...}
+type ExternalKeyAttachmentAttachedInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentAttachedOutput() ExternalKeyAttachmentAttachedOutput
+	ToExternalKeyAttachmentAttachedOutputWithContext(context.Context) ExternalKeyAttachmentAttachedOutput
+}
+
+type ExternalKeyAttachmentAttachedArgs struct {
+}
+
+func (ExternalKeyAttachmentAttachedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachmentAttached)(nil)).Elem()
+}
+
+func (i ExternalKeyAttachmentAttachedArgs) ToExternalKeyAttachmentAttachedOutput() ExternalKeyAttachmentAttachedOutput {
+	return i.ToExternalKeyAttachmentAttachedOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentAttachedArgs) ToExternalKeyAttachmentAttachedOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentAttachedOutput)
+}
+
+func (i ExternalKeyAttachmentAttachedArgs) ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput {
+	return i.ToExternalKeyAttachmentAttachedPtrOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentAttachedArgs) ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentAttachedOutput).ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx)
+}
+
+// ExternalKeyAttachmentAttachedPtrInput is an input type that accepts ExternalKeyAttachmentAttachedArgs, ExternalKeyAttachmentAttachedPtr and ExternalKeyAttachmentAttachedPtrOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentAttachedPtrInput` via:
+//
+//	        ExternalKeyAttachmentAttachedArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExternalKeyAttachmentAttachedPtrInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput
+	ToExternalKeyAttachmentAttachedPtrOutputWithContext(context.Context) ExternalKeyAttachmentAttachedPtrOutput
+}
+
+type externalKeyAttachmentAttachedPtrType ExternalKeyAttachmentAttachedArgs
+
+func ExternalKeyAttachmentAttachedPtr(v *ExternalKeyAttachmentAttachedArgs) ExternalKeyAttachmentAttachedPtrInput {
+	return (*externalKeyAttachmentAttachedPtrType)(v)
+}
+
+func (*externalKeyAttachmentAttachedPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachmentAttached)(nil)).Elem()
+}
+
+func (i *externalKeyAttachmentAttachedPtrType) ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput {
+	return i.ToExternalKeyAttachmentAttachedPtrOutputWithContext(context.Background())
+}
+
+func (i *externalKeyAttachmentAttachedPtrType) ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentAttachedPtrOutput)
+}
+
+type ExternalKeyAttachmentAttachedOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentAttachedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachmentAttached)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentAttachedOutput) ToExternalKeyAttachmentAttachedOutput() ExternalKeyAttachmentAttachedOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentAttachedOutput) ToExternalKeyAttachmentAttachedOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentAttachedOutput) ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput {
+	return o.ToExternalKeyAttachmentAttachedPtrOutputWithContext(context.Background())
+}
+
+func (o ExternalKeyAttachmentAttachedOutput) ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExternalKeyAttachmentAttached) *ExternalKeyAttachmentAttached {
+		return &v
+	}).(ExternalKeyAttachmentAttachedPtrOutput)
+}
+
+type ExternalKeyAttachmentAttachedPtrOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentAttachedPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachmentAttached)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentAttachedPtrOutput) ToExternalKeyAttachmentAttachedPtrOutput() ExternalKeyAttachmentAttachedPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentAttachedPtrOutput) ToExternalKeyAttachmentAttachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentAttachedPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentAttachedPtrOutput) Elem() ExternalKeyAttachmentAttachedOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachmentAttached) ExternalKeyAttachmentAttached {
+		if v != nil {
+			return *v
+		}
+		var ret ExternalKeyAttachmentAttached
+		return ret
+	}).(ExternalKeyAttachmentAttachedOutput)
+}
+
+type ExternalKeyAttachmentUnattached struct {
+}
+
+// ExternalKeyAttachmentUnattachedInput is an input type that accepts ExternalKeyAttachmentUnattachedArgs and ExternalKeyAttachmentUnattachedOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentUnattachedInput` via:
+//
+//	ExternalKeyAttachmentUnattachedArgs{...}
+type ExternalKeyAttachmentUnattachedInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentUnattachedOutput() ExternalKeyAttachmentUnattachedOutput
+	ToExternalKeyAttachmentUnattachedOutputWithContext(context.Context) ExternalKeyAttachmentUnattachedOutput
+}
+
+type ExternalKeyAttachmentUnattachedArgs struct {
+}
+
+func (ExternalKeyAttachmentUnattachedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachmentUnattached)(nil)).Elem()
+}
+
+func (i ExternalKeyAttachmentUnattachedArgs) ToExternalKeyAttachmentUnattachedOutput() ExternalKeyAttachmentUnattachedOutput {
+	return i.ToExternalKeyAttachmentUnattachedOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentUnattachedArgs) ToExternalKeyAttachmentUnattachedOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentUnattachedOutput)
+}
+
+func (i ExternalKeyAttachmentUnattachedArgs) ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput {
+	return i.ToExternalKeyAttachmentUnattachedPtrOutputWithContext(context.Background())
+}
+
+func (i ExternalKeyAttachmentUnattachedArgs) ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentUnattachedOutput).ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx)
+}
+
+// ExternalKeyAttachmentUnattachedPtrInput is an input type that accepts ExternalKeyAttachmentUnattachedArgs, ExternalKeyAttachmentUnattachedPtr and ExternalKeyAttachmentUnattachedPtrOutput values.
+// You can construct a concrete instance of `ExternalKeyAttachmentUnattachedPtrInput` via:
+//
+//	        ExternalKeyAttachmentUnattachedArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExternalKeyAttachmentUnattachedPtrInput interface {
+	pulumi.Input
+
+	ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput
+	ToExternalKeyAttachmentUnattachedPtrOutputWithContext(context.Context) ExternalKeyAttachmentUnattachedPtrOutput
+}
+
+type externalKeyAttachmentUnattachedPtrType ExternalKeyAttachmentUnattachedArgs
+
+func ExternalKeyAttachmentUnattachedPtr(v *ExternalKeyAttachmentUnattachedArgs) ExternalKeyAttachmentUnattachedPtrInput {
+	return (*externalKeyAttachmentUnattachedPtrType)(v)
+}
+
+func (*externalKeyAttachmentUnattachedPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachmentUnattached)(nil)).Elem()
+}
+
+func (i *externalKeyAttachmentUnattachedPtrType) ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput {
+	return i.ToExternalKeyAttachmentUnattachedPtrOutputWithContext(context.Background())
+}
+
+func (i *externalKeyAttachmentUnattachedPtrType) ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExternalKeyAttachmentUnattachedPtrOutput)
+}
+
+type ExternalKeyAttachmentUnattachedOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentUnattachedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExternalKeyAttachmentUnattached)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentUnattachedOutput) ToExternalKeyAttachmentUnattachedOutput() ExternalKeyAttachmentUnattachedOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentUnattachedOutput) ToExternalKeyAttachmentUnattachedOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentUnattachedOutput) ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput {
+	return o.ToExternalKeyAttachmentUnattachedPtrOutputWithContext(context.Background())
+}
+
+func (o ExternalKeyAttachmentUnattachedOutput) ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExternalKeyAttachmentUnattached) *ExternalKeyAttachmentUnattached {
+		return &v
+	}).(ExternalKeyAttachmentUnattachedPtrOutput)
+}
+
+type ExternalKeyAttachmentUnattachedPtrOutput struct{ *pulumi.OutputState }
+
+func (ExternalKeyAttachmentUnattachedPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExternalKeyAttachmentUnattached)(nil)).Elem()
+}
+
+func (o ExternalKeyAttachmentUnattachedPtrOutput) ToExternalKeyAttachmentUnattachedPtrOutput() ExternalKeyAttachmentUnattachedPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentUnattachedPtrOutput) ToExternalKeyAttachmentUnattachedPtrOutputWithContext(ctx context.Context) ExternalKeyAttachmentUnattachedPtrOutput {
+	return o
+}
+
+func (o ExternalKeyAttachmentUnattachedPtrOutput) Elem() ExternalKeyAttachmentUnattachedOutput {
+	return o.ApplyT(func(v *ExternalKeyAttachmentUnattached) ExternalKeyAttachmentUnattached {
+		if v != nil {
+			return *v
+		}
+		var ret ExternalKeyAttachmentUnattached
+		return ret
+	}).(ExternalKeyAttachmentUnattachedOutput)
+}
+
 type ExternalKeyProviderConfig struct {
 	Aws   *ExternalKeyProviderConfigAws   `pulumi:"aws"`
 	Azure *ExternalKeyProviderConfigAzure `pulumi:"azure"`
@@ -2048,12 +2816,2152 @@ func (o SkillFileArrayOutput) Index(i pulumi.IntInput) SkillFileOutput {
 	}).(SkillFileOutput)
 }
 
+type TelemetryDestinationDeliveryHealth struct {
+	// The most recent results of the deliveries of spans to this destination.
+	Traces *TelemetryDestinationDeliveryHealthTraces `pulumi:"traces"`
+}
+
+// TelemetryDestinationDeliveryHealthInput is an input type that accepts TelemetryDestinationDeliveryHealthArgs and TelemetryDestinationDeliveryHealthOutput values.
+// You can construct a concrete instance of `TelemetryDestinationDeliveryHealthInput` via:
+//
+//	TelemetryDestinationDeliveryHealthArgs{...}
+type TelemetryDestinationDeliveryHealthInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationDeliveryHealthOutput() TelemetryDestinationDeliveryHealthOutput
+	ToTelemetryDestinationDeliveryHealthOutputWithContext(context.Context) TelemetryDestinationDeliveryHealthOutput
+}
+
+type TelemetryDestinationDeliveryHealthArgs struct {
+	// The most recent results of the deliveries of spans to this destination.
+	Traces TelemetryDestinationDeliveryHealthTracesPtrInput `pulumi:"traces"`
+}
+
+func (TelemetryDestinationDeliveryHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationDeliveryHealth)(nil)).Elem()
+}
+
+func (i TelemetryDestinationDeliveryHealthArgs) ToTelemetryDestinationDeliveryHealthOutput() TelemetryDestinationDeliveryHealthOutput {
+	return i.ToTelemetryDestinationDeliveryHealthOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationDeliveryHealthArgs) ToTelemetryDestinationDeliveryHealthOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationDeliveryHealthOutput)
+}
+
+func (i TelemetryDestinationDeliveryHealthArgs) ToTelemetryDestinationDeliveryHealthPtrOutput() TelemetryDestinationDeliveryHealthPtrOutput {
+	return i.ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationDeliveryHealthArgs) ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationDeliveryHealthOutput).ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationDeliveryHealthPtrInput is an input type that accepts TelemetryDestinationDeliveryHealthArgs, TelemetryDestinationDeliveryHealthPtr and TelemetryDestinationDeliveryHealthPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationDeliveryHealthPtrInput` via:
+//
+//	        TelemetryDestinationDeliveryHealthArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationDeliveryHealthPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationDeliveryHealthPtrOutput() TelemetryDestinationDeliveryHealthPtrOutput
+	ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(context.Context) TelemetryDestinationDeliveryHealthPtrOutput
+}
+
+type telemetryDestinationDeliveryHealthPtrType TelemetryDestinationDeliveryHealthArgs
+
+func TelemetryDestinationDeliveryHealthPtr(v *TelemetryDestinationDeliveryHealthArgs) TelemetryDestinationDeliveryHealthPtrInput {
+	return (*telemetryDestinationDeliveryHealthPtrType)(v)
+}
+
+func (*telemetryDestinationDeliveryHealthPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationDeliveryHealth)(nil)).Elem()
+}
+
+func (i *telemetryDestinationDeliveryHealthPtrType) ToTelemetryDestinationDeliveryHealthPtrOutput() TelemetryDestinationDeliveryHealthPtrOutput {
+	return i.ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationDeliveryHealthPtrType) ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationDeliveryHealthPtrOutput)
+}
+
+type TelemetryDestinationDeliveryHealthOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationDeliveryHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationDeliveryHealth)(nil)).Elem()
+}
+
+func (o TelemetryDestinationDeliveryHealthOutput) ToTelemetryDestinationDeliveryHealthOutput() TelemetryDestinationDeliveryHealthOutput {
+	return o
+}
+
+func (o TelemetryDestinationDeliveryHealthOutput) ToTelemetryDestinationDeliveryHealthOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthOutput {
+	return o
+}
+
+func (o TelemetryDestinationDeliveryHealthOutput) ToTelemetryDestinationDeliveryHealthPtrOutput() TelemetryDestinationDeliveryHealthPtrOutput {
+	return o.ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationDeliveryHealthOutput) ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationDeliveryHealth) *TelemetryDestinationDeliveryHealth {
+		return &v
+	}).(TelemetryDestinationDeliveryHealthPtrOutput)
+}
+
+// The most recent results of the deliveries of spans to this destination.
+func (o TelemetryDestinationDeliveryHealthOutput) Traces() TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationDeliveryHealth) *TelemetryDestinationDeliveryHealthTraces { return v.Traces }).(TelemetryDestinationDeliveryHealthTracesPtrOutput)
+}
+
+type TelemetryDestinationDeliveryHealthPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationDeliveryHealthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationDeliveryHealth)(nil)).Elem()
+}
+
+func (o TelemetryDestinationDeliveryHealthPtrOutput) ToTelemetryDestinationDeliveryHealthPtrOutput() TelemetryDestinationDeliveryHealthPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationDeliveryHealthPtrOutput) ToTelemetryDestinationDeliveryHealthPtrOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationDeliveryHealthPtrOutput) Elem() TelemetryDestinationDeliveryHealthOutput {
+	return o.ApplyT(func(v *TelemetryDestinationDeliveryHealth) TelemetryDestinationDeliveryHealth {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationDeliveryHealth
+		return ret
+	}).(TelemetryDestinationDeliveryHealthOutput)
+}
+
+// The most recent results of the deliveries of spans to this destination.
+func (o TelemetryDestinationDeliveryHealthPtrOutput) Traces() TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationDeliveryHealth) *TelemetryDestinationDeliveryHealthTraces {
+		if v == nil {
+			return nil
+		}
+		return v.Traces
+	}).(TelemetryDestinationDeliveryHealthTracesPtrOutput)
+}
+
+type TelemetryDestinationDeliveryHealthTraces struct {
+	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+	LastError *string `pulumi:"lastError"`
+	// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+	LastErrorAt *string `pulumi:"lastErrorAt"`
+	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+	LastSuccessAt *string `pulumi:"lastSuccessAt"`
+}
+
+// TelemetryDestinationDeliveryHealthTracesInput is an input type that accepts TelemetryDestinationDeliveryHealthTracesArgs and TelemetryDestinationDeliveryHealthTracesOutput values.
+// You can construct a concrete instance of `TelemetryDestinationDeliveryHealthTracesInput` via:
+//
+//	TelemetryDestinationDeliveryHealthTracesArgs{...}
+type TelemetryDestinationDeliveryHealthTracesInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationDeliveryHealthTracesOutput() TelemetryDestinationDeliveryHealthTracesOutput
+	ToTelemetryDestinationDeliveryHealthTracesOutputWithContext(context.Context) TelemetryDestinationDeliveryHealthTracesOutput
+}
+
+type TelemetryDestinationDeliveryHealthTracesArgs struct {
+	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+	LastError pulumi.StringPtrInput `pulumi:"lastError"`
+	// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+	LastErrorAt pulumi.StringPtrInput `pulumi:"lastErrorAt"`
+	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+	LastSuccessAt pulumi.StringPtrInput `pulumi:"lastSuccessAt"`
+}
+
+func (TelemetryDestinationDeliveryHealthTracesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationDeliveryHealthTraces)(nil)).Elem()
+}
+
+func (i TelemetryDestinationDeliveryHealthTracesArgs) ToTelemetryDestinationDeliveryHealthTracesOutput() TelemetryDestinationDeliveryHealthTracesOutput {
+	return i.ToTelemetryDestinationDeliveryHealthTracesOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationDeliveryHealthTracesArgs) ToTelemetryDestinationDeliveryHealthTracesOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthTracesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationDeliveryHealthTracesOutput)
+}
+
+func (i TelemetryDestinationDeliveryHealthTracesArgs) ToTelemetryDestinationDeliveryHealthTracesPtrOutput() TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return i.ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationDeliveryHealthTracesArgs) ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationDeliveryHealthTracesOutput).ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationDeliveryHealthTracesPtrInput is an input type that accepts TelemetryDestinationDeliveryHealthTracesArgs, TelemetryDestinationDeliveryHealthTracesPtr and TelemetryDestinationDeliveryHealthTracesPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationDeliveryHealthTracesPtrInput` via:
+//
+//	        TelemetryDestinationDeliveryHealthTracesArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationDeliveryHealthTracesPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationDeliveryHealthTracesPtrOutput() TelemetryDestinationDeliveryHealthTracesPtrOutput
+	ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(context.Context) TelemetryDestinationDeliveryHealthTracesPtrOutput
+}
+
+type telemetryDestinationDeliveryHealthTracesPtrType TelemetryDestinationDeliveryHealthTracesArgs
+
+func TelemetryDestinationDeliveryHealthTracesPtr(v *TelemetryDestinationDeliveryHealthTracesArgs) TelemetryDestinationDeliveryHealthTracesPtrInput {
+	return (*telemetryDestinationDeliveryHealthTracesPtrType)(v)
+}
+
+func (*telemetryDestinationDeliveryHealthTracesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationDeliveryHealthTraces)(nil)).Elem()
+}
+
+func (i *telemetryDestinationDeliveryHealthTracesPtrType) ToTelemetryDestinationDeliveryHealthTracesPtrOutput() TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return i.ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationDeliveryHealthTracesPtrType) ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationDeliveryHealthTracesPtrOutput)
+}
+
+type TelemetryDestinationDeliveryHealthTracesOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationDeliveryHealthTracesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationDeliveryHealthTraces)(nil)).Elem()
+}
+
+func (o TelemetryDestinationDeliveryHealthTracesOutput) ToTelemetryDestinationDeliveryHealthTracesOutput() TelemetryDestinationDeliveryHealthTracesOutput {
+	return o
+}
+
+func (o TelemetryDestinationDeliveryHealthTracesOutput) ToTelemetryDestinationDeliveryHealthTracesOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthTracesOutput {
+	return o
+}
+
+func (o TelemetryDestinationDeliveryHealthTracesOutput) ToTelemetryDestinationDeliveryHealthTracesPtrOutput() TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return o.ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationDeliveryHealthTracesOutput) ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationDeliveryHealthTraces) *TelemetryDestinationDeliveryHealthTraces {
+		return &v
+	}).(TelemetryDestinationDeliveryHealthTracesPtrOutput)
+}
+
+// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+func (o TelemetryDestinationDeliveryHealthTracesOutput) LastError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationDeliveryHealthTraces) *string { return v.LastError }).(pulumi.StringPtrOutput)
+}
+
+// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+func (o TelemetryDestinationDeliveryHealthTracesOutput) LastErrorAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationDeliveryHealthTraces) *string { return v.LastErrorAt }).(pulumi.StringPtrOutput)
+}
+
+// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+func (o TelemetryDestinationDeliveryHealthTracesOutput) LastSuccessAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationDeliveryHealthTraces) *string { return v.LastSuccessAt }).(pulumi.StringPtrOutput)
+}
+
+type TelemetryDestinationDeliveryHealthTracesPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationDeliveryHealthTracesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationDeliveryHealthTraces)(nil)).Elem()
+}
+
+func (o TelemetryDestinationDeliveryHealthTracesPtrOutput) ToTelemetryDestinationDeliveryHealthTracesPtrOutput() TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationDeliveryHealthTracesPtrOutput) ToTelemetryDestinationDeliveryHealthTracesPtrOutputWithContext(ctx context.Context) TelemetryDestinationDeliveryHealthTracesPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationDeliveryHealthTracesPtrOutput) Elem() TelemetryDestinationDeliveryHealthTracesOutput {
+	return o.ApplyT(func(v *TelemetryDestinationDeliveryHealthTraces) TelemetryDestinationDeliveryHealthTraces {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationDeliveryHealthTraces
+		return ret
+	}).(TelemetryDestinationDeliveryHealthTracesOutput)
+}
+
+// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+func (o TelemetryDestinationDeliveryHealthTracesPtrOutput) LastError() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationDeliveryHealthTraces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LastError
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+func (o TelemetryDestinationDeliveryHealthTracesPtrOutput) LastErrorAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationDeliveryHealthTraces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LastErrorAt
+	}).(pulumi.StringPtrOutput)
+}
+
+// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+func (o TelemetryDestinationDeliveryHealthTracesPtrOutput) LastSuccessAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationDeliveryHealthTraces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LastSuccessAt
+	}).(pulumi.StringPtrOutput)
+}
+
+type TelemetryDestinationStateType struct {
+	Disabled *TelemetryDestinationStateDisabled `pulumi:"disabled"`
+	Enabled  *TelemetryDestinationStateEnabled  `pulumi:"enabled"`
+}
+
+// TelemetryDestinationStateTypeInput is an input type that accepts TelemetryDestinationStateTypeArgs and TelemetryDestinationStateTypeOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateTypeInput` via:
+//
+//	TelemetryDestinationStateTypeArgs{...}
+type TelemetryDestinationStateTypeInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateTypeOutput() TelemetryDestinationStateTypeOutput
+	ToTelemetryDestinationStateTypeOutputWithContext(context.Context) TelemetryDestinationStateTypeOutput
+}
+
+type TelemetryDestinationStateTypeArgs struct {
+	Disabled TelemetryDestinationStateDisabledPtrInput `pulumi:"disabled"`
+	Enabled  TelemetryDestinationStateEnabledPtrInput  `pulumi:"enabled"`
+}
+
+func (TelemetryDestinationStateTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateType)(nil)).Elem()
+}
+
+func (i TelemetryDestinationStateTypeArgs) ToTelemetryDestinationStateTypeOutput() TelemetryDestinationStateTypeOutput {
+	return i.ToTelemetryDestinationStateTypeOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateTypeArgs) ToTelemetryDestinationStateTypeOutputWithContext(ctx context.Context) TelemetryDestinationStateTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateTypeOutput)
+}
+
+func (i TelemetryDestinationStateTypeArgs) ToTelemetryDestinationStateTypePtrOutput() TelemetryDestinationStateTypePtrOutput {
+	return i.ToTelemetryDestinationStateTypePtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateTypeArgs) ToTelemetryDestinationStateTypePtrOutputWithContext(ctx context.Context) TelemetryDestinationStateTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateTypeOutput).ToTelemetryDestinationStateTypePtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationStateTypePtrInput is an input type that accepts TelemetryDestinationStateTypeArgs, TelemetryDestinationStateTypePtr and TelemetryDestinationStateTypePtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateTypePtrInput` via:
+//
+//	        TelemetryDestinationStateTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationStateTypePtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateTypePtrOutput() TelemetryDestinationStateTypePtrOutput
+	ToTelemetryDestinationStateTypePtrOutputWithContext(context.Context) TelemetryDestinationStateTypePtrOutput
+}
+
+type telemetryDestinationStateTypePtrType TelemetryDestinationStateTypeArgs
+
+func TelemetryDestinationStateTypePtr(v *TelemetryDestinationStateTypeArgs) TelemetryDestinationStateTypePtrInput {
+	return (*telemetryDestinationStateTypePtrType)(v)
+}
+
+func (*telemetryDestinationStateTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateType)(nil)).Elem()
+}
+
+func (i *telemetryDestinationStateTypePtrType) ToTelemetryDestinationStateTypePtrOutput() TelemetryDestinationStateTypePtrOutput {
+	return i.ToTelemetryDestinationStateTypePtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationStateTypePtrType) ToTelemetryDestinationStateTypePtrOutputWithContext(ctx context.Context) TelemetryDestinationStateTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateTypePtrOutput)
+}
+
+type TelemetryDestinationStateTypeOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateType)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateTypeOutput) ToTelemetryDestinationStateTypeOutput() TelemetryDestinationStateTypeOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateTypeOutput) ToTelemetryDestinationStateTypeOutputWithContext(ctx context.Context) TelemetryDestinationStateTypeOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateTypeOutput) ToTelemetryDestinationStateTypePtrOutput() TelemetryDestinationStateTypePtrOutput {
+	return o.ToTelemetryDestinationStateTypePtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationStateTypeOutput) ToTelemetryDestinationStateTypePtrOutputWithContext(ctx context.Context) TelemetryDestinationStateTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationStateType) *TelemetryDestinationStateType {
+		return &v
+	}).(TelemetryDestinationStateTypePtrOutput)
+}
+
+func (o TelemetryDestinationStateTypeOutput) Disabled() TelemetryDestinationStateDisabledPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationStateType) *TelemetryDestinationStateDisabled { return v.Disabled }).(TelemetryDestinationStateDisabledPtrOutput)
+}
+
+func (o TelemetryDestinationStateTypeOutput) Enabled() TelemetryDestinationStateEnabledPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationStateType) *TelemetryDestinationStateEnabled { return v.Enabled }).(TelemetryDestinationStateEnabledPtrOutput)
+}
+
+type TelemetryDestinationStateTypePtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateType)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateTypePtrOutput) ToTelemetryDestinationStateTypePtrOutput() TelemetryDestinationStateTypePtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateTypePtrOutput) ToTelemetryDestinationStateTypePtrOutputWithContext(ctx context.Context) TelemetryDestinationStateTypePtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateTypePtrOutput) Elem() TelemetryDestinationStateTypeOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateType) TelemetryDestinationStateType {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationStateType
+		return ret
+	}).(TelemetryDestinationStateTypeOutput)
+}
+
+func (o TelemetryDestinationStateTypePtrOutput) Disabled() TelemetryDestinationStateDisabledPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateType) *TelemetryDestinationStateDisabled {
+		if v == nil {
+			return nil
+		}
+		return v.Disabled
+	}).(TelemetryDestinationStateDisabledPtrOutput)
+}
+
+func (o TelemetryDestinationStateTypePtrOutput) Enabled() TelemetryDestinationStateEnabledPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateType) *TelemetryDestinationStateEnabled {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(TelemetryDestinationStateEnabledPtrOutput)
+}
+
+type TelemetryDestinationStateDisabled struct {
+	// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+	Reason *TelemetryDestinationStateDisabledReason `pulumi:"reason"`
+}
+
+// TelemetryDestinationStateDisabledInput is an input type that accepts TelemetryDestinationStateDisabledArgs and TelemetryDestinationStateDisabledOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledInput` via:
+//
+//	TelemetryDestinationStateDisabledArgs{...}
+type TelemetryDestinationStateDisabledInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledOutput() TelemetryDestinationStateDisabledOutput
+	ToTelemetryDestinationStateDisabledOutputWithContext(context.Context) TelemetryDestinationStateDisabledOutput
+}
+
+type TelemetryDestinationStateDisabledArgs struct {
+	// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+	Reason TelemetryDestinationStateDisabledReasonPtrInput `pulumi:"reason"`
+}
+
+func (TelemetryDestinationStateDisabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabled)(nil)).Elem()
+}
+
+func (i TelemetryDestinationStateDisabledArgs) ToTelemetryDestinationStateDisabledOutput() TelemetryDestinationStateDisabledOutput {
+	return i.ToTelemetryDestinationStateDisabledOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledArgs) ToTelemetryDestinationStateDisabledOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledOutput)
+}
+
+func (i TelemetryDestinationStateDisabledArgs) ToTelemetryDestinationStateDisabledPtrOutput() TelemetryDestinationStateDisabledPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledArgs) ToTelemetryDestinationStateDisabledPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledOutput).ToTelemetryDestinationStateDisabledPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationStateDisabledPtrInput is an input type that accepts TelemetryDestinationStateDisabledArgs, TelemetryDestinationStateDisabledPtr and TelemetryDestinationStateDisabledPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledPtrInput` via:
+//
+//	        TelemetryDestinationStateDisabledArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationStateDisabledPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledPtrOutput() TelemetryDestinationStateDisabledPtrOutput
+	ToTelemetryDestinationStateDisabledPtrOutputWithContext(context.Context) TelemetryDestinationStateDisabledPtrOutput
+}
+
+type telemetryDestinationStateDisabledPtrType TelemetryDestinationStateDisabledArgs
+
+func TelemetryDestinationStateDisabledPtr(v *TelemetryDestinationStateDisabledArgs) TelemetryDestinationStateDisabledPtrInput {
+	return (*telemetryDestinationStateDisabledPtrType)(v)
+}
+
+func (*telemetryDestinationStateDisabledPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabled)(nil)).Elem()
+}
+
+func (i *telemetryDestinationStateDisabledPtrType) ToTelemetryDestinationStateDisabledPtrOutput() TelemetryDestinationStateDisabledPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationStateDisabledPtrType) ToTelemetryDestinationStateDisabledPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabled)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledOutput) ToTelemetryDestinationStateDisabledOutput() TelemetryDestinationStateDisabledOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledOutput) ToTelemetryDestinationStateDisabledOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledOutput) ToTelemetryDestinationStateDisabledPtrOutput() TelemetryDestinationStateDisabledPtrOutput {
+	return o.ToTelemetryDestinationStateDisabledPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationStateDisabledOutput) ToTelemetryDestinationStateDisabledPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationStateDisabled) *TelemetryDestinationStateDisabled {
+		return &v
+	}).(TelemetryDestinationStateDisabledPtrOutput)
+}
+
+// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+func (o TelemetryDestinationStateDisabledOutput) Reason() TelemetryDestinationStateDisabledReasonPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationStateDisabled) *TelemetryDestinationStateDisabledReason { return v.Reason }).(TelemetryDestinationStateDisabledReasonPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabled)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledPtrOutput) ToTelemetryDestinationStateDisabledPtrOutput() TelemetryDestinationStateDisabledPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledPtrOutput) ToTelemetryDestinationStateDisabledPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledPtrOutput) Elem() TelemetryDestinationStateDisabledOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabled) TelemetryDestinationStateDisabled {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationStateDisabled
+		return ret
+	}).(TelemetryDestinationStateDisabledOutput)
+}
+
+// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+func (o TelemetryDestinationStateDisabledPtrOutput) Reason() TelemetryDestinationStateDisabledReasonPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabled) *TelemetryDestinationStateDisabledReason {
+		if v == nil {
+			return nil
+		}
+		return v.Reason
+	}).(TelemetryDestinationStateDisabledReasonPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReason struct {
+	Caller           *TelemetryDestinationStateDisabledReasonCaller           `pulumi:"caller"`
+	InvalidAddress   *TelemetryDestinationStateDisabledReasonInvalidAddress   `pulumi:"invalidAddress"`
+	Redirect         *TelemetryDestinationStateDisabledReasonRedirect         `pulumi:"redirect"`
+	SustainedFailure *TelemetryDestinationStateDisabledReasonSustainedFailure `pulumi:"sustainedFailure"`
+}
+
+// TelemetryDestinationStateDisabledReasonInput is an input type that accepts TelemetryDestinationStateDisabledReasonArgs and TelemetryDestinationStateDisabledReasonOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonInput` via:
+//
+//	TelemetryDestinationStateDisabledReasonArgs{...}
+type TelemetryDestinationStateDisabledReasonInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonOutput() TelemetryDestinationStateDisabledReasonOutput
+	ToTelemetryDestinationStateDisabledReasonOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonOutput
+}
+
+type TelemetryDestinationStateDisabledReasonArgs struct {
+	Caller           TelemetryDestinationStateDisabledReasonCallerPtrInput           `pulumi:"caller"`
+	InvalidAddress   TelemetryDestinationStateDisabledReasonInvalidAddressPtrInput   `pulumi:"invalidAddress"`
+	Redirect         TelemetryDestinationStateDisabledReasonRedirectPtrInput         `pulumi:"redirect"`
+	SustainedFailure TelemetryDestinationStateDisabledReasonSustainedFailurePtrInput `pulumi:"sustainedFailure"`
+}
+
+func (TelemetryDestinationStateDisabledReasonArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReason)(nil)).Elem()
+}
+
+func (i TelemetryDestinationStateDisabledReasonArgs) ToTelemetryDestinationStateDisabledReasonOutput() TelemetryDestinationStateDisabledReasonOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonArgs) ToTelemetryDestinationStateDisabledReasonOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonOutput)
+}
+
+func (i TelemetryDestinationStateDisabledReasonArgs) ToTelemetryDestinationStateDisabledReasonPtrOutput() TelemetryDestinationStateDisabledReasonPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonArgs) ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonOutput).ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationStateDisabledReasonPtrInput is an input type that accepts TelemetryDestinationStateDisabledReasonArgs, TelemetryDestinationStateDisabledReasonPtr and TelemetryDestinationStateDisabledReasonPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonPtrInput` via:
+//
+//	        TelemetryDestinationStateDisabledReasonArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationStateDisabledReasonPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonPtrOutput() TelemetryDestinationStateDisabledReasonPtrOutput
+	ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonPtrOutput
+}
+
+type telemetryDestinationStateDisabledReasonPtrType TelemetryDestinationStateDisabledReasonArgs
+
+func TelemetryDestinationStateDisabledReasonPtr(v *TelemetryDestinationStateDisabledReasonArgs) TelemetryDestinationStateDisabledReasonPtrInput {
+	return (*telemetryDestinationStateDisabledReasonPtrType)(v)
+}
+
+func (*telemetryDestinationStateDisabledReasonPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReason)(nil)).Elem()
+}
+
+func (i *telemetryDestinationStateDisabledReasonPtrType) ToTelemetryDestinationStateDisabledReasonPtrOutput() TelemetryDestinationStateDisabledReasonPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationStateDisabledReasonPtrType) ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReason)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonOutput) ToTelemetryDestinationStateDisabledReasonOutput() TelemetryDestinationStateDisabledReasonOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonOutput) ToTelemetryDestinationStateDisabledReasonOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonOutput) ToTelemetryDestinationStateDisabledReasonPtrOutput() TelemetryDestinationStateDisabledReasonPtrOutput {
+	return o.ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationStateDisabledReasonOutput) ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReason {
+		return &v
+	}).(TelemetryDestinationStateDisabledReasonPtrOutput)
+}
+
+func (o TelemetryDestinationStateDisabledReasonOutput) Caller() TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReasonCaller {
+		return v.Caller
+	}).(TelemetryDestinationStateDisabledReasonCallerPtrOutput)
+}
+
+func (o TelemetryDestinationStateDisabledReasonOutput) InvalidAddress() TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReasonInvalidAddress {
+		return v.InvalidAddress
+	}).(TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput)
+}
+
+func (o TelemetryDestinationStateDisabledReasonOutput) Redirect() TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReasonRedirect {
+		return v.Redirect
+	}).(TelemetryDestinationStateDisabledReasonRedirectPtrOutput)
+}
+
+func (o TelemetryDestinationStateDisabledReasonOutput) SustainedFailure() TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReasonSustainedFailure {
+		return v.SustainedFailure
+	}).(TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReason)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonPtrOutput) ToTelemetryDestinationStateDisabledReasonPtrOutput() TelemetryDestinationStateDisabledReasonPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonPtrOutput) ToTelemetryDestinationStateDisabledReasonPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonPtrOutput) Elem() TelemetryDestinationStateDisabledReasonOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReason) TelemetryDestinationStateDisabledReason {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationStateDisabledReason
+		return ret
+	}).(TelemetryDestinationStateDisabledReasonOutput)
+}
+
+func (o TelemetryDestinationStateDisabledReasonPtrOutput) Caller() TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReasonCaller {
+		if v == nil {
+			return nil
+		}
+		return v.Caller
+	}).(TelemetryDestinationStateDisabledReasonCallerPtrOutput)
+}
+
+func (o TelemetryDestinationStateDisabledReasonPtrOutput) InvalidAddress() TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReasonInvalidAddress {
+		if v == nil {
+			return nil
+		}
+		return v.InvalidAddress
+	}).(TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput)
+}
+
+func (o TelemetryDestinationStateDisabledReasonPtrOutput) Redirect() TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReasonRedirect {
+		if v == nil {
+			return nil
+		}
+		return v.Redirect
+	}).(TelemetryDestinationStateDisabledReasonRedirectPtrOutput)
+}
+
+func (o TelemetryDestinationStateDisabledReasonPtrOutput) SustainedFailure() TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReason) *TelemetryDestinationStateDisabledReasonSustainedFailure {
+		if v == nil {
+			return nil
+		}
+		return v.SustainedFailure
+	}).(TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonCaller struct {
+}
+
+// TelemetryDestinationStateDisabledReasonCallerInput is an input type that accepts TelemetryDestinationStateDisabledReasonCallerArgs and TelemetryDestinationStateDisabledReasonCallerOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonCallerInput` via:
+//
+//	TelemetryDestinationStateDisabledReasonCallerArgs{...}
+type TelemetryDestinationStateDisabledReasonCallerInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonCallerOutput() TelemetryDestinationStateDisabledReasonCallerOutput
+	ToTelemetryDestinationStateDisabledReasonCallerOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonCallerOutput
+}
+
+type TelemetryDestinationStateDisabledReasonCallerArgs struct {
+}
+
+func (TelemetryDestinationStateDisabledReasonCallerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReasonCaller)(nil)).Elem()
+}
+
+func (i TelemetryDestinationStateDisabledReasonCallerArgs) ToTelemetryDestinationStateDisabledReasonCallerOutput() TelemetryDestinationStateDisabledReasonCallerOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonCallerOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonCallerArgs) ToTelemetryDestinationStateDisabledReasonCallerOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonCallerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonCallerOutput)
+}
+
+func (i TelemetryDestinationStateDisabledReasonCallerArgs) ToTelemetryDestinationStateDisabledReasonCallerPtrOutput() TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonCallerArgs) ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonCallerOutput).ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationStateDisabledReasonCallerPtrInput is an input type that accepts TelemetryDestinationStateDisabledReasonCallerArgs, TelemetryDestinationStateDisabledReasonCallerPtr and TelemetryDestinationStateDisabledReasonCallerPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonCallerPtrInput` via:
+//
+//	        TelemetryDestinationStateDisabledReasonCallerArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationStateDisabledReasonCallerPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonCallerPtrOutput() TelemetryDestinationStateDisabledReasonCallerPtrOutput
+	ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonCallerPtrOutput
+}
+
+type telemetryDestinationStateDisabledReasonCallerPtrType TelemetryDestinationStateDisabledReasonCallerArgs
+
+func TelemetryDestinationStateDisabledReasonCallerPtr(v *TelemetryDestinationStateDisabledReasonCallerArgs) TelemetryDestinationStateDisabledReasonCallerPtrInput {
+	return (*telemetryDestinationStateDisabledReasonCallerPtrType)(v)
+}
+
+func (*telemetryDestinationStateDisabledReasonCallerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReasonCaller)(nil)).Elem()
+}
+
+func (i *telemetryDestinationStateDisabledReasonCallerPtrType) ToTelemetryDestinationStateDisabledReasonCallerPtrOutput() TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationStateDisabledReasonCallerPtrType) ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonCallerPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonCallerOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonCallerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReasonCaller)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonCallerOutput) ToTelemetryDestinationStateDisabledReasonCallerOutput() TelemetryDestinationStateDisabledReasonCallerOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonCallerOutput) ToTelemetryDestinationStateDisabledReasonCallerOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonCallerOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonCallerOutput) ToTelemetryDestinationStateDisabledReasonCallerPtrOutput() TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return o.ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationStateDisabledReasonCallerOutput) ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationStateDisabledReasonCaller) *TelemetryDestinationStateDisabledReasonCaller {
+		return &v
+	}).(TelemetryDestinationStateDisabledReasonCallerPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonCallerPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonCallerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReasonCaller)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonCallerPtrOutput) ToTelemetryDestinationStateDisabledReasonCallerPtrOutput() TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonCallerPtrOutput) ToTelemetryDestinationStateDisabledReasonCallerPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonCallerPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonCallerPtrOutput) Elem() TelemetryDestinationStateDisabledReasonCallerOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReasonCaller) TelemetryDestinationStateDisabledReasonCaller {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationStateDisabledReasonCaller
+		return ret
+	}).(TelemetryDestinationStateDisabledReasonCallerOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonInvalidAddress struct {
+}
+
+// TelemetryDestinationStateDisabledReasonInvalidAddressInput is an input type that accepts TelemetryDestinationStateDisabledReasonInvalidAddressArgs and TelemetryDestinationStateDisabledReasonInvalidAddressOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonInvalidAddressInput` via:
+//
+//	TelemetryDestinationStateDisabledReasonInvalidAddressArgs{...}
+type TelemetryDestinationStateDisabledReasonInvalidAddressInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonInvalidAddressOutput() TelemetryDestinationStateDisabledReasonInvalidAddressOutput
+	ToTelemetryDestinationStateDisabledReasonInvalidAddressOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonInvalidAddressOutput
+}
+
+type TelemetryDestinationStateDisabledReasonInvalidAddressArgs struct {
+}
+
+func (TelemetryDestinationStateDisabledReasonInvalidAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReasonInvalidAddress)(nil)).Elem()
+}
+
+func (i TelemetryDestinationStateDisabledReasonInvalidAddressArgs) ToTelemetryDestinationStateDisabledReasonInvalidAddressOutput() TelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonInvalidAddressOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonInvalidAddressArgs) ToTelemetryDestinationStateDisabledReasonInvalidAddressOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonInvalidAddressOutput)
+}
+
+func (i TelemetryDestinationStateDisabledReasonInvalidAddressArgs) ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput() TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonInvalidAddressArgs) ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonInvalidAddressOutput).ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationStateDisabledReasonInvalidAddressPtrInput is an input type that accepts TelemetryDestinationStateDisabledReasonInvalidAddressArgs, TelemetryDestinationStateDisabledReasonInvalidAddressPtr and TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonInvalidAddressPtrInput` via:
+//
+//	        TelemetryDestinationStateDisabledReasonInvalidAddressArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationStateDisabledReasonInvalidAddressPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput() TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput
+	ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput
+}
+
+type telemetryDestinationStateDisabledReasonInvalidAddressPtrType TelemetryDestinationStateDisabledReasonInvalidAddressArgs
+
+func TelemetryDestinationStateDisabledReasonInvalidAddressPtr(v *TelemetryDestinationStateDisabledReasonInvalidAddressArgs) TelemetryDestinationStateDisabledReasonInvalidAddressPtrInput {
+	return (*telemetryDestinationStateDisabledReasonInvalidAddressPtrType)(v)
+}
+
+func (*telemetryDestinationStateDisabledReasonInvalidAddressPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReasonInvalidAddress)(nil)).Elem()
+}
+
+func (i *telemetryDestinationStateDisabledReasonInvalidAddressPtrType) ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput() TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationStateDisabledReasonInvalidAddressPtrType) ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonInvalidAddressOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonInvalidAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReasonInvalidAddress)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonInvalidAddressOutput) ToTelemetryDestinationStateDisabledReasonInvalidAddressOutput() TelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonInvalidAddressOutput) ToTelemetryDestinationStateDisabledReasonInvalidAddressOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonInvalidAddressOutput) ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput() TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return o.ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationStateDisabledReasonInvalidAddressOutput) ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationStateDisabledReasonInvalidAddress) *TelemetryDestinationStateDisabledReasonInvalidAddress {
+		return &v
+	}).(TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReasonInvalidAddress)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput) ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput() TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput) ToTelemetryDestinationStateDisabledReasonInvalidAddressPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput) Elem() TelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReasonInvalidAddress) TelemetryDestinationStateDisabledReasonInvalidAddress {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationStateDisabledReasonInvalidAddress
+		return ret
+	}).(TelemetryDestinationStateDisabledReasonInvalidAddressOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonRedirect struct {
+}
+
+// TelemetryDestinationStateDisabledReasonRedirectInput is an input type that accepts TelemetryDestinationStateDisabledReasonRedirectArgs and TelemetryDestinationStateDisabledReasonRedirectOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonRedirectInput` via:
+//
+//	TelemetryDestinationStateDisabledReasonRedirectArgs{...}
+type TelemetryDestinationStateDisabledReasonRedirectInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonRedirectOutput() TelemetryDestinationStateDisabledReasonRedirectOutput
+	ToTelemetryDestinationStateDisabledReasonRedirectOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonRedirectOutput
+}
+
+type TelemetryDestinationStateDisabledReasonRedirectArgs struct {
+}
+
+func (TelemetryDestinationStateDisabledReasonRedirectArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReasonRedirect)(nil)).Elem()
+}
+
+func (i TelemetryDestinationStateDisabledReasonRedirectArgs) ToTelemetryDestinationStateDisabledReasonRedirectOutput() TelemetryDestinationStateDisabledReasonRedirectOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonRedirectOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonRedirectArgs) ToTelemetryDestinationStateDisabledReasonRedirectOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonRedirectOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonRedirectOutput)
+}
+
+func (i TelemetryDestinationStateDisabledReasonRedirectArgs) ToTelemetryDestinationStateDisabledReasonRedirectPtrOutput() TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonRedirectArgs) ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonRedirectOutput).ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationStateDisabledReasonRedirectPtrInput is an input type that accepts TelemetryDestinationStateDisabledReasonRedirectArgs, TelemetryDestinationStateDisabledReasonRedirectPtr and TelemetryDestinationStateDisabledReasonRedirectPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonRedirectPtrInput` via:
+//
+//	        TelemetryDestinationStateDisabledReasonRedirectArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationStateDisabledReasonRedirectPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonRedirectPtrOutput() TelemetryDestinationStateDisabledReasonRedirectPtrOutput
+	ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonRedirectPtrOutput
+}
+
+type telemetryDestinationStateDisabledReasonRedirectPtrType TelemetryDestinationStateDisabledReasonRedirectArgs
+
+func TelemetryDestinationStateDisabledReasonRedirectPtr(v *TelemetryDestinationStateDisabledReasonRedirectArgs) TelemetryDestinationStateDisabledReasonRedirectPtrInput {
+	return (*telemetryDestinationStateDisabledReasonRedirectPtrType)(v)
+}
+
+func (*telemetryDestinationStateDisabledReasonRedirectPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReasonRedirect)(nil)).Elem()
+}
+
+func (i *telemetryDestinationStateDisabledReasonRedirectPtrType) ToTelemetryDestinationStateDisabledReasonRedirectPtrOutput() TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationStateDisabledReasonRedirectPtrType) ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonRedirectPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonRedirectOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonRedirectOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReasonRedirect)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonRedirectOutput) ToTelemetryDestinationStateDisabledReasonRedirectOutput() TelemetryDestinationStateDisabledReasonRedirectOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonRedirectOutput) ToTelemetryDestinationStateDisabledReasonRedirectOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonRedirectOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonRedirectOutput) ToTelemetryDestinationStateDisabledReasonRedirectPtrOutput() TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return o.ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationStateDisabledReasonRedirectOutput) ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationStateDisabledReasonRedirect) *TelemetryDestinationStateDisabledReasonRedirect {
+		return &v
+	}).(TelemetryDestinationStateDisabledReasonRedirectPtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonRedirectPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonRedirectPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReasonRedirect)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonRedirectPtrOutput) ToTelemetryDestinationStateDisabledReasonRedirectPtrOutput() TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonRedirectPtrOutput) ToTelemetryDestinationStateDisabledReasonRedirectPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonRedirectPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonRedirectPtrOutput) Elem() TelemetryDestinationStateDisabledReasonRedirectOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReasonRedirect) TelemetryDestinationStateDisabledReasonRedirect {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationStateDisabledReasonRedirect
+		return ret
+	}).(TelemetryDestinationStateDisabledReasonRedirectOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonSustainedFailure struct {
+}
+
+// TelemetryDestinationStateDisabledReasonSustainedFailureInput is an input type that accepts TelemetryDestinationStateDisabledReasonSustainedFailureArgs and TelemetryDestinationStateDisabledReasonSustainedFailureOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonSustainedFailureInput` via:
+//
+//	TelemetryDestinationStateDisabledReasonSustainedFailureArgs{...}
+type TelemetryDestinationStateDisabledReasonSustainedFailureInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonSustainedFailureOutput() TelemetryDestinationStateDisabledReasonSustainedFailureOutput
+	ToTelemetryDestinationStateDisabledReasonSustainedFailureOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonSustainedFailureOutput
+}
+
+type TelemetryDestinationStateDisabledReasonSustainedFailureArgs struct {
+}
+
+func (TelemetryDestinationStateDisabledReasonSustainedFailureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReasonSustainedFailure)(nil)).Elem()
+}
+
+func (i TelemetryDestinationStateDisabledReasonSustainedFailureArgs) ToTelemetryDestinationStateDisabledReasonSustainedFailureOutput() TelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonSustainedFailureOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonSustainedFailureArgs) ToTelemetryDestinationStateDisabledReasonSustainedFailureOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonSustainedFailureOutput)
+}
+
+func (i TelemetryDestinationStateDisabledReasonSustainedFailureArgs) ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput() TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateDisabledReasonSustainedFailureArgs) ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonSustainedFailureOutput).ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationStateDisabledReasonSustainedFailurePtrInput is an input type that accepts TelemetryDestinationStateDisabledReasonSustainedFailureArgs, TelemetryDestinationStateDisabledReasonSustainedFailurePtr and TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateDisabledReasonSustainedFailurePtrInput` via:
+//
+//	        TelemetryDestinationStateDisabledReasonSustainedFailureArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationStateDisabledReasonSustainedFailurePtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput() TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput
+	ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(context.Context) TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput
+}
+
+type telemetryDestinationStateDisabledReasonSustainedFailurePtrType TelemetryDestinationStateDisabledReasonSustainedFailureArgs
+
+func TelemetryDestinationStateDisabledReasonSustainedFailurePtr(v *TelemetryDestinationStateDisabledReasonSustainedFailureArgs) TelemetryDestinationStateDisabledReasonSustainedFailurePtrInput {
+	return (*telemetryDestinationStateDisabledReasonSustainedFailurePtrType)(v)
+}
+
+func (*telemetryDestinationStateDisabledReasonSustainedFailurePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReasonSustainedFailure)(nil)).Elem()
+}
+
+func (i *telemetryDestinationStateDisabledReasonSustainedFailurePtrType) ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput() TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return i.ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationStateDisabledReasonSustainedFailurePtrType) ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonSustainedFailureOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonSustainedFailureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateDisabledReasonSustainedFailure)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonSustainedFailureOutput) ToTelemetryDestinationStateDisabledReasonSustainedFailureOutput() TelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonSustainedFailureOutput) ToTelemetryDestinationStateDisabledReasonSustainedFailureOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonSustainedFailureOutput) ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput() TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return o.ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationStateDisabledReasonSustainedFailureOutput) ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationStateDisabledReasonSustainedFailure) *TelemetryDestinationStateDisabledReasonSustainedFailure {
+		return &v
+	}).(TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput)
+}
+
+type TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateDisabledReasonSustainedFailure)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput) ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput() TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput) ToTelemetryDestinationStateDisabledReasonSustainedFailurePtrOutputWithContext(ctx context.Context) TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput) Elem() TelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateDisabledReasonSustainedFailure) TelemetryDestinationStateDisabledReasonSustainedFailure {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationStateDisabledReasonSustainedFailure
+		return ret
+	}).(TelemetryDestinationStateDisabledReasonSustainedFailureOutput)
+}
+
+type TelemetryDestinationStateEnabled struct {
+}
+
+// TelemetryDestinationStateEnabledInput is an input type that accepts TelemetryDestinationStateEnabledArgs and TelemetryDestinationStateEnabledOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateEnabledInput` via:
+//
+//	TelemetryDestinationStateEnabledArgs{...}
+type TelemetryDestinationStateEnabledInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateEnabledOutput() TelemetryDestinationStateEnabledOutput
+	ToTelemetryDestinationStateEnabledOutputWithContext(context.Context) TelemetryDestinationStateEnabledOutput
+}
+
+type TelemetryDestinationStateEnabledArgs struct {
+}
+
+func (TelemetryDestinationStateEnabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateEnabled)(nil)).Elem()
+}
+
+func (i TelemetryDestinationStateEnabledArgs) ToTelemetryDestinationStateEnabledOutput() TelemetryDestinationStateEnabledOutput {
+	return i.ToTelemetryDestinationStateEnabledOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateEnabledArgs) ToTelemetryDestinationStateEnabledOutputWithContext(ctx context.Context) TelemetryDestinationStateEnabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateEnabledOutput)
+}
+
+func (i TelemetryDestinationStateEnabledArgs) ToTelemetryDestinationStateEnabledPtrOutput() TelemetryDestinationStateEnabledPtrOutput {
+	return i.ToTelemetryDestinationStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationStateEnabledArgs) ToTelemetryDestinationStateEnabledPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateEnabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateEnabledOutput).ToTelemetryDestinationStateEnabledPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationStateEnabledPtrInput is an input type that accepts TelemetryDestinationStateEnabledArgs, TelemetryDestinationStateEnabledPtr and TelemetryDestinationStateEnabledPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationStateEnabledPtrInput` via:
+//
+//	        TelemetryDestinationStateEnabledArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationStateEnabledPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationStateEnabledPtrOutput() TelemetryDestinationStateEnabledPtrOutput
+	ToTelemetryDestinationStateEnabledPtrOutputWithContext(context.Context) TelemetryDestinationStateEnabledPtrOutput
+}
+
+type telemetryDestinationStateEnabledPtrType TelemetryDestinationStateEnabledArgs
+
+func TelemetryDestinationStateEnabledPtr(v *TelemetryDestinationStateEnabledArgs) TelemetryDestinationStateEnabledPtrInput {
+	return (*telemetryDestinationStateEnabledPtrType)(v)
+}
+
+func (*telemetryDestinationStateEnabledPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateEnabled)(nil)).Elem()
+}
+
+func (i *telemetryDestinationStateEnabledPtrType) ToTelemetryDestinationStateEnabledPtrOutput() TelemetryDestinationStateEnabledPtrOutput {
+	return i.ToTelemetryDestinationStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationStateEnabledPtrType) ToTelemetryDestinationStateEnabledPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateEnabledPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationStateEnabledPtrOutput)
+}
+
+type TelemetryDestinationStateEnabledOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateEnabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationStateEnabled)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateEnabledOutput) ToTelemetryDestinationStateEnabledOutput() TelemetryDestinationStateEnabledOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateEnabledOutput) ToTelemetryDestinationStateEnabledOutputWithContext(ctx context.Context) TelemetryDestinationStateEnabledOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateEnabledOutput) ToTelemetryDestinationStateEnabledPtrOutput() TelemetryDestinationStateEnabledPtrOutput {
+	return o.ToTelemetryDestinationStateEnabledPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationStateEnabledOutput) ToTelemetryDestinationStateEnabledPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateEnabledPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationStateEnabled) *TelemetryDestinationStateEnabled {
+		return &v
+	}).(TelemetryDestinationStateEnabledPtrOutput)
+}
+
+type TelemetryDestinationStateEnabledPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationStateEnabledPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationStateEnabled)(nil)).Elem()
+}
+
+func (o TelemetryDestinationStateEnabledPtrOutput) ToTelemetryDestinationStateEnabledPtrOutput() TelemetryDestinationStateEnabledPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateEnabledPtrOutput) ToTelemetryDestinationStateEnabledPtrOutputWithContext(ctx context.Context) TelemetryDestinationStateEnabledPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationStateEnabledPtrOutput) Elem() TelemetryDestinationStateEnabledOutput {
+	return o.ApplyT(func(v *TelemetryDestinationStateEnabled) TelemetryDestinationStateEnabled {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationStateEnabled
+		return ret
+	}).(TelemetryDestinationStateEnabledOutput)
+}
+
+type TelemetryDestinationTraces struct {
+	// What the exported spans contain. Defaults to `metadataOnly` on create.
+	ContentMode *string `pulumi:"contentMode"`
+	// Whether the destination receives traces. Defaults to true on create. It cannot be null.
+	//
+	// In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+	Enabled *bool `pulumi:"enabled"`
+	// The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+	EndpointUrl *string `pulumi:"endpointUrl"`
+	// The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+	//
+	// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+	MaxContentBytes *int `pulumi:"maxContentBytes"`
+}
+
+// TelemetryDestinationTracesInput is an input type that accepts TelemetryDestinationTracesArgs and TelemetryDestinationTracesOutput values.
+// You can construct a concrete instance of `TelemetryDestinationTracesInput` via:
+//
+//	TelemetryDestinationTracesArgs{...}
+type TelemetryDestinationTracesInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationTracesOutput() TelemetryDestinationTracesOutput
+	ToTelemetryDestinationTracesOutputWithContext(context.Context) TelemetryDestinationTracesOutput
+}
+
+type TelemetryDestinationTracesArgs struct {
+	// What the exported spans contain. Defaults to `metadataOnly` on create.
+	ContentMode pulumi.StringPtrInput `pulumi:"contentMode"`
+	// Whether the destination receives traces. Defaults to true on create. It cannot be null.
+	//
+	// In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+	EndpointUrl pulumi.StringPtrInput `pulumi:"endpointUrl"`
+	// The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+	//
+	// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+	MaxContentBytes pulumi.IntPtrInput `pulumi:"maxContentBytes"`
+}
+
+func (TelemetryDestinationTracesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationTraces)(nil)).Elem()
+}
+
+func (i TelemetryDestinationTracesArgs) ToTelemetryDestinationTracesOutput() TelemetryDestinationTracesOutput {
+	return i.ToTelemetryDestinationTracesOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationTracesArgs) ToTelemetryDestinationTracesOutputWithContext(ctx context.Context) TelemetryDestinationTracesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationTracesOutput)
+}
+
+func (i TelemetryDestinationTracesArgs) ToTelemetryDestinationTracesPtrOutput() TelemetryDestinationTracesPtrOutput {
+	return i.ToTelemetryDestinationTracesPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationTracesArgs) ToTelemetryDestinationTracesPtrOutputWithContext(ctx context.Context) TelemetryDestinationTracesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationTracesOutput).ToTelemetryDestinationTracesPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationTracesPtrInput is an input type that accepts TelemetryDestinationTracesArgs, TelemetryDestinationTracesPtr and TelemetryDestinationTracesPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationTracesPtrInput` via:
+//
+//	        TelemetryDestinationTracesArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationTracesPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationTracesPtrOutput() TelemetryDestinationTracesPtrOutput
+	ToTelemetryDestinationTracesPtrOutputWithContext(context.Context) TelemetryDestinationTracesPtrOutput
+}
+
+type telemetryDestinationTracesPtrType TelemetryDestinationTracesArgs
+
+func TelemetryDestinationTracesPtr(v *TelemetryDestinationTracesArgs) TelemetryDestinationTracesPtrInput {
+	return (*telemetryDestinationTracesPtrType)(v)
+}
+
+func (*telemetryDestinationTracesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationTraces)(nil)).Elem()
+}
+
+func (i *telemetryDestinationTracesPtrType) ToTelemetryDestinationTracesPtrOutput() TelemetryDestinationTracesPtrOutput {
+	return i.ToTelemetryDestinationTracesPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationTracesPtrType) ToTelemetryDestinationTracesPtrOutputWithContext(ctx context.Context) TelemetryDestinationTracesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationTracesPtrOutput)
+}
+
+type TelemetryDestinationTracesOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationTracesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationTraces)(nil)).Elem()
+}
+
+func (o TelemetryDestinationTracesOutput) ToTelemetryDestinationTracesOutput() TelemetryDestinationTracesOutput {
+	return o
+}
+
+func (o TelemetryDestinationTracesOutput) ToTelemetryDestinationTracesOutputWithContext(ctx context.Context) TelemetryDestinationTracesOutput {
+	return o
+}
+
+func (o TelemetryDestinationTracesOutput) ToTelemetryDestinationTracesPtrOutput() TelemetryDestinationTracesPtrOutput {
+	return o.ToTelemetryDestinationTracesPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationTracesOutput) ToTelemetryDestinationTracesPtrOutputWithContext(ctx context.Context) TelemetryDestinationTracesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationTraces) *TelemetryDestinationTraces {
+		return &v
+	}).(TelemetryDestinationTracesPtrOutput)
+}
+
+// What the exported spans contain. Defaults to `metadataOnly` on create.
+func (o TelemetryDestinationTracesOutput) ContentMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationTraces) *string { return v.ContentMode }).(pulumi.StringPtrOutput)
+}
+
+// Whether the destination receives traces. Defaults to true on create. It cannot be null.
+//
+// In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+func (o TelemetryDestinationTracesOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationTraces) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+func (o TelemetryDestinationTracesOutput) EndpointUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationTraces) *string { return v.EndpointUrl }).(pulumi.StringPtrOutput)
+}
+
+// The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+//
+// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+func (o TelemetryDestinationTracesOutput) MaxContentBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationTraces) *int { return v.MaxContentBytes }).(pulumi.IntPtrOutput)
+}
+
+type TelemetryDestinationTracesPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationTracesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationTraces)(nil)).Elem()
+}
+
+func (o TelemetryDestinationTracesPtrOutput) ToTelemetryDestinationTracesPtrOutput() TelemetryDestinationTracesPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationTracesPtrOutput) ToTelemetryDestinationTracesPtrOutputWithContext(ctx context.Context) TelemetryDestinationTracesPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationTracesPtrOutput) Elem() TelemetryDestinationTracesOutput {
+	return o.ApplyT(func(v *TelemetryDestinationTraces) TelemetryDestinationTraces {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationTraces
+		return ret
+	}).(TelemetryDestinationTracesOutput)
+}
+
+// What the exported spans contain. Defaults to `metadataOnly` on create.
+func (o TelemetryDestinationTracesPtrOutput) ContentMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationTraces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ContentMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether the destination receives traces. Defaults to true on create. It cannot be null.
+//
+// In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+func (o TelemetryDestinationTracesPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationTraces) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+func (o TelemetryDestinationTracesPtrOutput) EndpointUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationTraces) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EndpointUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+//
+// On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+func (o TelemetryDestinationTracesPtrOutput) MaxContentBytes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationTraces) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxContentBytes
+	}).(pulumi.IntPtrOutput)
+}
+
+type TelemetryDestinationWorkspaces struct {
+	All     *TelemetryDestinationWorkspacesAll     `pulumi:"all"`
+	Exclude *TelemetryDestinationWorkspacesExclude `pulumi:"exclude"`
+	Include *TelemetryDestinationWorkspacesInclude `pulumi:"include"`
+}
+
+// TelemetryDestinationWorkspacesInput is an input type that accepts TelemetryDestinationWorkspacesArgs and TelemetryDestinationWorkspacesOutput values.
+// You can construct a concrete instance of `TelemetryDestinationWorkspacesInput` via:
+//
+//	TelemetryDestinationWorkspacesArgs{...}
+type TelemetryDestinationWorkspacesInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationWorkspacesOutput() TelemetryDestinationWorkspacesOutput
+	ToTelemetryDestinationWorkspacesOutputWithContext(context.Context) TelemetryDestinationWorkspacesOutput
+}
+
+type TelemetryDestinationWorkspacesArgs struct {
+	All     TelemetryDestinationWorkspacesAllPtrInput     `pulumi:"all"`
+	Exclude TelemetryDestinationWorkspacesExcludePtrInput `pulumi:"exclude"`
+	Include TelemetryDestinationWorkspacesIncludePtrInput `pulumi:"include"`
+}
+
+func (TelemetryDestinationWorkspacesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationWorkspaces)(nil)).Elem()
+}
+
+func (i TelemetryDestinationWorkspacesArgs) ToTelemetryDestinationWorkspacesOutput() TelemetryDestinationWorkspacesOutput {
+	return i.ToTelemetryDestinationWorkspacesOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationWorkspacesArgs) ToTelemetryDestinationWorkspacesOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesOutput)
+}
+
+func (i TelemetryDestinationWorkspacesArgs) ToTelemetryDestinationWorkspacesPtrOutput() TelemetryDestinationWorkspacesPtrOutput {
+	return i.ToTelemetryDestinationWorkspacesPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationWorkspacesArgs) ToTelemetryDestinationWorkspacesPtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesOutput).ToTelemetryDestinationWorkspacesPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationWorkspacesPtrInput is an input type that accepts TelemetryDestinationWorkspacesArgs, TelemetryDestinationWorkspacesPtr and TelemetryDestinationWorkspacesPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationWorkspacesPtrInput` via:
+//
+//	        TelemetryDestinationWorkspacesArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationWorkspacesPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationWorkspacesPtrOutput() TelemetryDestinationWorkspacesPtrOutput
+	ToTelemetryDestinationWorkspacesPtrOutputWithContext(context.Context) TelemetryDestinationWorkspacesPtrOutput
+}
+
+type telemetryDestinationWorkspacesPtrType TelemetryDestinationWorkspacesArgs
+
+func TelemetryDestinationWorkspacesPtr(v *TelemetryDestinationWorkspacesArgs) TelemetryDestinationWorkspacesPtrInput {
+	return (*telemetryDestinationWorkspacesPtrType)(v)
+}
+
+func (*telemetryDestinationWorkspacesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationWorkspaces)(nil)).Elem()
+}
+
+func (i *telemetryDestinationWorkspacesPtrType) ToTelemetryDestinationWorkspacesPtrOutput() TelemetryDestinationWorkspacesPtrOutput {
+	return i.ToTelemetryDestinationWorkspacesPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationWorkspacesPtrType) ToTelemetryDestinationWorkspacesPtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesPtrOutput)
+}
+
+type TelemetryDestinationWorkspacesOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationWorkspacesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationWorkspaces)(nil)).Elem()
+}
+
+func (o TelemetryDestinationWorkspacesOutput) ToTelemetryDestinationWorkspacesOutput() TelemetryDestinationWorkspacesOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesOutput) ToTelemetryDestinationWorkspacesOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesOutput) ToTelemetryDestinationWorkspacesPtrOutput() TelemetryDestinationWorkspacesPtrOutput {
+	return o.ToTelemetryDestinationWorkspacesPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationWorkspacesOutput) ToTelemetryDestinationWorkspacesPtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationWorkspaces) *TelemetryDestinationWorkspaces {
+		return &v
+	}).(TelemetryDestinationWorkspacesPtrOutput)
+}
+
+func (o TelemetryDestinationWorkspacesOutput) All() TelemetryDestinationWorkspacesAllPtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationWorkspaces) *TelemetryDestinationWorkspacesAll { return v.All }).(TelemetryDestinationWorkspacesAllPtrOutput)
+}
+
+func (o TelemetryDestinationWorkspacesOutput) Exclude() TelemetryDestinationWorkspacesExcludePtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationWorkspaces) *TelemetryDestinationWorkspacesExclude { return v.Exclude }).(TelemetryDestinationWorkspacesExcludePtrOutput)
+}
+
+func (o TelemetryDestinationWorkspacesOutput) Include() TelemetryDestinationWorkspacesIncludePtrOutput {
+	return o.ApplyT(func(v TelemetryDestinationWorkspaces) *TelemetryDestinationWorkspacesInclude { return v.Include }).(TelemetryDestinationWorkspacesIncludePtrOutput)
+}
+
+type TelemetryDestinationWorkspacesPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationWorkspacesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationWorkspaces)(nil)).Elem()
+}
+
+func (o TelemetryDestinationWorkspacesPtrOutput) ToTelemetryDestinationWorkspacesPtrOutput() TelemetryDestinationWorkspacesPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesPtrOutput) ToTelemetryDestinationWorkspacesPtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesPtrOutput) Elem() TelemetryDestinationWorkspacesOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspaces) TelemetryDestinationWorkspaces {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationWorkspaces
+		return ret
+	}).(TelemetryDestinationWorkspacesOutput)
+}
+
+func (o TelemetryDestinationWorkspacesPtrOutput) All() TelemetryDestinationWorkspacesAllPtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspaces) *TelemetryDestinationWorkspacesAll {
+		if v == nil {
+			return nil
+		}
+		return v.All
+	}).(TelemetryDestinationWorkspacesAllPtrOutput)
+}
+
+func (o TelemetryDestinationWorkspacesPtrOutput) Exclude() TelemetryDestinationWorkspacesExcludePtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspaces) *TelemetryDestinationWorkspacesExclude {
+		if v == nil {
+			return nil
+		}
+		return v.Exclude
+	}).(TelemetryDestinationWorkspacesExcludePtrOutput)
+}
+
+func (o TelemetryDestinationWorkspacesPtrOutput) Include() TelemetryDestinationWorkspacesIncludePtrOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspaces) *TelemetryDestinationWorkspacesInclude {
+		if v == nil {
+			return nil
+		}
+		return v.Include
+	}).(TelemetryDestinationWorkspacesIncludePtrOutput)
+}
+
+type TelemetryDestinationWorkspacesAll struct {
+}
+
+// TelemetryDestinationWorkspacesAllInput is an input type that accepts TelemetryDestinationWorkspacesAllArgs and TelemetryDestinationWorkspacesAllOutput values.
+// You can construct a concrete instance of `TelemetryDestinationWorkspacesAllInput` via:
+//
+//	TelemetryDestinationWorkspacesAllArgs{...}
+type TelemetryDestinationWorkspacesAllInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationWorkspacesAllOutput() TelemetryDestinationWorkspacesAllOutput
+	ToTelemetryDestinationWorkspacesAllOutputWithContext(context.Context) TelemetryDestinationWorkspacesAllOutput
+}
+
+type TelemetryDestinationWorkspacesAllArgs struct {
+}
+
+func (TelemetryDestinationWorkspacesAllArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationWorkspacesAll)(nil)).Elem()
+}
+
+func (i TelemetryDestinationWorkspacesAllArgs) ToTelemetryDestinationWorkspacesAllOutput() TelemetryDestinationWorkspacesAllOutput {
+	return i.ToTelemetryDestinationWorkspacesAllOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationWorkspacesAllArgs) ToTelemetryDestinationWorkspacesAllOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesAllOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesAllOutput)
+}
+
+func (i TelemetryDestinationWorkspacesAllArgs) ToTelemetryDestinationWorkspacesAllPtrOutput() TelemetryDestinationWorkspacesAllPtrOutput {
+	return i.ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationWorkspacesAllArgs) ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesAllPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesAllOutput).ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationWorkspacesAllPtrInput is an input type that accepts TelemetryDestinationWorkspacesAllArgs, TelemetryDestinationWorkspacesAllPtr and TelemetryDestinationWorkspacesAllPtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationWorkspacesAllPtrInput` via:
+//
+//	        TelemetryDestinationWorkspacesAllArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationWorkspacesAllPtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationWorkspacesAllPtrOutput() TelemetryDestinationWorkspacesAllPtrOutput
+	ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(context.Context) TelemetryDestinationWorkspacesAllPtrOutput
+}
+
+type telemetryDestinationWorkspacesAllPtrType TelemetryDestinationWorkspacesAllArgs
+
+func TelemetryDestinationWorkspacesAllPtr(v *TelemetryDestinationWorkspacesAllArgs) TelemetryDestinationWorkspacesAllPtrInput {
+	return (*telemetryDestinationWorkspacesAllPtrType)(v)
+}
+
+func (*telemetryDestinationWorkspacesAllPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationWorkspacesAll)(nil)).Elem()
+}
+
+func (i *telemetryDestinationWorkspacesAllPtrType) ToTelemetryDestinationWorkspacesAllPtrOutput() TelemetryDestinationWorkspacesAllPtrOutput {
+	return i.ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationWorkspacesAllPtrType) ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesAllPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesAllPtrOutput)
+}
+
+type TelemetryDestinationWorkspacesAllOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationWorkspacesAllOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationWorkspacesAll)(nil)).Elem()
+}
+
+func (o TelemetryDestinationWorkspacesAllOutput) ToTelemetryDestinationWorkspacesAllOutput() TelemetryDestinationWorkspacesAllOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesAllOutput) ToTelemetryDestinationWorkspacesAllOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesAllOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesAllOutput) ToTelemetryDestinationWorkspacesAllPtrOutput() TelemetryDestinationWorkspacesAllPtrOutput {
+	return o.ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationWorkspacesAllOutput) ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesAllPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationWorkspacesAll) *TelemetryDestinationWorkspacesAll {
+		return &v
+	}).(TelemetryDestinationWorkspacesAllPtrOutput)
+}
+
+type TelemetryDestinationWorkspacesAllPtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationWorkspacesAllPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationWorkspacesAll)(nil)).Elem()
+}
+
+func (o TelemetryDestinationWorkspacesAllPtrOutput) ToTelemetryDestinationWorkspacesAllPtrOutput() TelemetryDestinationWorkspacesAllPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesAllPtrOutput) ToTelemetryDestinationWorkspacesAllPtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesAllPtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesAllPtrOutput) Elem() TelemetryDestinationWorkspacesAllOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspacesAll) TelemetryDestinationWorkspacesAll {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationWorkspacesAll
+		return ret
+	}).(TelemetryDestinationWorkspacesAllOutput)
+}
+
+type TelemetryDestinationWorkspacesExclude struct {
+	// The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+	WorkspaceIds []string `pulumi:"workspaceIds"`
+}
+
+// TelemetryDestinationWorkspacesExcludeInput is an input type that accepts TelemetryDestinationWorkspacesExcludeArgs and TelemetryDestinationWorkspacesExcludeOutput values.
+// You can construct a concrete instance of `TelemetryDestinationWorkspacesExcludeInput` via:
+//
+//	TelemetryDestinationWorkspacesExcludeArgs{...}
+type TelemetryDestinationWorkspacesExcludeInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationWorkspacesExcludeOutput() TelemetryDestinationWorkspacesExcludeOutput
+	ToTelemetryDestinationWorkspacesExcludeOutputWithContext(context.Context) TelemetryDestinationWorkspacesExcludeOutput
+}
+
+type TelemetryDestinationWorkspacesExcludeArgs struct {
+	// The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+	WorkspaceIds pulumi.StringArrayInput `pulumi:"workspaceIds"`
+}
+
+func (TelemetryDestinationWorkspacesExcludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationWorkspacesExclude)(nil)).Elem()
+}
+
+func (i TelemetryDestinationWorkspacesExcludeArgs) ToTelemetryDestinationWorkspacesExcludeOutput() TelemetryDestinationWorkspacesExcludeOutput {
+	return i.ToTelemetryDestinationWorkspacesExcludeOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationWorkspacesExcludeArgs) ToTelemetryDestinationWorkspacesExcludeOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesExcludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesExcludeOutput)
+}
+
+func (i TelemetryDestinationWorkspacesExcludeArgs) ToTelemetryDestinationWorkspacesExcludePtrOutput() TelemetryDestinationWorkspacesExcludePtrOutput {
+	return i.ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationWorkspacesExcludeArgs) ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesExcludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesExcludeOutput).ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationWorkspacesExcludePtrInput is an input type that accepts TelemetryDestinationWorkspacesExcludeArgs, TelemetryDestinationWorkspacesExcludePtr and TelemetryDestinationWorkspacesExcludePtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationWorkspacesExcludePtrInput` via:
+//
+//	        TelemetryDestinationWorkspacesExcludeArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationWorkspacesExcludePtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationWorkspacesExcludePtrOutput() TelemetryDestinationWorkspacesExcludePtrOutput
+	ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(context.Context) TelemetryDestinationWorkspacesExcludePtrOutput
+}
+
+type telemetryDestinationWorkspacesExcludePtrType TelemetryDestinationWorkspacesExcludeArgs
+
+func TelemetryDestinationWorkspacesExcludePtr(v *TelemetryDestinationWorkspacesExcludeArgs) TelemetryDestinationWorkspacesExcludePtrInput {
+	return (*telemetryDestinationWorkspacesExcludePtrType)(v)
+}
+
+func (*telemetryDestinationWorkspacesExcludePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationWorkspacesExclude)(nil)).Elem()
+}
+
+func (i *telemetryDestinationWorkspacesExcludePtrType) ToTelemetryDestinationWorkspacesExcludePtrOutput() TelemetryDestinationWorkspacesExcludePtrOutput {
+	return i.ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationWorkspacesExcludePtrType) ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesExcludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesExcludePtrOutput)
+}
+
+type TelemetryDestinationWorkspacesExcludeOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationWorkspacesExcludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationWorkspacesExclude)(nil)).Elem()
+}
+
+func (o TelemetryDestinationWorkspacesExcludeOutput) ToTelemetryDestinationWorkspacesExcludeOutput() TelemetryDestinationWorkspacesExcludeOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesExcludeOutput) ToTelemetryDestinationWorkspacesExcludeOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesExcludeOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesExcludeOutput) ToTelemetryDestinationWorkspacesExcludePtrOutput() TelemetryDestinationWorkspacesExcludePtrOutput {
+	return o.ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationWorkspacesExcludeOutput) ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesExcludePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationWorkspacesExclude) *TelemetryDestinationWorkspacesExclude {
+		return &v
+	}).(TelemetryDestinationWorkspacesExcludePtrOutput)
+}
+
+// The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+func (o TelemetryDestinationWorkspacesExcludeOutput) WorkspaceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TelemetryDestinationWorkspacesExclude) []string { return v.WorkspaceIds }).(pulumi.StringArrayOutput)
+}
+
+type TelemetryDestinationWorkspacesExcludePtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationWorkspacesExcludePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationWorkspacesExclude)(nil)).Elem()
+}
+
+func (o TelemetryDestinationWorkspacesExcludePtrOutput) ToTelemetryDestinationWorkspacesExcludePtrOutput() TelemetryDestinationWorkspacesExcludePtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesExcludePtrOutput) ToTelemetryDestinationWorkspacesExcludePtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesExcludePtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesExcludePtrOutput) Elem() TelemetryDestinationWorkspacesExcludeOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspacesExclude) TelemetryDestinationWorkspacesExclude {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationWorkspacesExclude
+		return ret
+	}).(TelemetryDestinationWorkspacesExcludeOutput)
+}
+
+// The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+func (o TelemetryDestinationWorkspacesExcludePtrOutput) WorkspaceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspacesExclude) []string {
+		if v == nil {
+			return nil
+		}
+		return v.WorkspaceIds
+	}).(pulumi.StringArrayOutput)
+}
+
+type TelemetryDestinationWorkspacesInclude struct {
+	// The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+	WorkspaceIds []string `pulumi:"workspaceIds"`
+}
+
+// TelemetryDestinationWorkspacesIncludeInput is an input type that accepts TelemetryDestinationWorkspacesIncludeArgs and TelemetryDestinationWorkspacesIncludeOutput values.
+// You can construct a concrete instance of `TelemetryDestinationWorkspacesIncludeInput` via:
+//
+//	TelemetryDestinationWorkspacesIncludeArgs{...}
+type TelemetryDestinationWorkspacesIncludeInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationWorkspacesIncludeOutput() TelemetryDestinationWorkspacesIncludeOutput
+	ToTelemetryDestinationWorkspacesIncludeOutputWithContext(context.Context) TelemetryDestinationWorkspacesIncludeOutput
+}
+
+type TelemetryDestinationWorkspacesIncludeArgs struct {
+	// The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+	WorkspaceIds pulumi.StringArrayInput `pulumi:"workspaceIds"`
+}
+
+func (TelemetryDestinationWorkspacesIncludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationWorkspacesInclude)(nil)).Elem()
+}
+
+func (i TelemetryDestinationWorkspacesIncludeArgs) ToTelemetryDestinationWorkspacesIncludeOutput() TelemetryDestinationWorkspacesIncludeOutput {
+	return i.ToTelemetryDestinationWorkspacesIncludeOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationWorkspacesIncludeArgs) ToTelemetryDestinationWorkspacesIncludeOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesIncludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesIncludeOutput)
+}
+
+func (i TelemetryDestinationWorkspacesIncludeArgs) ToTelemetryDestinationWorkspacesIncludePtrOutput() TelemetryDestinationWorkspacesIncludePtrOutput {
+	return i.ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(context.Background())
+}
+
+func (i TelemetryDestinationWorkspacesIncludeArgs) ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesIncludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesIncludeOutput).ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(ctx)
+}
+
+// TelemetryDestinationWorkspacesIncludePtrInput is an input type that accepts TelemetryDestinationWorkspacesIncludeArgs, TelemetryDestinationWorkspacesIncludePtr and TelemetryDestinationWorkspacesIncludePtrOutput values.
+// You can construct a concrete instance of `TelemetryDestinationWorkspacesIncludePtrInput` via:
+//
+//	        TelemetryDestinationWorkspacesIncludeArgs{...}
+//
+//	or:
+//
+//	        nil
+type TelemetryDestinationWorkspacesIncludePtrInput interface {
+	pulumi.Input
+
+	ToTelemetryDestinationWorkspacesIncludePtrOutput() TelemetryDestinationWorkspacesIncludePtrOutput
+	ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(context.Context) TelemetryDestinationWorkspacesIncludePtrOutput
+}
+
+type telemetryDestinationWorkspacesIncludePtrType TelemetryDestinationWorkspacesIncludeArgs
+
+func TelemetryDestinationWorkspacesIncludePtr(v *TelemetryDestinationWorkspacesIncludeArgs) TelemetryDestinationWorkspacesIncludePtrInput {
+	return (*telemetryDestinationWorkspacesIncludePtrType)(v)
+}
+
+func (*telemetryDestinationWorkspacesIncludePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationWorkspacesInclude)(nil)).Elem()
+}
+
+func (i *telemetryDestinationWorkspacesIncludePtrType) ToTelemetryDestinationWorkspacesIncludePtrOutput() TelemetryDestinationWorkspacesIncludePtrOutput {
+	return i.ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(context.Background())
+}
+
+func (i *telemetryDestinationWorkspacesIncludePtrType) ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesIncludePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TelemetryDestinationWorkspacesIncludePtrOutput)
+}
+
+type TelemetryDestinationWorkspacesIncludeOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationWorkspacesIncludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TelemetryDestinationWorkspacesInclude)(nil)).Elem()
+}
+
+func (o TelemetryDestinationWorkspacesIncludeOutput) ToTelemetryDestinationWorkspacesIncludeOutput() TelemetryDestinationWorkspacesIncludeOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesIncludeOutput) ToTelemetryDestinationWorkspacesIncludeOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesIncludeOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesIncludeOutput) ToTelemetryDestinationWorkspacesIncludePtrOutput() TelemetryDestinationWorkspacesIncludePtrOutput {
+	return o.ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(context.Background())
+}
+
+func (o TelemetryDestinationWorkspacesIncludeOutput) ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesIncludePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TelemetryDestinationWorkspacesInclude) *TelemetryDestinationWorkspacesInclude {
+		return &v
+	}).(TelemetryDestinationWorkspacesIncludePtrOutput)
+}
+
+// The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+func (o TelemetryDestinationWorkspacesIncludeOutput) WorkspaceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TelemetryDestinationWorkspacesInclude) []string { return v.WorkspaceIds }).(pulumi.StringArrayOutput)
+}
+
+type TelemetryDestinationWorkspacesIncludePtrOutput struct{ *pulumi.OutputState }
+
+func (TelemetryDestinationWorkspacesIncludePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TelemetryDestinationWorkspacesInclude)(nil)).Elem()
+}
+
+func (o TelemetryDestinationWorkspacesIncludePtrOutput) ToTelemetryDestinationWorkspacesIncludePtrOutput() TelemetryDestinationWorkspacesIncludePtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesIncludePtrOutput) ToTelemetryDestinationWorkspacesIncludePtrOutputWithContext(ctx context.Context) TelemetryDestinationWorkspacesIncludePtrOutput {
+	return o
+}
+
+func (o TelemetryDestinationWorkspacesIncludePtrOutput) Elem() TelemetryDestinationWorkspacesIncludeOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspacesInclude) TelemetryDestinationWorkspacesInclude {
+		if v != nil {
+			return *v
+		}
+		var ret TelemetryDestinationWorkspacesInclude
+		return ret
+	}).(TelemetryDestinationWorkspacesIncludeOutput)
+}
+
+// The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+func (o TelemetryDestinationWorkspacesIncludePtrOutput) WorkspaceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TelemetryDestinationWorkspacesInclude) []string {
+		if v == nil {
+			return nil
+		}
+		return v.WorkspaceIds
+	}).(pulumi.StringArrayOutput)
+}
+
 type WorkspaceDataResidency struct {
 	// Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
 	// Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+	// Removing it from the configuration keeps the current value.
 	AllowedInferenceGeos []string `pulumi:"allowedInferenceGeos"`
 	// Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `"unrestricted"`.
 	// Available values: "global", "us".
+	// Removing it from the configuration keeps the current value.
 	DefaultInferenceGeo *string `pulumi:"defaultInferenceGeo"`
 	// Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
 	// Available values: "us".
@@ -2075,9 +4983,11 @@ type WorkspaceDataResidencyInput interface {
 type WorkspaceDataResidencyArgs struct {
 	// Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
 	// Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+	// Removing it from the configuration keeps the current value.
 	AllowedInferenceGeos pulumi.StringArrayInput `pulumi:"allowedInferenceGeos"`
 	// Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `"unrestricted"`.
 	// Available values: "global", "us".
+	// Removing it from the configuration keeps the current value.
 	DefaultInferenceGeo pulumi.StringPtrInput `pulumi:"defaultInferenceGeo"`
 	// Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
 	// Available values: "us".
@@ -2164,12 +5074,14 @@ func (o WorkspaceDataResidencyOutput) ToWorkspaceDataResidencyPtrOutputWithConte
 
 // Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
 // Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+// Removing it from the configuration keeps the current value.
 func (o WorkspaceDataResidencyOutput) AllowedInferenceGeos() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v WorkspaceDataResidency) []string { return v.AllowedInferenceGeos }).(pulumi.StringArrayOutput)
 }
 
 // Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `"unrestricted"`.
 // Available values: "global", "us".
+// Removing it from the configuration keeps the current value.
 func (o WorkspaceDataResidencyOutput) DefaultInferenceGeo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkspaceDataResidency) *string { return v.DefaultInferenceGeo }).(pulumi.StringPtrOutput)
 }
@@ -2207,6 +5119,7 @@ func (o WorkspaceDataResidencyPtrOutput) Elem() WorkspaceDataResidencyOutput {
 
 // Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
 // Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+// Removing it from the configuration keeps the current value.
 func (o WorkspaceDataResidencyPtrOutput) AllowedInferenceGeos() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WorkspaceDataResidency) []string {
 		if v == nil {
@@ -2218,6 +5131,7 @@ func (o WorkspaceDataResidencyPtrOutput) AllowedInferenceGeos() pulumi.StringArr
 
 // Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `"unrestricted"`.
 // Available values: "global", "us".
+// Removing it from the configuration keeps the current value.
 func (o WorkspaceDataResidencyPtrOutput) DefaultInferenceGeo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceDataResidency) *string {
 		if v == nil {
@@ -2239,10 +5153,153 @@ func (o WorkspaceDataResidencyPtrOutput) WorkspaceGeo() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type GetComplianceSettingsState struct {
+	Disabled GetComplianceSettingsStateDisabled `pulumi:"disabled"`
+	Enabled  GetComplianceSettingsStateEnabled  `pulumi:"enabled"`
+}
+
+// GetComplianceSettingsStateInput is an input type that accepts GetComplianceSettingsStateArgs and GetComplianceSettingsStateOutput values.
+// You can construct a concrete instance of `GetComplianceSettingsStateInput` via:
+//
+//	GetComplianceSettingsStateArgs{...}
+type GetComplianceSettingsStateInput interface {
+	pulumi.Input
+
+	ToGetComplianceSettingsStateOutput() GetComplianceSettingsStateOutput
+	ToGetComplianceSettingsStateOutputWithContext(context.Context) GetComplianceSettingsStateOutput
+}
+
+type GetComplianceSettingsStateArgs struct {
+	Disabled GetComplianceSettingsStateDisabledInput `pulumi:"disabled"`
+	Enabled  GetComplianceSettingsStateEnabledInput  `pulumi:"enabled"`
+}
+
+func (GetComplianceSettingsStateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsState)(nil)).Elem()
+}
+
+func (i GetComplianceSettingsStateArgs) ToGetComplianceSettingsStateOutput() GetComplianceSettingsStateOutput {
+	return i.ToGetComplianceSettingsStateOutputWithContext(context.Background())
+}
+
+func (i GetComplianceSettingsStateArgs) ToGetComplianceSettingsStateOutputWithContext(ctx context.Context) GetComplianceSettingsStateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetComplianceSettingsStateOutput)
+}
+
+type GetComplianceSettingsStateOutput struct{ *pulumi.OutputState }
+
+func (GetComplianceSettingsStateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsState)(nil)).Elem()
+}
+
+func (o GetComplianceSettingsStateOutput) ToGetComplianceSettingsStateOutput() GetComplianceSettingsStateOutput {
+	return o
+}
+
+func (o GetComplianceSettingsStateOutput) ToGetComplianceSettingsStateOutputWithContext(ctx context.Context) GetComplianceSettingsStateOutput {
+	return o
+}
+
+func (o GetComplianceSettingsStateOutput) Disabled() GetComplianceSettingsStateDisabledOutput {
+	return o.ApplyT(func(v GetComplianceSettingsState) GetComplianceSettingsStateDisabled { return v.Disabled }).(GetComplianceSettingsStateDisabledOutput)
+}
+
+func (o GetComplianceSettingsStateOutput) Enabled() GetComplianceSettingsStateEnabledOutput {
+	return o.ApplyT(func(v GetComplianceSettingsState) GetComplianceSettingsStateEnabled { return v.Enabled }).(GetComplianceSettingsStateEnabledOutput)
+}
+
+type GetComplianceSettingsStateDisabled struct {
+}
+
+// GetComplianceSettingsStateDisabledInput is an input type that accepts GetComplianceSettingsStateDisabledArgs and GetComplianceSettingsStateDisabledOutput values.
+// You can construct a concrete instance of `GetComplianceSettingsStateDisabledInput` via:
+//
+//	GetComplianceSettingsStateDisabledArgs{...}
+type GetComplianceSettingsStateDisabledInput interface {
+	pulumi.Input
+
+	ToGetComplianceSettingsStateDisabledOutput() GetComplianceSettingsStateDisabledOutput
+	ToGetComplianceSettingsStateDisabledOutputWithContext(context.Context) GetComplianceSettingsStateDisabledOutput
+}
+
+type GetComplianceSettingsStateDisabledArgs struct {
+}
+
+func (GetComplianceSettingsStateDisabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (i GetComplianceSettingsStateDisabledArgs) ToGetComplianceSettingsStateDisabledOutput() GetComplianceSettingsStateDisabledOutput {
+	return i.ToGetComplianceSettingsStateDisabledOutputWithContext(context.Background())
+}
+
+func (i GetComplianceSettingsStateDisabledArgs) ToGetComplianceSettingsStateDisabledOutputWithContext(ctx context.Context) GetComplianceSettingsStateDisabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetComplianceSettingsStateDisabledOutput)
+}
+
+type GetComplianceSettingsStateDisabledOutput struct{ *pulumi.OutputState }
+
+func (GetComplianceSettingsStateDisabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsStateDisabled)(nil)).Elem()
+}
+
+func (o GetComplianceSettingsStateDisabledOutput) ToGetComplianceSettingsStateDisabledOutput() GetComplianceSettingsStateDisabledOutput {
+	return o
+}
+
+func (o GetComplianceSettingsStateDisabledOutput) ToGetComplianceSettingsStateDisabledOutputWithContext(ctx context.Context) GetComplianceSettingsStateDisabledOutput {
+	return o
+}
+
+type GetComplianceSettingsStateEnabled struct {
+}
+
+// GetComplianceSettingsStateEnabledInput is an input type that accepts GetComplianceSettingsStateEnabledArgs and GetComplianceSettingsStateEnabledOutput values.
+// You can construct a concrete instance of `GetComplianceSettingsStateEnabledInput` via:
+//
+//	GetComplianceSettingsStateEnabledArgs{...}
+type GetComplianceSettingsStateEnabledInput interface {
+	pulumi.Input
+
+	ToGetComplianceSettingsStateEnabledOutput() GetComplianceSettingsStateEnabledOutput
+	ToGetComplianceSettingsStateEnabledOutputWithContext(context.Context) GetComplianceSettingsStateEnabledOutput
+}
+
+type GetComplianceSettingsStateEnabledArgs struct {
+}
+
+func (GetComplianceSettingsStateEnabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (i GetComplianceSettingsStateEnabledArgs) ToGetComplianceSettingsStateEnabledOutput() GetComplianceSettingsStateEnabledOutput {
+	return i.ToGetComplianceSettingsStateEnabledOutputWithContext(context.Background())
+}
+
+func (i GetComplianceSettingsStateEnabledArgs) ToGetComplianceSettingsStateEnabledOutputWithContext(ctx context.Context) GetComplianceSettingsStateEnabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetComplianceSettingsStateEnabledOutput)
+}
+
+type GetComplianceSettingsStateEnabledOutput struct{ *pulumi.OutputState }
+
+func (GetComplianceSettingsStateEnabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetComplianceSettingsStateEnabled)(nil)).Elem()
+}
+
+func (o GetComplianceSettingsStateEnabledOutput) ToGetComplianceSettingsStateEnabledOutput() GetComplianceSettingsStateEnabledOutput {
+	return o
+}
+
+func (o GetComplianceSettingsStateEnabledOutput) ToGetComplianceSettingsStateEnabledOutputWithContext(ctx context.Context) GetComplianceSettingsStateEnabledOutput {
+	return o
+}
+
 type GetEffectiveSpendLimitsItem struct {
 	Actor GetEffectiveSpendLimitsItemActor `pulumi:"actor"`
 	// Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
 	Amount string `pulumi:"amount"`
+	// The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+	AutoRaise GetEffectiveSpendLimitsItemAutoRaise `pulumi:"autoRaise"`
 	// ISO 4217 code of the organization's billing currency; the unit for `amount` and `periodToDateSpend`.
 	Currency string `pulumi:"currency"`
 	// Period this row's effective limit and spend are reported for.
@@ -2270,6 +5327,8 @@ type GetEffectiveSpendLimitsItemArgs struct {
 	Actor GetEffectiveSpendLimitsItemActorInput `pulumi:"actor"`
 	// Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
 	Amount pulumi.StringInput `pulumi:"amount"`
+	// The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+	AutoRaise GetEffectiveSpendLimitsItemAutoRaiseInput `pulumi:"autoRaise"`
 	// ISO 4217 code of the organization's billing currency; the unit for `amount` and `periodToDateSpend`.
 	Currency pulumi.StringInput `pulumi:"currency"`
 	// Period this row's effective limit and spend are reported for.
@@ -2340,6 +5399,11 @@ func (o GetEffectiveSpendLimitsItemOutput) Actor() GetEffectiveSpendLimitsItemAc
 // Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
 func (o GetEffectiveSpendLimitsItemOutput) Amount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEffectiveSpendLimitsItem) string { return v.Amount }).(pulumi.StringOutput)
+}
+
+// The `autoRaise` of the limit that `spendLimitId` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
+func (o GetEffectiveSpendLimitsItemOutput) AutoRaise() GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItem) GetEffectiveSpendLimitsItemAutoRaise { return v.AutoRaise }).(GetEffectiveSpendLimitsItemAutoRaiseOutput)
 }
 
 // ISO 4217 code of the organization's billing currency; the unit for `amount` and `periodToDateSpend`.
@@ -2576,6 +5640,238 @@ func (o GetEffectiveSpendLimitsItemActorUserActorOutput) Name() pulumi.StringOut
 // Tagged ID of the user.
 func (o GetEffectiveSpendLimitsItemActorUserActorOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEffectiveSpendLimitsItemActorUserActor) string { return v.UserId }).(pulumi.StringOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaise struct {
+	// RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+	ExpiresAt string `pulumi:"expiresAt"`
+	// What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+	RevertsTo GetEffectiveSpendLimitsItemAutoRaiseRevertsTo `pulumi:"revertsTo"`
+	// Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+	SpendLimitIncreaseRequestId string `pulumi:"spendLimitIncreaseRequestId"`
+}
+
+// GetEffectiveSpendLimitsItemAutoRaiseInput is an input type that accepts GetEffectiveSpendLimitsItemAutoRaiseArgs and GetEffectiveSpendLimitsItemAutoRaiseOutput values.
+// You can construct a concrete instance of `GetEffectiveSpendLimitsItemAutoRaiseInput` via:
+//
+//	GetEffectiveSpendLimitsItemAutoRaiseArgs{...}
+type GetEffectiveSpendLimitsItemAutoRaiseInput interface {
+	pulumi.Input
+
+	ToGetEffectiveSpendLimitsItemAutoRaiseOutput() GetEffectiveSpendLimitsItemAutoRaiseOutput
+	ToGetEffectiveSpendLimitsItemAutoRaiseOutputWithContext(context.Context) GetEffectiveSpendLimitsItemAutoRaiseOutput
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseArgs struct {
+	// RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+	ExpiresAt pulumi.StringInput `pulumi:"expiresAt"`
+	// What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+	RevertsTo GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput `pulumi:"revertsTo"`
+	// Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+	SpendLimitIncreaseRequestId pulumi.StringInput `pulumi:"spendLimitIncreaseRequestId"`
+}
+
+func (GetEffectiveSpendLimitsItemAutoRaiseArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaise)(nil)).Elem()
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseArgs) ToGetEffectiveSpendLimitsItemAutoRaiseOutput() GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return i.ToGetEffectiveSpendLimitsItemAutoRaiseOutputWithContext(context.Background())
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseArgs) ToGetEffectiveSpendLimitsItemAutoRaiseOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEffectiveSpendLimitsItemAutoRaiseOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseOutput struct{ *pulumi.OutputState }
+
+func (GetEffectiveSpendLimitsItemAutoRaiseOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaise)(nil)).Elem()
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) ToGetEffectiveSpendLimitsItemAutoRaiseOutput() GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return o
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) ToGetEffectiveSpendLimitsItemAutoRaiseOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseOutput {
+	return o
+}
+
+// RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) ExpiresAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaise) string { return v.ExpiresAt }).(pulumi.StringOutput)
+}
+
+// What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) RevertsTo() GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaise) GetEffectiveSpendLimitsItemAutoRaiseRevertsTo {
+		return v.RevertsTo
+	}).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput)
+}
+
+// Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+func (o GetEffectiveSpendLimitsItemAutoRaiseOutput) SpendLimitIncreaseRequestId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaise) string { return v.SpendLimitIncreaseRequestId }).(pulumi.StringOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsTo struct {
+	// Always `amount` for this variant.
+	Amount GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount `pulumi:"amount"`
+	// Always `inherited` for this variant.
+	Inherited GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited `pulumi:"inherited"`
+}
+
+// GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput is an input type that accepts GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs and GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput values.
+// You can construct a concrete instance of `GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput` via:
+//
+//	GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs{...}
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput interface {
+	pulumi.Input
+
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutputWithContext(context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs struct {
+	// Always `amount` for this variant.
+	Amount GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput `pulumi:"amount"`
+	// Always `inherited` for this variant.
+	Inherited GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput `pulumi:"inherited"`
+}
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsTo)(nil)).Elem()
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return i.ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutputWithContext(context.Background())
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput struct{ *pulumi.OutputState }
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsTo)(nil)).Elem()
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return o
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput {
+	return o
+}
+
+// Always `amount` for this variant.
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) Amount() GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaiseRevertsTo) GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount {
+		return v.Amount
+	}).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput)
+}
+
+// Always `inherited` for this variant.
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput) Inherited() GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaiseRevertsTo) GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited {
+		return v.Inherited
+	}).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount struct {
+	// The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+	Amount string `pulumi:"amount"`
+}
+
+// GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput is an input type that accepts GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs and GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput values.
+// You can construct a concrete instance of `GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput` via:
+//
+//	GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs{...}
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput interface {
+	pulumi.Input
+
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutputWithContext(context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs struct {
+	// The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+	Amount pulumi.StringInput `pulumi:"amount"`
+}
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount)(nil)).Elem()
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return i.ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutputWithContext(context.Background())
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput struct{ *pulumi.OutputState }
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount)(nil)).Elem()
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return o
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput {
+	return o
+}
+
+// The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput) Amount() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmount) string { return v.Amount }).(pulumi.StringOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited struct {
+}
+
+// GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput is an input type that accepts GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs and GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput values.
+// You can construct a concrete instance of `GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput` via:
+//
+//	GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs{...}
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput interface {
+	pulumi.Input
+
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput
+	ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutputWithContext(context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs struct {
+}
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited)(nil)).Elem()
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return i.ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutputWithContext(context.Background())
+}
+
+func (i GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput)
+}
+
+type GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput struct{ *pulumi.OutputState }
+
+func (GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToInherited)(nil)).Elem()
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput() GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return o
+}
+
+func (o GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput) ToGetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutputWithContext(ctx context.Context) GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput {
+	return o
 }
 
 type GetEffectiveSpendLimitsItemScope struct {
@@ -5237,6 +8533,8 @@ func (o GetModelsItemArrayOutput) Index(i pulumi.IntInput) GetModelsItemOutput {
 }
 
 type GetModelsItemCapabilities struct {
+	// Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+	AsyncTools GetModelsItemCapabilitiesAsyncTools `pulumi:"asyncTools"`
 	// Whether the model supports the Batch API.
 	Batch GetModelsItemCapabilitiesBatch `pulumi:"batch"`
 	// Whether the model supports citation generation.
@@ -5271,6 +8569,8 @@ type GetModelsItemCapabilitiesInput interface {
 }
 
 type GetModelsItemCapabilitiesArgs struct {
+	// Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+	AsyncTools GetModelsItemCapabilitiesAsyncToolsInput `pulumi:"asyncTools"`
 	// Whether the model supports the Batch API.
 	Batch GetModelsItemCapabilitiesBatchInput `pulumi:"batch"`
 	// Whether the model supports citation generation.
@@ -5317,6 +8617,11 @@ func (o GetModelsItemCapabilitiesOutput) ToGetModelsItemCapabilitiesOutput() Get
 
 func (o GetModelsItemCapabilitiesOutput) ToGetModelsItemCapabilitiesOutputWithContext(ctx context.Context) GetModelsItemCapabilitiesOutput {
 	return o
+}
+
+// Whether the model accepts async tools: the `wait20261101` tool, a `toolResult` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
+func (o GetModelsItemCapabilitiesOutput) AsyncTools() GetModelsItemCapabilitiesAsyncToolsOutput {
+	return o.ApplyT(func(v GetModelsItemCapabilities) GetModelsItemCapabilitiesAsyncTools { return v.AsyncTools }).(GetModelsItemCapabilitiesAsyncToolsOutput)
 }
 
 // Whether the model supports the Batch API.
@@ -5371,6 +8676,58 @@ func (o GetModelsItemCapabilitiesOutput) StructuredOutputs() GetModelsItemCapabi
 // Thinking capability and supported type configurations.
 func (o GetModelsItemCapabilitiesOutput) Thinking() GetModelsItemCapabilitiesThinkingOutput {
 	return o.ApplyT(func(v GetModelsItemCapabilities) GetModelsItemCapabilitiesThinking { return v.Thinking }).(GetModelsItemCapabilitiesThinkingOutput)
+}
+
+type GetModelsItemCapabilitiesAsyncTools struct {
+	// Whether this capability is supported by the model.
+	Supported bool `pulumi:"supported"`
+}
+
+// GetModelsItemCapabilitiesAsyncToolsInput is an input type that accepts GetModelsItemCapabilitiesAsyncToolsArgs and GetModelsItemCapabilitiesAsyncToolsOutput values.
+// You can construct a concrete instance of `GetModelsItemCapabilitiesAsyncToolsInput` via:
+//
+//	GetModelsItemCapabilitiesAsyncToolsArgs{...}
+type GetModelsItemCapabilitiesAsyncToolsInput interface {
+	pulumi.Input
+
+	ToGetModelsItemCapabilitiesAsyncToolsOutput() GetModelsItemCapabilitiesAsyncToolsOutput
+	ToGetModelsItemCapabilitiesAsyncToolsOutputWithContext(context.Context) GetModelsItemCapabilitiesAsyncToolsOutput
+}
+
+type GetModelsItemCapabilitiesAsyncToolsArgs struct {
+	// Whether this capability is supported by the model.
+	Supported pulumi.BoolInput `pulumi:"supported"`
+}
+
+func (GetModelsItemCapabilitiesAsyncToolsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetModelsItemCapabilitiesAsyncTools)(nil)).Elem()
+}
+
+func (i GetModelsItemCapabilitiesAsyncToolsArgs) ToGetModelsItemCapabilitiesAsyncToolsOutput() GetModelsItemCapabilitiesAsyncToolsOutput {
+	return i.ToGetModelsItemCapabilitiesAsyncToolsOutputWithContext(context.Background())
+}
+
+func (i GetModelsItemCapabilitiesAsyncToolsArgs) ToGetModelsItemCapabilitiesAsyncToolsOutputWithContext(ctx context.Context) GetModelsItemCapabilitiesAsyncToolsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetModelsItemCapabilitiesAsyncToolsOutput)
+}
+
+type GetModelsItemCapabilitiesAsyncToolsOutput struct{ *pulumi.OutputState }
+
+func (GetModelsItemCapabilitiesAsyncToolsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetModelsItemCapabilitiesAsyncTools)(nil)).Elem()
+}
+
+func (o GetModelsItemCapabilitiesAsyncToolsOutput) ToGetModelsItemCapabilitiesAsyncToolsOutput() GetModelsItemCapabilitiesAsyncToolsOutput {
+	return o
+}
+
+func (o GetModelsItemCapabilitiesAsyncToolsOutput) ToGetModelsItemCapabilitiesAsyncToolsOutputWithContext(ctx context.Context) GetModelsItemCapabilitiesAsyncToolsOutput {
+	return o
+}
+
+// Whether this capability is supported by the model.
+func (o GetModelsItemCapabilitiesAsyncToolsOutput) Supported() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetModelsItemCapabilitiesAsyncTools) bool { return v.Supported }).(pulumi.BoolOutput)
 }
 
 type GetModelsItemCapabilitiesBatch struct {
@@ -8387,6 +11744,153 @@ func (o GetRbacRolePermissionsItemResourceOrganizationOutput) OrganizationId() p
 	return o.ApplyT(func(v GetRbacRolePermissionsItemResourceOrganization) string { return v.OrganizationId }).(pulumi.StringOutput)
 }
 
+type GetRbacRoleSource struct {
+	// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+	BuiltIn GetRbacRoleSourceBuiltIn `pulumi:"builtIn"`
+	// The organization's administrators can change and delete the RBAC Role.
+	Custom GetRbacRoleSourceCustom `pulumi:"custom"`
+}
+
+// GetRbacRoleSourceInput is an input type that accepts GetRbacRoleSourceArgs and GetRbacRoleSourceOutput values.
+// You can construct a concrete instance of `GetRbacRoleSourceInput` via:
+//
+//	GetRbacRoleSourceArgs{...}
+type GetRbacRoleSourceInput interface {
+	pulumi.Input
+
+	ToGetRbacRoleSourceOutput() GetRbacRoleSourceOutput
+	ToGetRbacRoleSourceOutputWithContext(context.Context) GetRbacRoleSourceOutput
+}
+
+type GetRbacRoleSourceArgs struct {
+	// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+	BuiltIn GetRbacRoleSourceBuiltInInput `pulumi:"builtIn"`
+	// The organization's administrators can change and delete the RBAC Role.
+	Custom GetRbacRoleSourceCustomInput `pulumi:"custom"`
+}
+
+func (GetRbacRoleSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSource)(nil)).Elem()
+}
+
+func (i GetRbacRoleSourceArgs) ToGetRbacRoleSourceOutput() GetRbacRoleSourceOutput {
+	return i.ToGetRbacRoleSourceOutputWithContext(context.Background())
+}
+
+func (i GetRbacRoleSourceArgs) ToGetRbacRoleSourceOutputWithContext(ctx context.Context) GetRbacRoleSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRoleSourceOutput)
+}
+
+type GetRbacRoleSourceOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRoleSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSource)(nil)).Elem()
+}
+
+func (o GetRbacRoleSourceOutput) ToGetRbacRoleSourceOutput() GetRbacRoleSourceOutput {
+	return o
+}
+
+func (o GetRbacRoleSourceOutput) ToGetRbacRoleSourceOutputWithContext(ctx context.Context) GetRbacRoleSourceOutput {
+	return o
+}
+
+// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+func (o GetRbacRoleSourceOutput) BuiltIn() GetRbacRoleSourceBuiltInOutput {
+	return o.ApplyT(func(v GetRbacRoleSource) GetRbacRoleSourceBuiltIn { return v.BuiltIn }).(GetRbacRoleSourceBuiltInOutput)
+}
+
+// The organization's administrators can change and delete the RBAC Role.
+func (o GetRbacRoleSourceOutput) Custom() GetRbacRoleSourceCustomOutput {
+	return o.ApplyT(func(v GetRbacRoleSource) GetRbacRoleSourceCustom { return v.Custom }).(GetRbacRoleSourceCustomOutput)
+}
+
+type GetRbacRoleSourceBuiltIn struct {
+}
+
+// GetRbacRoleSourceBuiltInInput is an input type that accepts GetRbacRoleSourceBuiltInArgs and GetRbacRoleSourceBuiltInOutput values.
+// You can construct a concrete instance of `GetRbacRoleSourceBuiltInInput` via:
+//
+//	GetRbacRoleSourceBuiltInArgs{...}
+type GetRbacRoleSourceBuiltInInput interface {
+	pulumi.Input
+
+	ToGetRbacRoleSourceBuiltInOutput() GetRbacRoleSourceBuiltInOutput
+	ToGetRbacRoleSourceBuiltInOutputWithContext(context.Context) GetRbacRoleSourceBuiltInOutput
+}
+
+type GetRbacRoleSourceBuiltInArgs struct {
+}
+
+func (GetRbacRoleSourceBuiltInArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSourceBuiltIn)(nil)).Elem()
+}
+
+func (i GetRbacRoleSourceBuiltInArgs) ToGetRbacRoleSourceBuiltInOutput() GetRbacRoleSourceBuiltInOutput {
+	return i.ToGetRbacRoleSourceBuiltInOutputWithContext(context.Background())
+}
+
+func (i GetRbacRoleSourceBuiltInArgs) ToGetRbacRoleSourceBuiltInOutputWithContext(ctx context.Context) GetRbacRoleSourceBuiltInOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRoleSourceBuiltInOutput)
+}
+
+type GetRbacRoleSourceBuiltInOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRoleSourceBuiltInOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSourceBuiltIn)(nil)).Elem()
+}
+
+func (o GetRbacRoleSourceBuiltInOutput) ToGetRbacRoleSourceBuiltInOutput() GetRbacRoleSourceBuiltInOutput {
+	return o
+}
+
+func (o GetRbacRoleSourceBuiltInOutput) ToGetRbacRoleSourceBuiltInOutputWithContext(ctx context.Context) GetRbacRoleSourceBuiltInOutput {
+	return o
+}
+
+type GetRbacRoleSourceCustom struct {
+}
+
+// GetRbacRoleSourceCustomInput is an input type that accepts GetRbacRoleSourceCustomArgs and GetRbacRoleSourceCustomOutput values.
+// You can construct a concrete instance of `GetRbacRoleSourceCustomInput` via:
+//
+//	GetRbacRoleSourceCustomArgs{...}
+type GetRbacRoleSourceCustomInput interface {
+	pulumi.Input
+
+	ToGetRbacRoleSourceCustomOutput() GetRbacRoleSourceCustomOutput
+	ToGetRbacRoleSourceCustomOutputWithContext(context.Context) GetRbacRoleSourceCustomOutput
+}
+
+type GetRbacRoleSourceCustomArgs struct {
+}
+
+func (GetRbacRoleSourceCustomArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSourceCustom)(nil)).Elem()
+}
+
+func (i GetRbacRoleSourceCustomArgs) ToGetRbacRoleSourceCustomOutput() GetRbacRoleSourceCustomOutput {
+	return i.ToGetRbacRoleSourceCustomOutputWithContext(context.Background())
+}
+
+func (i GetRbacRoleSourceCustomArgs) ToGetRbacRoleSourceCustomOutputWithContext(ctx context.Context) GetRbacRoleSourceCustomOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRoleSourceCustomOutput)
+}
+
+type GetRbacRoleSourceCustomOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRoleSourceCustomOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRoleSourceCustom)(nil)).Elem()
+}
+
+func (o GetRbacRoleSourceCustomOutput) ToGetRbacRoleSourceCustomOutput() GetRbacRoleSourceCustomOutput {
+	return o
+}
+
+func (o GetRbacRoleSourceCustomOutput) ToGetRbacRoleSourceCustomOutputWithContext(ctx context.Context) GetRbacRoleSourceCustomOutput {
+	return o
+}
+
 type GetRbacRolesItem struct {
 	// RFC 3339 datetime string indicating when the RBAC Role was created.
 	CreatedAt string `pulumi:"createdAt"`
@@ -8395,8 +11899,7 @@ type GetRbacRolesItem struct {
 	// ID of the RBAC Role.
 	Id string `pulumi:"id"`
 	// Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-	// Available values: "builtIn", "custom".
-	Source string `pulumi:"source"`
+	Source GetRbacRolesItemSource `pulumi:"source"`
 	// RFC 3339 datetime string indicating when the RBAC Role was last updated.
 	UpdatedAt string `pulumi:"updatedAt"`
 }
@@ -8420,8 +11923,7 @@ type GetRbacRolesItemArgs struct {
 	// ID of the RBAC Role.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-	// Available values: "builtIn", "custom".
-	Source pulumi.StringInput `pulumi:"source"`
+	Source GetRbacRolesItemSourceInput `pulumi:"source"`
 	// RFC 3339 datetime string indicating when the RBAC Role was last updated.
 	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
 }
@@ -8493,9 +11995,8 @@ func (o GetRbacRolesItemOutput) Id() pulumi.StringOutput {
 }
 
 // Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-// Available values: "builtIn", "custom".
-func (o GetRbacRolesItemOutput) Source() pulumi.StringOutput {
-	return o.ApplyT(func(v GetRbacRolesItem) string { return v.Source }).(pulumi.StringOutput)
+func (o GetRbacRolesItemOutput) Source() GetRbacRolesItemSourceOutput {
+	return o.ApplyT(func(v GetRbacRolesItem) GetRbacRolesItemSource { return v.Source }).(GetRbacRolesItemSourceOutput)
 }
 
 // RFC 3339 datetime string indicating when the RBAC Role was last updated.
@@ -8523,6 +12024,153 @@ func (o GetRbacRolesItemArrayOutput) Index(i pulumi.IntInput) GetRbacRolesItemOu
 	}).(GetRbacRolesItemOutput)
 }
 
+type GetRbacRolesItemSource struct {
+	// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+	BuiltIn GetRbacRolesItemSourceBuiltIn `pulumi:"builtIn"`
+	// The organization's administrators can change and delete the RBAC Role.
+	Custom GetRbacRolesItemSourceCustom `pulumi:"custom"`
+}
+
+// GetRbacRolesItemSourceInput is an input type that accepts GetRbacRolesItemSourceArgs and GetRbacRolesItemSourceOutput values.
+// You can construct a concrete instance of `GetRbacRolesItemSourceInput` via:
+//
+//	GetRbacRolesItemSourceArgs{...}
+type GetRbacRolesItemSourceInput interface {
+	pulumi.Input
+
+	ToGetRbacRolesItemSourceOutput() GetRbacRolesItemSourceOutput
+	ToGetRbacRolesItemSourceOutputWithContext(context.Context) GetRbacRolesItemSourceOutput
+}
+
+type GetRbacRolesItemSourceArgs struct {
+	// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+	BuiltIn GetRbacRolesItemSourceBuiltInInput `pulumi:"builtIn"`
+	// The organization's administrators can change and delete the RBAC Role.
+	Custom GetRbacRolesItemSourceCustomInput `pulumi:"custom"`
+}
+
+func (GetRbacRolesItemSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSource)(nil)).Elem()
+}
+
+func (i GetRbacRolesItemSourceArgs) ToGetRbacRolesItemSourceOutput() GetRbacRolesItemSourceOutput {
+	return i.ToGetRbacRolesItemSourceOutputWithContext(context.Background())
+}
+
+func (i GetRbacRolesItemSourceArgs) ToGetRbacRolesItemSourceOutputWithContext(ctx context.Context) GetRbacRolesItemSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRolesItemSourceOutput)
+}
+
+type GetRbacRolesItemSourceOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRolesItemSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSource)(nil)).Elem()
+}
+
+func (o GetRbacRolesItemSourceOutput) ToGetRbacRolesItemSourceOutput() GetRbacRolesItemSourceOutput {
+	return o
+}
+
+func (o GetRbacRolesItemSourceOutput) ToGetRbacRolesItemSourceOutputWithContext(ctx context.Context) GetRbacRolesItemSourceOutput {
+	return o
+}
+
+// Anthropic provisions the RBAC Role, and the organization's administrators cannot change or delete it.
+func (o GetRbacRolesItemSourceOutput) BuiltIn() GetRbacRolesItemSourceBuiltInOutput {
+	return o.ApplyT(func(v GetRbacRolesItemSource) GetRbacRolesItemSourceBuiltIn { return v.BuiltIn }).(GetRbacRolesItemSourceBuiltInOutput)
+}
+
+// The organization's administrators can change and delete the RBAC Role.
+func (o GetRbacRolesItemSourceOutput) Custom() GetRbacRolesItemSourceCustomOutput {
+	return o.ApplyT(func(v GetRbacRolesItemSource) GetRbacRolesItemSourceCustom { return v.Custom }).(GetRbacRolesItemSourceCustomOutput)
+}
+
+type GetRbacRolesItemSourceBuiltIn struct {
+}
+
+// GetRbacRolesItemSourceBuiltInInput is an input type that accepts GetRbacRolesItemSourceBuiltInArgs and GetRbacRolesItemSourceBuiltInOutput values.
+// You can construct a concrete instance of `GetRbacRolesItemSourceBuiltInInput` via:
+//
+//	GetRbacRolesItemSourceBuiltInArgs{...}
+type GetRbacRolesItemSourceBuiltInInput interface {
+	pulumi.Input
+
+	ToGetRbacRolesItemSourceBuiltInOutput() GetRbacRolesItemSourceBuiltInOutput
+	ToGetRbacRolesItemSourceBuiltInOutputWithContext(context.Context) GetRbacRolesItemSourceBuiltInOutput
+}
+
+type GetRbacRolesItemSourceBuiltInArgs struct {
+}
+
+func (GetRbacRolesItemSourceBuiltInArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSourceBuiltIn)(nil)).Elem()
+}
+
+func (i GetRbacRolesItemSourceBuiltInArgs) ToGetRbacRolesItemSourceBuiltInOutput() GetRbacRolesItemSourceBuiltInOutput {
+	return i.ToGetRbacRolesItemSourceBuiltInOutputWithContext(context.Background())
+}
+
+func (i GetRbacRolesItemSourceBuiltInArgs) ToGetRbacRolesItemSourceBuiltInOutputWithContext(ctx context.Context) GetRbacRolesItemSourceBuiltInOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRolesItemSourceBuiltInOutput)
+}
+
+type GetRbacRolesItemSourceBuiltInOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRolesItemSourceBuiltInOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSourceBuiltIn)(nil)).Elem()
+}
+
+func (o GetRbacRolesItemSourceBuiltInOutput) ToGetRbacRolesItemSourceBuiltInOutput() GetRbacRolesItemSourceBuiltInOutput {
+	return o
+}
+
+func (o GetRbacRolesItemSourceBuiltInOutput) ToGetRbacRolesItemSourceBuiltInOutputWithContext(ctx context.Context) GetRbacRolesItemSourceBuiltInOutput {
+	return o
+}
+
+type GetRbacRolesItemSourceCustom struct {
+}
+
+// GetRbacRolesItemSourceCustomInput is an input type that accepts GetRbacRolesItemSourceCustomArgs and GetRbacRolesItemSourceCustomOutput values.
+// You can construct a concrete instance of `GetRbacRolesItemSourceCustomInput` via:
+//
+//	GetRbacRolesItemSourceCustomArgs{...}
+type GetRbacRolesItemSourceCustomInput interface {
+	pulumi.Input
+
+	ToGetRbacRolesItemSourceCustomOutput() GetRbacRolesItemSourceCustomOutput
+	ToGetRbacRolesItemSourceCustomOutputWithContext(context.Context) GetRbacRolesItemSourceCustomOutput
+}
+
+type GetRbacRolesItemSourceCustomArgs struct {
+}
+
+func (GetRbacRolesItemSourceCustomArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSourceCustom)(nil)).Elem()
+}
+
+func (i GetRbacRolesItemSourceCustomArgs) ToGetRbacRolesItemSourceCustomOutput() GetRbacRolesItemSourceCustomOutput {
+	return i.ToGetRbacRolesItemSourceCustomOutputWithContext(context.Background())
+}
+
+func (i GetRbacRolesItemSourceCustomArgs) ToGetRbacRolesItemSourceCustomOutputWithContext(ctx context.Context) GetRbacRolesItemSourceCustomOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRbacRolesItemSourceCustomOutput)
+}
+
+type GetRbacRolesItemSourceCustomOutput struct{ *pulumi.OutputState }
+
+func (GetRbacRolesItemSourceCustomOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRbacRolesItemSourceCustom)(nil)).Elem()
+}
+
+func (o GetRbacRolesItemSourceCustomOutput) ToGetRbacRolesItemSourceCustomOutput() GetRbacRolesItemSourceCustomOutput {
+	return o
+}
+
+func (o GetRbacRolesItemSourceCustomOutput) ToGetRbacRolesItemSourceCustomOutputWithContext(ctx context.Context) GetRbacRolesItemSourceCustomOutput {
+	return o
+}
+
 type GetServiceAccountsItem struct {
 	// If set, this service account is archived.
 	ArchivedAt string `pulumi:"archivedAt"`
@@ -8538,7 +12186,7 @@ type GetServiceAccountsItem struct {
 	Id string `pulumi:"id"`
 	// Admin-chosen slug identifier.
 	Name string `pulumi:"name"`
-	// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+	// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 	// Available values: "admin", "developer".
 	OrganizationRole string `pulumi:"organizationRole"`
 	// When this service account was last updated.
@@ -8573,7 +12221,7 @@ type GetServiceAccountsItemArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// Admin-chosen slug identifier.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+	// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 	// Available values: "admin", "developer".
 	OrganizationRole pulumi.StringInput `pulumi:"organizationRole"`
 	// When this service account was last updated.
@@ -8668,7 +12316,7 @@ func (o GetServiceAccountsItemOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceAccountsItem) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+// Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 // Available values: "admin", "developer".
 func (o GetServiceAccountsItemOutput) OrganizationRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceAccountsItem) string { return v.OrganizationRole }).(pulumi.StringOutput)
@@ -9091,6 +12739,1804 @@ func (o GetSkillsItemSourceOutput) ToGetSkillsItemSourceOutputWithContext(ctx co
 // Where the Skill comes from.
 func (o GetSkillsItemSourceOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSkillsItemSource) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetTelemetryDestinationDeliveryHealth struct {
+	// The most recent results of the deliveries of spans to this destination.
+	Traces GetTelemetryDestinationDeliveryHealthTraces `pulumi:"traces"`
+}
+
+// GetTelemetryDestinationDeliveryHealthInput is an input type that accepts GetTelemetryDestinationDeliveryHealthArgs and GetTelemetryDestinationDeliveryHealthOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationDeliveryHealthInput` via:
+//
+//	GetTelemetryDestinationDeliveryHealthArgs{...}
+type GetTelemetryDestinationDeliveryHealthInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationDeliveryHealthOutput() GetTelemetryDestinationDeliveryHealthOutput
+	ToGetTelemetryDestinationDeliveryHealthOutputWithContext(context.Context) GetTelemetryDestinationDeliveryHealthOutput
+}
+
+type GetTelemetryDestinationDeliveryHealthArgs struct {
+	// The most recent results of the deliveries of spans to this destination.
+	Traces GetTelemetryDestinationDeliveryHealthTracesInput `pulumi:"traces"`
+}
+
+func (GetTelemetryDestinationDeliveryHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationDeliveryHealth)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationDeliveryHealthArgs) ToGetTelemetryDestinationDeliveryHealthOutput() GetTelemetryDestinationDeliveryHealthOutput {
+	return i.ToGetTelemetryDestinationDeliveryHealthOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationDeliveryHealthArgs) ToGetTelemetryDestinationDeliveryHealthOutputWithContext(ctx context.Context) GetTelemetryDestinationDeliveryHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationDeliveryHealthOutput)
+}
+
+type GetTelemetryDestinationDeliveryHealthOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationDeliveryHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationDeliveryHealth)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationDeliveryHealthOutput) ToGetTelemetryDestinationDeliveryHealthOutput() GetTelemetryDestinationDeliveryHealthOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationDeliveryHealthOutput) ToGetTelemetryDestinationDeliveryHealthOutputWithContext(ctx context.Context) GetTelemetryDestinationDeliveryHealthOutput {
+	return o
+}
+
+// The most recent results of the deliveries of spans to this destination.
+func (o GetTelemetryDestinationDeliveryHealthOutput) Traces() GetTelemetryDestinationDeliveryHealthTracesOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationDeliveryHealth) GetTelemetryDestinationDeliveryHealthTraces {
+		return v.Traces
+	}).(GetTelemetryDestinationDeliveryHealthTracesOutput)
+}
+
+type GetTelemetryDestinationDeliveryHealthTraces struct {
+	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+	LastError string `pulumi:"lastError"`
+	// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+	LastErrorAt string `pulumi:"lastErrorAt"`
+	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+	LastSuccessAt string `pulumi:"lastSuccessAt"`
+}
+
+// GetTelemetryDestinationDeliveryHealthTracesInput is an input type that accepts GetTelemetryDestinationDeliveryHealthTracesArgs and GetTelemetryDestinationDeliveryHealthTracesOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationDeliveryHealthTracesInput` via:
+//
+//	GetTelemetryDestinationDeliveryHealthTracesArgs{...}
+type GetTelemetryDestinationDeliveryHealthTracesInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationDeliveryHealthTracesOutput() GetTelemetryDestinationDeliveryHealthTracesOutput
+	ToGetTelemetryDestinationDeliveryHealthTracesOutputWithContext(context.Context) GetTelemetryDestinationDeliveryHealthTracesOutput
+}
+
+type GetTelemetryDestinationDeliveryHealthTracesArgs struct {
+	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+	LastError pulumi.StringInput `pulumi:"lastError"`
+	// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+	LastErrorAt pulumi.StringInput `pulumi:"lastErrorAt"`
+	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+	LastSuccessAt pulumi.StringInput `pulumi:"lastSuccessAt"`
+}
+
+func (GetTelemetryDestinationDeliveryHealthTracesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationDeliveryHealthTraces)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationDeliveryHealthTracesArgs) ToGetTelemetryDestinationDeliveryHealthTracesOutput() GetTelemetryDestinationDeliveryHealthTracesOutput {
+	return i.ToGetTelemetryDestinationDeliveryHealthTracesOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationDeliveryHealthTracesArgs) ToGetTelemetryDestinationDeliveryHealthTracesOutputWithContext(ctx context.Context) GetTelemetryDestinationDeliveryHealthTracesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationDeliveryHealthTracesOutput)
+}
+
+type GetTelemetryDestinationDeliveryHealthTracesOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationDeliveryHealthTracesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationDeliveryHealthTraces)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationDeliveryHealthTracesOutput) ToGetTelemetryDestinationDeliveryHealthTracesOutput() GetTelemetryDestinationDeliveryHealthTracesOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationDeliveryHealthTracesOutput) ToGetTelemetryDestinationDeliveryHealthTracesOutputWithContext(ctx context.Context) GetTelemetryDestinationDeliveryHealthTracesOutput {
+	return o
+}
+
+// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+func (o GetTelemetryDestinationDeliveryHealthTracesOutput) LastError() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationDeliveryHealthTraces) string { return v.LastError }).(pulumi.StringOutput)
+}
+
+// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+func (o GetTelemetryDestinationDeliveryHealthTracesOutput) LastErrorAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationDeliveryHealthTraces) string { return v.LastErrorAt }).(pulumi.StringOutput)
+}
+
+// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+func (o GetTelemetryDestinationDeliveryHealthTracesOutput) LastSuccessAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationDeliveryHealthTraces) string { return v.LastSuccessAt }).(pulumi.StringOutput)
+}
+
+type GetTelemetryDestinationState struct {
+	Disabled GetTelemetryDestinationStateDisabled `pulumi:"disabled"`
+	Enabled  GetTelemetryDestinationStateEnabled  `pulumi:"enabled"`
+}
+
+// GetTelemetryDestinationStateInput is an input type that accepts GetTelemetryDestinationStateArgs and GetTelemetryDestinationStateOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationStateInput` via:
+//
+//	GetTelemetryDestinationStateArgs{...}
+type GetTelemetryDestinationStateInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationStateOutput() GetTelemetryDestinationStateOutput
+	ToGetTelemetryDestinationStateOutputWithContext(context.Context) GetTelemetryDestinationStateOutput
+}
+
+type GetTelemetryDestinationStateArgs struct {
+	Disabled GetTelemetryDestinationStateDisabledInput `pulumi:"disabled"`
+	Enabled  GetTelemetryDestinationStateEnabledInput  `pulumi:"enabled"`
+}
+
+func (GetTelemetryDestinationStateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationState)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationStateArgs) ToGetTelemetryDestinationStateOutput() GetTelemetryDestinationStateOutput {
+	return i.ToGetTelemetryDestinationStateOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationStateArgs) ToGetTelemetryDestinationStateOutputWithContext(ctx context.Context) GetTelemetryDestinationStateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationStateOutput)
+}
+
+type GetTelemetryDestinationStateOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationStateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationState)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationStateOutput) ToGetTelemetryDestinationStateOutput() GetTelemetryDestinationStateOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateOutput) ToGetTelemetryDestinationStateOutputWithContext(ctx context.Context) GetTelemetryDestinationStateOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateOutput) Disabled() GetTelemetryDestinationStateDisabledOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationState) GetTelemetryDestinationStateDisabled { return v.Disabled }).(GetTelemetryDestinationStateDisabledOutput)
+}
+
+func (o GetTelemetryDestinationStateOutput) Enabled() GetTelemetryDestinationStateEnabledOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationState) GetTelemetryDestinationStateEnabled { return v.Enabled }).(GetTelemetryDestinationStateEnabledOutput)
+}
+
+type GetTelemetryDestinationStateDisabled struct {
+	// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+	Reason GetTelemetryDestinationStateDisabledReason `pulumi:"reason"`
+}
+
+// GetTelemetryDestinationStateDisabledInput is an input type that accepts GetTelemetryDestinationStateDisabledArgs and GetTelemetryDestinationStateDisabledOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationStateDisabledInput` via:
+//
+//	GetTelemetryDestinationStateDisabledArgs{...}
+type GetTelemetryDestinationStateDisabledInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationStateDisabledOutput() GetTelemetryDestinationStateDisabledOutput
+	ToGetTelemetryDestinationStateDisabledOutputWithContext(context.Context) GetTelemetryDestinationStateDisabledOutput
+}
+
+type GetTelemetryDestinationStateDisabledArgs struct {
+	// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+	Reason GetTelemetryDestinationStateDisabledReasonInput `pulumi:"reason"`
+}
+
+func (GetTelemetryDestinationStateDisabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabled)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationStateDisabledArgs) ToGetTelemetryDestinationStateDisabledOutput() GetTelemetryDestinationStateDisabledOutput {
+	return i.ToGetTelemetryDestinationStateDisabledOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationStateDisabledArgs) ToGetTelemetryDestinationStateDisabledOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationStateDisabledOutput)
+}
+
+type GetTelemetryDestinationStateDisabledOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationStateDisabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabled)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationStateDisabledOutput) ToGetTelemetryDestinationStateDisabledOutput() GetTelemetryDestinationStateDisabledOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateDisabledOutput) ToGetTelemetryDestinationStateDisabledOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledOutput {
+	return o
+}
+
+// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+func (o GetTelemetryDestinationStateDisabledOutput) Reason() GetTelemetryDestinationStateDisabledReasonOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationStateDisabled) GetTelemetryDestinationStateDisabledReason {
+		return v.Reason
+	}).(GetTelemetryDestinationStateDisabledReasonOutput)
+}
+
+type GetTelemetryDestinationStateDisabledReason struct {
+	Caller           GetTelemetryDestinationStateDisabledReasonCaller           `pulumi:"caller"`
+	InvalidAddress   GetTelemetryDestinationStateDisabledReasonInvalidAddress   `pulumi:"invalidAddress"`
+	Redirect         GetTelemetryDestinationStateDisabledReasonRedirect         `pulumi:"redirect"`
+	SustainedFailure GetTelemetryDestinationStateDisabledReasonSustainedFailure `pulumi:"sustainedFailure"`
+}
+
+// GetTelemetryDestinationStateDisabledReasonInput is an input type that accepts GetTelemetryDestinationStateDisabledReasonArgs and GetTelemetryDestinationStateDisabledReasonOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationStateDisabledReasonInput` via:
+//
+//	GetTelemetryDestinationStateDisabledReasonArgs{...}
+type GetTelemetryDestinationStateDisabledReasonInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationStateDisabledReasonOutput() GetTelemetryDestinationStateDisabledReasonOutput
+	ToGetTelemetryDestinationStateDisabledReasonOutputWithContext(context.Context) GetTelemetryDestinationStateDisabledReasonOutput
+}
+
+type GetTelemetryDestinationStateDisabledReasonArgs struct {
+	Caller           GetTelemetryDestinationStateDisabledReasonCallerInput           `pulumi:"caller"`
+	InvalidAddress   GetTelemetryDestinationStateDisabledReasonInvalidAddressInput   `pulumi:"invalidAddress"`
+	Redirect         GetTelemetryDestinationStateDisabledReasonRedirectInput         `pulumi:"redirect"`
+	SustainedFailure GetTelemetryDestinationStateDisabledReasonSustainedFailureInput `pulumi:"sustainedFailure"`
+}
+
+func (GetTelemetryDestinationStateDisabledReasonArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReason)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonArgs) ToGetTelemetryDestinationStateDisabledReasonOutput() GetTelemetryDestinationStateDisabledReasonOutput {
+	return i.ToGetTelemetryDestinationStateDisabledReasonOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonArgs) ToGetTelemetryDestinationStateDisabledReasonOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationStateDisabledReasonOutput)
+}
+
+type GetTelemetryDestinationStateDisabledReasonOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationStateDisabledReasonOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReason)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonOutput) ToGetTelemetryDestinationStateDisabledReasonOutput() GetTelemetryDestinationStateDisabledReasonOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonOutput) ToGetTelemetryDestinationStateDisabledReasonOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonOutput) Caller() GetTelemetryDestinationStateDisabledReasonCallerOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationStateDisabledReason) GetTelemetryDestinationStateDisabledReasonCaller {
+		return v.Caller
+	}).(GetTelemetryDestinationStateDisabledReasonCallerOutput)
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonOutput) InvalidAddress() GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationStateDisabledReason) GetTelemetryDestinationStateDisabledReasonInvalidAddress {
+		return v.InvalidAddress
+	}).(GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput)
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonOutput) Redirect() GetTelemetryDestinationStateDisabledReasonRedirectOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationStateDisabledReason) GetTelemetryDestinationStateDisabledReasonRedirect {
+		return v.Redirect
+	}).(GetTelemetryDestinationStateDisabledReasonRedirectOutput)
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonOutput) SustainedFailure() GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationStateDisabledReason) GetTelemetryDestinationStateDisabledReasonSustainedFailure {
+		return v.SustainedFailure
+	}).(GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput)
+}
+
+type GetTelemetryDestinationStateDisabledReasonCaller struct {
+}
+
+// GetTelemetryDestinationStateDisabledReasonCallerInput is an input type that accepts GetTelemetryDestinationStateDisabledReasonCallerArgs and GetTelemetryDestinationStateDisabledReasonCallerOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationStateDisabledReasonCallerInput` via:
+//
+//	GetTelemetryDestinationStateDisabledReasonCallerArgs{...}
+type GetTelemetryDestinationStateDisabledReasonCallerInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationStateDisabledReasonCallerOutput() GetTelemetryDestinationStateDisabledReasonCallerOutput
+	ToGetTelemetryDestinationStateDisabledReasonCallerOutputWithContext(context.Context) GetTelemetryDestinationStateDisabledReasonCallerOutput
+}
+
+type GetTelemetryDestinationStateDisabledReasonCallerArgs struct {
+}
+
+func (GetTelemetryDestinationStateDisabledReasonCallerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonCaller)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonCallerArgs) ToGetTelemetryDestinationStateDisabledReasonCallerOutput() GetTelemetryDestinationStateDisabledReasonCallerOutput {
+	return i.ToGetTelemetryDestinationStateDisabledReasonCallerOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonCallerArgs) ToGetTelemetryDestinationStateDisabledReasonCallerOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonCallerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationStateDisabledReasonCallerOutput)
+}
+
+type GetTelemetryDestinationStateDisabledReasonCallerOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationStateDisabledReasonCallerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonCaller)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonCallerOutput) ToGetTelemetryDestinationStateDisabledReasonCallerOutput() GetTelemetryDestinationStateDisabledReasonCallerOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonCallerOutput) ToGetTelemetryDestinationStateDisabledReasonCallerOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonCallerOutput {
+	return o
+}
+
+type GetTelemetryDestinationStateDisabledReasonInvalidAddress struct {
+}
+
+// GetTelemetryDestinationStateDisabledReasonInvalidAddressInput is an input type that accepts GetTelemetryDestinationStateDisabledReasonInvalidAddressArgs and GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationStateDisabledReasonInvalidAddressInput` via:
+//
+//	GetTelemetryDestinationStateDisabledReasonInvalidAddressArgs{...}
+type GetTelemetryDestinationStateDisabledReasonInvalidAddressInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationStateDisabledReasonInvalidAddressOutput() GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput
+	ToGetTelemetryDestinationStateDisabledReasonInvalidAddressOutputWithContext(context.Context) GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput
+}
+
+type GetTelemetryDestinationStateDisabledReasonInvalidAddressArgs struct {
+}
+
+func (GetTelemetryDestinationStateDisabledReasonInvalidAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonInvalidAddress)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonInvalidAddressArgs) ToGetTelemetryDestinationStateDisabledReasonInvalidAddressOutput() GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return i.ToGetTelemetryDestinationStateDisabledReasonInvalidAddressOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonInvalidAddressArgs) ToGetTelemetryDestinationStateDisabledReasonInvalidAddressOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput)
+}
+
+type GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonInvalidAddress)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput) ToGetTelemetryDestinationStateDisabledReasonInvalidAddressOutput() GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput) ToGetTelemetryDestinationStateDisabledReasonInvalidAddressOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput {
+	return o
+}
+
+type GetTelemetryDestinationStateDisabledReasonRedirect struct {
+}
+
+// GetTelemetryDestinationStateDisabledReasonRedirectInput is an input type that accepts GetTelemetryDestinationStateDisabledReasonRedirectArgs and GetTelemetryDestinationStateDisabledReasonRedirectOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationStateDisabledReasonRedirectInput` via:
+//
+//	GetTelemetryDestinationStateDisabledReasonRedirectArgs{...}
+type GetTelemetryDestinationStateDisabledReasonRedirectInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationStateDisabledReasonRedirectOutput() GetTelemetryDestinationStateDisabledReasonRedirectOutput
+	ToGetTelemetryDestinationStateDisabledReasonRedirectOutputWithContext(context.Context) GetTelemetryDestinationStateDisabledReasonRedirectOutput
+}
+
+type GetTelemetryDestinationStateDisabledReasonRedirectArgs struct {
+}
+
+func (GetTelemetryDestinationStateDisabledReasonRedirectArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonRedirect)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonRedirectArgs) ToGetTelemetryDestinationStateDisabledReasonRedirectOutput() GetTelemetryDestinationStateDisabledReasonRedirectOutput {
+	return i.ToGetTelemetryDestinationStateDisabledReasonRedirectOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonRedirectArgs) ToGetTelemetryDestinationStateDisabledReasonRedirectOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonRedirectOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationStateDisabledReasonRedirectOutput)
+}
+
+type GetTelemetryDestinationStateDisabledReasonRedirectOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationStateDisabledReasonRedirectOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonRedirect)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonRedirectOutput) ToGetTelemetryDestinationStateDisabledReasonRedirectOutput() GetTelemetryDestinationStateDisabledReasonRedirectOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonRedirectOutput) ToGetTelemetryDestinationStateDisabledReasonRedirectOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonRedirectOutput {
+	return o
+}
+
+type GetTelemetryDestinationStateDisabledReasonSustainedFailure struct {
+}
+
+// GetTelemetryDestinationStateDisabledReasonSustainedFailureInput is an input type that accepts GetTelemetryDestinationStateDisabledReasonSustainedFailureArgs and GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationStateDisabledReasonSustainedFailureInput` via:
+//
+//	GetTelemetryDestinationStateDisabledReasonSustainedFailureArgs{...}
+type GetTelemetryDestinationStateDisabledReasonSustainedFailureInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationStateDisabledReasonSustainedFailureOutput() GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput
+	ToGetTelemetryDestinationStateDisabledReasonSustainedFailureOutputWithContext(context.Context) GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput
+}
+
+type GetTelemetryDestinationStateDisabledReasonSustainedFailureArgs struct {
+}
+
+func (GetTelemetryDestinationStateDisabledReasonSustainedFailureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonSustainedFailure)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonSustainedFailureArgs) ToGetTelemetryDestinationStateDisabledReasonSustainedFailureOutput() GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return i.ToGetTelemetryDestinationStateDisabledReasonSustainedFailureOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationStateDisabledReasonSustainedFailureArgs) ToGetTelemetryDestinationStateDisabledReasonSustainedFailureOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput)
+}
+
+type GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonSustainedFailure)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput) ToGetTelemetryDestinationStateDisabledReasonSustainedFailureOutput() GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput) ToGetTelemetryDestinationStateDisabledReasonSustainedFailureOutputWithContext(ctx context.Context) GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput {
+	return o
+}
+
+type GetTelemetryDestinationStateEnabled struct {
+}
+
+// GetTelemetryDestinationStateEnabledInput is an input type that accepts GetTelemetryDestinationStateEnabledArgs and GetTelemetryDestinationStateEnabledOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationStateEnabledInput` via:
+//
+//	GetTelemetryDestinationStateEnabledArgs{...}
+type GetTelemetryDestinationStateEnabledInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationStateEnabledOutput() GetTelemetryDestinationStateEnabledOutput
+	ToGetTelemetryDestinationStateEnabledOutputWithContext(context.Context) GetTelemetryDestinationStateEnabledOutput
+}
+
+type GetTelemetryDestinationStateEnabledArgs struct {
+}
+
+func (GetTelemetryDestinationStateEnabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateEnabled)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationStateEnabledArgs) ToGetTelemetryDestinationStateEnabledOutput() GetTelemetryDestinationStateEnabledOutput {
+	return i.ToGetTelemetryDestinationStateEnabledOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationStateEnabledArgs) ToGetTelemetryDestinationStateEnabledOutputWithContext(ctx context.Context) GetTelemetryDestinationStateEnabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationStateEnabledOutput)
+}
+
+type GetTelemetryDestinationStateEnabledOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationStateEnabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationStateEnabled)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationStateEnabledOutput) ToGetTelemetryDestinationStateEnabledOutput() GetTelemetryDestinationStateEnabledOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationStateEnabledOutput) ToGetTelemetryDestinationStateEnabledOutputWithContext(ctx context.Context) GetTelemetryDestinationStateEnabledOutput {
+	return o
+}
+
+type GetTelemetryDestinationTraces struct {
+	// What the exported spans contain.
+	// Available values: "metadataOnly", "content".
+	ContentMode string `pulumi:"contentMode"`
+	// Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+	Enabled bool `pulumi:"enabled"`
+	// The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+	EndpointUrl string `pulumi:"endpointUrl"`
+	// The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+	//
+	// Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
+	MaxContentBytes int `pulumi:"maxContentBytes"`
+}
+
+// GetTelemetryDestinationTracesInput is an input type that accepts GetTelemetryDestinationTracesArgs and GetTelemetryDestinationTracesOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationTracesInput` via:
+//
+//	GetTelemetryDestinationTracesArgs{...}
+type GetTelemetryDestinationTracesInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationTracesOutput() GetTelemetryDestinationTracesOutput
+	ToGetTelemetryDestinationTracesOutputWithContext(context.Context) GetTelemetryDestinationTracesOutput
+}
+
+type GetTelemetryDestinationTracesArgs struct {
+	// What the exported spans contain.
+	// Available values: "metadataOnly", "content".
+	ContentMode pulumi.StringInput `pulumi:"contentMode"`
+	// Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+	EndpointUrl pulumi.StringInput `pulumi:"endpointUrl"`
+	// The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+	//
+	// Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
+	MaxContentBytes pulumi.IntInput `pulumi:"maxContentBytes"`
+}
+
+func (GetTelemetryDestinationTracesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationTraces)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationTracesArgs) ToGetTelemetryDestinationTracesOutput() GetTelemetryDestinationTracesOutput {
+	return i.ToGetTelemetryDestinationTracesOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationTracesArgs) ToGetTelemetryDestinationTracesOutputWithContext(ctx context.Context) GetTelemetryDestinationTracesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationTracesOutput)
+}
+
+type GetTelemetryDestinationTracesOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationTracesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationTraces)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationTracesOutput) ToGetTelemetryDestinationTracesOutput() GetTelemetryDestinationTracesOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationTracesOutput) ToGetTelemetryDestinationTracesOutputWithContext(ctx context.Context) GetTelemetryDestinationTracesOutput {
+	return o
+}
+
+// What the exported spans contain.
+// Available values: "metadataOnly", "content".
+func (o GetTelemetryDestinationTracesOutput) ContentMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationTraces) string { return v.ContentMode }).(pulumi.StringOutput)
+}
+
+// Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+func (o GetTelemetryDestinationTracesOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationTraces) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+func (o GetTelemetryDestinationTracesOutput) EndpointUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationTraces) string { return v.EndpointUrl }).(pulumi.StringOutput)
+}
+
+// The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+//
+// Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
+func (o GetTelemetryDestinationTracesOutput) MaxContentBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationTraces) int { return v.MaxContentBytes }).(pulumi.IntOutput)
+}
+
+type GetTelemetryDestinationWorkspaces struct {
+	All     GetTelemetryDestinationWorkspacesAll     `pulumi:"all"`
+	Exclude GetTelemetryDestinationWorkspacesExclude `pulumi:"exclude"`
+	Include GetTelemetryDestinationWorkspacesInclude `pulumi:"include"`
+}
+
+// GetTelemetryDestinationWorkspacesInput is an input type that accepts GetTelemetryDestinationWorkspacesArgs and GetTelemetryDestinationWorkspacesOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationWorkspacesInput` via:
+//
+//	GetTelemetryDestinationWorkspacesArgs{...}
+type GetTelemetryDestinationWorkspacesInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationWorkspacesOutput() GetTelemetryDestinationWorkspacesOutput
+	ToGetTelemetryDestinationWorkspacesOutputWithContext(context.Context) GetTelemetryDestinationWorkspacesOutput
+}
+
+type GetTelemetryDestinationWorkspacesArgs struct {
+	All     GetTelemetryDestinationWorkspacesAllInput     `pulumi:"all"`
+	Exclude GetTelemetryDestinationWorkspacesExcludeInput `pulumi:"exclude"`
+	Include GetTelemetryDestinationWorkspacesIncludeInput `pulumi:"include"`
+}
+
+func (GetTelemetryDestinationWorkspacesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationWorkspaces)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationWorkspacesArgs) ToGetTelemetryDestinationWorkspacesOutput() GetTelemetryDestinationWorkspacesOutput {
+	return i.ToGetTelemetryDestinationWorkspacesOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationWorkspacesArgs) ToGetTelemetryDestinationWorkspacesOutputWithContext(ctx context.Context) GetTelemetryDestinationWorkspacesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationWorkspacesOutput)
+}
+
+type GetTelemetryDestinationWorkspacesOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationWorkspacesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationWorkspaces)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationWorkspacesOutput) ToGetTelemetryDestinationWorkspacesOutput() GetTelemetryDestinationWorkspacesOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationWorkspacesOutput) ToGetTelemetryDestinationWorkspacesOutputWithContext(ctx context.Context) GetTelemetryDestinationWorkspacesOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationWorkspacesOutput) All() GetTelemetryDestinationWorkspacesAllOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationWorkspaces) GetTelemetryDestinationWorkspacesAll { return v.All }).(GetTelemetryDestinationWorkspacesAllOutput)
+}
+
+func (o GetTelemetryDestinationWorkspacesOutput) Exclude() GetTelemetryDestinationWorkspacesExcludeOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationWorkspaces) GetTelemetryDestinationWorkspacesExclude { return v.Exclude }).(GetTelemetryDestinationWorkspacesExcludeOutput)
+}
+
+func (o GetTelemetryDestinationWorkspacesOutput) Include() GetTelemetryDestinationWorkspacesIncludeOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationWorkspaces) GetTelemetryDestinationWorkspacesInclude { return v.Include }).(GetTelemetryDestinationWorkspacesIncludeOutput)
+}
+
+type GetTelemetryDestinationWorkspacesAll struct {
+}
+
+// GetTelemetryDestinationWorkspacesAllInput is an input type that accepts GetTelemetryDestinationWorkspacesAllArgs and GetTelemetryDestinationWorkspacesAllOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationWorkspacesAllInput` via:
+//
+//	GetTelemetryDestinationWorkspacesAllArgs{...}
+type GetTelemetryDestinationWorkspacesAllInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationWorkspacesAllOutput() GetTelemetryDestinationWorkspacesAllOutput
+	ToGetTelemetryDestinationWorkspacesAllOutputWithContext(context.Context) GetTelemetryDestinationWorkspacesAllOutput
+}
+
+type GetTelemetryDestinationWorkspacesAllArgs struct {
+}
+
+func (GetTelemetryDestinationWorkspacesAllArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationWorkspacesAll)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationWorkspacesAllArgs) ToGetTelemetryDestinationWorkspacesAllOutput() GetTelemetryDestinationWorkspacesAllOutput {
+	return i.ToGetTelemetryDestinationWorkspacesAllOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationWorkspacesAllArgs) ToGetTelemetryDestinationWorkspacesAllOutputWithContext(ctx context.Context) GetTelemetryDestinationWorkspacesAllOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationWorkspacesAllOutput)
+}
+
+type GetTelemetryDestinationWorkspacesAllOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationWorkspacesAllOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationWorkspacesAll)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationWorkspacesAllOutput) ToGetTelemetryDestinationWorkspacesAllOutput() GetTelemetryDestinationWorkspacesAllOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationWorkspacesAllOutput) ToGetTelemetryDestinationWorkspacesAllOutputWithContext(ctx context.Context) GetTelemetryDestinationWorkspacesAllOutput {
+	return o
+}
+
+type GetTelemetryDestinationWorkspacesExclude struct {
+}
+
+// GetTelemetryDestinationWorkspacesExcludeInput is an input type that accepts GetTelemetryDestinationWorkspacesExcludeArgs and GetTelemetryDestinationWorkspacesExcludeOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationWorkspacesExcludeInput` via:
+//
+//	GetTelemetryDestinationWorkspacesExcludeArgs{...}
+type GetTelemetryDestinationWorkspacesExcludeInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationWorkspacesExcludeOutput() GetTelemetryDestinationWorkspacesExcludeOutput
+	ToGetTelemetryDestinationWorkspacesExcludeOutputWithContext(context.Context) GetTelemetryDestinationWorkspacesExcludeOutput
+}
+
+type GetTelemetryDestinationWorkspacesExcludeArgs struct {
+}
+
+func (GetTelemetryDestinationWorkspacesExcludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationWorkspacesExclude)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationWorkspacesExcludeArgs) ToGetTelemetryDestinationWorkspacesExcludeOutput() GetTelemetryDestinationWorkspacesExcludeOutput {
+	return i.ToGetTelemetryDestinationWorkspacesExcludeOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationWorkspacesExcludeArgs) ToGetTelemetryDestinationWorkspacesExcludeOutputWithContext(ctx context.Context) GetTelemetryDestinationWorkspacesExcludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationWorkspacesExcludeOutput)
+}
+
+type GetTelemetryDestinationWorkspacesExcludeOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationWorkspacesExcludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationWorkspacesExclude)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationWorkspacesExcludeOutput) ToGetTelemetryDestinationWorkspacesExcludeOutput() GetTelemetryDestinationWorkspacesExcludeOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationWorkspacesExcludeOutput) ToGetTelemetryDestinationWorkspacesExcludeOutputWithContext(ctx context.Context) GetTelemetryDestinationWorkspacesExcludeOutput {
+	return o
+}
+
+type GetTelemetryDestinationWorkspacesInclude struct {
+}
+
+// GetTelemetryDestinationWorkspacesIncludeInput is an input type that accepts GetTelemetryDestinationWorkspacesIncludeArgs and GetTelemetryDestinationWorkspacesIncludeOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationWorkspacesIncludeInput` via:
+//
+//	GetTelemetryDestinationWorkspacesIncludeArgs{...}
+type GetTelemetryDestinationWorkspacesIncludeInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationWorkspacesIncludeOutput() GetTelemetryDestinationWorkspacesIncludeOutput
+	ToGetTelemetryDestinationWorkspacesIncludeOutputWithContext(context.Context) GetTelemetryDestinationWorkspacesIncludeOutput
+}
+
+type GetTelemetryDestinationWorkspacesIncludeArgs struct {
+}
+
+func (GetTelemetryDestinationWorkspacesIncludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationWorkspacesInclude)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationWorkspacesIncludeArgs) ToGetTelemetryDestinationWorkspacesIncludeOutput() GetTelemetryDestinationWorkspacesIncludeOutput {
+	return i.ToGetTelemetryDestinationWorkspacesIncludeOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationWorkspacesIncludeArgs) ToGetTelemetryDestinationWorkspacesIncludeOutputWithContext(ctx context.Context) GetTelemetryDestinationWorkspacesIncludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationWorkspacesIncludeOutput)
+}
+
+type GetTelemetryDestinationWorkspacesIncludeOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationWorkspacesIncludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationWorkspacesInclude)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationWorkspacesIncludeOutput) ToGetTelemetryDestinationWorkspacesIncludeOutput() GetTelemetryDestinationWorkspacesIncludeOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationWorkspacesIncludeOutput) ToGetTelemetryDestinationWorkspacesIncludeOutputWithContext(ctx context.Context) GetTelemetryDestinationWorkspacesIncludeOutput {
+	return o
+}
+
+type GetTelemetryDestinationsItem struct {
+	// Time the destination was created.
+	CreatedAt string `pulumi:"createdAt"`
+	// The most recent delivery results for this destination.
+	DeliveryHealth GetTelemetryDestinationsItemDeliveryHealth `pulumi:"deliveryHealth"`
+	// Human-readable name for the destination. Null when none was set.
+	DisplayName string `pulumi:"displayName"`
+	// The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
+	EndpointUrl string `pulumi:"endpointUrl"`
+	// Names of the registered request headers. Header values are write-only and are never returned.
+	HeaderNames []string `pulumi:"headerNames"`
+	// The unique ID of the destination (`tdst_...`).
+	Id string `pulumi:"id"`
+	// Whether the destination receives deliveries.
+	//
+	// Terraform does not change `state`. To enable a destination again after the API disables it, use the Console or the API. `terraform apply -replace` also gives an enabled destination, but it deletes the old one first, so export stops if the API refuses the new one.
+	State GetTelemetryDestinationsItemState `pulumi:"state"`
+	// The destination's settings for the traces it receives.
+	Traces GetTelemetryDestinationsItemTraces `pulumi:"traces"`
+	// Time of the last change to the destination's configuration or state. Changes to `deliveryHealth` don't change it.
+	//
+	// An update that sets a header value always changes it, even when the value is the same as before. Adding or removing a single workspace on the destination's list doesn't change it. An update that changes the list does.
+	UpdatedAt string `pulumi:"updatedAt"`
+	// Which of the organization's workspaces the destination covers.
+	Workspaces GetTelemetryDestinationsItemWorkspaces `pulumi:"workspaces"`
+}
+
+// GetTelemetryDestinationsItemInput is an input type that accepts GetTelemetryDestinationsItemArgs and GetTelemetryDestinationsItemOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemInput` via:
+//
+//	GetTelemetryDestinationsItemArgs{...}
+type GetTelemetryDestinationsItemInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemOutput() GetTelemetryDestinationsItemOutput
+	ToGetTelemetryDestinationsItemOutputWithContext(context.Context) GetTelemetryDestinationsItemOutput
+}
+
+type GetTelemetryDestinationsItemArgs struct {
+	// Time the destination was created.
+	CreatedAt pulumi.StringInput `pulumi:"createdAt"`
+	// The most recent delivery results for this destination.
+	DeliveryHealth GetTelemetryDestinationsItemDeliveryHealthInput `pulumi:"deliveryHealth"`
+	// Human-readable name for the destination. Null when none was set.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
+	EndpointUrl pulumi.StringInput `pulumi:"endpointUrl"`
+	// Names of the registered request headers. Header values are write-only and are never returned.
+	HeaderNames pulumi.StringArrayInput `pulumi:"headerNames"`
+	// The unique ID of the destination (`tdst_...`).
+	Id pulumi.StringInput `pulumi:"id"`
+	// Whether the destination receives deliveries.
+	//
+	// Terraform does not change `state`. To enable a destination again after the API disables it, use the Console or the API. `terraform apply -replace` also gives an enabled destination, but it deletes the old one first, so export stops if the API refuses the new one.
+	State GetTelemetryDestinationsItemStateInput `pulumi:"state"`
+	// The destination's settings for the traces it receives.
+	Traces GetTelemetryDestinationsItemTracesInput `pulumi:"traces"`
+	// Time of the last change to the destination's configuration or state. Changes to `deliveryHealth` don't change it.
+	//
+	// An update that sets a header value always changes it, even when the value is the same as before. Adding or removing a single workspace on the destination's list doesn't change it. An update that changes the list does.
+	UpdatedAt pulumi.StringInput `pulumi:"updatedAt"`
+	// Which of the organization's workspaces the destination covers.
+	Workspaces GetTelemetryDestinationsItemWorkspacesInput `pulumi:"workspaces"`
+}
+
+func (GetTelemetryDestinationsItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItem)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemArgs) ToGetTelemetryDestinationsItemOutput() GetTelemetryDestinationsItemOutput {
+	return i.ToGetTelemetryDestinationsItemOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemArgs) ToGetTelemetryDestinationsItemOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemOutput)
+}
+
+// GetTelemetryDestinationsItemArrayInput is an input type that accepts GetTelemetryDestinationsItemArray and GetTelemetryDestinationsItemArrayOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemArrayInput` via:
+//
+//	GetTelemetryDestinationsItemArray{ GetTelemetryDestinationsItemArgs{...} }
+type GetTelemetryDestinationsItemArrayInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemArrayOutput() GetTelemetryDestinationsItemArrayOutput
+	ToGetTelemetryDestinationsItemArrayOutputWithContext(context.Context) GetTelemetryDestinationsItemArrayOutput
+}
+
+type GetTelemetryDestinationsItemArray []GetTelemetryDestinationsItemInput
+
+func (GetTelemetryDestinationsItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTelemetryDestinationsItem)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemArray) ToGetTelemetryDestinationsItemArrayOutput() GetTelemetryDestinationsItemArrayOutput {
+	return i.ToGetTelemetryDestinationsItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemArray) ToGetTelemetryDestinationsItemArrayOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemArrayOutput)
+}
+
+type GetTelemetryDestinationsItemOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItem)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemOutput) ToGetTelemetryDestinationsItemOutput() GetTelemetryDestinationsItemOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemOutput) ToGetTelemetryDestinationsItemOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemOutput {
+	return o
+}
+
+// Time the destination was created.
+func (o GetTelemetryDestinationsItemOutput) CreatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) string { return v.CreatedAt }).(pulumi.StringOutput)
+}
+
+// The most recent delivery results for this destination.
+func (o GetTelemetryDestinationsItemOutput) DeliveryHealth() GetTelemetryDestinationsItemDeliveryHealthOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) GetTelemetryDestinationsItemDeliveryHealth {
+		return v.DeliveryHealth
+	}).(GetTelemetryDestinationsItemDeliveryHealthOutput)
+}
+
+// Human-readable name for the destination. Null when none was set.
+func (o GetTelemetryDestinationsItemOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// The base URL of the destination's OTLP/HTTP endpoint, exactly as registered.
+func (o GetTelemetryDestinationsItemOutput) EndpointUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) string { return v.EndpointUrl }).(pulumi.StringOutput)
+}
+
+// Names of the registered request headers. Header values are write-only and are never returned.
+func (o GetTelemetryDestinationsItemOutput) HeaderNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) []string { return v.HeaderNames }).(pulumi.StringArrayOutput)
+}
+
+// The unique ID of the destination (`tdst_...`).
+func (o GetTelemetryDestinationsItemOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether the destination receives deliveries.
+//
+// Terraform does not change `state`. To enable a destination again after the API disables it, use the Console or the API. `terraform apply -replace` also gives an enabled destination, but it deletes the old one first, so export stops if the API refuses the new one.
+func (o GetTelemetryDestinationsItemOutput) State() GetTelemetryDestinationsItemStateOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) GetTelemetryDestinationsItemState { return v.State }).(GetTelemetryDestinationsItemStateOutput)
+}
+
+// The destination's settings for the traces it receives.
+func (o GetTelemetryDestinationsItemOutput) Traces() GetTelemetryDestinationsItemTracesOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) GetTelemetryDestinationsItemTraces { return v.Traces }).(GetTelemetryDestinationsItemTracesOutput)
+}
+
+// Time of the last change to the destination's configuration or state. Changes to `deliveryHealth` don't change it.
+//
+// An update that sets a header value always changes it, even when the value is the same as before. Adding or removing a single workspace on the destination's list doesn't change it. An update that changes the list does.
+func (o GetTelemetryDestinationsItemOutput) UpdatedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) string { return v.UpdatedAt }).(pulumi.StringOutput)
+}
+
+// Which of the organization's workspaces the destination covers.
+func (o GetTelemetryDestinationsItemOutput) Workspaces() GetTelemetryDestinationsItemWorkspacesOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItem) GetTelemetryDestinationsItemWorkspaces { return v.Workspaces }).(GetTelemetryDestinationsItemWorkspacesOutput)
+}
+
+type GetTelemetryDestinationsItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetTelemetryDestinationsItem)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemArrayOutput) ToGetTelemetryDestinationsItemArrayOutput() GetTelemetryDestinationsItemArrayOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemArrayOutput) ToGetTelemetryDestinationsItemArrayOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemArrayOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemArrayOutput) Index(i pulumi.IntInput) GetTelemetryDestinationsItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetTelemetryDestinationsItem {
+		return vs[0].([]GetTelemetryDestinationsItem)[vs[1].(int)]
+	}).(GetTelemetryDestinationsItemOutput)
+}
+
+type GetTelemetryDestinationsItemDeliveryHealth struct {
+	// The most recent results of the deliveries of spans to this destination.
+	Traces GetTelemetryDestinationsItemDeliveryHealthTraces `pulumi:"traces"`
+}
+
+// GetTelemetryDestinationsItemDeliveryHealthInput is an input type that accepts GetTelemetryDestinationsItemDeliveryHealthArgs and GetTelemetryDestinationsItemDeliveryHealthOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemDeliveryHealthInput` via:
+//
+//	GetTelemetryDestinationsItemDeliveryHealthArgs{...}
+type GetTelemetryDestinationsItemDeliveryHealthInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemDeliveryHealthOutput() GetTelemetryDestinationsItemDeliveryHealthOutput
+	ToGetTelemetryDestinationsItemDeliveryHealthOutputWithContext(context.Context) GetTelemetryDestinationsItemDeliveryHealthOutput
+}
+
+type GetTelemetryDestinationsItemDeliveryHealthArgs struct {
+	// The most recent results of the deliveries of spans to this destination.
+	Traces GetTelemetryDestinationsItemDeliveryHealthTracesInput `pulumi:"traces"`
+}
+
+func (GetTelemetryDestinationsItemDeliveryHealthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemDeliveryHealth)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemDeliveryHealthArgs) ToGetTelemetryDestinationsItemDeliveryHealthOutput() GetTelemetryDestinationsItemDeliveryHealthOutput {
+	return i.ToGetTelemetryDestinationsItemDeliveryHealthOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemDeliveryHealthArgs) ToGetTelemetryDestinationsItemDeliveryHealthOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemDeliveryHealthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemDeliveryHealthOutput)
+}
+
+type GetTelemetryDestinationsItemDeliveryHealthOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemDeliveryHealthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemDeliveryHealth)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemDeliveryHealthOutput) ToGetTelemetryDestinationsItemDeliveryHealthOutput() GetTelemetryDestinationsItemDeliveryHealthOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemDeliveryHealthOutput) ToGetTelemetryDestinationsItemDeliveryHealthOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemDeliveryHealthOutput {
+	return o
+}
+
+// The most recent results of the deliveries of spans to this destination.
+func (o GetTelemetryDestinationsItemDeliveryHealthOutput) Traces() GetTelemetryDestinationsItemDeliveryHealthTracesOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemDeliveryHealth) GetTelemetryDestinationsItemDeliveryHealthTraces {
+		return v.Traces
+	}).(GetTelemetryDestinationsItemDeliveryHealthTracesOutput)
+}
+
+type GetTelemetryDestinationsItemDeliveryHealthTraces struct {
+	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+	LastError string `pulumi:"lastError"`
+	// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+	LastErrorAt string `pulumi:"lastErrorAt"`
+	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+	LastSuccessAt string `pulumi:"lastSuccessAt"`
+}
+
+// GetTelemetryDestinationsItemDeliveryHealthTracesInput is an input type that accepts GetTelemetryDestinationsItemDeliveryHealthTracesArgs and GetTelemetryDestinationsItemDeliveryHealthTracesOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemDeliveryHealthTracesInput` via:
+//
+//	GetTelemetryDestinationsItemDeliveryHealthTracesArgs{...}
+type GetTelemetryDestinationsItemDeliveryHealthTracesInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemDeliveryHealthTracesOutput() GetTelemetryDestinationsItemDeliveryHealthTracesOutput
+	ToGetTelemetryDestinationsItemDeliveryHealthTracesOutputWithContext(context.Context) GetTelemetryDestinationsItemDeliveryHealthTracesOutput
+}
+
+type GetTelemetryDestinationsItemDeliveryHealthTracesArgs struct {
+	// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+	LastError pulumi.StringInput `pulumi:"lastError"`
+	// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+	LastErrorAt pulumi.StringInput `pulumi:"lastErrorAt"`
+	// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+	LastSuccessAt pulumi.StringInput `pulumi:"lastSuccessAt"`
+}
+
+func (GetTelemetryDestinationsItemDeliveryHealthTracesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemDeliveryHealthTraces)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemDeliveryHealthTracesArgs) ToGetTelemetryDestinationsItemDeliveryHealthTracesOutput() GetTelemetryDestinationsItemDeliveryHealthTracesOutput {
+	return i.ToGetTelemetryDestinationsItemDeliveryHealthTracesOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemDeliveryHealthTracesArgs) ToGetTelemetryDestinationsItemDeliveryHealthTracesOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemDeliveryHealthTracesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemDeliveryHealthTracesOutput)
+}
+
+type GetTelemetryDestinationsItemDeliveryHealthTracesOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemDeliveryHealthTracesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemDeliveryHealthTraces)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemDeliveryHealthTracesOutput) ToGetTelemetryDestinationsItemDeliveryHealthTracesOutput() GetTelemetryDestinationsItemDeliveryHealthTracesOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemDeliveryHealthTracesOutput) ToGetTelemetryDestinationsItemDeliveryHealthTracesOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemDeliveryHealthTracesOutput {
+	return o
+}
+
+// A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+func (o GetTelemetryDestinationsItemDeliveryHealthTracesOutput) LastError() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemDeliveryHealthTraces) string { return v.LastError }).(pulumi.StringOutput)
+}
+
+// Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+func (o GetTelemetryDestinationsItemDeliveryHealthTracesOutput) LastErrorAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemDeliveryHealthTraces) string { return v.LastErrorAt }).(pulumi.StringOutput)
+}
+
+// Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+func (o GetTelemetryDestinationsItemDeliveryHealthTracesOutput) LastSuccessAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemDeliveryHealthTraces) string { return v.LastSuccessAt }).(pulumi.StringOutput)
+}
+
+type GetTelemetryDestinationsItemState struct {
+	Disabled GetTelemetryDestinationsItemStateDisabled `pulumi:"disabled"`
+	Enabled  GetTelemetryDestinationsItemStateEnabled  `pulumi:"enabled"`
+}
+
+// GetTelemetryDestinationsItemStateInput is an input type that accepts GetTelemetryDestinationsItemStateArgs and GetTelemetryDestinationsItemStateOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemStateInput` via:
+//
+//	GetTelemetryDestinationsItemStateArgs{...}
+type GetTelemetryDestinationsItemStateInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemStateOutput() GetTelemetryDestinationsItemStateOutput
+	ToGetTelemetryDestinationsItemStateOutputWithContext(context.Context) GetTelemetryDestinationsItemStateOutput
+}
+
+type GetTelemetryDestinationsItemStateArgs struct {
+	Disabled GetTelemetryDestinationsItemStateDisabledInput `pulumi:"disabled"`
+	Enabled  GetTelemetryDestinationsItemStateEnabledInput  `pulumi:"enabled"`
+}
+
+func (GetTelemetryDestinationsItemStateArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemState)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemStateArgs) ToGetTelemetryDestinationsItemStateOutput() GetTelemetryDestinationsItemStateOutput {
+	return i.ToGetTelemetryDestinationsItemStateOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemStateArgs) ToGetTelemetryDestinationsItemStateOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemStateOutput)
+}
+
+type GetTelemetryDestinationsItemStateOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemStateOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemState)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemStateOutput) ToGetTelemetryDestinationsItemStateOutput() GetTelemetryDestinationsItemStateOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateOutput) ToGetTelemetryDestinationsItemStateOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateOutput) Disabled() GetTelemetryDestinationsItemStateDisabledOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemState) GetTelemetryDestinationsItemStateDisabled { return v.Disabled }).(GetTelemetryDestinationsItemStateDisabledOutput)
+}
+
+func (o GetTelemetryDestinationsItemStateOutput) Enabled() GetTelemetryDestinationsItemStateEnabledOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemState) GetTelemetryDestinationsItemStateEnabled { return v.Enabled }).(GetTelemetryDestinationsItemStateEnabledOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabled struct {
+	// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+	Reason GetTelemetryDestinationsItemStateDisabledReason `pulumi:"reason"`
+}
+
+// GetTelemetryDestinationsItemStateDisabledInput is an input type that accepts GetTelemetryDestinationsItemStateDisabledArgs and GetTelemetryDestinationsItemStateDisabledOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemStateDisabledInput` via:
+//
+//	GetTelemetryDestinationsItemStateDisabledArgs{...}
+type GetTelemetryDestinationsItemStateDisabledInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemStateDisabledOutput() GetTelemetryDestinationsItemStateDisabledOutput
+	ToGetTelemetryDestinationsItemStateDisabledOutputWithContext(context.Context) GetTelemetryDestinationsItemStateDisabledOutput
+}
+
+type GetTelemetryDestinationsItemStateDisabledArgs struct {
+	// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+	Reason GetTelemetryDestinationsItemStateDisabledReasonInput `pulumi:"reason"`
+}
+
+func (GetTelemetryDestinationsItemStateDisabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabled)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledArgs) ToGetTelemetryDestinationsItemStateDisabledOutput() GetTelemetryDestinationsItemStateDisabledOutput {
+	return i.ToGetTelemetryDestinationsItemStateDisabledOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledArgs) ToGetTelemetryDestinationsItemStateDisabledOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemStateDisabledOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabledOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemStateDisabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabled)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledOutput) ToGetTelemetryDestinationsItemStateDisabledOutput() GetTelemetryDestinationsItemStateDisabledOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledOutput) ToGetTelemetryDestinationsItemStateDisabledOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledOutput {
+	return o
+}
+
+// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+func (o GetTelemetryDestinationsItemStateDisabledOutput) Reason() GetTelemetryDestinationsItemStateDisabledReasonOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemStateDisabled) GetTelemetryDestinationsItemStateDisabledReason {
+		return v.Reason
+	}).(GetTelemetryDestinationsItemStateDisabledReasonOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabledReason struct {
+	Caller           GetTelemetryDestinationsItemStateDisabledReasonCaller           `pulumi:"caller"`
+	InvalidAddress   GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress   `pulumi:"invalidAddress"`
+	Redirect         GetTelemetryDestinationsItemStateDisabledReasonRedirect         `pulumi:"redirect"`
+	SustainedFailure GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure `pulumi:"sustainedFailure"`
+}
+
+// GetTelemetryDestinationsItemStateDisabledReasonInput is an input type that accepts GetTelemetryDestinationsItemStateDisabledReasonArgs and GetTelemetryDestinationsItemStateDisabledReasonOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemStateDisabledReasonInput` via:
+//
+//	GetTelemetryDestinationsItemStateDisabledReasonArgs{...}
+type GetTelemetryDestinationsItemStateDisabledReasonInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemStateDisabledReasonOutput() GetTelemetryDestinationsItemStateDisabledReasonOutput
+	ToGetTelemetryDestinationsItemStateDisabledReasonOutputWithContext(context.Context) GetTelemetryDestinationsItemStateDisabledReasonOutput
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonArgs struct {
+	Caller           GetTelemetryDestinationsItemStateDisabledReasonCallerInput           `pulumi:"caller"`
+	InvalidAddress   GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressInput   `pulumi:"invalidAddress"`
+	Redirect         GetTelemetryDestinationsItemStateDisabledReasonRedirectInput         `pulumi:"redirect"`
+	SustainedFailure GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureInput `pulumi:"sustainedFailure"`
+}
+
+func (GetTelemetryDestinationsItemStateDisabledReasonArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReason)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonArgs) ToGetTelemetryDestinationsItemStateDisabledReasonOutput() GetTelemetryDestinationsItemStateDisabledReasonOutput {
+	return i.ToGetTelemetryDestinationsItemStateDisabledReasonOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonArgs) ToGetTelemetryDestinationsItemStateDisabledReasonOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemStateDisabledReasonOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemStateDisabledReasonOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReason)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonOutput) ToGetTelemetryDestinationsItemStateDisabledReasonOutput() GetTelemetryDestinationsItemStateDisabledReasonOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonOutput) ToGetTelemetryDestinationsItemStateDisabledReasonOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonOutput) Caller() GetTelemetryDestinationsItemStateDisabledReasonCallerOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemStateDisabledReason) GetTelemetryDestinationsItemStateDisabledReasonCaller {
+		return v.Caller
+	}).(GetTelemetryDestinationsItemStateDisabledReasonCallerOutput)
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonOutput) InvalidAddress() GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemStateDisabledReason) GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress {
+		return v.InvalidAddress
+	}).(GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput)
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonOutput) Redirect() GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemStateDisabledReason) GetTelemetryDestinationsItemStateDisabledReasonRedirect {
+		return v.Redirect
+	}).(GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput)
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonOutput) SustainedFailure() GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemStateDisabledReason) GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure {
+		return v.SustainedFailure
+	}).(GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonCaller struct {
+}
+
+// GetTelemetryDestinationsItemStateDisabledReasonCallerInput is an input type that accepts GetTelemetryDestinationsItemStateDisabledReasonCallerArgs and GetTelemetryDestinationsItemStateDisabledReasonCallerOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemStateDisabledReasonCallerInput` via:
+//
+//	GetTelemetryDestinationsItemStateDisabledReasonCallerArgs{...}
+type GetTelemetryDestinationsItemStateDisabledReasonCallerInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemStateDisabledReasonCallerOutput() GetTelemetryDestinationsItemStateDisabledReasonCallerOutput
+	ToGetTelemetryDestinationsItemStateDisabledReasonCallerOutputWithContext(context.Context) GetTelemetryDestinationsItemStateDisabledReasonCallerOutput
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonCallerArgs struct {
+}
+
+func (GetTelemetryDestinationsItemStateDisabledReasonCallerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonCaller)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonCallerArgs) ToGetTelemetryDestinationsItemStateDisabledReasonCallerOutput() GetTelemetryDestinationsItemStateDisabledReasonCallerOutput {
+	return i.ToGetTelemetryDestinationsItemStateDisabledReasonCallerOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonCallerArgs) ToGetTelemetryDestinationsItemStateDisabledReasonCallerOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonCallerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemStateDisabledReasonCallerOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonCallerOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemStateDisabledReasonCallerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonCaller)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonCallerOutput) ToGetTelemetryDestinationsItemStateDisabledReasonCallerOutput() GetTelemetryDestinationsItemStateDisabledReasonCallerOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonCallerOutput) ToGetTelemetryDestinationsItemStateDisabledReasonCallerOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonCallerOutput {
+	return o
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress struct {
+}
+
+// GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressInput is an input type that accepts GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressArgs and GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressInput` via:
+//
+//	GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressArgs{...}
+type GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput() GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput
+	ToGetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutputWithContext(context.Context) GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressArgs struct {
+}
+
+func (GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressArgs) ToGetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput() GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput {
+	return i.ToGetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressArgs) ToGetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonInvalidAddress)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput) ToGetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput() GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput) ToGetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput {
+	return o
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonRedirect struct {
+}
+
+// GetTelemetryDestinationsItemStateDisabledReasonRedirectInput is an input type that accepts GetTelemetryDestinationsItemStateDisabledReasonRedirectArgs and GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemStateDisabledReasonRedirectInput` via:
+//
+//	GetTelemetryDestinationsItemStateDisabledReasonRedirectArgs{...}
+type GetTelemetryDestinationsItemStateDisabledReasonRedirectInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemStateDisabledReasonRedirectOutput() GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput
+	ToGetTelemetryDestinationsItemStateDisabledReasonRedirectOutputWithContext(context.Context) GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonRedirectArgs struct {
+}
+
+func (GetTelemetryDestinationsItemStateDisabledReasonRedirectArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonRedirect)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonRedirectArgs) ToGetTelemetryDestinationsItemStateDisabledReasonRedirectOutput() GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput {
+	return i.ToGetTelemetryDestinationsItemStateDisabledReasonRedirectOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonRedirectArgs) ToGetTelemetryDestinationsItemStateDisabledReasonRedirectOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonRedirect)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput) ToGetTelemetryDestinationsItemStateDisabledReasonRedirectOutput() GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput) ToGetTelemetryDestinationsItemStateDisabledReasonRedirectOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput {
+	return o
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure struct {
+}
+
+// GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureInput is an input type that accepts GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureArgs and GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureInput` via:
+//
+//	GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureArgs{...}
+type GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput() GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput
+	ToGetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutputWithContext(context.Context) GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureArgs struct {
+}
+
+func (GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureArgs) ToGetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput() GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput {
+	return i.ToGetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureArgs) ToGetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput)
+}
+
+type GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonSustainedFailure)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput) ToGetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput() GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput) ToGetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput {
+	return o
+}
+
+type GetTelemetryDestinationsItemStateEnabled struct {
+}
+
+// GetTelemetryDestinationsItemStateEnabledInput is an input type that accepts GetTelemetryDestinationsItemStateEnabledArgs and GetTelemetryDestinationsItemStateEnabledOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemStateEnabledInput` via:
+//
+//	GetTelemetryDestinationsItemStateEnabledArgs{...}
+type GetTelemetryDestinationsItemStateEnabledInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemStateEnabledOutput() GetTelemetryDestinationsItemStateEnabledOutput
+	ToGetTelemetryDestinationsItemStateEnabledOutputWithContext(context.Context) GetTelemetryDestinationsItemStateEnabledOutput
+}
+
+type GetTelemetryDestinationsItemStateEnabledArgs struct {
+}
+
+func (GetTelemetryDestinationsItemStateEnabledArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateEnabled)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemStateEnabledArgs) ToGetTelemetryDestinationsItemStateEnabledOutput() GetTelemetryDestinationsItemStateEnabledOutput {
+	return i.ToGetTelemetryDestinationsItemStateEnabledOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemStateEnabledArgs) ToGetTelemetryDestinationsItemStateEnabledOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateEnabledOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemStateEnabledOutput)
+}
+
+type GetTelemetryDestinationsItemStateEnabledOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemStateEnabledOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemStateEnabled)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemStateEnabledOutput) ToGetTelemetryDestinationsItemStateEnabledOutput() GetTelemetryDestinationsItemStateEnabledOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemStateEnabledOutput) ToGetTelemetryDestinationsItemStateEnabledOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemStateEnabledOutput {
+	return o
+}
+
+type GetTelemetryDestinationsItemTraces struct {
+	// What the exported spans contain.
+	// Available values: "metadataOnly", "content".
+	ContentMode string `pulumi:"contentMode"`
+	// Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+	Enabled bool `pulumi:"enabled"`
+	// The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+	EndpointUrl string `pulumi:"endpointUrl"`
+	// The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+	//
+	// Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
+	MaxContentBytes int `pulumi:"maxContentBytes"`
+}
+
+// GetTelemetryDestinationsItemTracesInput is an input type that accepts GetTelemetryDestinationsItemTracesArgs and GetTelemetryDestinationsItemTracesOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemTracesInput` via:
+//
+//	GetTelemetryDestinationsItemTracesArgs{...}
+type GetTelemetryDestinationsItemTracesInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemTracesOutput() GetTelemetryDestinationsItemTracesOutput
+	ToGetTelemetryDestinationsItemTracesOutputWithContext(context.Context) GetTelemetryDestinationsItemTracesOutput
+}
+
+type GetTelemetryDestinationsItemTracesArgs struct {
+	// What the exported spans contain.
+	// Available values: "metadataOnly", "content".
+	ContentMode pulumi.StringInput `pulumi:"contentMode"`
+	// Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+	EndpointUrl pulumi.StringInput `pulumi:"endpointUrl"`
+	// The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+	//
+	// Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
+	MaxContentBytes pulumi.IntInput `pulumi:"maxContentBytes"`
+}
+
+func (GetTelemetryDestinationsItemTracesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemTraces)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemTracesArgs) ToGetTelemetryDestinationsItemTracesOutput() GetTelemetryDestinationsItemTracesOutput {
+	return i.ToGetTelemetryDestinationsItemTracesOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemTracesArgs) ToGetTelemetryDestinationsItemTracesOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemTracesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemTracesOutput)
+}
+
+type GetTelemetryDestinationsItemTracesOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemTracesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemTraces)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemTracesOutput) ToGetTelemetryDestinationsItemTracesOutput() GetTelemetryDestinationsItemTracesOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemTracesOutput) ToGetTelemetryDestinationsItemTracesOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemTracesOutput {
+	return o
+}
+
+// What the exported spans contain.
+// Available values: "metadataOnly", "content".
+func (o GetTelemetryDestinationsItemTracesOutput) ContentMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemTraces) string { return v.ContentMode }).(pulumi.StringOutput)
+}
+
+// Whether the destination receives traces. A destination whose `enabled` is false keeps its other settings.
+func (o GetTelemetryDestinationsItemTracesOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemTraces) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
+func (o GetTelemetryDestinationsItemTracesOutput) EndpointUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemTraces) string { return v.EndpointUrl }).(pulumi.StringOutput)
+}
+
+// The most bytes of content that one exported span can contain, or `null` if only the API's maximum applies.
+//
+// Content means model prompts and responses, and tool inputs and outputs. The API shortens longer content to this size before it delivers the span. A destination whose `contentMode` is `metadataOnly` keeps this value. It applies once `contentMode` is `content`.
+func (o GetTelemetryDestinationsItemTracesOutput) MaxContentBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemTraces) int { return v.MaxContentBytes }).(pulumi.IntOutput)
+}
+
+type GetTelemetryDestinationsItemWorkspaces struct {
+	All     GetTelemetryDestinationsItemWorkspacesAll     `pulumi:"all"`
+	Exclude GetTelemetryDestinationsItemWorkspacesExclude `pulumi:"exclude"`
+	Include GetTelemetryDestinationsItemWorkspacesInclude `pulumi:"include"`
+}
+
+// GetTelemetryDestinationsItemWorkspacesInput is an input type that accepts GetTelemetryDestinationsItemWorkspacesArgs and GetTelemetryDestinationsItemWorkspacesOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemWorkspacesInput` via:
+//
+//	GetTelemetryDestinationsItemWorkspacesArgs{...}
+type GetTelemetryDestinationsItemWorkspacesInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemWorkspacesOutput() GetTelemetryDestinationsItemWorkspacesOutput
+	ToGetTelemetryDestinationsItemWorkspacesOutputWithContext(context.Context) GetTelemetryDestinationsItemWorkspacesOutput
+}
+
+type GetTelemetryDestinationsItemWorkspacesArgs struct {
+	All     GetTelemetryDestinationsItemWorkspacesAllInput     `pulumi:"all"`
+	Exclude GetTelemetryDestinationsItemWorkspacesExcludeInput `pulumi:"exclude"`
+	Include GetTelemetryDestinationsItemWorkspacesIncludeInput `pulumi:"include"`
+}
+
+func (GetTelemetryDestinationsItemWorkspacesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemWorkspaces)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemWorkspacesArgs) ToGetTelemetryDestinationsItemWorkspacesOutput() GetTelemetryDestinationsItemWorkspacesOutput {
+	return i.ToGetTelemetryDestinationsItemWorkspacesOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemWorkspacesArgs) ToGetTelemetryDestinationsItemWorkspacesOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemWorkspacesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemWorkspacesOutput)
+}
+
+type GetTelemetryDestinationsItemWorkspacesOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemWorkspacesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemWorkspaces)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesOutput) ToGetTelemetryDestinationsItemWorkspacesOutput() GetTelemetryDestinationsItemWorkspacesOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesOutput) ToGetTelemetryDestinationsItemWorkspacesOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemWorkspacesOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesOutput) All() GetTelemetryDestinationsItemWorkspacesAllOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemWorkspaces) GetTelemetryDestinationsItemWorkspacesAll { return v.All }).(GetTelemetryDestinationsItemWorkspacesAllOutput)
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesOutput) Exclude() GetTelemetryDestinationsItemWorkspacesExcludeOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemWorkspaces) GetTelemetryDestinationsItemWorkspacesExclude {
+		return v.Exclude
+	}).(GetTelemetryDestinationsItemWorkspacesExcludeOutput)
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesOutput) Include() GetTelemetryDestinationsItemWorkspacesIncludeOutput {
+	return o.ApplyT(func(v GetTelemetryDestinationsItemWorkspaces) GetTelemetryDestinationsItemWorkspacesInclude {
+		return v.Include
+	}).(GetTelemetryDestinationsItemWorkspacesIncludeOutput)
+}
+
+type GetTelemetryDestinationsItemWorkspacesAll struct {
+}
+
+// GetTelemetryDestinationsItemWorkspacesAllInput is an input type that accepts GetTelemetryDestinationsItemWorkspacesAllArgs and GetTelemetryDestinationsItemWorkspacesAllOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemWorkspacesAllInput` via:
+//
+//	GetTelemetryDestinationsItemWorkspacesAllArgs{...}
+type GetTelemetryDestinationsItemWorkspacesAllInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemWorkspacesAllOutput() GetTelemetryDestinationsItemWorkspacesAllOutput
+	ToGetTelemetryDestinationsItemWorkspacesAllOutputWithContext(context.Context) GetTelemetryDestinationsItemWorkspacesAllOutput
+}
+
+type GetTelemetryDestinationsItemWorkspacesAllArgs struct {
+}
+
+func (GetTelemetryDestinationsItemWorkspacesAllArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesAll)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemWorkspacesAllArgs) ToGetTelemetryDestinationsItemWorkspacesAllOutput() GetTelemetryDestinationsItemWorkspacesAllOutput {
+	return i.ToGetTelemetryDestinationsItemWorkspacesAllOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemWorkspacesAllArgs) ToGetTelemetryDestinationsItemWorkspacesAllOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemWorkspacesAllOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemWorkspacesAllOutput)
+}
+
+type GetTelemetryDestinationsItemWorkspacesAllOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemWorkspacesAllOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesAll)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesAllOutput) ToGetTelemetryDestinationsItemWorkspacesAllOutput() GetTelemetryDestinationsItemWorkspacesAllOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesAllOutput) ToGetTelemetryDestinationsItemWorkspacesAllOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemWorkspacesAllOutput {
+	return o
+}
+
+type GetTelemetryDestinationsItemWorkspacesExclude struct {
+}
+
+// GetTelemetryDestinationsItemWorkspacesExcludeInput is an input type that accepts GetTelemetryDestinationsItemWorkspacesExcludeArgs and GetTelemetryDestinationsItemWorkspacesExcludeOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemWorkspacesExcludeInput` via:
+//
+//	GetTelemetryDestinationsItemWorkspacesExcludeArgs{...}
+type GetTelemetryDestinationsItemWorkspacesExcludeInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemWorkspacesExcludeOutput() GetTelemetryDestinationsItemWorkspacesExcludeOutput
+	ToGetTelemetryDestinationsItemWorkspacesExcludeOutputWithContext(context.Context) GetTelemetryDestinationsItemWorkspacesExcludeOutput
+}
+
+type GetTelemetryDestinationsItemWorkspacesExcludeArgs struct {
+}
+
+func (GetTelemetryDestinationsItemWorkspacesExcludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesExclude)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemWorkspacesExcludeArgs) ToGetTelemetryDestinationsItemWorkspacesExcludeOutput() GetTelemetryDestinationsItemWorkspacesExcludeOutput {
+	return i.ToGetTelemetryDestinationsItemWorkspacesExcludeOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemWorkspacesExcludeArgs) ToGetTelemetryDestinationsItemWorkspacesExcludeOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemWorkspacesExcludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemWorkspacesExcludeOutput)
+}
+
+type GetTelemetryDestinationsItemWorkspacesExcludeOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemWorkspacesExcludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesExclude)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesExcludeOutput) ToGetTelemetryDestinationsItemWorkspacesExcludeOutput() GetTelemetryDestinationsItemWorkspacesExcludeOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesExcludeOutput) ToGetTelemetryDestinationsItemWorkspacesExcludeOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemWorkspacesExcludeOutput {
+	return o
+}
+
+type GetTelemetryDestinationsItemWorkspacesInclude struct {
+}
+
+// GetTelemetryDestinationsItemWorkspacesIncludeInput is an input type that accepts GetTelemetryDestinationsItemWorkspacesIncludeArgs and GetTelemetryDestinationsItemWorkspacesIncludeOutput values.
+// You can construct a concrete instance of `GetTelemetryDestinationsItemWorkspacesIncludeInput` via:
+//
+//	GetTelemetryDestinationsItemWorkspacesIncludeArgs{...}
+type GetTelemetryDestinationsItemWorkspacesIncludeInput interface {
+	pulumi.Input
+
+	ToGetTelemetryDestinationsItemWorkspacesIncludeOutput() GetTelemetryDestinationsItemWorkspacesIncludeOutput
+	ToGetTelemetryDestinationsItemWorkspacesIncludeOutputWithContext(context.Context) GetTelemetryDestinationsItemWorkspacesIncludeOutput
+}
+
+type GetTelemetryDestinationsItemWorkspacesIncludeArgs struct {
+}
+
+func (GetTelemetryDestinationsItemWorkspacesIncludeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesInclude)(nil)).Elem()
+}
+
+func (i GetTelemetryDestinationsItemWorkspacesIncludeArgs) ToGetTelemetryDestinationsItemWorkspacesIncludeOutput() GetTelemetryDestinationsItemWorkspacesIncludeOutput {
+	return i.ToGetTelemetryDestinationsItemWorkspacesIncludeOutputWithContext(context.Background())
+}
+
+func (i GetTelemetryDestinationsItemWorkspacesIncludeArgs) ToGetTelemetryDestinationsItemWorkspacesIncludeOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemWorkspacesIncludeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetTelemetryDestinationsItemWorkspacesIncludeOutput)
+}
+
+type GetTelemetryDestinationsItemWorkspacesIncludeOutput struct{ *pulumi.OutputState }
+
+func (GetTelemetryDestinationsItemWorkspacesIncludeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesInclude)(nil)).Elem()
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesIncludeOutput) ToGetTelemetryDestinationsItemWorkspacesIncludeOutput() GetTelemetryDestinationsItemWorkspacesIncludeOutput {
+	return o
+}
+
+func (o GetTelemetryDestinationsItemWorkspacesIncludeOutput) ToGetTelemetryDestinationsItemWorkspacesIncludeOutputWithContext(ctx context.Context) GetTelemetryDestinationsItemWorkspacesIncludeOutput {
+	return o
 }
 
 type GetWorkspaceDataResidency struct {
@@ -9727,8 +15173,7 @@ type GetWorkspaceRateLimitsItemLimit struct {
 	// The organization-level value for the same limiter type, for reference. `null` when the organization has no limit configured for this limiter type.
 	OrgLimit int `pulumi:"orgLimit"`
 	// Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-	// Available values: "workspace", "organization".
-	Source string `pulumi:"source"`
+	Source GetWorkspaceRateLimitsItemLimitSource `pulumi:"source"`
 	// The limiter type (for example, `requestsPerMinute` or `inputTokensPerMinuteCacheAware`).
 	Type string `pulumi:"type"`
 	// The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
@@ -9750,8 +15195,7 @@ type GetWorkspaceRateLimitsItemLimitArgs struct {
 	// The organization-level value for the same limiter type, for reference. `null` when the organization has no limit configured for this limiter type.
 	OrgLimit pulumi.IntInput `pulumi:"orgLimit"`
 	// Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-	// Available values: "workspace", "organization".
-	Source pulumi.StringInput `pulumi:"source"`
+	Source GetWorkspaceRateLimitsItemLimitSourceInput `pulumi:"source"`
 	// The limiter type (for example, `requestsPerMinute` or `inputTokensPerMinuteCacheAware`).
 	Type pulumi.StringInput `pulumi:"type"`
 	// The workspace's value for this limiter type: the workspace-level override when `source.type` is `workspace`, otherwise the organization's value.
@@ -9815,9 +15259,8 @@ func (o GetWorkspaceRateLimitsItemLimitOutput) OrgLimit() pulumi.IntOutput {
 }
 
 // Where `value` comes from. `organization` values are listed only when `includeInherited` is `true`, and then `value` equals `orgLimit`.
-// Available values: "workspace", "organization".
-func (o GetWorkspaceRateLimitsItemLimitOutput) Source() pulumi.StringOutput {
-	return o.ApplyT(func(v GetWorkspaceRateLimitsItemLimit) string { return v.Source }).(pulumi.StringOutput)
+func (o GetWorkspaceRateLimitsItemLimitOutput) Source() GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return o.ApplyT(func(v GetWorkspaceRateLimitsItemLimit) GetWorkspaceRateLimitsItemLimitSource { return v.Source }).(GetWorkspaceRateLimitsItemLimitSourceOutput)
 }
 
 // The limiter type (for example, `requestsPerMinute` or `inputTokensPerMinuteCacheAware`).
@@ -9848,6 +15291,157 @@ func (o GetWorkspaceRateLimitsItemLimitArrayOutput) Index(i pulumi.IntInput) Get
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetWorkspaceRateLimitsItemLimit {
 		return vs[0].([]GetWorkspaceRateLimitsItemLimit)[vs[1].(int)]
 	}).(GetWorkspaceRateLimitsItemLimitOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSource struct {
+	// Always `organization`: no workspace-level override is stored, so the organization's value applies.
+	Organization GetWorkspaceRateLimitsItemLimitSourceOrganization `pulumi:"organization"`
+	// Always `workspace`: a workspace-level override is stored.
+	Workspace GetWorkspaceRateLimitsItemLimitSourceWorkspace `pulumi:"workspace"`
+}
+
+// GetWorkspaceRateLimitsItemLimitSourceInput is an input type that accepts GetWorkspaceRateLimitsItemLimitSourceArgs and GetWorkspaceRateLimitsItemLimitSourceOutput values.
+// You can construct a concrete instance of `GetWorkspaceRateLimitsItemLimitSourceInput` via:
+//
+//	GetWorkspaceRateLimitsItemLimitSourceArgs{...}
+type GetWorkspaceRateLimitsItemLimitSourceInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRateLimitsItemLimitSourceOutput() GetWorkspaceRateLimitsItemLimitSourceOutput
+	ToGetWorkspaceRateLimitsItemLimitSourceOutputWithContext(context.Context) GetWorkspaceRateLimitsItemLimitSourceOutput
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceArgs struct {
+	// Always `organization`: no workspace-level override is stored, so the organization's value applies.
+	Organization GetWorkspaceRateLimitsItemLimitSourceOrganizationInput `pulumi:"organization"`
+	// Always `workspace`: a workspace-level override is stored.
+	Workspace GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput `pulumi:"workspace"`
+}
+
+func (GetWorkspaceRateLimitsItemLimitSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSource)(nil)).Elem()
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceArgs) ToGetWorkspaceRateLimitsItemLimitSourceOutput() GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return i.ToGetWorkspaceRateLimitsItemLimitSourceOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceArgs) ToGetWorkspaceRateLimitsItemLimitSourceOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRateLimitsItemLimitSourceOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRateLimitsItemLimitSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSource)(nil)).Elem()
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceOutput) ToGetWorkspaceRateLimitsItemLimitSourceOutput() GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return o
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceOutput) ToGetWorkspaceRateLimitsItemLimitSourceOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceOutput {
+	return o
+}
+
+// Always `organization`: no workspace-level override is stored, so the organization's value applies.
+func (o GetWorkspaceRateLimitsItemLimitSourceOutput) Organization() GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return o.ApplyT(func(v GetWorkspaceRateLimitsItemLimitSource) GetWorkspaceRateLimitsItemLimitSourceOrganization {
+		return v.Organization
+	}).(GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput)
+}
+
+// Always `workspace`: a workspace-level override is stored.
+func (o GetWorkspaceRateLimitsItemLimitSourceOutput) Workspace() GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return o.ApplyT(func(v GetWorkspaceRateLimitsItemLimitSource) GetWorkspaceRateLimitsItemLimitSourceWorkspace {
+		return v.Workspace
+	}).(GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceOrganization struct {
+}
+
+// GetWorkspaceRateLimitsItemLimitSourceOrganizationInput is an input type that accepts GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs and GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput values.
+// You can construct a concrete instance of `GetWorkspaceRateLimitsItemLimitSourceOrganizationInput` via:
+//
+//	GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs{...}
+type GetWorkspaceRateLimitsItemLimitSourceOrganizationInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutput() GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput
+	ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutputWithContext(context.Context) GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs struct {
+}
+
+func (GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceOrganization)(nil)).Elem()
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs) ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutput() GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return i.ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs) ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceOrganization)(nil)).Elem()
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput) ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutput() GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return o
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput) ToGetWorkspaceRateLimitsItemLimitSourceOrganizationOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput {
+	return o
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceWorkspace struct {
+}
+
+// GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput is an input type that accepts GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs and GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput values.
+// You can construct a concrete instance of `GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput` via:
+//
+//	GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs{...}
+type GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput() GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput
+	ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutputWithContext(context.Context) GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs struct {
+}
+
+func (GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceWorkspace)(nil)).Elem()
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs) ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput() GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return i.ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs) ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput)
+}
+
+type GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceWorkspace)(nil)).Elem()
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput) ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput() GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return o
+}
+
+func (o GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput) ToGetWorkspaceRateLimitsItemLimitSourceWorkspaceOutputWithContext(ctx context.Context) GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput {
+	return o
 }
 
 type GetWorkspacesItem struct {
@@ -10171,6 +15765,18 @@ func (o GetWorkspacesItemDataResidencyOutput) WorkspaceGeo() pulumi.StringOutput
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateTypeInput)(nil)).Elem(), ComplianceSettingsStateTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateTypePtrInput)(nil)).Elem(), ComplianceSettingsStateTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateDisabledInput)(nil)).Elem(), ComplianceSettingsStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateDisabledPtrInput)(nil)).Elem(), ComplianceSettingsStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateEnabledInput)(nil)).Elem(), ComplianceSettingsStateEnabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ComplianceSettingsStateEnabledPtrInput)(nil)).Elem(), ComplianceSettingsStateEnabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentInput)(nil)).Elem(), ExternalKeyAttachmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentPtrInput)(nil)).Elem(), ExternalKeyAttachmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentAttachedInput)(nil)).Elem(), ExternalKeyAttachmentAttachedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentAttachedPtrInput)(nil)).Elem(), ExternalKeyAttachmentAttachedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentUnattachedInput)(nil)).Elem(), ExternalKeyAttachmentUnattachedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyAttachmentUnattachedPtrInput)(nil)).Elem(), ExternalKeyAttachmentUnattachedArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyProviderConfigInput)(nil)).Elem(), ExternalKeyProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyProviderConfigPtrInput)(nil)).Elem(), ExternalKeyProviderConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalKeyProviderConfigAwsInput)(nil)).Elem(), ExternalKeyProviderConfigAwsArgs{})
@@ -10197,13 +15803,50 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FederationRuleTargetServiceAccountPtrInput)(nil)).Elem(), FederationRuleTargetServiceAccountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SkillFileInput)(nil)).Elem(), SkillFileArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SkillFileArrayInput)(nil)).Elem(), SkillFileArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationDeliveryHealthInput)(nil)).Elem(), TelemetryDestinationDeliveryHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationDeliveryHealthPtrInput)(nil)).Elem(), TelemetryDestinationDeliveryHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationDeliveryHealthTracesInput)(nil)).Elem(), TelemetryDestinationDeliveryHealthTracesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationDeliveryHealthTracesPtrInput)(nil)).Elem(), TelemetryDestinationDeliveryHealthTracesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateTypeInput)(nil)).Elem(), TelemetryDestinationStateTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateTypePtrInput)(nil)).Elem(), TelemetryDestinationStateTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledInput)(nil)).Elem(), TelemetryDestinationStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledPtrInput)(nil)).Elem(), TelemetryDestinationStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonPtrInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonCallerInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonCallerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonCallerPtrInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonCallerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonInvalidAddressInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonInvalidAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonInvalidAddressPtrInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonInvalidAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonRedirectInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonRedirectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonRedirectPtrInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonRedirectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonSustainedFailureInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonSustainedFailureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateDisabledReasonSustainedFailurePtrInput)(nil)).Elem(), TelemetryDestinationStateDisabledReasonSustainedFailureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateEnabledInput)(nil)).Elem(), TelemetryDestinationStateEnabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationStateEnabledPtrInput)(nil)).Elem(), TelemetryDestinationStateEnabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationTracesInput)(nil)).Elem(), TelemetryDestinationTracesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationTracesPtrInput)(nil)).Elem(), TelemetryDestinationTracesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationWorkspacesInput)(nil)).Elem(), TelemetryDestinationWorkspacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationWorkspacesPtrInput)(nil)).Elem(), TelemetryDestinationWorkspacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationWorkspacesAllInput)(nil)).Elem(), TelemetryDestinationWorkspacesAllArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationWorkspacesAllPtrInput)(nil)).Elem(), TelemetryDestinationWorkspacesAllArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationWorkspacesExcludeInput)(nil)).Elem(), TelemetryDestinationWorkspacesExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationWorkspacesExcludePtrInput)(nil)).Elem(), TelemetryDestinationWorkspacesExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationWorkspacesIncludeInput)(nil)).Elem(), TelemetryDestinationWorkspacesIncludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryDestinationWorkspacesIncludePtrInput)(nil)).Elem(), TelemetryDestinationWorkspacesIncludeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDataResidencyInput)(nil)).Elem(), WorkspaceDataResidencyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkspaceDataResidencyPtrInput)(nil)).Elem(), WorkspaceDataResidencyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetComplianceSettingsStateInput)(nil)).Elem(), GetComplianceSettingsStateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetComplianceSettingsStateDisabledInput)(nil)).Elem(), GetComplianceSettingsStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetComplianceSettingsStateEnabledInput)(nil)).Elem(), GetComplianceSettingsStateEnabledArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemInput)(nil)).Elem(), GetEffectiveSpendLimitsItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemArrayInput)(nil)).Elem(), GetEffectiveSpendLimitsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemActorInput)(nil)).Elem(), GetEffectiveSpendLimitsItemActorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemActorScopedApiKeyActorInput)(nil)).Elem(), GetEffectiveSpendLimitsItemActorScopedApiKeyActorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemActorUserActorInput)(nil)).Elem(), GetEffectiveSpendLimitsItemActorUserActorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseInput)(nil)).Elem(), GetEffectiveSpendLimitsItemAutoRaiseArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToInput)(nil)).Elem(), GetEffectiveSpendLimitsItemAutoRaiseRevertsToArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountInput)(nil)).Elem(), GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedInput)(nil)).Elem(), GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemScopeInput)(nil)).Elem(), GetEffectiveSpendLimitsItemScopeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemScopeOrganizationInput)(nil)).Elem(), GetEffectiveSpendLimitsItemScopeOrganizationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEffectiveSpendLimitsItemScopeOrganizationServiceInput)(nil)).Elem(), GetEffectiveSpendLimitsItemScopeOrganizationServiceArgs{})
@@ -10245,6 +15888,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemInput)(nil)).Elem(), GetModelsItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemArrayInput)(nil)).Elem(), GetModelsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesInput)(nil)).Elem(), GetModelsItemCapabilitiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesAsyncToolsInput)(nil)).Elem(), GetModelsItemCapabilitiesAsyncToolsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesBatchInput)(nil)).Elem(), GetModelsItemCapabilitiesBatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesCitationsInput)(nil)).Elem(), GetModelsItemCapabilitiesCitationsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetModelsItemCapabilitiesCodeExecutionInput)(nil)).Elem(), GetModelsItemCapabilitiesCodeExecutionArgs{})
@@ -10295,8 +15939,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolePermissionsItemResourceConnectorScopeInput)(nil)).Elem(), GetRbacRolePermissionsItemResourceConnectorScopeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolePermissionsItemResourceConnectorToolInput)(nil)).Elem(), GetRbacRolePermissionsItemResourceConnectorToolArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolePermissionsItemResourceOrganizationInput)(nil)).Elem(), GetRbacRolePermissionsItemResourceOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRoleSourceInput)(nil)).Elem(), GetRbacRoleSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRoleSourceBuiltInInput)(nil)).Elem(), GetRbacRoleSourceBuiltInArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRoleSourceCustomInput)(nil)).Elem(), GetRbacRoleSourceCustomArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemInput)(nil)).Elem(), GetRbacRolesItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemArrayInput)(nil)).Elem(), GetRbacRolesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemSourceInput)(nil)).Elem(), GetRbacRolesItemSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemSourceBuiltInInput)(nil)).Elem(), GetRbacRolesItemSourceBuiltInArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRbacRolesItemSourceCustomInput)(nil)).Elem(), GetRbacRolesItemSourceCustomArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceAccountsItemInput)(nil)).Elem(), GetServiceAccountsItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServiceAccountsItemArrayInput)(nil)).Elem(), GetServiceAccountsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillFindOneByInput)(nil)).Elem(), GetSkillFindOneByArgs{})
@@ -10305,6 +15955,38 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillsItemInput)(nil)).Elem(), GetSkillsItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillsItemArrayInput)(nil)).Elem(), GetSkillsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSkillsItemSourceInput)(nil)).Elem(), GetSkillsItemSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationDeliveryHealthInput)(nil)).Elem(), GetTelemetryDestinationDeliveryHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationDeliveryHealthTracesInput)(nil)).Elem(), GetTelemetryDestinationDeliveryHealthTracesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationStateInput)(nil)).Elem(), GetTelemetryDestinationStateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationStateDisabledInput)(nil)).Elem(), GetTelemetryDestinationStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonInput)(nil)).Elem(), GetTelemetryDestinationStateDisabledReasonArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonCallerInput)(nil)).Elem(), GetTelemetryDestinationStateDisabledReasonCallerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonInvalidAddressInput)(nil)).Elem(), GetTelemetryDestinationStateDisabledReasonInvalidAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonRedirectInput)(nil)).Elem(), GetTelemetryDestinationStateDisabledReasonRedirectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationStateDisabledReasonSustainedFailureInput)(nil)).Elem(), GetTelemetryDestinationStateDisabledReasonSustainedFailureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationStateEnabledInput)(nil)).Elem(), GetTelemetryDestinationStateEnabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationTracesInput)(nil)).Elem(), GetTelemetryDestinationTracesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationWorkspacesInput)(nil)).Elem(), GetTelemetryDestinationWorkspacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationWorkspacesAllInput)(nil)).Elem(), GetTelemetryDestinationWorkspacesAllArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationWorkspacesExcludeInput)(nil)).Elem(), GetTelemetryDestinationWorkspacesExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationWorkspacesIncludeInput)(nil)).Elem(), GetTelemetryDestinationWorkspacesIncludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemInput)(nil)).Elem(), GetTelemetryDestinationsItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemArrayInput)(nil)).Elem(), GetTelemetryDestinationsItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemDeliveryHealthInput)(nil)).Elem(), GetTelemetryDestinationsItemDeliveryHealthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemDeliveryHealthTracesInput)(nil)).Elem(), GetTelemetryDestinationsItemDeliveryHealthTracesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemStateInput)(nil)).Elem(), GetTelemetryDestinationsItemStateArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledInput)(nil)).Elem(), GetTelemetryDestinationsItemStateDisabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonInput)(nil)).Elem(), GetTelemetryDestinationsItemStateDisabledReasonArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonCallerInput)(nil)).Elem(), GetTelemetryDestinationsItemStateDisabledReasonCallerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressInput)(nil)).Elem(), GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonRedirectInput)(nil)).Elem(), GetTelemetryDestinationsItemStateDisabledReasonRedirectArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureInput)(nil)).Elem(), GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemStateEnabledInput)(nil)).Elem(), GetTelemetryDestinationsItemStateEnabledArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemTracesInput)(nil)).Elem(), GetTelemetryDestinationsItemTracesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesInput)(nil)).Elem(), GetTelemetryDestinationsItemWorkspacesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesAllInput)(nil)).Elem(), GetTelemetryDestinationsItemWorkspacesAllArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesExcludeInput)(nil)).Elem(), GetTelemetryDestinationsItemWorkspacesExcludeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetTelemetryDestinationsItemWorkspacesIncludeInput)(nil)).Elem(), GetTelemetryDestinationsItemWorkspacesIncludeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceDataResidencyInput)(nil)).Elem(), GetWorkspaceDataResidencyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemInput)(nil)).Elem(), GetWorkspaceRateLimitsItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemArrayInput)(nil)).Elem(), GetWorkspaceRateLimitsItemArray{})
@@ -10317,9 +15999,24 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemGroupWebSearchInput)(nil)).Elem(), GetWorkspaceRateLimitsItemGroupWebSearchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitArrayInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceOrganizationInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitSourceOrganizationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspaceRateLimitsItemLimitSourceWorkspaceInput)(nil)).Elem(), GetWorkspaceRateLimitsItemLimitSourceWorkspaceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesItemInput)(nil)).Elem(), GetWorkspacesItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesItemArrayInput)(nil)).Elem(), GetWorkspacesItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkspacesItemDataResidencyInput)(nil)).Elem(), GetWorkspacesItemDataResidencyArgs{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateTypeOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateTypePtrOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateDisabledOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateDisabledPtrOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateEnabledOutput{})
+	pulumi.RegisterOutputType(ComplianceSettingsStateEnabledPtrOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentPtrOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentAttachedOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentAttachedPtrOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentUnattachedOutput{})
+	pulumi.RegisterOutputType(ExternalKeyAttachmentUnattachedPtrOutput{})
 	pulumi.RegisterOutputType(ExternalKeyProviderConfigOutput{})
 	pulumi.RegisterOutputType(ExternalKeyProviderConfigPtrOutput{})
 	pulumi.RegisterOutputType(ExternalKeyProviderConfigAwsOutput{})
@@ -10346,13 +16043,50 @@ func init() {
 	pulumi.RegisterOutputType(FederationRuleTargetServiceAccountPtrOutput{})
 	pulumi.RegisterOutputType(SkillFileOutput{})
 	pulumi.RegisterOutputType(SkillFileArrayOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationDeliveryHealthOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationDeliveryHealthPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationDeliveryHealthTracesOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationDeliveryHealthTracesPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateTypeOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateTypePtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonCallerOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonCallerPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonInvalidAddressOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonInvalidAddressPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonRedirectOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonRedirectPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonSustainedFailureOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateDisabledReasonSustainedFailurePtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateEnabledOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationStateEnabledPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationTracesOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationTracesPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationWorkspacesOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationWorkspacesPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationWorkspacesAllOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationWorkspacesAllPtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationWorkspacesExcludeOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationWorkspacesExcludePtrOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationWorkspacesIncludeOutput{})
+	pulumi.RegisterOutputType(TelemetryDestinationWorkspacesIncludePtrOutput{})
 	pulumi.RegisterOutputType(WorkspaceDataResidencyOutput{})
 	pulumi.RegisterOutputType(WorkspaceDataResidencyPtrOutput{})
+	pulumi.RegisterOutputType(GetComplianceSettingsStateOutput{})
+	pulumi.RegisterOutputType(GetComplianceSettingsStateDisabledOutput{})
+	pulumi.RegisterOutputType(GetComplianceSettingsStateEnabledOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemActorOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemActorScopedApiKeyActorOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemActorUserActorOutput{})
+	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemAutoRaiseOutput{})
+	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemAutoRaiseRevertsToOutput{})
+	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemAutoRaiseRevertsToAmountOutput{})
+	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemAutoRaiseRevertsToInheritedOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemScopeOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemScopeOrganizationOutput{})
 	pulumi.RegisterOutputType(GetEffectiveSpendLimitsItemScopeOrganizationServiceOutput{})
@@ -10394,6 +16128,7 @@ func init() {
 	pulumi.RegisterOutputType(GetModelsItemOutput{})
 	pulumi.RegisterOutputType(GetModelsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetModelsItemCapabilitiesOutput{})
+	pulumi.RegisterOutputType(GetModelsItemCapabilitiesAsyncToolsOutput{})
 	pulumi.RegisterOutputType(GetModelsItemCapabilitiesBatchOutput{})
 	pulumi.RegisterOutputType(GetModelsItemCapabilitiesCitationsOutput{})
 	pulumi.RegisterOutputType(GetModelsItemCapabilitiesCodeExecutionOutput{})
@@ -10444,8 +16179,14 @@ func init() {
 	pulumi.RegisterOutputType(GetRbacRolePermissionsItemResourceConnectorScopeOutput{})
 	pulumi.RegisterOutputType(GetRbacRolePermissionsItemResourceConnectorToolOutput{})
 	pulumi.RegisterOutputType(GetRbacRolePermissionsItemResourceOrganizationOutput{})
+	pulumi.RegisterOutputType(GetRbacRoleSourceOutput{})
+	pulumi.RegisterOutputType(GetRbacRoleSourceBuiltInOutput{})
+	pulumi.RegisterOutputType(GetRbacRoleSourceCustomOutput{})
 	pulumi.RegisterOutputType(GetRbacRolesItemOutput{})
 	pulumi.RegisterOutputType(GetRbacRolesItemArrayOutput{})
+	pulumi.RegisterOutputType(GetRbacRolesItemSourceOutput{})
+	pulumi.RegisterOutputType(GetRbacRolesItemSourceBuiltInOutput{})
+	pulumi.RegisterOutputType(GetRbacRolesItemSourceCustomOutput{})
 	pulumi.RegisterOutputType(GetServiceAccountsItemOutput{})
 	pulumi.RegisterOutputType(GetServiceAccountsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetSkillFindOneByOutput{})
@@ -10454,6 +16195,38 @@ func init() {
 	pulumi.RegisterOutputType(GetSkillsItemOutput{})
 	pulumi.RegisterOutputType(GetSkillsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetSkillsItemSourceOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationDeliveryHealthOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationDeliveryHealthTracesOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationStateOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationStateDisabledOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationStateDisabledReasonOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationStateDisabledReasonCallerOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationStateDisabledReasonInvalidAddressOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationStateDisabledReasonRedirectOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationStateDisabledReasonSustainedFailureOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationStateEnabledOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationTracesOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationWorkspacesOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationWorkspacesAllOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationWorkspacesExcludeOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationWorkspacesIncludeOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemArrayOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemDeliveryHealthOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemDeliveryHealthTracesOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemStateOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemStateDisabledOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemStateDisabledReasonOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemStateDisabledReasonCallerOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemStateDisabledReasonInvalidAddressOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemStateDisabledReasonRedirectOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemStateDisabledReasonSustainedFailureOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemStateEnabledOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemTracesOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemWorkspacesOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemWorkspacesAllOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemWorkspacesExcludeOutput{})
+	pulumi.RegisterOutputType(GetTelemetryDestinationsItemWorkspacesIncludeOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceDataResidencyOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemArrayOutput{})
@@ -10466,6 +16239,9 @@ func init() {
 	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemGroupWebSearchOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitOutput{})
 	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitArrayOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitSourceOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitSourceOrganizationOutput{})
+	pulumi.RegisterOutputType(GetWorkspaceRateLimitsItemLimitSourceWorkspaceOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesItemOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesItemArrayOutput{})
 	pulumi.RegisterOutputType(GetWorkspacesItemDataResidencyOutput{})

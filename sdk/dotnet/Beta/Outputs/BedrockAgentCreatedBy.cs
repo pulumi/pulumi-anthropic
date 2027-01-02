@@ -13,17 +13,25 @@ namespace Pulumi.Anthropic.Beta.Outputs
     [OutputType]
     public sealed class BedrockAgentCreatedBy
     {
+        public readonly Outputs.BedrockAgentCreatedByIamUserActor? IamUserActor;
         public readonly Outputs.BedrockAgentCreatedByPersonActor? PersonActor;
         public readonly Outputs.BedrockAgentCreatedByRoleActor? RoleActor;
+        public readonly Outputs.BedrockAgentCreatedByRootUserActor? RootUserActor;
 
         [OutputConstructor]
         private BedrockAgentCreatedBy(
+            Outputs.BedrockAgentCreatedByIamUserActor? iamUserActor,
+
             Outputs.BedrockAgentCreatedByPersonActor? personActor,
 
-            Outputs.BedrockAgentCreatedByRoleActor? roleActor)
+            Outputs.BedrockAgentCreatedByRoleActor? roleActor,
+
+            Outputs.BedrockAgentCreatedByRootUserActor? rootUserActor)
         {
+            IamUserActor = iamUserActor;
             PersonActor = personActor;
             RoleActor = roleActor;
+            RootUserActor = rootUserActor;
         }
     }
 }

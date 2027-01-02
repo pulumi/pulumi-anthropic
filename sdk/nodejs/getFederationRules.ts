@@ -29,7 +29,7 @@ export interface GetFederationRulesArgs {
      */
     issuerId?: string;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
 }
@@ -51,7 +51,7 @@ export interface GetFederationRulesResult {
      */
     readonly items: outputs.GetFederationRulesItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
 }
@@ -78,7 +78,7 @@ export interface GetFederationRulesOutputArgs {
      */
     issuerId?: pulumi.Input<string | undefined>;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
 }

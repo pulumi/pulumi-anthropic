@@ -381,11 +381,13 @@ class OrganizationWebhook(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             if url is None and not opts.urn:
                 raise TypeError("Missing required property 'url'")
-            __props__.__dict__["url"] = url
+            __props__.__dict__["url"] = None if url is None else pulumi.Output.secret(url)
             __props__.__dict__["created_at"] = None
             __props__.__dict__["disabled_reason"] = None
             __props__.__dict__["state"] = None
             __props__.__dict__["updated_at"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["url"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(OrganizationWebhook, __self__).__init__(
             'anthropic:beta/organizationWebhook:OrganizationWebhook',
             resource_name,

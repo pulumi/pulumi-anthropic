@@ -31,7 +31,7 @@ type GetBedrockAgentsArgs struct {
 	CreatedAtLte *string `pulumi:"createdAtLte"`
 	// Include archived agents in results. Defaults to false.
 	IncludeArchived *bool `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -47,7 +47,7 @@ type GetBedrockAgentsResult struct {
 	IncludeArchived *bool `pulumi:"includeArchived"`
 	// The items returned by the data source
 	Items []GetBedrockAgentsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -66,7 +66,7 @@ type GetBedrockAgentsOutputArgs struct {
 	CreatedAtLte pulumi.StringPtrInput `pulumi:"createdAtLte"`
 	// Include archived agents in results. Defaults to false.
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -114,7 +114,7 @@ func (o GetBedrockAgentsResultOutput) Items() GetBedrockAgentsItemArrayOutput {
 	return o.ApplyT(func(v GetBedrockAgentsResult) []GetBedrockAgentsItem { return v.Items }).(GetBedrockAgentsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetBedrockAgentsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetBedrockAgentsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

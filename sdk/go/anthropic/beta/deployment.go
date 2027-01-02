@@ -81,6 +81,8 @@ type Deployment struct {
 	Agent DeploymentAgentOutput `pulumi:"agent"`
 	// Time the deployment was archived. Null if not archived.
 	ArchivedAt pulumi.StringOutput `pulumi:"archivedAt"`
+	// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+	AsyncTools DeploymentAsyncToolsOutput `pulumi:"asyncTools"`
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
 	Betas pulumi.StringArrayOutput `pulumi:"betas"`
 	// Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
@@ -155,6 +157,8 @@ type deploymentState struct {
 	Agent *DeploymentAgent `pulumi:"agent"`
 	// Time the deployment was archived. Null if not archived.
 	ArchivedAt *string `pulumi:"archivedAt"`
+	// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+	AsyncTools *DeploymentAsyncTools `pulumi:"asyncTools"`
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
 	Betas []string `pulumi:"betas"`
 	// Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
@@ -191,6 +195,8 @@ type DeploymentState struct {
 	Agent DeploymentAgentPtrInput
 	// Time the deployment was archived. Null if not archived.
 	ArchivedAt pulumi.StringPtrInput
+	// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+	AsyncTools DeploymentAsyncToolsPtrInput
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
 	Betas pulumi.StringArrayInput
 	// Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
@@ -235,6 +241,8 @@ func DeploymentExists(ctx *pulumi.Context,
 type deploymentArgs struct {
 	// Agent to deploy, given as an `agent` object with the agent's `id` and an optional `version`. The agent must exist and not be archived.
 	Agent DeploymentAgent `pulumi:"agent"`
+	// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+	AsyncTools *DeploymentAsyncTools `pulumi:"asyncTools"`
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
 	Betas []string `pulumi:"betas"`
 	// Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
@@ -261,6 +269,8 @@ type deploymentArgs struct {
 type DeploymentArgs struct {
 	// Agent to deploy, given as an `agent` object with the agent's `id` and an optional `version`. The agent must exist and not be archived.
 	Agent DeploymentAgentInput
+	// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+	AsyncTools DeploymentAsyncToolsPtrInput
 	// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
 	Betas pulumi.StringArrayInput
 	// Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way.
@@ -378,6 +388,11 @@ func (o DeploymentOutput) Agent() DeploymentAgentOutput {
 // Time the deployment was archived. Null if not archived.
 func (o DeploymentOutput) ArchivedAt() pulumi.StringOutput {
 	return o.ApplyT(func(v *Deployment) pulumi.StringOutput { return v.ArchivedAt }).(pulumi.StringOutput)
+}
+
+// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+func (o DeploymentOutput) AsyncTools() DeploymentAsyncToolsOutput {
+	return o.ApplyT(func(v *Deployment) DeploymentAsyncToolsOutput { return v.AsyncTools }).(DeploymentAsyncToolsOutput)
 }
 
 // Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.

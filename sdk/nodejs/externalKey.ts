@@ -75,9 +75,8 @@ export class ExternalKey extends pulumi.CustomResource {
 
     /**
      * Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-     * Available values: "attached", "unattached".
      */
-    declare public /*out*/ readonly attachment: pulumi.Output<string>;
+    declare public /*out*/ readonly attachment: pulumi.Output<outputs.ExternalKeyAttachment>;
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
     /**
      * Human-friendly display name.
@@ -147,9 +146,8 @@ export class ExternalKey extends pulumi.CustomResource {
 export interface ExternalKeyState {
     /**
      * Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-     * Available values: "attached", "unattached".
      */
-    attachment?: pulumi.Input<string | undefined>;
+    attachment?: pulumi.Input<inputs.ExternalKeyAttachment | undefined>;
     createdAt?: pulumi.Input<string | undefined>;
     /**
      * Human-friendly display name.

@@ -101,6 +101,7 @@ class SpendLimitArgs:
 class _SpendLimitState:
     def __init__(__self__, *,
                  amount: pulumi.Input[Optional[_builtins.str]] = None,
+                 auto_raise: pulumi.Input[Optional['SpendLimitAutoRaiseArgs']] = None,
                  betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  currency: pulumi.Input[Optional[_builtins.str]] = None,
@@ -112,6 +113,7 @@ class _SpendLimitState:
         Input properties used for looking up and filtering SpendLimit resources.
 
         :param pulumi.Input[_builtins.str] amount: Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
+        :param pulumi.Input['SpendLimitAutoRaiseArgs'] auto_raise: Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         :param pulumi.Input[_builtins.str] created_at: RFC 3339 datetime at which the spend limit was created.
         :param pulumi.Input[_builtins.str] currency: ISO 4217 code of the organization's billing currency; the unit for `amount`.
@@ -126,6 +128,8 @@ class _SpendLimitState:
         """
         if amount is not None:
             pulumi.set(__self__, "amount", amount)
+        if auto_raise is not None:
+            pulumi.set(__self__, "auto_raise", auto_raise)
         if betas is not None:
             pulumi.set(__self__, "betas", betas)
         if created_at is not None:
@@ -152,6 +156,18 @@ class _SpendLimitState:
     @amount.setter
     def amount(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "amount", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoRaise")
+    def auto_raise(self) -> pulumi.Input[Optional['SpendLimitAutoRaiseArgs']]:
+        """
+        Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+        """
+        return pulumi.get(self, "auto_raise")
+
+    @auto_raise.setter
+    def auto_raise(self, value: pulumi.Input[Optional['SpendLimitAutoRaiseArgs']]):
+        pulumi.set(self, "auto_raise", value)
 
     @_builtins.property
     @pulumi.getter
@@ -362,6 +378,7 @@ class SpendLimit(pulumi.CustomResource):
             if scope is None and not opts.urn:
                 raise TypeError("Missing required property 'scope'")
             __props__.__dict__["scope"] = scope
+            __props__.__dict__["auto_raise"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["currency"] = None
             __props__.__dict__["is_enabled"] = None
@@ -377,6 +394,7 @@ class SpendLimit(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             amount: pulumi.Input[Optional[_builtins.str]] = None,
+            auto_raise: pulumi.Input[Optional[Union['SpendLimitAutoRaiseArgs', 'SpendLimitAutoRaiseArgsDict', 'outputs.SpendLimitAutoRaise']]] = None,
             betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             currency: pulumi.Input[Optional[_builtins.str]] = None,
@@ -392,6 +410,7 @@ class SpendLimit(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] amount: Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
+        :param pulumi.Input[Union['SpendLimitAutoRaiseArgs', 'SpendLimitAutoRaiseArgsDict', 'outputs.SpendLimitAutoRaise']] auto_raise: Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         :param pulumi.Input[_builtins.str] created_at: RFC 3339 datetime at which the spend limit was created.
         :param pulumi.Input[_builtins.str] currency: ISO 4217 code of the organization's billing currency; the unit for `amount`.
@@ -409,6 +428,7 @@ class SpendLimit(pulumi.CustomResource):
         __props__ = _SpendLimitState.__new__(_SpendLimitState)
 
         __props__.__dict__["amount"] = amount
+        __props__.__dict__["auto_raise"] = auto_raise
         __props__.__dict__["betas"] = betas
         __props__.__dict__["created_at"] = created_at
         __props__.__dict__["currency"] = currency
@@ -422,6 +442,7 @@ class SpendLimit(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             amount: pulumi.Input[Optional[_builtins.str]] = None,
+            auto_raise: pulumi.Input[Optional[Union['SpendLimitAutoRaiseArgs', 'SpendLimitAutoRaiseArgsDict', 'outputs.SpendLimitAutoRaise']]] = None,
             betas: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             currency: pulumi.Input[Optional[_builtins.str]] = None,
@@ -431,6 +452,7 @@ class SpendLimit(pulumi.CustomResource):
             updated_at: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["amount"] = amount
+        __props__["autoRaise"] = auto_raise
         __props__["betas"] = betas
         __props__["createdAt"] = created_at
         __props__["currency"] = currency
@@ -447,6 +469,14 @@ class SpendLimit(pulumi.CustomResource):
         Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
         """
         return pulumi.get(self, "amount")
+
+    @_builtins.property
+    @pulumi.getter(name="autoRaise")
+    def auto_raise(self) -> pulumi.Output['outputs.SpendLimitAutoRaise']:
+        """
+        Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expires_at`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+        """
+        return pulumi.get(self, "auto_raise")
 
     @_builtins.property
     @pulumi.getter

@@ -145,13 +145,15 @@ export class OrganizationWebhook extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["enabledEvents"] = args?.enabledEvents;
             resourceInputs["name"] = args?.name;
-            resourceInputs["url"] = args?.url;
+            resourceInputs["url"] = args?.url ? pulumi.secret(args.url) : undefined;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["disabledReason"] = undefined /*out*/;
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["url"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(OrganizationWebhook.__pulumiType, name, resourceInputs, opts);
     }
 }

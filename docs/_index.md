@@ -42,13 +42,15 @@ If set, `ANTHROPIC_IDENTITY_TOKEN_COMMAND` contains the command that will be use
 
 The credential you need depends on the resource:
 
-|                                            Resources                                            |                                                                                                                            Credential                                                                                                                             |
-|-------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Workspaces, workspace members, external keys, telemetry destinations, and organization webhooks | An Admin API key or a profile with the `org:admin` scope                                                                                                                                                                                                          |
-| Service accounts and federation                                                                 | A profile with the `org:admin` scope                                                                                                                                                                                                                              |
-| RBAC, plugin marketplaces, and Claude Tag                                                       | An [Enterprise Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) with that feature's [scopes](https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes) |
-| Claude Managed Agents                                                                           | An API key or profile for the workspace                                                                                                                                                                                                                           |
-| MCP tunnels and their certificates                                                              | A federation profile with the `workspace:manage_tunnels` or `org:admin` scope                                                                                                                                                                                     |
+|                             Resources                              |                                                                                                                            Credential                                                                                                                             |
+|--------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Workspaces, workspace members, external keys, and external storage | A profile with the `org:admin` scope or an Admin API key                                                                                                                                                                                                          |
+| Organization webhooks                                              | An Admin API key, or a profile with the `org:admin` scope that is tied to the default workspace                                                                                                                                                                   |
+| Service accounts and federation                                    | A profile with the `org:admin` scope                                                                                                                                                                                                                              |
+| Telemetry destinations                                             | A profile with the `org:admin` scope. An Admin API key can read them but can't create, change, or delete them.                                                                                                                                                    |
+| RBAC, plugin marketplaces, and Claude Tag                          | An [Enterprise Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) with that feature's [scopes](https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes) |
+| Claude Managed Agents                                              | An API key or profile for the workspace                                                                                                                                                                                                                           |
+| MCP tunnels and their certificates                                 | A federation profile with the `workspace:manage_tunnels` or `org:admin` scope                                                                                                                                                                                     |
 ## Security
 
 - **State.** Pulumi state contains your configuration, including system prompts, tool schemas, memory content, and inline skill files. Only values marked as secrets are encrypted. Mark sensitive values as [secrets](https://www.pulumi.com/docs/iac/concepts/secrets/), and restrict access to your state backend.
@@ -60,6 +62,7 @@ The credential you need depends on the resource:
 
 Set `platform` to manage resources on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS.
 Both need the `workspaceId` of an existing workspace and use your cloud credentials.
+On AWS, use an IAM role [limited to the workspaces and actions](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions#example-policies) that your configuration needs. Allow `aws-external-anthropic:ListModels` so that the provider can check `workspaceId`.
 
 ```bash
 pulumi config set anthropic:platform aws
@@ -92,8 +95,24 @@ pulumi config set anthropic:workspaceId proj_example
 - **Unchecked accounts.** With `awsAccountId` set to `unchecked`, the provider can't tell whether a resource belongs to another AWS account.
 ## Moving resources
 
-A resource can't move to another platform, cloud account, project, or region. Agents, skills, tunnels, and the other resources inside a workspace can't move to another workspace.
+A resource can't move to another platform, organization, cloud account, project, or region. Agents, skills, tunnels, and the other resources inside a workspace can't move to another workspace.
 Recreate the resource in the new location, or remove it with `pulumi state delete` and import one that already exists there.
+
+If you change `organizationId` and the credentials to another organization, the run stops with `Resource belongs to another organization`.
+The provider can't check this when `organizationId` is `unchecked`, for RBAC groups and their members, or for a resource that an earlier version created and nothing has updated since. Pulumi can then plan to create the resource again in the new organization.
+### Move a resource out of beta
+
+Telemetry destinations, skills, RBAC groups, and RBAC group members can switch from the beta type to the type without `beta_`. To switch and keep the resource, with Pulumi 1.8 or later:
+
+1. Upgrade the provider and make any edits that its changelog lists.
+2. Change the type in the `resource` block and in every reference to it.
+3. Remove the `betas` argument, if the block sets it.
+4. Add a `moved` block. Without one, Pulumi tries to destroy the resource and create another.
+5. Check that the plan has nothing to add, change, or destroy, and apply it before any other change. The one exception is a resource with a value that the configuration marks as sensitive, which plans an update that changes nothing.
+
+Pulumi doesn't carry `sensitive` marks across a change of type. Until you apply the move, a plan that changes or destroys the resource shows the old value.
+
+For a function, change the type and remove `betas`. A `moved` block can't move a resource back to the beta type.
 ## Configuration Reference
 ### Optional
 
@@ -109,4 +128,4 @@ Recreate the resource in the new location, or remove it with `pulumi state delet
 - `organizationId` (String) The UUID of the organization to manage, shown in the Claude Console settings and by `ant auth status`. Required when `platform` is `anthropic` and not allowed otherwise. The provider stops if the credentials belong to another organization. Set to `unchecked` to skip the check.
 - `platform` (String) Where to manage resources: `anthropic` (the default), `aws` for Claude Platform on AWS, `googleCloud` for Claude Models on Google Cloud (Anthropic managed), or `bedrock` for Amazon Bedrock.
 - `profile` (String) The name of an `ant` CLI or workload identity federation profile. The block uses this profile and ignores `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. Conflicts with `apiKey`, `authToken`, and `baseUrl`. Applies only when `platform` is `anthropic`.
-- `workspaceId` (String) The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+- `workspaceId` (String) The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.

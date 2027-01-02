@@ -25,7 +25,7 @@ func GetClaudeTagBundles(ctx *pulumi.Context, args *GetClaudeTagBundlesArgs, opt
 type GetClaudeTagBundlesArgs struct {
 	// Values to send in the `anthropic-beta` header, in addition to `experimental-claude-tag-2026-10-21` (always sent) and the provider's `betas`.
 	Betas []string `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -35,7 +35,7 @@ type GetClaudeTagBundlesResult struct {
 	Betas []string `pulumi:"betas"`
 	// The items returned by the data source
 	Items []GetClaudeTagBundlesItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -48,7 +48,7 @@ func GetClaudeTagBundlesOutput(ctx *pulumi.Context, args GetClaudeTagBundlesOutp
 type GetClaudeTagBundlesOutputArgs struct {
 	// Values to send in the `anthropic-beta` header, in addition to `experimental-claude-tag-2026-10-21` (always sent) and the provider's `betas`.
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -81,7 +81,7 @@ func (o GetClaudeTagBundlesResultOutput) Items() GetClaudeTagBundlesItemArrayOut
 	return o.ApplyT(func(v GetClaudeTagBundlesResult) []GetClaudeTagBundlesItem { return v.Items }).(GetClaudeTagBundlesItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetClaudeTagBundlesResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetClaudeTagBundlesResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

@@ -65,18 +65,35 @@ public final class GetWorkspacesPlainArgs extends com.pulumi.resources.InvokeArg
     }
 
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     @Import(name="maxItems")
     private @Nullable Integer maxItems;
 
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     public Optional<Integer> maxItems() {
         return Optional.ofNullable(this.maxItems);
+    }
+
+    /**
+     * Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     * 
+     */
+    @Import(name="userProfileIds")
+    private @Nullable List<String> userProfileIds;
+
+    /**
+     * @return Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+     * An empty list matches nothing.
+     * 
+     */
+    public Optional<List<String>> userProfileIds() {
+        return Optional.ofNullable(this.userProfileIds);
     }
 
     private GetWorkspacesPlainArgs() {}
@@ -86,6 +103,7 @@ public final class GetWorkspacesPlainArgs extends com.pulumi.resources.InvokeArg
         this.includeArchived = $.includeArchived;
         this.includeDefault = $.includeDefault;
         this.maxItems = $.maxItems;
+        this.userProfileIds = $.userProfileIds;
     }
 
     public static Builder builder() {
@@ -152,7 +170,7 @@ public final class GetWorkspacesPlainArgs extends com.pulumi.resources.InvokeArg
         }
 
         /**
-         * @param maxItems Max items to fetch, default: 1000
+         * @param maxItems Maximum number of items to fetch. If unset or 0, all items are fetched.
          * 
          * @return builder
          * 
@@ -160,6 +178,29 @@ public final class GetWorkspacesPlainArgs extends com.pulumi.resources.InvokeArg
         public Builder maxItems(@Nullable Integer maxItems) {
             $.maxItems = maxItems;
             return this;
+        }
+
+        /**
+         * @param userProfileIds Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+         * An empty list matches nothing.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userProfileIds(@Nullable List<String> userProfileIds) {
+            $.userProfileIds = userProfileIds;
+            return this;
+        }
+
+        /**
+         * @param userProfileIds Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `beforeId` isn&#39;t accepted with this filter; page forward with `afterId`.
+         * An empty list matches nothing.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder userProfileIds(String... userProfileIds) {
+            return userProfileIds(List.of(userProfileIds));
         }
 
         public GetWorkspacesPlainArgs build() {

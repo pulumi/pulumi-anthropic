@@ -25,7 +25,7 @@ namespace Pulumi.Anthropic
     public sealed class GetSkillsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public int? MaxItems { get; set; }
@@ -45,7 +45,7 @@ namespace Pulumi.Anthropic
     public sealed class GetSkillsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public Input<int>? MaxItems { get; set; }
@@ -68,7 +68,7 @@ namespace Pulumi.Anthropic
     {
         public readonly ImmutableArray<Outputs.GetSkillsItemResult> Items;
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         public readonly int? MaxItems;
         /// <summary>

@@ -19,15 +19,14 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly bool? Enabled;
         /// <summary>
         /// Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.AgentToolAgentToolset20260401ConfigWritePermissionPolicy? PermissionPolicy;
 
         [OutputConstructor]
         private AgentToolAgentToolset20260401ConfigWrite(
             bool? enabled,
 
-            string? permissionPolicy)
+            Outputs.AgentToolAgentToolset20260401ConfigWritePermissionPolicy? permissionPolicy)
         {
             Enabled = enabled;
             PermissionPolicy = permissionPolicy;

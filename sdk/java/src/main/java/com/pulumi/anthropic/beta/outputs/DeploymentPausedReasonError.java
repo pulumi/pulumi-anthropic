@@ -3,8 +3,8 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.DeploymentPausedReasonErrorError;
 import com.pulumi.core.annotations.CustomType;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -13,18 +13,16 @@ import javax.annotation.Nullable;
 public final class DeploymentPausedReasonError {
     /**
      * @return The failed run&#39;s error.
-     * Available values: &#34;environment*archived*error&#34;, &#34;agent*archived*error&#34;, &#34;environment*not*found*error&#34;, &#34;vault*not*found*error&#34;, &#34;file*not*found*error&#34;, &#34;session*resource*not*found*error&#34;, &#34;workspace*archived*error&#34;, &#34;organization*disabled*error&#34;, &#34;memory*store*archived*error&#34;, &#34;skill*not*found*error&#34;, &#34;vault*archived*error&#34;, &#34;unknown*error&#34;, &#34;self*hosted*resources*unsupported*error&#34;, &#34;mcp*egress*blocked_error&#34;.
      * 
      */
-    private @Nullable String error;
+    private @Nullable DeploymentPausedReasonErrorError error;
 
     private DeploymentPausedReasonError() {}
     /**
      * @return The failed run&#39;s error.
-     * Available values: &#34;environment*archived*error&#34;, &#34;agent*archived*error&#34;, &#34;environment*not*found*error&#34;, &#34;vault*not*found*error&#34;, &#34;file*not*found*error&#34;, &#34;session*resource*not*found*error&#34;, &#34;workspace*archived*error&#34;, &#34;organization*disabled*error&#34;, &#34;memory*store*archived*error&#34;, &#34;skill*not*found*error&#34;, &#34;vault*archived*error&#34;, &#34;unknown*error&#34;, &#34;self*hosted*resources*unsupported*error&#34;, &#34;mcp*egress*blocked_error&#34;.
      * 
      */
-    public Optional<String> error() {
+    public Optional<DeploymentPausedReasonErrorError> error() {
         return Optional.ofNullable(this.error);
     }
 
@@ -37,7 +35,7 @@ public final class DeploymentPausedReasonError {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String error;
+        private @Nullable DeploymentPausedReasonErrorError error;
         public Builder() {}
         public Builder(DeploymentPausedReasonError defaults) {
     	      Objects.requireNonNull(defaults);
@@ -45,7 +43,7 @@ public final class DeploymentPausedReasonError {
         }
 
         @CustomType.Setter
-        public Builder error(@Nullable String error) {
+        public Builder error(@Nullable DeploymentPausedReasonErrorError error) {
 
             this.error = error;
             return this;

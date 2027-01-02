@@ -30,9 +30,11 @@ import (
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			_, err := beta.NewAgent(ctx, "example_beta_agent", &beta.AgentArgs{
 //				Model: &beta.AgentModelArgs{
-//					Id:     pulumi.String("claude-opus-5-5"),
-//					Effort: pulumi.String("high"),
-//					Speed:  pulumi.String("standard"),
+//					Id: pulumi.String("claude-opus-5-5"),
+//					Effort: &beta.AgentModelEffortArgs{
+//						High: &beta.AgentModelEffortHighArgs{},
+//					},
+//					Speed: pulumi.String("standard"),
 //				},
 //				Name:        pulumi.String("My First Agent"),
 //				Description: pulumi.String("A general-purpose starter agent."),

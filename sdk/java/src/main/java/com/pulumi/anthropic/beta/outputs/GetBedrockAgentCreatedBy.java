@@ -3,23 +3,33 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetBedrockAgentCreatedByIamUserActor;
 import com.pulumi.anthropic.beta.outputs.GetBedrockAgentCreatedByPersonActor;
 import com.pulumi.anthropic.beta.outputs.GetBedrockAgentCreatedByRoleActor;
+import com.pulumi.anthropic.beta.outputs.GetBedrockAgentCreatedByRootUserActor;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.util.Objects;
 
 @CustomType
 public final class GetBedrockAgentCreatedBy {
+    private GetBedrockAgentCreatedByIamUserActor iamUserActor;
     private GetBedrockAgentCreatedByPersonActor personActor;
     private GetBedrockAgentCreatedByRoleActor roleActor;
+    private GetBedrockAgentCreatedByRootUserActor rootUserActor;
 
     private GetBedrockAgentCreatedBy() {}
+    public GetBedrockAgentCreatedByIamUserActor iamUserActor() {
+        return this.iamUserActor;
+    }
     public GetBedrockAgentCreatedByPersonActor personActor() {
         return this.personActor;
     }
     public GetBedrockAgentCreatedByRoleActor roleActor() {
         return this.roleActor;
+    }
+    public GetBedrockAgentCreatedByRootUserActor rootUserActor() {
+        return this.rootUserActor;
     }
 
     public static Builder builder() {
@@ -31,15 +41,27 @@ public final class GetBedrockAgentCreatedBy {
     }
     @CustomType.Builder
     public static final class Builder {
+        private GetBedrockAgentCreatedByIamUserActor iamUserActor;
         private GetBedrockAgentCreatedByPersonActor personActor;
         private GetBedrockAgentCreatedByRoleActor roleActor;
+        private GetBedrockAgentCreatedByRootUserActor rootUserActor;
         public Builder() {}
         public Builder(GetBedrockAgentCreatedBy defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.iamUserActor = defaults.iamUserActor;
     	      this.personActor = defaults.personActor;
     	      this.roleActor = defaults.roleActor;
+    	      this.rootUserActor = defaults.rootUserActor;
         }
 
+        @CustomType.Setter
+        public Builder iamUserActor(GetBedrockAgentCreatedByIamUserActor iamUserActor) {
+            if (iamUserActor == null) {
+              throw new MissingRequiredPropertyException("GetBedrockAgentCreatedBy", "iamUserActor");
+            }
+            this.iamUserActor = iamUserActor;
+            return this;
+        }
         @CustomType.Setter
         public Builder personActor(GetBedrockAgentCreatedByPersonActor personActor) {
             if (personActor == null) {
@@ -56,10 +78,20 @@ public final class GetBedrockAgentCreatedBy {
             this.roleActor = roleActor;
             return this;
         }
+        @CustomType.Setter
+        public Builder rootUserActor(GetBedrockAgentCreatedByRootUserActor rootUserActor) {
+            if (rootUserActor == null) {
+              throw new MissingRequiredPropertyException("GetBedrockAgentCreatedBy", "rootUserActor");
+            }
+            this.rootUserActor = rootUserActor;
+            return this;
+        }
         public GetBedrockAgentCreatedBy build() {
             final var _resultValue = new GetBedrockAgentCreatedBy();
+            _resultValue.iamUserActor = iamUserActor;
             _resultValue.personActor = personActor;
             _resultValue.roleActor = roleActor;
+            _resultValue.rootUserActor = rootUserActor;
             return _resultValue;
         }
     }

@@ -3,8 +3,10 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.BedrockMemoryStoreCreatedByIamUserActorArgs;
 import com.pulumi.anthropic.beta.inputs.BedrockMemoryStoreCreatedByPersonActorArgs;
 import com.pulumi.anthropic.beta.inputs.BedrockMemoryStoreCreatedByRoleActorArgs;
+import com.pulumi.anthropic.beta.inputs.BedrockMemoryStoreCreatedByRootUserActorArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.util.Objects;
@@ -15,6 +17,13 @@ import javax.annotation.Nullable;
 public final class BedrockMemoryStoreCreatedByArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final BedrockMemoryStoreCreatedByArgs Empty = new BedrockMemoryStoreCreatedByArgs();
+
+    @Import(name="iamUserActor")
+    private @Nullable Output<BedrockMemoryStoreCreatedByIamUserActorArgs> iamUserActor;
+
+    public Optional<Output<BedrockMemoryStoreCreatedByIamUserActorArgs>> iamUserActor() {
+        return Optional.ofNullable(this.iamUserActor);
+    }
 
     @Import(name="personActor")
     private @Nullable Output<BedrockMemoryStoreCreatedByPersonActorArgs> personActor;
@@ -30,11 +39,20 @@ public final class BedrockMemoryStoreCreatedByArgs extends com.pulumi.resources.
         return Optional.ofNullable(this.roleActor);
     }
 
+    @Import(name="rootUserActor")
+    private @Nullable Output<BedrockMemoryStoreCreatedByRootUserActorArgs> rootUserActor;
+
+    public Optional<Output<BedrockMemoryStoreCreatedByRootUserActorArgs>> rootUserActor() {
+        return Optional.ofNullable(this.rootUserActor);
+    }
+
     private BedrockMemoryStoreCreatedByArgs() {}
 
     private BedrockMemoryStoreCreatedByArgs(BedrockMemoryStoreCreatedByArgs $) {
+        this.iamUserActor = $.iamUserActor;
         this.personActor = $.personActor;
         this.roleActor = $.roleActor;
+        this.rootUserActor = $.rootUserActor;
     }
 
     public static Builder builder() {
@@ -55,6 +73,15 @@ public final class BedrockMemoryStoreCreatedByArgs extends com.pulumi.resources.
             $ = new BedrockMemoryStoreCreatedByArgs(Objects.requireNonNull(defaults));
         }
 
+        public Builder iamUserActor(@Nullable Output<BedrockMemoryStoreCreatedByIamUserActorArgs> iamUserActor) {
+            $.iamUserActor = iamUserActor;
+            return this;
+        }
+
+        public Builder iamUserActor(BedrockMemoryStoreCreatedByIamUserActorArgs iamUserActor) {
+            return iamUserActor(Output.of(iamUserActor));
+        }
+
         public Builder personActor(@Nullable Output<BedrockMemoryStoreCreatedByPersonActorArgs> personActor) {
             $.personActor = personActor;
             return this;
@@ -71,6 +98,15 @@ public final class BedrockMemoryStoreCreatedByArgs extends com.pulumi.resources.
 
         public Builder roleActor(BedrockMemoryStoreCreatedByRoleActorArgs roleActor) {
             return roleActor(Output.of(roleActor));
+        }
+
+        public Builder rootUserActor(@Nullable Output<BedrockMemoryStoreCreatedByRootUserActorArgs> rootUserActor) {
+            $.rootUserActor = rootUserActor;
+            return this;
+        }
+
+        public Builder rootUserActor(BedrockMemoryStoreCreatedByRootUserActorArgs rootUserActor) {
+            return rootUserActor(Output.of(rootUserActor));
         }
 
         public BedrockMemoryStoreCreatedByArgs build() {

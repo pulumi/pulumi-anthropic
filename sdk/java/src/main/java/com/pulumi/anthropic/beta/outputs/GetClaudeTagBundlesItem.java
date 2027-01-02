@@ -16,12 +16,12 @@ public final class GetClaudeTagBundlesItem {
      */
     private String createdAt;
     /**
-     * @return What the Bundle is for. Null when it has none. Read-only.
+     * @return What the Bundle is for. Null when it has none.
      * 
      */
     private String description;
     /**
-     * @return The Bundle&#39;s name. Always set. Read-only.
+     * @return The Bundle&#39;s name. Always set.
      * 
      */
     private String displayName;
@@ -50,14 +50,14 @@ public final class GetClaudeTagBundlesItem {
         return this.createdAt;
     }
     /**
-     * @return What the Bundle is for. Null when it has none. Read-only.
+     * @return What the Bundle is for. Null when it has none.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The Bundle&#39;s name. Always set. Read-only.
+     * @return The Bundle&#39;s name. Always set.
      * 
      */
     public String displayName() {

@@ -40,6 +40,10 @@ import com.pulumi.anthropic.inputs.GetSkillArgs;
 import com.pulumi.anthropic.inputs.GetSkillPlainArgs;
 import com.pulumi.anthropic.inputs.GetSkillsArgs;
 import com.pulumi.anthropic.inputs.GetSkillsPlainArgs;
+import com.pulumi.anthropic.inputs.GetTelemetryDestinationArgs;
+import com.pulumi.anthropic.inputs.GetTelemetryDestinationPlainArgs;
+import com.pulumi.anthropic.inputs.GetTelemetryDestinationsArgs;
+import com.pulumi.anthropic.inputs.GetTelemetryDestinationsPlainArgs;
 import com.pulumi.anthropic.inputs.GetWorkspaceArgs;
 import com.pulumi.anthropic.inputs.GetWorkspacePlainArgs;
 import com.pulumi.anthropic.inputs.GetWorkspaceRateLimitsArgs;
@@ -66,6 +70,8 @@ import com.pulumi.anthropic.outputs.GetServiceAccountResult;
 import com.pulumi.anthropic.outputs.GetServiceAccountsResult;
 import com.pulumi.anthropic.outputs.GetSkillResult;
 import com.pulumi.anthropic.outputs.GetSkillsResult;
+import com.pulumi.anthropic.outputs.GetTelemetryDestinationResult;
+import com.pulumi.anthropic.outputs.GetTelemetryDestinationsResult;
 import com.pulumi.anthropic.outputs.GetWorkspaceRateLimitsResult;
 import com.pulumi.anthropic.outputs.GetWorkspaceResult;
 import com.pulumi.anthropic.outputs.GetWorkspacesResult;
@@ -656,6 +662,62 @@ public final class AnthropicFunctions {
     }
     public static CompletableFuture<GetSkillsResult> getSkillsPlain(GetSkillsPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("anthropic:index/getSkills:getSkills", TypeShape.of(GetSkillsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace&#39;s spans go to every enabled destination that covers it.
+     * 
+     */
+    public static Output<GetTelemetryDestinationResult> getTelemetryDestination(GetTelemetryDestinationArgs args) {
+        return getTelemetryDestination(args, InvokeOptions.Empty);
+    }
+    /**
+     * An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace&#39;s spans go to every enabled destination that covers it.
+     * 
+     */
+    public static CompletableFuture<GetTelemetryDestinationResult> getTelemetryDestinationPlain(GetTelemetryDestinationPlainArgs args) {
+        return getTelemetryDestinationPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace&#39;s spans go to every enabled destination that covers it.
+     * 
+     */
+    public static Output<GetTelemetryDestinationResult> getTelemetryDestination(GetTelemetryDestinationArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("anthropic:index/getTelemetryDestination:getTelemetryDestination", TypeShape.of(GetTelemetryDestinationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace&#39;s spans go to every enabled destination that covers it.
+     * 
+     */
+    public static Output<GetTelemetryDestinationResult> getTelemetryDestination(GetTelemetryDestinationArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("anthropic:index/getTelemetryDestination:getTelemetryDestination", TypeShape.of(GetTelemetryDestinationResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * An OpenTelemetry destination: an OTLP/HTTP endpoint, the request headers sent with every delivery to it, what the exported spans contain, and which workspaces it covers. A destination belongs to an organization. A workspace&#39;s spans go to every enabled destination that covers it.
+     * 
+     */
+    public static CompletableFuture<GetTelemetryDestinationResult> getTelemetryDestinationPlain(GetTelemetryDestinationPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("anthropic:index/getTelemetryDestination:getTelemetryDestination", TypeShape.of(GetTelemetryDestinationResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetTelemetryDestinationsResult> getTelemetryDestinations() {
+        return getTelemetryDestinations(GetTelemetryDestinationsArgs.Empty, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetTelemetryDestinationsResult> getTelemetryDestinationsPlain() {
+        return getTelemetryDestinationsPlain(GetTelemetryDestinationsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    public static Output<GetTelemetryDestinationsResult> getTelemetryDestinations(GetTelemetryDestinationsArgs args) {
+        return getTelemetryDestinations(args, InvokeOptions.Empty);
+    }
+    public static CompletableFuture<GetTelemetryDestinationsResult> getTelemetryDestinationsPlain(GetTelemetryDestinationsPlainArgs args) {
+        return getTelemetryDestinationsPlain(args, InvokeOptions.Empty);
+    }
+    public static Output<GetTelemetryDestinationsResult> getTelemetryDestinations(GetTelemetryDestinationsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("anthropic:index/getTelemetryDestinations:getTelemetryDestinations", TypeShape.of(GetTelemetryDestinationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static Output<GetTelemetryDestinationsResult> getTelemetryDestinations(GetTelemetryDestinationsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("anthropic:index/getTelemetryDestinations:getTelemetryDestinations", TypeShape.of(GetTelemetryDestinationsResult.class), args, Utilities.withVersion(options));
+    }
+    public static CompletableFuture<GetTelemetryDestinationsResult> getTelemetryDestinationsPlain(GetTelemetryDestinationsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("anthropic:index/getTelemetryDestinations:getTelemetryDestinations", TypeShape.of(GetTelemetryDestinationsResult.class), args, Utilities.withVersion(options));
     }
     public static Output<GetWorkspaceResult> getWorkspace(GetWorkspaceArgs args) {
         return getWorkspace(args, InvokeOptions.Empty);

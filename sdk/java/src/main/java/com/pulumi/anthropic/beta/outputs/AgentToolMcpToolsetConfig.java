@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.AgentToolMcpToolsetConfigPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
@@ -25,10 +26,9 @@ public final class AgentToolMcpToolsetConfig {
     private String name;
     /**
      * @return Permission policy for this tool. Overrides the `defaultConfig` setting.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private @Nullable String permissionPolicy;
+    private @Nullable AgentToolMcpToolsetConfigPermissionPolicy permissionPolicy;
 
     private AgentToolMcpToolsetConfig() {}
     /**
@@ -47,10 +47,9 @@ public final class AgentToolMcpToolsetConfig {
     }
     /**
      * @return Permission policy for this tool. Overrides the `defaultConfig` setting.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<String> permissionPolicy() {
+    public Optional<AgentToolMcpToolsetConfigPermissionPolicy> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -65,7 +64,7 @@ public final class AgentToolMcpToolsetConfig {
     public static final class Builder {
         private @Nullable Boolean enabled;
         private String name;
-        private @Nullable String permissionPolicy;
+        private @Nullable AgentToolMcpToolsetConfigPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(AgentToolMcpToolsetConfig defaults) {
     	      Objects.requireNonNull(defaults);
@@ -89,7 +88,7 @@ public final class AgentToolMcpToolsetConfig {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(@Nullable String permissionPolicy) {
+        public Builder permissionPolicy(@Nullable AgentToolMcpToolsetConfigPermissionPolicy permissionPolicy) {
 
             this.permissionPolicy = permissionPolicy;
             return this;

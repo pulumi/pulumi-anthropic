@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.inputs;
 
+import com.pulumi.anthropic.inputs.ExternalKeyAttachmentArgs;
 import com.pulumi.anthropic.inputs.ExternalKeyProviderConfigArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -18,18 +19,16 @@ public final class ExternalKeyState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace&#39;s data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-     * Available values: &#34;attached&#34;, &#34;unattached&#34;.
      * 
      */
     @Import(name="attachment")
-    private @Nullable Output<String> attachment;
+    private @Nullable Output<ExternalKeyAttachmentArgs> attachment;
 
     /**
      * @return Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace&#39;s data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-     * Available values: &#34;attached&#34;, &#34;unattached&#34;.
      * 
      */
-    public Optional<Output<String>> attachment() {
+    public Optional<Output<ExternalKeyAttachmentArgs>> attachment() {
         return Optional.ofNullable(this.attachment);
     }
 
@@ -151,24 +150,22 @@ public final class ExternalKeyState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param attachment Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace&#39;s data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-         * Available values: &#34;attached&#34;, &#34;unattached&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder attachment(@Nullable Output<String> attachment) {
+        public Builder attachment(@Nullable Output<ExternalKeyAttachmentArgs> attachment) {
             $.attachment = attachment;
             return this;
         }
 
         /**
          * @param attachment Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace&#39;s data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-         * Available values: &#34;attached&#34;, &#34;unattached&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder attachment(String attachment) {
+        public Builder attachment(ExternalKeyAttachmentArgs attachment) {
             return attachment(Output.of(attachment));
         }
 

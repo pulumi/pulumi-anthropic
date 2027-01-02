@@ -76,14 +76,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="anthropic:beta/telemetryDestination:TelemetryDestination")
 public class TelemetryDestination extends com.pulumi.resources.CustomResource {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      * 
      */
     @Export(name="betas", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> betas;
 
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
      * 
      */
     public Output<Optional<List<String>>> betas() {
@@ -262,9 +262,11 @@ public class TelemetryDestination extends com.pulumi.resources.CustomResource {
     /**
      * Which of the organization&#39;s workspaces the destination covers.
      * 
+     * `all` covers every current and future workspace. `exclude` does the same but skips the ones you list. On Claude Platform on AWS, both apply to every Region.
+     * 
      * A workspace added to or removed from the list outside Terraform shows in the plan, and the apply undoes that change, which can start or stop that workspace&#39;s export. If the list is managed outside Terraform, set `lifecycle { ignoreChanges = [workspaces] }`. A configuration can list at most 100 workspaces; to cover more, use `all`, or `exclude` with the workspaces to leave out.
      * 
-     * On Claude Platform on AWS, Terraform needs the `ListAccountTelemetryDestinationWorkspaces` action to read the list; without it, Terraform warns and does not see changes to the list. Terraform sees only the workspaces of your account and Region. An apply that changes `workspaces` can remove the others from the list, and the plan does not show that.
+     * On Claude Platform on AWS, Terraform needs the `ListAccountTelemetryDestinationWorkspaces` action to read the list; without it, Terraform warns and does not see changes to the list. Terraform sees only the workspaces of your account and Region. An apply that replaces the destination or switches between `all`, `include`, and `exclude` can remove the others from the list, and the plan does not show that.
      * 
      */
     @Export(name="workspaces", refs={TelemetryDestinationWorkspaces.class}, tree="[0]")
@@ -273,9 +275,11 @@ public class TelemetryDestination extends com.pulumi.resources.CustomResource {
     /**
      * @return Which of the organization&#39;s workspaces the destination covers.
      * 
+     * `all` covers every current and future workspace. `exclude` does the same but skips the ones you list. On Claude Platform on AWS, both apply to every Region.
+     * 
      * A workspace added to or removed from the list outside Terraform shows in the plan, and the apply undoes that change, which can start or stop that workspace&#39;s export. If the list is managed outside Terraform, set `lifecycle { ignoreChanges = [workspaces] }`. A configuration can list at most 100 workspaces; to cover more, use `all`, or `exclude` with the workspaces to leave out.
      * 
-     * On Claude Platform on AWS, Terraform needs the `ListAccountTelemetryDestinationWorkspaces` action to read the list; without it, Terraform warns and does not see changes to the list. Terraform sees only the workspaces of your account and Region. An apply that changes `workspaces` can remove the others from the list, and the plan does not show that.
+     * On Claude Platform on AWS, Terraform needs the `ListAccountTelemetryDestinationWorkspaces` action to read the list; without it, Terraform warns and does not see changes to the list. Terraform sees only the workspaces of your account and Region. An apply that replaces the destination or switches between `all`, `include`, and `exclude` can remove the others from the list, and the plan does not show that.
      * 
      */
     public Output<TelemetryDestinationWorkspaces> workspaces() {

@@ -26,10 +26,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
         /// <summary>
         /// Permission policy for this tool. Overrides the `DefaultConfig` setting.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
         [Input("permissionPolicy")]
-        public Input<string>? PermissionPolicy { get; set; }
+        public Input<Inputs.AgentToolMcpToolsetConfigPermissionPolicyGetArgs>? PermissionPolicy { get; set; }
 
         public AgentToolMcpToolsetConfigGetArgs()
         {

@@ -37,7 +37,7 @@ namespace Pulumi.Anthropic.Beta
         private List<string>? _betas;
 
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public List<string> Betas
         {
@@ -63,7 +63,7 @@ namespace Pulumi.Anthropic.Beta
         private InputList<string>? _betas;
 
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public InputList<string> Betas
         {
@@ -88,7 +88,7 @@ namespace Pulumi.Anthropic.Beta
     public sealed class GetTelemetryDestinationResult
     {
         /// <summary>
-        /// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `Betas`.
+        /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`.
         /// </summary>
         public readonly ImmutableArray<string> Betas;
         /// <summary>
@@ -116,7 +116,7 @@ namespace Pulumi.Anthropic.Beta
         public readonly Outputs.GetTelemetryDestinationStateResult State;
         public readonly Outputs.GetTelemetryDestinationTracesResult Traces;
         public readonly string UpdatedAt;
-        public readonly string Workspaces;
+        public readonly Outputs.GetTelemetryDestinationWorkspacesResult Workspaces;
 
         [OutputConstructor]
         private GetTelemetryDestinationResult(
@@ -142,7 +142,7 @@ namespace Pulumi.Anthropic.Beta
 
             string updatedAt,
 
-            string workspaces)
+            Outputs.GetTelemetryDestinationWorkspacesResult workspaces)
         {
             Betas = betas;
             CreatedAt = createdAt;

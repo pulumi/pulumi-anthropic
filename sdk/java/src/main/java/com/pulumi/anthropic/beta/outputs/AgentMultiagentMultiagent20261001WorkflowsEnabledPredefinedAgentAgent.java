@@ -18,7 +18,7 @@ public final class AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAg
      */
     private @Nullable String id;
     /**
-     * @return The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+     * @return The specific `agent` version to use. If you omit it, it stays at the version that was latest when you added the agent, and removing it keeps the current version. An omitted version moves to the latest when `id` or the entry&#39;s position in a list changes. To follow new versions, set it to the agent&#39;s `version`. Must be at least 1 if specified.
      * 
      */
     private @Nullable Integer version;
@@ -32,7 +32,7 @@ public final class AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAg
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+     * @return The specific `agent` version to use. If you omit it, it stays at the version that was latest when you added the agent, and removing it keeps the current version. An omitted version moves to the latest when `id` or the entry&#39;s position in a list changes. To follow new versions, set it to the agent&#39;s `version`. Must be at least 1 if specified.
      * 
      */
     public Optional<Integer> version() {

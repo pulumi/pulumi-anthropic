@@ -20,7 +20,7 @@ export function getPluginMarketplace(args: GetPluginMarketplaceArgs, opts?: pulu
  */
 export interface GetPluginMarketplaceArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     betas?: string[];
     /**
@@ -38,7 +38,7 @@ export interface GetPluginMarketplaceArgs {
  */
 export interface GetPluginMarketplaceResult {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     readonly betas?: string[];
     /**
@@ -103,7 +103,7 @@ export function getPluginMarketplaceOutput(args: GetPluginMarketplaceOutputArgs,
  */
 export interface GetPluginMarketplaceOutputArgs {
     /**
-     * Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider's `betas`.
+     * Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
      */
     betas?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

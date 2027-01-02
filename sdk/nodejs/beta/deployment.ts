@@ -99,6 +99,10 @@ export class Deployment extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly archivedAt: pulumi.Output<string>;
     /**
+     * Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+     */
+    declare public readonly asyncTools: pulumi.Output<outputs.beta.DeploymentAsyncTools>;
+    /**
      * Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
      */
     declare public readonly betas: pulumi.Output<string[] | undefined>;
@@ -171,6 +175,7 @@ export class Deployment extends pulumi.CustomResource {
             const state = argsOrState as DeploymentState | undefined;
             resourceInputs["agent"] = state?.agent;
             resourceInputs["archivedAt"] = state?.archivedAt;
+            resourceInputs["asyncTools"] = state?.asyncTools;
             resourceInputs["betas"] = state?.betas;
             resourceInputs["budget"] = state?.budget;
             resourceInputs["createdAt"] = state?.createdAt;
@@ -197,6 +202,7 @@ export class Deployment extends pulumi.CustomResource {
                 throw new Error("Missing required property 'initialEvents'");
             }
             resourceInputs["agent"] = args?.agent;
+            resourceInputs["asyncTools"] = args?.asyncTools;
             resourceInputs["betas"] = args?.betas;
             resourceInputs["budget"] = args?.budget;
             resourceInputs["description"] = args?.description;
@@ -230,6 +236,10 @@ export interface DeploymentState {
      * Time the deployment was archived. Null if not archived.
      */
     archivedAt?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+     */
+    asyncTools?: pulumi.Input<inputs.beta.DeploymentAsyncTools | undefined>;
     /**
      * Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
      */
@@ -297,6 +307,10 @@ export interface DeploymentArgs {
      * Agent to deploy, given as an `agent` object with the agent's `id` and an optional `version`. The agent must exist and not be archived.
      */
     agent: pulumi.Input<inputs.beta.DeploymentAgent>;
+    /**
+     * Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+     */
+    asyncTools?: pulumi.Input<inputs.beta.DeploymentAsyncTools | undefined>;
     /**
      * Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
      */

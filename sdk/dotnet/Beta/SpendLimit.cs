@@ -56,6 +56,12 @@ namespace Pulumi.Anthropic.Beta
         public Output<string> Amount { get; private set; } = null!;
 
         /// <summary>
+        /// Read-only. The automatic raise on this limit, or `Null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `ExpiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `Null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+        /// </summary>
+        [Output("autoRaise")]
+        public Output<Outputs.SpendLimitAutoRaise> AutoRaise { get; private set; } = null!;
+
+        /// <summary>
         /// Values to send in the `anthropic-beta` header, in addition to the provider's `Betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
         /// </summary>
         [Output("betas")]
@@ -194,6 +200,12 @@ namespace Pulumi.Anthropic.Beta
         /// </summary>
         [Input("amount")]
         public Input<string>? Amount { get; set; }
+
+        /// <summary>
+        /// Read-only. The automatic raise on this limit, or `Null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `ExpiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `Null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+        /// </summary>
+        [Input("autoRaise")]
+        public Input<Inputs.SpendLimitAutoRaiseGetArgs>? AutoRaise { get; set; }
 
         [Input("betas")]
         private InputList<string>? _betas;

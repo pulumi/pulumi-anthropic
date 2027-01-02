@@ -3,9 +3,9 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.TelemetryDestinationStateDisabledReasonArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,18 +17,16 @@ public final class TelemetryDestinationStateDisabledArgs extends com.pulumi.reso
 
     /**
      * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-     * Available values: &#34;caller&#34;, &#34;sustained*failure&#34;, &#34;invalid*address&#34;, &#34;redirect&#34;.
      * 
      */
     @Import(name="reason")
-    private @Nullable Output<String> reason;
+    private @Nullable Output<TelemetryDestinationStateDisabledReasonArgs> reason;
 
     /**
      * @return Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-     * Available values: &#34;caller&#34;, &#34;sustained*failure&#34;, &#34;invalid*address&#34;, &#34;redirect&#34;.
      * 
      */
-    public Optional<Output<String>> reason() {
+    public Optional<Output<TelemetryDestinationStateDisabledReasonArgs>> reason() {
         return Optional.ofNullable(this.reason);
     }
 
@@ -58,24 +56,22 @@ public final class TelemetryDestinationStateDisabledArgs extends com.pulumi.reso
 
         /**
          * @param reason Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-         * Available values: &#34;caller&#34;, &#34;sustained*failure&#34;, &#34;invalid*address&#34;, &#34;redirect&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder reason(@Nullable Output<String> reason) {
+        public Builder reason(@Nullable Output<TelemetryDestinationStateDisabledReasonArgs> reason) {
             $.reason = reason;
             return this;
         }
 
         /**
          * @param reason Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-         * Available values: &#34;caller&#34;, &#34;sustained*failure&#34;, &#34;invalid*address&#34;, &#34;redirect&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder reason(String reason) {
+        public Builder reason(TelemetryDestinationStateDisabledReasonArgs reason) {
             return reason(Output.of(reason));
         }
 

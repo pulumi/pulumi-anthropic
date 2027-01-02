@@ -32,9 +32,12 @@ class FederationIssuerArgs:
 
         :param pulumi.Input[_builtins.str] issuer_url: The `iss` claim value to match against.
         :param pulumi.Input[_builtins.bool] check_jti: Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the federation issuer, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input['FederationIssuerJwksArgs'] jwks: How signing keys are obtained. Defaults to OIDC discovery.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.int] max_jwt_lifetime_seconds: Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] name: Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
         """
         pulumi.set(__self__, "issuer_url", issuer_url)
@@ -66,6 +69,7 @@ class FederationIssuerArgs:
     def check_jti(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "check_jti")
 
@@ -90,6 +94,7 @@ class FederationIssuerArgs:
     def jwks(self) -> pulumi.Input[Optional['FederationIssuerJwksArgs']]:
         """
         How signing keys are obtained. Defaults to OIDC discovery.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "jwks")
 
@@ -102,6 +107,7 @@ class FederationIssuerArgs:
     def max_jwt_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "max_jwt_lifetime_seconds")
 
@@ -145,13 +151,16 @@ class _FederationIssuerState:
         :param pulumi.Input[_builtins.str] archived_at: If set, all rules referencing this issuer reject token exchange.
         :param pulumi.Input[_builtins.str] archived_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that archived this issuer.
         :param pulumi.Input[_builtins.bool] check_jti: Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] created_at: When this issuer was created.
         :param pulumi.Input[_builtins.str] created_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that created this issuer.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the federation issuer, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] issuer_url: The `iss` claim value to match against.
         :param pulumi.Input['FederationIssuerJwksArgs'] jwks: How signing keys are obtained. Defaults to OIDC discovery.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] jwks_polling_disabled_at: If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
         :param pulumi.Input[_builtins.int] max_jwt_lifetime_seconds: Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] name: Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
         :param pulumi.Input['FederationIssuerPollStatusArgs'] poll_status: Live state of Anthropic's JWKS polling for this issuer. Populated on both single-issuer retrieval and list responses, including archived issuers. Typically null for inline-key issuers (no polling), or when poll status is temporarily unavailable or polling has not started yet.
         :param pulumi.Input[_builtins.str] updated_at: When this issuer was last updated.
@@ -215,6 +224,7 @@ class _FederationIssuerState:
     def check_jti(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "check_jti")
 
@@ -275,6 +285,7 @@ class _FederationIssuerState:
     def jwks(self) -> pulumi.Input[Optional['FederationIssuerJwksArgs']]:
         """
         How signing keys are obtained. Defaults to OIDC discovery.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "jwks")
 
@@ -299,6 +310,7 @@ class _FederationIssuerState:
     def max_jwt_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "max_jwt_lifetime_seconds")
 
@@ -397,10 +409,13 @@ class FederationIssuer(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] check_jti: Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the federation issuer, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] issuer_url: The `iss` claim value to match against.
         :param pulumi.Input[Union['FederationIssuerJwksArgs', 'FederationIssuerJwksArgsDict', 'outputs.FederationIssuerJwks']] jwks: How signing keys are obtained. Defaults to OIDC discovery.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.int] max_jwt_lifetime_seconds: Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] name: Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
         """
         ...
@@ -515,13 +530,16 @@ class FederationIssuer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] archived_at: If set, all rules referencing this issuer reject token exchange.
         :param pulumi.Input[_builtins.str] archived_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that archived this issuer.
         :param pulumi.Input[_builtins.bool] check_jti: Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] created_at: When this issuer was created.
         :param pulumi.Input[_builtins.str] created_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that created this issuer.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the federation issuer, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] issuer_url: The `iss` claim value to match against.
         :param pulumi.Input[Union['FederationIssuerJwksArgs', 'FederationIssuerJwksArgsDict', 'outputs.FederationIssuerJwks']] jwks: How signing keys are obtained. Defaults to OIDC discovery.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] jwks_polling_disabled_at: If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
         :param pulumi.Input[_builtins.int] max_jwt_lifetime_seconds: Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] name: Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
         :param pulumi.Input[Union['FederationIssuerPollStatusArgs', 'FederationIssuerPollStatusArgsDict', 'outputs.FederationIssuerPollStatus']] poll_status: Live state of Anthropic's JWKS polling for this issuer. Populated on both single-issuer retrieval and list responses, including archived issuers. Typically null for inline-key issuers (no polling), or when poll status is temporarily unavailable or polling has not started yet.
         :param pulumi.Input[_builtins.str] updated_at: When this issuer was last updated.
@@ -602,6 +620,7 @@ class FederationIssuer(pulumi.CustomResource):
     def check_jti(self) -> pulumi.Output[_builtins.bool]:
         """
         Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "check_jti")
 
@@ -642,6 +661,7 @@ class FederationIssuer(pulumi.CustomResource):
     def jwks(self) -> pulumi.Output['outputs.FederationIssuerJwks']:
         """
         How signing keys are obtained. Defaults to OIDC discovery.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "jwks")
 
@@ -658,6 +678,7 @@ class FederationIssuer(pulumi.CustomResource):
     def max_jwt_lifetime_seconds(self) -> pulumi.Output[_builtins.int]:
         """
         Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "max_jwt_lifetime_seconds")
 

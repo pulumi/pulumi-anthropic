@@ -13,11 +13,10 @@ namespace Pulumi.Anthropic.Beta.Inputs
     public sealed class AgentModelGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-        /// Available values: "low", "medium", "high", "xhigh", "max".
+        /// How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `Id` changes.
         /// </summary>
         [Input("effort")]
-        public Input<string>? Effort { get; set; }
+        public Input<Inputs.AgentModelEffortGetArgs>? Effort { get; set; }
 
         /// <summary>
         /// The model that will power your agent.
@@ -33,6 +32,8 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
         /// <summary>
         /// Inference speed mode. `Fast` provides significantly faster output token generation at premium pricing. Defaults to `Standard`. Not all models support `Fast`; invalid combinations are rejected at create time.
+        /// 
+        /// Removing it from the configuration keeps the current value until the model `Id` changes.
         /// Available values: "standard", "fast".
         /// </summary>
         [Input("speed")]

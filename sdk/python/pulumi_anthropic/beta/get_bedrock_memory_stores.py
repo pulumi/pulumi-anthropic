@@ -102,7 +102,7 @@ class GetBedrockMemoryStoresResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -137,7 +137,7 @@ def get_bedrock_memory_stores(betas: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str created_at_lte: Return only memory stores created at or before this time.
     :param _builtins.bool created_by_me: When true, returns only memory stores that the caller created. Default: false.
     :param _builtins.bool include_archived: Include archived stores in results. Defaults to false.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['betas'] = betas
@@ -172,7 +172,7 @@ def get_bedrock_memory_stores_output(betas: pulumi.Input[Optional[Sequence[pulum
     :param _builtins.str created_at_lte: Return only memory stores created at or before this time.
     :param _builtins.bool created_by_me: When true, returns only memory stores that the caller created. Default: false.
     :param _builtins.bool include_archived: Include archived stores in results. Defaults to false.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     """
     __args__ = dict()
     __args__['betas'] = betas

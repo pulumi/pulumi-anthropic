@@ -3,10 +3,10 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
-import java.lang.String;
 import java.util.Objects;
 
 @CustomType
@@ -14,10 +14,9 @@ public final class GetBedrockAgentToolAgentToolset20260401ConfigEdit {
     private Boolean enabled;
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private String permissionPolicy;
+    private GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy permissionPolicy;
 
     private GetBedrockAgentToolAgentToolset20260401ConfigEdit() {}
     public Boolean enabled() {
@@ -25,10 +24,9 @@ public final class GetBedrockAgentToolAgentToolset20260401ConfigEdit {
     }
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public String permissionPolicy() {
+    public GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy permissionPolicy() {
         return this.permissionPolicy;
     }
 
@@ -42,7 +40,7 @@ public final class GetBedrockAgentToolAgentToolset20260401ConfigEdit {
     @CustomType.Builder
     public static final class Builder {
         private Boolean enabled;
-        private String permissionPolicy;
+        private GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy permissionPolicy;
         public Builder() {}
         public Builder(GetBedrockAgentToolAgentToolset20260401ConfigEdit defaults) {
     	      Objects.requireNonNull(defaults);
@@ -59,7 +57,7 @@ public final class GetBedrockAgentToolAgentToolset20260401ConfigEdit {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(GetBedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy permissionPolicy) {
             if (permissionPolicy == null) {
               throw new MissingRequiredPropertyException("GetBedrockAgentToolAgentToolset20260401ConfigEdit", "permissionPolicy");
             }

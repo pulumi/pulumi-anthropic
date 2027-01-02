@@ -58,6 +58,8 @@ type SpendLimit struct {
 
 	// Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
 	Amount pulumi.StringOutput `pulumi:"amount"`
+	// Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+	AutoRaise SpendLimitAutoRaiseOutput `pulumi:"autoRaise"`
 	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 	Betas pulumi.StringArrayOutput `pulumi:"betas"`
 	// RFC 3339 datetime at which the spend limit was created.
@@ -116,6 +118,8 @@ func GetSpendLimit(ctx *pulumi.Context,
 type spendLimitState struct {
 	// Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
 	Amount *string `pulumi:"amount"`
+	// Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+	AutoRaise *SpendLimitAutoRaise `pulumi:"autoRaise"`
 	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 	Betas []string `pulumi:"betas"`
 	// RFC 3339 datetime at which the spend limit was created.
@@ -139,6 +143,8 @@ type spendLimitState struct {
 type SpendLimitState struct {
 	// Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
 	Amount pulumi.StringPtrInput
+	// Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+	AutoRaise SpendLimitAutoRaisePtrInput
 	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.
 	Betas pulumi.StringArrayInput
 	// RFC 3339 datetime at which the spend limit was created.
@@ -290,6 +296,11 @@ func (o SpendLimitOutput) ToSpendLimitOutputWithContext(ctx context.Context) Spe
 // Limit amount as a non-negative integer decimal string in the minor unit of the organization's billing currency (cents for USD): "50000" is $500.00.
 func (o SpendLimitOutput) Amount() pulumi.StringOutput {
 	return o.ApplyT(func(v *SpendLimit) pulumi.StringOutput { return v.Amount }).(pulumi.StringOutput)
+}
+
+// Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member's per-user limit can have one. The raise is set when the member's spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise's `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period's automatic approval can start a new raise on the same limit.
+func (o SpendLimitOutput) AutoRaise() SpendLimitAutoRaiseOutput {
+	return o.ApplyT(func(v *SpendLimit) SpendLimitAutoRaiseOutput { return v.AutoRaise }).(SpendLimitAutoRaiseOutput)
 }
 
 // Values to send in the `anthropic-beta` header, in addition to the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.

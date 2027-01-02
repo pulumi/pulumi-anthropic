@@ -32,6 +32,7 @@ public final class AgentSkillCustomArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * Version to pin. Defaults to latest if omitted.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     @Import(name="version")
@@ -39,6 +40,7 @@ public final class AgentSkillCustomArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return Version to pin. Defaults to latest if omitted.
+     * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
      * 
      */
     public Optional<Output<String>> version() {
@@ -93,6 +95,7 @@ public final class AgentSkillCustomArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param version Version to pin. Defaults to latest if omitted.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          * 
          * @return builder
          * 
@@ -104,6 +107,7 @@ public final class AgentSkillCustomArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param version Version to pin. Defaults to latest if omitted.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          * 
          * @return builder
          * 

@@ -27,7 +27,7 @@ type GetEnvironmentsArgs struct {
 	Betas []string `pulumi:"betas"`
 	// Include archived environments in the response
 	IncludeArchived *bool `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -39,7 +39,7 @@ type GetEnvironmentsResult struct {
 	IncludeArchived bool `pulumi:"includeArchived"`
 	// The items returned by the data source
 	Items []GetEnvironmentsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -54,7 +54,7 @@ type GetEnvironmentsOutputArgs struct {
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
 	// Include archived environments in the response
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -92,7 +92,7 @@ func (o GetEnvironmentsResultOutput) Items() GetEnvironmentsItemArrayOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) []GetEnvironmentsItem { return v.Items }).(GetEnvironmentsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetEnvironmentsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetEnvironmentsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

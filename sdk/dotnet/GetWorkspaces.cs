@@ -50,10 +50,23 @@ namespace Pulumi.Anthropic
         public bool? IncludeDefault { get; set; }
 
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public int? MaxItems { get; set; }
+
+        [Input("userProfileIds")]
+        private List<string>? _userProfileIds;
+
+        /// <summary>
+        /// Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `BeforeId` isn't accepted with this filter; page forward with `AfterId`.
+        /// An empty list matches nothing.
+        /// </summary>
+        public List<string> UserProfileIds
+        {
+            get => _userProfileIds ?? (_userProfileIds = new List<string>());
+            set => _userProfileIds = value;
+        }
 
         public GetWorkspacesArgs()
         {
@@ -89,10 +102,23 @@ namespace Pulumi.Anthropic
         public Input<bool>? IncludeDefault { get; set; }
 
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         [Input("maxItems")]
         public Input<int>? MaxItems { get; set; }
+
+        [Input("userProfileIds")]
+        private InputList<string>? _userProfileIds;
+
+        /// <summary>
+        /// Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `BeforeId` isn't accepted with this filter; page forward with `AfterId`.
+        /// An empty list matches nothing.
+        /// </summary>
+        public InputList<string> UserProfileIds
+        {
+            get => _userProfileIds ?? (_userProfileIds = new InputList<string>());
+            set => _userProfileIds = value;
+        }
 
         public GetWorkspacesInvokeArgs()
         {
@@ -122,9 +148,14 @@ namespace Pulumi.Anthropic
         /// </summary>
         public readonly ImmutableArray<Outputs.GetWorkspacesItemResult> Items;
         /// <summary>
-        /// Max items to fetch, default: 1000
+        /// Maximum number of items to fetch. If unset or 0, all items are fetched.
         /// </summary>
         public readonly int? MaxItems;
+        /// <summary>
+        /// Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `BeforeId` isn't accepted with this filter; page forward with `AfterId`.
+        /// An empty list matches nothing.
+        /// </summary>
+        public readonly ImmutableArray<string> UserProfileIds;
 
         [OutputConstructor]
         private GetWorkspacesResult(
@@ -136,13 +167,16 @@ namespace Pulumi.Anthropic
 
             ImmutableArray<Outputs.GetWorkspacesItemResult> items,
 
-            int? maxItems)
+            int? maxItems,
+
+            ImmutableArray<string> userProfileIds)
         {
             Ids = ids;
             IncludeArchived = includeArchived;
             IncludeDefault = includeDefault;
             Items = items;
             MaxItems = maxItems;
+            UserProfileIds = userProfileIds;
         }
     }
 }

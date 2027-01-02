@@ -15,12 +15,11 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-        /// Available values: "caller", "sustained*failure", "invalid*address", "redirect".
         /// </summary>
-        public readonly string Reason;
+        public readonly Outputs.GetTelemetryDestinationsItemStateDisabledReasonResult Reason;
 
         [OutputConstructor]
-        private GetTelemetryDestinationsItemStateDisabledResult(string reason)
+        private GetTelemetryDestinationsItemStateDisabledResult(Outputs.GetTelemetryDestinationsItemStateDisabledReasonResult reason)
         {
             Reason = reason;
         }

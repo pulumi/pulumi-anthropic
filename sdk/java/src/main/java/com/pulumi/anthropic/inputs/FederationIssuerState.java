@@ -51,6 +51,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
     /**
      * Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="checkJti")
@@ -58,6 +59,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
     /**
      * @return Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<Boolean>> checkJti() {
@@ -126,6 +128,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
     /**
      * How signing keys are obtained. Defaults to OIDC discovery.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="jwks")
@@ -133,6 +136,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
     /**
      * @return How signing keys are obtained. Defaults to OIDC discovery.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<FederationIssuerJwksArgs>> jwks() {
@@ -156,6 +160,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
     /**
      * Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="maxJwtLifetimeSeconds")
@@ -163,6 +168,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
     /**
      * @return Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<Integer>> maxJwtLifetimeSeconds() {
@@ -310,6 +316,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param checkJti Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -321,6 +328,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param checkJti Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -415,6 +423,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param jwks How signing keys are obtained. Defaults to OIDC discovery.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -426,6 +435,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param jwks How signing keys are obtained. Defaults to OIDC discovery.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -457,6 +467,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param maxJwtLifetimeSeconds Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -468,6 +479,7 @@ public final class FederationIssuerState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param maxJwtLifetimeSeconds Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 

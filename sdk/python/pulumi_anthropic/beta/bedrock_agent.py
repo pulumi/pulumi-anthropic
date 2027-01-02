@@ -36,7 +36,7 @@ class BedrockAgentArgs:
         """
         The set of arguments for constructing a BedrockAgent resource.
 
-        :param pulumi.Input['BedrockAgentExecutionIdentityArgs'] execution_identity: The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        :param pulumi.Input['BedrockAgentExecutionIdentityArgs'] execution_identity: The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
                Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         :param pulumi.Input['BedrockAgentModelArgs'] model: Model identifier. Amazon Bedrock takes an inference profile ID, such as `us.anthropic.claude-sonnet-5-5`. The prefix of the ID, such as `us.`, `eu.` or `global.`, decides where the model runs. Amazon Bedrock refuses these with a 400 error: a Claude model name (`claude-sonnet-5-5`), an ID with no geography prefix (`anthropic.claude-sonnet-5-5`) and an inference profile ARN. Send the inference profile ID as a string, or as `id` in an object.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
@@ -48,7 +48,7 @@ class BedrockAgentArgs:
         :param pulumi.Input[_builtins.str] name: Human-readable name for the agent.
         :param pulumi.Input[Sequence[pulumi.Input['BedrockAgentSkillArgs']]] skills: Folders of skills available to the agent. Maximum 20. Null is treated as an empty array.
         :param pulumi.Input[_builtins.str] system: System prompt for the agent.
-        :param pulumi.Input[Sequence[pulumi.Input['BedrockAgentToolArgs']]] tools: Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+        :param pulumi.Input[Sequence[pulumi.Input['BedrockAgentToolArgs']]] tools: Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
         """
         pulumi.set(__self__, "execution_identity", execution_identity)
         pulumi.set(__self__, "model", model)
@@ -77,7 +77,7 @@ class BedrockAgentArgs:
     @pulumi.getter(name="executionIdentity")
     def execution_identity(self) -> pulumi.Input['BedrockAgentExecutionIdentityArgs']:
         """
-        The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
         Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         """
         return pulumi.get(self, "execution_identity")
@@ -210,7 +210,7 @@ class BedrockAgentArgs:
     @pulumi.getter
     def tools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BedrockAgentToolArgs']]]]:
         """
-        Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+        Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
         """
         return pulumi.get(self, "tools")
 
@@ -249,7 +249,7 @@ class _BedrockAgentState:
         :param pulumi.Input['BedrockAgentCreatedByArgs'] created_by: The caller that created the agent. The same on every version. Null when no creator was recorded.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the agent, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] description: Description of what the agent does.
-        :param pulumi.Input['BedrockAgentExecutionIdentityArgs'] execution_identity: The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        :param pulumi.Input['BedrockAgentExecutionIdentityArgs'] execution_identity: The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
                Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         :param pulumi.Input[Sequence[pulumi.Input['BedrockAgentMcpServerArgs']]] mcp_servers: MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an `mcp_toolset` in `tools`; unreferenced servers are rejected. Null is treated as an empty array.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
@@ -259,7 +259,7 @@ class _BedrockAgentState:
         :param pulumi.Input[_builtins.str] resource_arn: ARN of the agent itself, not of an IAM role. It never changes. Null for an agent that was created without one.
         :param pulumi.Input[Sequence[pulumi.Input['BedrockAgentSkillArgs']]] skills: Folders of skills available to the agent. Maximum 20. Null is treated as an empty array.
         :param pulumi.Input[_builtins.str] system: System prompt for the agent.
-        :param pulumi.Input[Sequence[pulumi.Input['BedrockAgentToolArgs']]] tools: Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+        :param pulumi.Input[Sequence[pulumi.Input['BedrockAgentToolArgs']]] tools: Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
         :param pulumi.Input[_builtins.str] updated_at: When this version was written.
         :param pulumi.Input[_builtins.int] version: The agent's current version. Starts at 1 and increments when an update changes the agent.
         """
@@ -376,7 +376,7 @@ class _BedrockAgentState:
     @pulumi.getter(name="executionIdentity")
     def execution_identity(self) -> pulumi.Input[Optional['BedrockAgentExecutionIdentityArgs']]:
         """
-        The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
         Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         """
         return pulumi.get(self, "execution_identity")
@@ -485,7 +485,7 @@ class _BedrockAgentState:
     @pulumi.getter
     def tools(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['BedrockAgentToolArgs']]]]:
         """
-        Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+        Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
         """
         return pulumi.get(self, "tools")
 
@@ -592,7 +592,7 @@ class BedrockAgent(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] betas: Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the agent, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] description: Description of what the agent does.
-        :param pulumi.Input[Union['BedrockAgentExecutionIdentityArgs', 'BedrockAgentExecutionIdentityArgsDict', 'outputs.BedrockAgentExecutionIdentity']] execution_identity: The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        :param pulumi.Input[Union['BedrockAgentExecutionIdentityArgs', 'BedrockAgentExecutionIdentityArgsDict', 'outputs.BedrockAgentExecutionIdentity']] execution_identity: The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
                Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BedrockAgentMcpServerArgs', 'BedrockAgentMcpServerArgsDict', 'outputs.BedrockAgentMcpServer']]]] mcp_servers: MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an `mcp_toolset` in `tools`; unreferenced servers are rejected. Null is treated as an empty array.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
@@ -601,7 +601,7 @@ class BedrockAgent(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: Human-readable name for the agent.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BedrockAgentSkillArgs', 'BedrockAgentSkillArgsDict', 'outputs.BedrockAgentSkill']]]] skills: Folders of skills available to the agent. Maximum 20. Null is treated as an empty array.
         :param pulumi.Input[_builtins.str] system: System prompt for the agent.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['BedrockAgentToolArgs', 'BedrockAgentToolArgsDict', 'outputs.BedrockAgentTool']]]] tools: Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['BedrockAgentToolArgs', 'BedrockAgentToolArgsDict', 'outputs.BedrockAgentTool']]]] tools: Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
         """
         ...
     @overload
@@ -758,7 +758,7 @@ class BedrockAgent(pulumi.CustomResource):
         :param pulumi.Input[Union['BedrockAgentCreatedByArgs', 'BedrockAgentCreatedByArgsDict', 'outputs.BedrockAgentCreatedBy']] created_by: The caller that created the agent. The same on every version. Null when no creator was recorded.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the agent, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] description: Description of what the agent does.
-        :param pulumi.Input[Union['BedrockAgentExecutionIdentityArgs', 'BedrockAgentExecutionIdentityArgsDict', 'outputs.BedrockAgentExecutionIdentity']] execution_identity: The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        :param pulumi.Input[Union['BedrockAgentExecutionIdentityArgs', 'BedrockAgentExecutionIdentityArgsDict', 'outputs.BedrockAgentExecutionIdentity']] execution_identity: The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
                Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BedrockAgentMcpServerArgs', 'BedrockAgentMcpServerArgsDict', 'outputs.BedrockAgentMcpServer']]]] mcp_servers: MCP servers this agent connects to. Maximum 20. Names must be unique within the array. Every server must be referenced by an `mcp_toolset` in `tools`; unreferenced servers are rejected. Null is treated as an empty array.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] metadata: Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
@@ -768,7 +768,7 @@ class BedrockAgent(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_arn: ARN of the agent itself, not of an IAM role. It never changes. Null for an agent that was created without one.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BedrockAgentSkillArgs', 'BedrockAgentSkillArgsDict', 'outputs.BedrockAgentSkill']]]] skills: Folders of skills available to the agent. Maximum 20. Null is treated as an empty array.
         :param pulumi.Input[_builtins.str] system: System prompt for the agent.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['BedrockAgentToolArgs', 'BedrockAgentToolArgsDict', 'outputs.BedrockAgentTool']]]] tools: Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['BedrockAgentToolArgs', 'BedrockAgentToolArgsDict', 'outputs.BedrockAgentTool']]]] tools: Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
         :param pulumi.Input[_builtins.str] updated_at: When this version was written.
         :param pulumi.Input[_builtins.int] version: The agent's current version. Starts at 1 and increments when an update changes the agent.
         """
@@ -890,7 +890,7 @@ class BedrockAgent(pulumi.CustomResource):
     @pulumi.getter(name="executionIdentity")
     def execution_identity(self) -> pulumi.Output['outputs.BedrockAgentExecutionIdentity']:
         """
-        The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
         Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         """
         return pulumi.get(self, "execution_identity")
@@ -963,7 +963,7 @@ class BedrockAgent(pulumi.CustomResource):
     @pulumi.getter
     def tools(self) -> pulumi.Output[Optional[Sequence['outputs.BedrockAgentTool']]]:
         """
-        Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+        Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
         """
         return pulumi.get(self, "tools")
 

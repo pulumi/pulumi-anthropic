@@ -18,6 +18,7 @@ namespace Pulumi.Anthropic.Inputs
         /// <summary>
         /// Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
         /// Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         public InputList<string> AllowedInferenceGeos
         {
@@ -28,6 +29,7 @@ namespace Pulumi.Anthropic.Inputs
         /// <summary>
         /// Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `AllowedInferenceGeos` unless `AllowedInferenceGeos` is `"unrestricted"`.
         /// Available values: "global", "us".
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("defaultInferenceGeo")]
         public Input<string>? DefaultInferenceGeo { get; set; }

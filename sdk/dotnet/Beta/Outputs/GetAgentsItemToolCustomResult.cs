@@ -19,6 +19,10 @@ namespace Pulumi.Anthropic.Beta.Outputs
         /// </summary>
         public readonly string InputSchema;
         public readonly string Name;
+        /// <summary>
+        /// Permission policy for this tool. Can be absent when none was set, which means always*allow.
+        /// </summary>
+        public readonly Outputs.GetAgentsItemToolCustomPermissionPolicyResult PermissionPolicy;
 
         [OutputConstructor]
         private GetAgentsItemToolCustomResult(
@@ -26,11 +30,14 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string inputSchema,
 
-            string name)
+            string name,
+
+            Outputs.GetAgentsItemToolCustomPermissionPolicyResult permissionPolicy)
         {
             Description = description;
             InputSchema = inputSchema;
             Name = name;
+            PermissionPolicy = permissionPolicy;
         }
     }
 }

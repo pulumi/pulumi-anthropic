@@ -19,6 +19,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
     /**
      * Whether the session&#39;s primary thread can consult an advisor model. Defaults to disabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="advisor")
@@ -26,6 +27,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
     /**
      * @return Whether the session&#39;s primary thread can consult an advisor model. Defaults to disabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<AgentMultiagentMultiagent20261001AdvisorArgs>> advisor() {
@@ -34,6 +36,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
     /**
      * Whether the agent can spawn session threads. Defaults to enabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="subagents")
@@ -41,6 +44,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
     /**
      * @return Whether the agent can spawn session threads. Defaults to enabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<AgentMultiagentMultiagent20261001SubagentsArgs>> subagents() {
@@ -49,6 +53,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
     /**
      * Whether the agent can start workflow runs. Defaults to enabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Import(name="workflows")
@@ -56,6 +61,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
     /**
      * @return Whether the agent can start workflow runs. Defaults to enabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Output<AgentMultiagentMultiagent20261001WorkflowsArgs>> workflows() {
@@ -90,6 +96,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
         /**
          * @param advisor Whether the session&#39;s primary thread can consult an advisor model. Defaults to disabled.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -101,6 +108,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
         /**
          * @param advisor Whether the session&#39;s primary thread can consult an advisor model. Defaults to disabled.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -111,6 +119,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
         /**
          * @param subagents Whether the agent can spawn session threads. Defaults to enabled.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -122,6 +131,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
         /**
          * @param subagents Whether the agent can spawn session threads. Defaults to enabled.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -132,6 +142,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
         /**
          * @param workflows Whether the agent can start workflow runs. Defaults to enabled.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 
@@ -143,6 +154,7 @@ public final class AgentMultiagentMultiagent20261001Args extends com.pulumi.reso
 
         /**
          * @param workflows Whether the agent can start workflow runs. Defaults to enabled.
+         * Removing it from the configuration keeps the current value.
          * 
          * @return builder
          * 

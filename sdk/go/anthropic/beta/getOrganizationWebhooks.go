@@ -25,7 +25,7 @@ func GetOrganizationWebhooks(ctx *pulumi.Context, args *GetOrganizationWebhooksA
 type GetOrganizationWebhooksArgs struct {
 	// Values to send in the `anthropic-beta` header, in addition to `webhooks-2026-10-07` (always sent) and the provider's `betas`.
 	Betas []string `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Sort order by `createdAt`. Defaults to `desc`, newest first.
 	// Available values: "asc", "desc".
@@ -38,7 +38,7 @@ type GetOrganizationWebhooksResult struct {
 	Betas []string `pulumi:"betas"`
 	// The items returned by the data source
 	Items []GetOrganizationWebhooksItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Sort order by `createdAt`. Defaults to `desc`, newest first.
 	// Available values: "asc", "desc".
@@ -54,7 +54,7 @@ func GetOrganizationWebhooksOutput(ctx *pulumi.Context, args GetOrganizationWebh
 type GetOrganizationWebhooksOutputArgs struct {
 	// Values to send in the `anthropic-beta` header, in addition to `webhooks-2026-10-07` (always sent) and the provider's `betas`.
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Sort order by `createdAt`. Defaults to `desc`, newest first.
 	// Available values: "asc", "desc".
@@ -90,7 +90,7 @@ func (o GetOrganizationWebhooksResultOutput) Items() GetOrganizationWebhooksItem
 	return o.ApplyT(func(v GetOrganizationWebhooksResult) []GetOrganizationWebhooksItem { return v.Items }).(GetOrganizationWebhooksItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetOrganizationWebhooksResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetOrganizationWebhooksResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }
