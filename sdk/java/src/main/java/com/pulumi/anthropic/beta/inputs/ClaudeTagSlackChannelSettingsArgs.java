@@ -3,6 +3,8 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.ClaudeTagSlackChannelSettingsGuestPolicyArgs;
+import com.pulumi.anthropic.beta.inputs.ClaudeTagSlackChannelSettingsReplyModeArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
@@ -48,18 +50,16 @@ public final class ClaudeTagSlackChannelSettingsArgs extends com.pulumi.resource
 
     /**
      * What Claude does in a channel while a Slack guest is in it. Null clears it.
-     * Available values: &#34;allow&#34;, &#34;restrict&#34;, &#34;channelOnly&#34;.
      * 
      */
     @Import(name="guestPolicy")
-    private @Nullable Output<String> guestPolicy;
+    private @Nullable Output<ClaudeTagSlackChannelSettingsGuestPolicyArgs> guestPolicy;
 
     /**
      * @return What Claude does in a channel while a Slack guest is in it. Null clears it.
-     * Available values: &#34;allow&#34;, &#34;restrict&#34;, &#34;channelOnly&#34;.
      * 
      */
-    public Optional<Output<String>> guestPolicy() {
+    public Optional<Output<ClaudeTagSlackChannelSettingsGuestPolicyArgs>> guestPolicy() {
         return Optional.ofNullable(this.guestPolicy);
     }
 
@@ -95,18 +95,16 @@ public final class ClaudeTagSlackChannelSettingsArgs extends com.pulumi.resource
 
     /**
      * How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude&#39;s default behavior sends `automatic`.
-     * Available values: &#34;automatic&#34;, &#34;mentionOnly&#34;, &#34;alwaysAwake&#34;, &#34;thread&#34;.
      * 
      */
     @Import(name="replyMode")
-    private @Nullable Output<String> replyMode;
+    private @Nullable Output<ClaudeTagSlackChannelSettingsReplyModeArgs> replyMode;
 
     /**
      * @return How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude&#39;s default behavior sends `automatic`.
-     * Available values: &#34;automatic&#34;, &#34;mentionOnly&#34;, &#34;alwaysAwake&#34;, &#34;thread&#34;.
      * 
      */
-    public Optional<Output<String>> replyMode() {
+    public Optional<Output<ClaudeTagSlackChannelSettingsReplyModeArgs>> replyMode() {
         return Optional.ofNullable(this.replyMode);
     }
 
@@ -183,24 +181,22 @@ public final class ClaudeTagSlackChannelSettingsArgs extends com.pulumi.resource
 
         /**
          * @param guestPolicy What Claude does in a channel while a Slack guest is in it. Null clears it.
-         * Available values: &#34;allow&#34;, &#34;restrict&#34;, &#34;channelOnly&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder guestPolicy(@Nullable Output<String> guestPolicy) {
+        public Builder guestPolicy(@Nullable Output<ClaudeTagSlackChannelSettingsGuestPolicyArgs> guestPolicy) {
             $.guestPolicy = guestPolicy;
             return this;
         }
 
         /**
          * @param guestPolicy What Claude does in a channel while a Slack guest is in it. Null clears it.
-         * Available values: &#34;allow&#34;, &#34;restrict&#34;, &#34;channelOnly&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder guestPolicy(String guestPolicy) {
+        public Builder guestPolicy(ClaudeTagSlackChannelSettingsGuestPolicyArgs guestPolicy) {
             return guestPolicy(Output.of(guestPolicy));
         }
 
@@ -248,24 +244,22 @@ public final class ClaudeTagSlackChannelSettingsArgs extends com.pulumi.resource
 
         /**
          * @param replyMode How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude&#39;s default behavior sends `automatic`.
-         * Available values: &#34;automatic&#34;, &#34;mentionOnly&#34;, &#34;alwaysAwake&#34;, &#34;thread&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder replyMode(@Nullable Output<String> replyMode) {
+        public Builder replyMode(@Nullable Output<ClaudeTagSlackChannelSettingsReplyModeArgs> replyMode) {
             $.replyMode = replyMode;
             return this;
         }
 
         /**
          * @param replyMode How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude&#39;s default behavior sends `automatic`.
-         * Available values: &#34;automatic&#34;, &#34;mentionOnly&#34;, &#34;alwaysAwake&#34;, &#34;thread&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder replyMode(String replyMode) {
+        public Builder replyMode(ClaudeTagSlackChannelSettingsReplyModeArgs replyMode) {
             return replyMode(Output.of(replyMode));
         }
 

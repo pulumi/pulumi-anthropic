@@ -514,7 +514,9 @@ class Agent(pulumi.CustomResource):
         example_beta_agent = anthropic.beta.Agent("example_beta_agent",
             model={
                 "id": "claude-opus-5-5",
-                "effort": "high",
+                "effort": {
+                    "high": {},
+                },
                 "speed": "standard",
             },
             name="My First Agent",
@@ -577,7 +579,9 @@ class Agent(pulumi.CustomResource):
         example_beta_agent = anthropic.beta.Agent("example_beta_agent",
             model={
                 "id": "claude-opus-5-5",
-                "effort": "high",
+                "effort": {
+                    "high": {},
+                },
                 "speed": "standard",
             },
             name="My First Agent",

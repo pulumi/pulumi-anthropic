@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.BedrockAgentModelEffortArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -17,19 +18,17 @@ public final class BedrockAgentModelArgs extends com.pulumi.resources.ResourceAr
     public static final BedrockAgentModelArgs Empty = new BedrockAgentModelArgs();
 
     /**
-     * How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+     * How hard Claude works on each inference call. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
      * 
      */
     @Import(name="effort")
-    private @Nullable Output<String> effort;
+    private @Nullable Output<BedrockAgentModelEffortArgs> effort;
 
     /**
-     * @return How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+     * @return How hard Claude works on each inference call. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
      * 
      */
-    public Optional<Output<String>> effort() {
+    public Optional<Output<BedrockAgentModelEffortArgs>> effort() {
         return Optional.ofNullable(this.effort);
     }
 
@@ -108,25 +107,23 @@ public final class BedrockAgentModelArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param effort How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-         * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+         * @param effort How hard Claude works on each inference call. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
          * 
          * @return builder
          * 
          */
-        public Builder effort(@Nullable Output<String> effort) {
+        public Builder effort(@Nullable Output<BedrockAgentModelEffortArgs> effort) {
             $.effort = effort;
             return this;
         }
 
         /**
-         * @param effort How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-         * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+         * @param effort How hard Claude works on each inference call. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
          * 
          * @return builder
          * 
          */
-        public Builder effort(String effort) {
+        public Builder effort(BedrockAgentModelEffortArgs effort) {
             return effort(Output.of(effort));
         }
 

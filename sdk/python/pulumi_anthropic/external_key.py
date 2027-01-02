@@ -105,7 +105,7 @@ class ExternalKeyArgs:
 @pulumi.input_type
 class _ExternalKeyState:
     def __init__(__self__, *,
-                 attachment: pulumi.Input[Optional[_builtins.str]] = None,
+                 attachment: pulumi.Input[Optional['ExternalKeyAttachmentArgs']] = None,
                  created_at: pulumi.Input[Optional[_builtins.str]] = None,
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  geo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -115,8 +115,7 @@ class _ExternalKeyState:
         """
         Input properties used for looking up and filtering ExternalKey resources.
 
-        :param pulumi.Input[_builtins.str] attachment: Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-               Available values: "attached", "unattached".
+        :param pulumi.Input['ExternalKeyAttachmentArgs'] attachment: Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
         :param pulumi.Input[_builtins.str] display_name: Human-friendly display name.
         :param pulumi.Input[_builtins.str] geo: Data residency geo. Only `us` is supported.
                
@@ -145,15 +144,14 @@ class _ExternalKeyState:
 
     @_builtins.property
     @pulumi.getter
-    def attachment(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def attachment(self) -> pulumi.Input[Optional['ExternalKeyAttachmentArgs']]:
         """
         Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-        Available values: "attached", "unattached".
         """
         return pulumi.get(self, "attachment")
 
     @attachment.setter
-    def attachment(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def attachment(self, value: pulumi.Input[Optional['ExternalKeyAttachmentArgs']]):
         pulumi.set(self, "attachment", value)
 
     @_builtins.property
@@ -364,7 +362,7 @@ class ExternalKey(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            attachment: pulumi.Input[Optional[_builtins.str]] = None,
+            attachment: pulumi.Input[Optional[Union['ExternalKeyAttachmentArgs', 'ExternalKeyAttachmentArgsDict', 'outputs.ExternalKeyAttachment']]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             geo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -378,8 +376,7 @@ class ExternalKey(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] attachment: Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-               Available values: "attached", "unattached".
+        :param pulumi.Input[Union['ExternalKeyAttachmentArgs', 'ExternalKeyAttachmentArgsDict', 'outputs.ExternalKeyAttachment']] attachment: Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
         :param pulumi.Input[_builtins.str] display_name: Human-friendly display name.
         :param pulumi.Input[_builtins.str] geo: Data residency geo. Only `us` is supported.
                
@@ -407,7 +404,7 @@ class ExternalKey(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
-            attachment: pulumi.Input[Optional[_builtins.str]] = None,
+            attachment: pulumi.Input[Optional[Union['ExternalKeyAttachmentArgs', 'ExternalKeyAttachmentArgsDict', 'outputs.ExternalKeyAttachment']]] = None,
             created_at: pulumi.Input[Optional[_builtins.str]] = None,
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             geo: pulumi.Input[Optional[_builtins.str]] = None,
@@ -426,10 +423,9 @@ class ExternalKey(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def attachment(self) -> pulumi.Output[_builtins.str]:
+    def attachment(self) -> pulumi.Output['outputs.ExternalKeyAttachment']:
         """
         Whether any workspace uses this config to encrypt its data — counting live and archived workspaces (an archived workspace's data remains encrypted under the config), excluding deleted ones. Only an attached config is used by the encryption path; an `unattached` config is inert and can be deleted.
-        Available values: "attached", "unattached".
         """
         return pulumi.get(self, "attachment")
 

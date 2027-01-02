@@ -76,6 +76,6 @@ The name of an `ant` CLI or workload identity federation profile. The block uses
 
 workspaceId: Optional[str]
 """
-The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `google_cloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
 """
 

@@ -26,6 +26,7 @@ namespace Pulumi.Anthropic.Beta.Inputs
 
         /// <summary>
         /// Default configuration applied to all tools in this set. Defaults: `Enabled` true, `PermissionPolicy` `AlwaysAllow`.
+        /// Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
         /// </summary>
         [Input("defaultConfig")]
         public Input<Inputs.BedrockAgentToolMemoryToolset20261030DefaultConfigArgs>? DefaultConfig { get; set; }

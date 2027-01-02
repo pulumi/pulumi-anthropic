@@ -14,10 +14,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
     {
         /// <summary>
         /// Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-        /// Available values: "caller", "sustained*failure", "invalid*address", "redirect".
         /// </summary>
         [Input("reason")]
-        public Input<string>? Reason { get; set; }
+        public Input<Inputs.TelemetryDestinationStateDisabledReasonGetArgs>? Reason { get; set; }
 
         public TelemetryDestinationStateDisabledGetArgs()
         {

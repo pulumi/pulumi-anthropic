@@ -81,6 +81,7 @@ export class FederationIssuer extends pulumi.CustomResource {
     declare public /*out*/ readonly archivedByActorId: pulumi.Output<string>;
     /**
      * Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+     * Removing it from the configuration keeps the current value.
      */
     declare public readonly checkJti: pulumi.Output<boolean>;
     /**
@@ -101,6 +102,7 @@ export class FederationIssuer extends pulumi.CustomResource {
     declare public readonly issuerUrl: pulumi.Output<string>;
     /**
      * How signing keys are obtained. Defaults to OIDC discovery.
+     * Removing it from the configuration keeps the current value.
      */
     declare public readonly jwks: pulumi.Output<outputs.FederationIssuerJwks>;
     /**
@@ -109,6 +111,7 @@ export class FederationIssuer extends pulumi.CustomResource {
     declare public /*out*/ readonly jwksPollingDisabledAt: pulumi.Output<string>;
     /**
      * Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+     * Removing it from the configuration keeps the current value.
      */
     declare public readonly maxJwtLifetimeSeconds: pulumi.Output<number>;
     /**
@@ -194,6 +197,7 @@ export interface FederationIssuerState {
     archivedByActorId?: pulumi.Input<string | undefined>;
     /**
      * Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+     * Removing it from the configuration keeps the current value.
      */
     checkJti?: pulumi.Input<boolean | undefined>;
     /**
@@ -214,6 +218,7 @@ export interface FederationIssuerState {
     issuerUrl?: pulumi.Input<string | undefined>;
     /**
      * How signing keys are obtained. Defaults to OIDC discovery.
+     * Removing it from the configuration keeps the current value.
      */
     jwks?: pulumi.Input<inputs.FederationIssuerJwks | undefined>;
     /**
@@ -222,6 +227,7 @@ export interface FederationIssuerState {
     jwksPollingDisabledAt?: pulumi.Input<string | undefined>;
     /**
      * Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+     * Removing it from the configuration keeps the current value.
      */
     maxJwtLifetimeSeconds?: pulumi.Input<number | undefined>;
     /**
@@ -248,6 +254,7 @@ export interface FederationIssuerState {
 export interface FederationIssuerArgs {
     /**
      * Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+     * Removing it from the configuration keeps the current value.
      */
     checkJti?: pulumi.Input<boolean | undefined>;
     /**
@@ -260,10 +267,12 @@ export interface FederationIssuerArgs {
     issuerUrl: pulumi.Input<string>;
     /**
      * How signing keys are obtained. Defaults to OIDC discovery.
+     * Removing it from the configuration keeps the current value.
      */
     jwks?: pulumi.Input<inputs.FederationIssuerJwks | undefined>;
     /**
      * Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+     * Removing it from the configuration keeps the current value.
      */
     maxJwtLifetimeSeconds?: pulumi.Input<number | undefined>;
     /**

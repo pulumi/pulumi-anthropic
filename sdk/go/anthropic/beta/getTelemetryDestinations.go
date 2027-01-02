@@ -23,9 +23,9 @@ func GetTelemetryDestinations(ctx *pulumi.Context, args *GetTelemetryDestination
 
 // A collection of arguments for invoking getTelemetryDestinations.
 type GetTelemetryDestinationsArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Return only the destinations that cover at least one of these workspaces (`wrkspc_...`).
 	WorkspaceIds []string `pulumi:"workspaceIds"`
@@ -33,10 +33,10 @@ type GetTelemetryDestinationsArgs struct {
 
 // A collection of values returned by getTelemetryDestinations.
 type GetTelemetryDestinationsResult struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas []string                       `pulumi:"betas"`
 	Items []GetTelemetryDestinationsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Return only the destinations that cover at least one of these workspaces (`wrkspc_...`).
 	WorkspaceIds []string `pulumi:"workspaceIds"`
@@ -49,9 +49,9 @@ func GetTelemetryDestinationsOutput(ctx *pulumi.Context, args GetTelemetryDestin
 
 // A collection of arguments for invoking getTelemetryDestinations.
 type GetTelemetryDestinationsOutputArgs struct {
-	// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+	// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Return only the destinations that cover at least one of these workspaces (`wrkspc_...`).
 	WorkspaceIds pulumi.StringArrayInput `pulumi:"workspaceIds"`
@@ -76,7 +76,7 @@ func (o GetTelemetryDestinationsResultOutput) ToGetTelemetryDestinationsResultOu
 	return o
 }
 
-// Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+// Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
 func (o GetTelemetryDestinationsResultOutput) Betas() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTelemetryDestinationsResult) []string { return v.Betas }).(pulumi.StringArrayOutput)
 }
@@ -85,7 +85,7 @@ func (o GetTelemetryDestinationsResultOutput) Items() GetTelemetryDestinationsIt
 	return o.ApplyT(func(v GetTelemetryDestinationsResult) []GetTelemetryDestinationsItem { return v.Items }).(GetTelemetryDestinationsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetTelemetryDestinationsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetTelemetryDestinationsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

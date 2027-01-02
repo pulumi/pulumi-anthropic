@@ -23,7 +23,7 @@ func GetRbacRolePermissions(ctx *pulumi.Context, args *GetRbacRolePermissionsArg
 
 // A collection of arguments for invoking getRbacRolePermissions.
 type GetRbacRolePermissionsArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// ID of the RBAC Role.
 	RbacRoleId string `pulumi:"rbacRoleId"`
@@ -33,7 +33,7 @@ type GetRbacRolePermissionsArgs struct {
 type GetRbacRolePermissionsResult struct {
 	// The items returned by the data source
 	Items []GetRbacRolePermissionsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// ID of the RBAC Role.
 	RbacRoleId string `pulumi:"rbacRoleId"`
@@ -46,7 +46,7 @@ func GetRbacRolePermissionsOutput(ctx *pulumi.Context, args GetRbacRolePermissio
 
 // A collection of arguments for invoking getRbacRolePermissions.
 type GetRbacRolePermissionsOutputArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// ID of the RBAC Role.
 	RbacRoleId pulumi.StringInput `pulumi:"rbacRoleId"`
@@ -76,7 +76,7 @@ func (o GetRbacRolePermissionsResultOutput) Items() GetRbacRolePermissionsItemAr
 	return o.ApplyT(func(v GetRbacRolePermissionsResult) []GetRbacRolePermissionsItem { return v.Items }).(GetRbacRolePermissionsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetRbacRolePermissionsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRbacRolePermissionsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

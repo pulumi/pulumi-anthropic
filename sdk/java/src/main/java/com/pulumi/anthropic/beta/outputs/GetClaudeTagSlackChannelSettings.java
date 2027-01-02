@@ -3,6 +3,8 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetClaudeTagSlackChannelSettingsGuestPolicy;
+import com.pulumi.anthropic.beta.outputs.GetClaudeTagSlackChannelSettingsReplyMode;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
@@ -23,10 +25,9 @@ public final class GetClaudeTagSlackChannelSettings {
     private String environmentId;
     /**
      * @return What Claude does in a channel while a Slack guest is in it. The nearest settings level that sets it decides.
-     * Available values: &#34;allow&#34;, &#34;restrict&#34;, &#34;channelOnly&#34;.
      * 
      */
-    private String guestPolicy;
+    private GetClaudeTagSlackChannelSettingsGuestPolicy guestPolicy;
     /**
      * @return Instructions for Claude. Instructions add up: the text of every settings level that sets it is joined, broadest first.
      * 
@@ -39,10 +40,9 @@ public final class GetClaudeTagSlackChannelSettings {
     private String model;
     /**
      * @return How Claude takes part in the channel. Only a channel stores one, and no settings level passes one on, so it is always null on a workspace. Null on a channel means the channel stores none yet: Claude then follows the reply mode chosen in Slack, if one was, else `automatic`. A stored reply mode can be changed but never cleared.
-     * Available values: &#34;automatic&#34;, &#34;mention*only&#34;, &#34;always*awake&#34;, &#34;thread&#34;.
      * 
      */
-    private String replyMode;
+    private GetClaudeTagSlackChannelSettingsReplyMode replyMode;
 
     private GetClaudeTagSlackChannelSettings() {}
     /**
@@ -61,10 +61,9 @@ public final class GetClaudeTagSlackChannelSettings {
     }
     /**
      * @return What Claude does in a channel while a Slack guest is in it. The nearest settings level that sets it decides.
-     * Available values: &#34;allow&#34;, &#34;restrict&#34;, &#34;channelOnly&#34;.
      * 
      */
-    public String guestPolicy() {
+    public GetClaudeTagSlackChannelSettingsGuestPolicy guestPolicy() {
         return this.guestPolicy;
     }
     /**
@@ -83,10 +82,9 @@ public final class GetClaudeTagSlackChannelSettings {
     }
     /**
      * @return How Claude takes part in the channel. Only a channel stores one, and no settings level passes one on, so it is always null on a workspace. Null on a channel means the channel stores none yet: Claude then follows the reply mode chosen in Slack, if one was, else `automatic`. A stored reply mode can be changed but never cleared.
-     * Available values: &#34;automatic&#34;, &#34;mention*only&#34;, &#34;always*awake&#34;, &#34;thread&#34;.
      * 
      */
-    public String replyMode() {
+    public GetClaudeTagSlackChannelSettingsReplyMode replyMode() {
         return this.replyMode;
     }
 
@@ -101,10 +99,10 @@ public final class GetClaudeTagSlackChannelSettings {
     public static final class Builder {
         private Boolean enabled;
         private String environmentId;
-        private String guestPolicy;
+        private GetClaudeTagSlackChannelSettingsGuestPolicy guestPolicy;
         private String instructions;
         private String model;
-        private String replyMode;
+        private GetClaudeTagSlackChannelSettingsReplyMode replyMode;
         public Builder() {}
         public Builder(GetClaudeTagSlackChannelSettings defaults) {
     	      Objects.requireNonNull(defaults);
@@ -133,7 +131,7 @@ public final class GetClaudeTagSlackChannelSettings {
             return this;
         }
         @CustomType.Setter
-        public Builder guestPolicy(String guestPolicy) {
+        public Builder guestPolicy(GetClaudeTagSlackChannelSettingsGuestPolicy guestPolicy) {
             if (guestPolicy == null) {
               throw new MissingRequiredPropertyException("GetClaudeTagSlackChannelSettings", "guestPolicy");
             }
@@ -157,7 +155,7 @@ public final class GetClaudeTagSlackChannelSettings {
             return this;
         }
         @CustomType.Setter
-        public Builder replyMode(String replyMode) {
+        public Builder replyMode(GetClaudeTagSlackChannelSettingsReplyMode replyMode) {
             if (replyMode == null) {
               throw new MissingRequiredPropertyException("GetClaudeTagSlackChannelSettings", "replyMode");
             }

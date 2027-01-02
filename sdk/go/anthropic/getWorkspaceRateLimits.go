@@ -28,7 +28,7 @@ type GetWorkspaceRateLimitsArgs struct {
 	GroupType *string `pulumi:"groupType"`
 	// Also list the limiter values the workspace inherits from the organization, including groups with no workspace-level override.
 	IncludeInherited *bool `pulumi:"includeInherited"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// The ID of the workspace.
 	WorkspaceId string `pulumi:"workspaceId"`
@@ -43,7 +43,7 @@ type GetWorkspaceRateLimitsResult struct {
 	IncludeInherited bool `pulumi:"includeInherited"`
 	// The items returned by the data source
 	Items []GetWorkspaceRateLimitsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// The ID of the workspace.
 	WorkspaceId string `pulumi:"workspaceId"`
@@ -61,7 +61,7 @@ type GetWorkspaceRateLimitsOutputArgs struct {
 	GroupType pulumi.StringPtrInput `pulumi:"groupType"`
 	// Also list the limiter values the workspace inherits from the organization, including groups with no workspace-level override.
 	IncludeInherited pulumi.BoolPtrInput `pulumi:"includeInherited"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// The ID of the workspace.
 	WorkspaceId pulumi.StringInput `pulumi:"workspaceId"`
@@ -102,7 +102,7 @@ func (o GetWorkspaceRateLimitsResultOutput) Items() GetWorkspaceRateLimitsItemAr
 	return o.ApplyT(func(v GetWorkspaceRateLimitsResult) []GetWorkspaceRateLimitsItem { return v.Items }).(GetWorkspaceRateLimitsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetWorkspaceRateLimitsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetWorkspaceRateLimitsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

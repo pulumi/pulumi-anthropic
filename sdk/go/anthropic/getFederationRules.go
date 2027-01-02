@@ -27,7 +27,7 @@ type GetFederationRulesArgs struct {
 	IncludeArchived *bool `pulumi:"includeArchived"`
 	// Filter to rules referencing this federation issuer.
 	IssuerId *string `pulumi:"issuerId"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -39,7 +39,7 @@ type GetFederationRulesResult struct {
 	IssuerId *string `pulumi:"issuerId"`
 	// The items returned by the data source
 	Items []GetFederationRulesItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -54,7 +54,7 @@ type GetFederationRulesOutputArgs struct {
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
 	// Filter to rules referencing this federation issuer.
 	IssuerId pulumi.StringPtrInput `pulumi:"issuerId"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -92,7 +92,7 @@ func (o GetFederationRulesResultOutput) Items() GetFederationRulesItemArrayOutpu
 	return o.ApplyT(func(v GetFederationRulesResult) []GetFederationRulesItem { return v.Items }).(GetFederationRulesItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetFederationRulesResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetFederationRulesResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

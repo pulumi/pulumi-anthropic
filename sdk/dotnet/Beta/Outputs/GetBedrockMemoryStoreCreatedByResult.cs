@@ -13,17 +13,25 @@ namespace Pulumi.Anthropic.Beta.Outputs
     [OutputType]
     public sealed class GetBedrockMemoryStoreCreatedByResult
     {
+        public readonly Outputs.GetBedrockMemoryStoreCreatedByIamUserActorResult IamUserActor;
         public readonly Outputs.GetBedrockMemoryStoreCreatedByPersonActorResult PersonActor;
         public readonly Outputs.GetBedrockMemoryStoreCreatedByRoleActorResult RoleActor;
+        public readonly Outputs.GetBedrockMemoryStoreCreatedByRootUserActorResult RootUserActor;
 
         [OutputConstructor]
         private GetBedrockMemoryStoreCreatedByResult(
+            Outputs.GetBedrockMemoryStoreCreatedByIamUserActorResult iamUserActor,
+
             Outputs.GetBedrockMemoryStoreCreatedByPersonActorResult personActor,
 
-            Outputs.GetBedrockMemoryStoreCreatedByRoleActorResult roleActor)
+            Outputs.GetBedrockMemoryStoreCreatedByRoleActorResult roleActor,
+
+            Outputs.GetBedrockMemoryStoreCreatedByRootUserActorResult rootUserActor)
         {
+            IamUserActor = iamUserActor;
             PersonActor = personActor;
             RoleActor = roleActor;
+            RootUserActor = rootUserActor;
         }
     }
 }

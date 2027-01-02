@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
@@ -20,10 +21,9 @@ public final class GetBedrockAgentToolMemoryToolset20261030Config {
     private String name;
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private String permissionPolicy;
+    private GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy permissionPolicy;
     /**
      * @return The same value as `name`.
      * Available values: &#34;memory*list&#34;, &#34;memory*read&#34;, &#34;memory*search&#34;, &#34;memory*write&#34;, &#34;memory*str*replace&#34;, &#34;memory*append&#34;, &#34;memory*delete&#34;.
@@ -45,10 +45,9 @@ public final class GetBedrockAgentToolMemoryToolset20261030Config {
     }
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public String permissionPolicy() {
+    public GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy permissionPolicy() {
         return this.permissionPolicy;
     }
     /**
@@ -71,7 +70,7 @@ public final class GetBedrockAgentToolMemoryToolset20261030Config {
     public static final class Builder {
         private Boolean enabled;
         private String name;
-        private String permissionPolicy;
+        private GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy permissionPolicy;
         private String type;
         public Builder() {}
         public Builder(GetBedrockAgentToolMemoryToolset20261030Config defaults) {
@@ -99,7 +98,7 @@ public final class GetBedrockAgentToolMemoryToolset20261030Config {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(GetBedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy permissionPolicy) {
             if (permissionPolicy == null) {
               throw new MissingRequiredPropertyException("GetBedrockAgentToolMemoryToolset20261030Config", "permissionPolicy");
             }

@@ -19,6 +19,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string? SkillId;
         /// <summary>
         /// Version to pin. Defaults to latest if omitted.
+        /// Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
         /// </summary>
         public readonly string? Version;
 

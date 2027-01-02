@@ -45,7 +45,7 @@ class GetTelemetryDestinationsResult:
     @pulumi.getter
     def betas(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
+        Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
         """
         return pulumi.get(self, "betas")
 
@@ -58,7 +58,7 @@ class GetTelemetryDestinationsResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -90,8 +90,8 @@ def get_telemetry_destinations(betas: Optional[Sequence[_builtins.str]] = None,
     """
     Use this data source to access information about an existing resource.
 
-    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param Sequence[_builtins.str] workspace_ids: Return only the destinations that cover at least one of these workspaces (`wrkspc_...`).
     """
     __args__ = dict()
@@ -113,8 +113,8 @@ def get_telemetry_destinations_output(betas: pulumi.Input[Optional[Sequence[pulu
     """
     Use this data source to access information about an existing resource.
 
-    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider's `betas`.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to the provider's `betas`.
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param Sequence[_builtins.str] workspace_ids: Return only the destinations that cover at least one of these workspaces (`wrkspc_...`).
     """
     __args__ = dict()

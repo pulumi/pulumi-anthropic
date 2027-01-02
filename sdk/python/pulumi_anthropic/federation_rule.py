@@ -44,6 +44,7 @@ class FederationRuleArgs:
         :param pulumi.Input[_builtins.str] description: Optional free-text description.
         :param pulumi.Input[_builtins.str] name: Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
         :param pulumi.Input[_builtins.int] token_lifetime_seconds: Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace to enable this rule in. Required unless `applies_to_all_workspaces` is `true`. Changing it disables the rule in the old workspace. Removing it leaves the rule's workspaces as they are. To add workspaces, use `FederationRuleWorkspace`.
         """
         pulumi.set(__self__, "issuer_id", issuer_id)
@@ -165,6 +166,7 @@ class FederationRuleArgs:
     def token_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "token_lifetime_seconds")
 
@@ -224,6 +226,7 @@ class _FederationRuleState:
         :param pulumi.Input[_builtins.str] oauth_scope: Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
         :param pulumi.Input['FederationRuleTargetArgs'] target: Identity that tokens minted via this rule act as. Currently always a `service_account` target.
         :param pulumi.Input[_builtins.int] token_lifetime_seconds: Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] updated_at: When this rule was last updated.
         :param pulumi.Input[_builtins.str] updated_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that last updated this rule.
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace to enable this rule in. Required unless `applies_to_all_workspaces` is `true`. Changing it disables the rule in the old workspace. Removing it leaves the rule's workspaces as they are. To add workspaces, use `FederationRuleWorkspace`.
@@ -428,6 +431,7 @@ class _FederationRuleState:
     def token_lifetime_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "token_lifetime_seconds")
 
@@ -560,6 +564,7 @@ class FederationRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] oauth_scope: Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
         :param pulumi.Input[Union['FederationRuleTargetArgs', 'FederationRuleTargetArgsDict', 'outputs.FederationRuleTarget']] target: Identity that tokens minted via this rule act as. Currently always a `service_account` target.
         :param pulumi.Input[_builtins.int] token_lifetime_seconds: Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace to enable this rule in. Required unless `applies_to_all_workspaces` is `true`. Changing it disables the rule in the old workspace. Removing it leaves the rule's workspaces as they are. To add workspaces, use `FederationRuleWorkspace`.
         """
         ...
@@ -725,6 +730,7 @@ class FederationRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] oauth_scope: Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
         :param pulumi.Input[Union['FederationRuleTargetArgs', 'FederationRuleTargetArgsDict', 'outputs.FederationRuleTarget']] target: Identity that tokens minted via this rule act as. Currently always a `service_account` target.
         :param pulumi.Input[_builtins.int] token_lifetime_seconds: Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.str] updated_at: When this rule was last updated.
         :param pulumi.Input[_builtins.str] updated_by_actor_id: Tagged ID (`user_`/`svac_`) of the actor that last updated this rule.
         :param pulumi.Input[_builtins.str] workspace_id: ID of the workspace to enable this rule in. Required unless `applies_to_all_workspaces` is `true`. Changing it disables the rule in the old workspace. Removing it leaves the rule's workspaces as they are. To add workspaces, use `FederationRuleWorkspace`.
@@ -906,6 +912,7 @@ class FederationRule(pulumi.CustomResource):
     def token_lifetime_seconds(self) -> pulumi.Output[_builtins.int]:
         """
         Lifetime in seconds for access tokens minted via this rule (60-86400). Defaults to 3600 (1h). Minted tokens are capped at `max(60, min(this value, 2 × remaining assertion validity))` seconds.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "token_lifetime_seconds")
 

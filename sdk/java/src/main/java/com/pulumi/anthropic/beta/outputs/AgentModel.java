@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.AgentModelEffort;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -13,11 +14,10 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AgentModel {
     /**
-     * @return How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+     * @return How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
      * 
      */
-    private @Nullable String effort;
+    private @Nullable AgentModelEffort effort;
     /**
      * @return The model that will power your agent.
      * 
@@ -30,6 +30,8 @@ public final class AgentModel {
     private @Nullable String inferenceGeo;
     /**
      * @return Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+     * 
+     * Removing it from the configuration keeps the current value until the model `id` changes.
      * Available values: &#34;standard&#34;, &#34;fast&#34;.
      * 
      */
@@ -37,11 +39,10 @@ public final class AgentModel {
 
     private AgentModel() {}
     /**
-     * @return How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+     * @return How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
      * 
      */
-    public Optional<String> effort() {
+    public Optional<AgentModelEffort> effort() {
         return Optional.ofNullable(this.effort);
     }
     /**
@@ -60,6 +61,8 @@ public final class AgentModel {
     }
     /**
      * @return Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+     * 
+     * Removing it from the configuration keeps the current value until the model `id` changes.
      * Available values: &#34;standard&#34;, &#34;fast&#34;.
      * 
      */
@@ -76,7 +79,7 @@ public final class AgentModel {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String effort;
+        private @Nullable AgentModelEffort effort;
         private String id;
         private @Nullable String inferenceGeo;
         private @Nullable String speed;
@@ -90,7 +93,7 @@ public final class AgentModel {
         }
 
         @CustomType.Setter
-        public Builder effort(@Nullable String effort) {
+        public Builder effort(@Nullable AgentModelEffort effort) {
 
             this.effort = effort;
             return this;

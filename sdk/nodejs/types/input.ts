@@ -5,6 +5,28 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface ComplianceSettingsState {
+    disabled?: pulumi.Input<inputs.ComplianceSettingsStateDisabled | undefined>;
+    enabled?: pulumi.Input<inputs.ComplianceSettingsStateEnabled | undefined>;
+}
+
+export interface ComplianceSettingsStateDisabled {
+}
+
+export interface ComplianceSettingsStateEnabled {
+}
+
+export interface ExternalKeyAttachment {
+    attached?: pulumi.Input<inputs.ExternalKeyAttachmentAttached | undefined>;
+    unattached?: pulumi.Input<inputs.ExternalKeyAttachmentUnattached | undefined>;
+}
+
+export interface ExternalKeyAttachmentAttached {
+}
+
+export interface ExternalKeyAttachmentUnattached {
+}
+
 export interface ExternalKeyProviderConfig {
     aws?: pulumi.Input<inputs.ExternalKeyProviderConfigAws | undefined>;
     azure?: pulumi.Input<inputs.ExternalKeyProviderConfigAzure | undefined>;
@@ -205,15 +227,119 @@ export interface SkillFile {
     source?: pulumi.Input<string | undefined>;
 }
 
+export interface TelemetryDestinationDeliveryHealth {
+    /**
+     * The most recent results of the deliveries of spans to this destination.
+     */
+    traces?: pulumi.Input<inputs.TelemetryDestinationDeliveryHealthTraces | undefined>;
+}
+
+export interface TelemetryDestinationDeliveryHealthTraces {
+    /**
+     * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+     */
+    lastError?: pulumi.Input<string | undefined>;
+    /**
+     * Time of the failure that `lastError` describes. Changes together with `lastError`. Null until a delivery first fails.
+     */
+    lastErrorAt?: pulumi.Input<string | undefined>;
+    /**
+     * Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+     */
+    lastSuccessAt?: pulumi.Input<string | undefined>;
+}
+
+export interface TelemetryDestinationState {
+    disabled?: pulumi.Input<inputs.TelemetryDestinationStateDisabled | undefined>;
+    enabled?: pulumi.Input<inputs.TelemetryDestinationStateEnabled | undefined>;
+}
+
+export interface TelemetryDestinationStateDisabled {
+    /**
+     * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
+     */
+    reason?: pulumi.Input<inputs.TelemetryDestinationStateDisabledReason | undefined>;
+}
+
+export interface TelemetryDestinationStateDisabledReason {
+    caller?: pulumi.Input<inputs.TelemetryDestinationStateDisabledReasonCaller | undefined>;
+    invalidAddress?: pulumi.Input<inputs.TelemetryDestinationStateDisabledReasonInvalidAddress | undefined>;
+    redirect?: pulumi.Input<inputs.TelemetryDestinationStateDisabledReasonRedirect | undefined>;
+    sustainedFailure?: pulumi.Input<inputs.TelemetryDestinationStateDisabledReasonSustainedFailure | undefined>;
+}
+
+export interface TelemetryDestinationStateDisabledReasonCaller {
+}
+
+export interface TelemetryDestinationStateDisabledReasonInvalidAddress {
+}
+
+export interface TelemetryDestinationStateDisabledReasonRedirect {
+}
+
+export interface TelemetryDestinationStateDisabledReasonSustainedFailure {
+}
+
+export interface TelemetryDestinationStateEnabled {
+}
+
+export interface TelemetryDestinationTraces {
+    /**
+     * What the exported spans contain. Defaults to `metadataOnly` on create.
+     */
+    contentMode?: pulumi.Input<string | undefined>;
+    /**
+     * Whether the destination receives traces. Defaults to true on create. It cannot be null.
+     *
+     * In Terraform, if you remove `enabled` from the configuration, the destination keeps its current value. To turn traces back on, set `enabled = true` explicitly.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * The base URL of your collector's OTLP/HTTP endpoint, for example `https://gateway.example.com`.
+     */
+    endpointUrl?: pulumi.Input<string | undefined>;
+    /**
+     * The most bytes of content that one exported span can contain, from 1 up to the API's maximum. `null` sets no bound, so only the API's maximum applies.
+     *
+     * On create, leaving it out is the same as `null`. The error for a value above the maximum states the maximum.
+     */
+    maxContentBytes?: pulumi.Input<number | undefined>;
+}
+
+export interface TelemetryDestinationWorkspaces {
+    all?: pulumi.Input<inputs.TelemetryDestinationWorkspacesAll | undefined>;
+    exclude?: pulumi.Input<inputs.TelemetryDestinationWorkspacesExclude | undefined>;
+    include?: pulumi.Input<inputs.TelemetryDestinationWorkspacesInclude | undefined>;
+}
+
+export interface TelemetryDestinationWorkspacesAll {
+}
+
+export interface TelemetryDestinationWorkspacesExclude {
+    /**
+     * The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+     */
+    workspaceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface TelemetryDestinationWorkspacesInclude {
+    /**
+     * The IDs of the workspaces on the destination's list (`wrkspc_...`), at most 100. Without IDs, `include` covers no workspace and `exclude` covers all of them. The order of the IDs does not count. An archived workspace can't be added. One already on the list can stay, but a replacement fails until you remove it from the configuration.
+     */
+    workspaceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
 export interface WorkspaceDataResidency {
     /**
      * Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
      * Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+     * Removing it from the configuration keeps the current value.
      */
     allowedInferenceGeos?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `"unrestricted"`.
      * Available values: "global", "us".
+     * Removing it from the configuration keeps the current value.
      */
     defaultInferenceGeo?: pulumi.Input<string | undefined>;
     /**
@@ -256,10 +382,9 @@ export namespace beta {
 
     export interface AgentModel {
         /**
-         * How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-         * Available values: "low", "medium", "high", "xhigh", "max".
+         * How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
          */
-        effort?: pulumi.Input<string | undefined>;
+        effort?: pulumi.Input<inputs.beta.AgentModelEffort | undefined>;
         /**
          * The model that will power your agent.
          */
@@ -270,9 +395,34 @@ export namespace beta {
         inferenceGeo?: pulumi.Input<string | undefined>;
         /**
          * Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+         *
+         * Removing it from the configuration keeps the current value until the model `id` changes.
          * Available values: "standard", "fast".
          */
         speed?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AgentModelEffort {
+        high?: pulumi.Input<inputs.beta.AgentModelEffortHigh | undefined>;
+        low?: pulumi.Input<inputs.beta.AgentModelEffortLow | undefined>;
+        max?: pulumi.Input<inputs.beta.AgentModelEffortMax | undefined>;
+        medium?: pulumi.Input<inputs.beta.AgentModelEffortMedium | undefined>;
+        xhigh?: pulumi.Input<inputs.beta.AgentModelEffortXhigh | undefined>;
+    }
+
+    export interface AgentModelEffortHigh {
+    }
+
+    export interface AgentModelEffortLow {
+    }
+
+    export interface AgentModelEffortMax {
+    }
+
+    export interface AgentModelEffortMedium {
+    }
+
+    export interface AgentModelEffortXhigh {
     }
 
     export interface AgentMultiagent {
@@ -309,7 +459,7 @@ export namespace beta {
          */
         id?: pulumi.Input<string | undefined>;
         /**
-         * The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+         * The specific `agent` version to use. If you omit it, it stays at the version that was latest when you added the agent, and removing it keeps the current version. An omitted version moves to the latest when `id` or the entry's position in a list changes. To follow new versions, set it to the agent's `version`. Must be at least 1 if specified.
          */
         version?: pulumi.Input<number | undefined>;
     }
@@ -320,14 +470,17 @@ export namespace beta {
     export interface AgentMultiagentMultiagent20261001 {
         /**
          * Whether the session's primary thread can consult an advisor model. Defaults to disabled.
+         * Removing it from the configuration keeps the current value.
          */
         advisor?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001Advisor | undefined>;
         /**
          * Whether the agent can spawn session threads. Defaults to enabled.
+         * Removing it from the configuration keeps the current value.
          */
         subagents?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001Subagents | undefined>;
         /**
          * Whether the agent can start workflow runs. Defaults to enabled.
+         * Removing it from the configuration keeps the current value.
          */
         workflows?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001Workflows | undefined>;
     }
@@ -358,13 +511,24 @@ export namespace beta {
     export interface AgentMultiagentMultiagent20261001SubagentsEnabled {
         /**
          * Whether the agent can define inline agents when it spawns session threads. Defaults to enabled.
-         * Available values: "enabled", "disabled".
+         * Removing it from the configuration keeps the current value.
          */
-        inlineAgents?: pulumi.Input<string | undefined>;
+        inlineAgents?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgents | undefined>;
         /**
          * Predefined agents that this agent can spawn as session threads. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `workflows.predefined_agents`, and an agent in one list is not added to the other.
          */
         predefinedAgents?: pulumi.Input<pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent>[] | undefined>;
+    }
+
+    export interface AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgents {
+        disabled?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabled | undefined>;
+        enabled?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabled | undefined>;
+    }
+
+    export interface AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsDisabled {
+    }
+
+    export interface AgentMultiagentMultiagent20261001SubagentsEnabledInlineAgentsEnabled {
     }
 
     export interface AgentMultiagentMultiagent20261001SubagentsEnabledPredefinedAgent {
@@ -381,7 +545,7 @@ export namespace beta {
          */
         id?: pulumi.Input<string | undefined>;
         /**
-         * The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+         * The specific `agent` version to use. If you omit it, it stays at the version that was latest when you added the agent, and removing it keeps the current version. An omitted version moves to the latest when `id` or the entry's position in a list changes. To follow new versions, set it to the agent's `version`. Must be at least 1 if specified.
          */
         version?: pulumi.Input<number | undefined>;
     }
@@ -400,13 +564,24 @@ export namespace beta {
     export interface AgentMultiagentMultiagent20261001WorkflowsEnabled {
         /**
          * Whether a run's plan can define inline agents. Defaults to enabled.
-         * Available values: "enabled", "disabled".
+         * Removing it from the configuration keeps the current value.
          */
-        inlineAgents?: pulumi.Input<string | undefined>;
+        inlineAgents?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents | undefined>;
         /**
          * Predefined agents that a run's plan can use. At most 20. Defaults to null. Null and an empty list both mean no predefined agents. This list is separate from `subagents.predefined_agents`, and an agent in one list is not added to the other.
          */
         predefinedAgents?: pulumi.Input<pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent>[] | undefined>;
+    }
+
+    export interface AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgents {
+        disabled?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabled | undefined>;
+        enabled?: pulumi.Input<inputs.beta.AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabled | undefined>;
+    }
+
+    export interface AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsDisabled {
+    }
+
+    export interface AgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsEnabled {
     }
 
     export interface AgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgent {
@@ -423,7 +598,7 @@ export namespace beta {
          */
         id?: pulumi.Input<string | undefined>;
         /**
-         * The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+         * The specific `agent` version to use. If you omit it, it stays at the version that was latest when you added the agent, and removing it keeps the current version. An omitted version moves to the latest when `id` or the entry's position in a list changes. To follow new versions, set it to the agent's `version`. Must be at least 1 if specified.
          */
         version?: pulumi.Input<number | undefined>;
     }
@@ -443,6 +618,7 @@ export namespace beta {
         skillId?: pulumi.Input<string | undefined>;
         /**
          * Version to pin. Defaults to latest if omitted.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          */
         version?: pulumi.Input<string | undefined>;
     }
@@ -454,6 +630,7 @@ export namespace beta {
         skillId?: pulumi.Input<string | undefined>;
         /**
          * Version to pin. Defaults to latest if omitted.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          */
         version?: pulumi.Input<string | undefined>;
     }
@@ -493,9 +670,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigBashPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigBashPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigEdit {
@@ -505,9 +696,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigEditPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigEditPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigGlob {
@@ -517,9 +722,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigGlobPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGlobPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigGrep {
@@ -529,9 +748,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigGrepPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGrepPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigRead {
@@ -541,9 +774,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigReadPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigReadPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigWebFetch {
@@ -565,13 +812,27 @@ export namespace beta {
         maxContentTokens?: pulumi.Input<number | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy | undefined>;
         /**
          * Which sources contribute URLs the tool may fetch. Omit to allow every source.
          */
         urlSources?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSources | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSources {
@@ -585,9 +846,8 @@ export namespace beta {
         serverToolResults?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults | undefined>;
         /**
          * Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-         * Available values: "all", "none".
          */
-        userInput?: pulumi.Input<string | undefined>;
+        userInput?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput | undefined>;
     }
 
     export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults {
@@ -672,6 +932,17 @@ export namespace beta {
         name: pulumi.Input<string>;
     }
 
+    export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput {
+        all?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll | undefined>;
+        none?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone {
+    }
+
     export interface AgentToolAgentToolset20260401ConfigWebSearch {
         /**
          * Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
@@ -687,13 +958,27 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy | undefined>;
         /**
          * Approximate user location for search result localization.
          */
         userLocation?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebSearchUserLocation | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401ConfigWebSearchUserLocation {
@@ -722,21 +1007,50 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWritePermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWritePermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto {
     }
 
     export interface AgentToolAgentToolset20260401DefaultConfig {
         /**
          * Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
+         * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation. Defaults to always*allow.
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401DefaultConfigPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401DefaultConfigPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto {
     }
 
     export interface AgentToolCustom {
@@ -752,6 +1066,25 @@ export namespace beta {
          * Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
          */
         name?: pulumi.Input<string | undefined>;
+        /**
+         * Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow.
+         */
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolCustomPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolCustomPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolCustomPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolCustomPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolCustomPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolCustomPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolCustomPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolCustomPermissionPolicyAuto {
     }
 
     export interface AgentToolMcpToolset {
@@ -780,26 +1113,68 @@ export namespace beta {
         name: pulumi.Input<string>;
         /**
          * Permission policy for this tool. Overrides the `defaultConfig` setting.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolMcpToolsetConfigPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolMcpToolsetConfigPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolMcpToolsetConfigPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolMcpToolsetConfigPermissionPolicyAuto {
     }
 
     export interface AgentToolMcpToolsetDefaultConfig {
         /**
          * Whether tools are enabled by default. Defaults to true if not specified.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * Default permission policy for tools from this server.
-         * Available values: "always*allow", "always*ask", "auto".
+         * Default permission policy for tools from this server. Defaults to always*ask.
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.AgentToolMcpToolsetDefaultConfigPermissionPolicy | undefined>;
+    }
+
+    export interface AgentToolMcpToolsetDefaultConfigPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.AgentToolMcpToolsetDefaultConfigPermissionPolicyAuto | undefined>;
+    }
+
+    export interface AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface AgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface AgentToolMcpToolsetDefaultConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentCreatedBy {
+        iamUserActor?: pulumi.Input<inputs.beta.BedrockAgentCreatedByIamUserActor | undefined>;
         personActor?: pulumi.Input<inputs.beta.BedrockAgentCreatedByPersonActor | undefined>;
         roleActor?: pulumi.Input<inputs.beta.BedrockAgentCreatedByRoleActor | undefined>;
+        rootUserActor?: pulumi.Input<inputs.beta.BedrockAgentCreatedByRootUserActor | undefined>;
+    }
+
+    export interface BedrockAgentCreatedByIamUserActor {
+        /**
+         * The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+         */
+        arn?: pulumi.Input<string | undefined>;
+        /**
+         * The IAM user's unique ID.
+         */
+        iamUserId?: pulumi.Input<string | undefined>;
     }
 
     export interface BedrockAgentCreatedByPersonActor {
@@ -822,6 +1197,13 @@ export namespace beta {
          * The IAM role's unique ID.
          */
         roleId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BedrockAgentCreatedByRootUserActor {
+        /**
+         * The root user's ARN.
+         */
+        arn?: pulumi.Input<string | undefined>;
     }
 
     export interface BedrockAgentExecutionIdentity {
@@ -852,10 +1234,9 @@ export namespace beta {
 
     export interface BedrockAgentModel {
         /**
-         * How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-         * Available values: "low", "medium", "high", "xhigh", "max".
+         * How hard Claude works on each inference call. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
          */
-        effort?: pulumi.Input<string | undefined>;
+        effort?: pulumi.Input<inputs.beta.BedrockAgentModelEffort | undefined>;
         /**
          * The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.
          */
@@ -869,6 +1250,29 @@ export namespace beta {
          * Available values: "standard", "fast".
          */
         speed?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BedrockAgentModelEffort {
+        high?: pulumi.Input<inputs.beta.BedrockAgentModelEffortHigh | undefined>;
+        low?: pulumi.Input<inputs.beta.BedrockAgentModelEffortLow | undefined>;
+        max?: pulumi.Input<inputs.beta.BedrockAgentModelEffortMax | undefined>;
+        medium?: pulumi.Input<inputs.beta.BedrockAgentModelEffortMedium | undefined>;
+        xhigh?: pulumi.Input<inputs.beta.BedrockAgentModelEffortXhigh | undefined>;
+    }
+
+    export interface BedrockAgentModelEffortHigh {
+    }
+
+    export interface BedrockAgentModelEffortLow {
+    }
+
+    export interface BedrockAgentModelEffortMax {
+    }
+
+    export interface BedrockAgentModelEffortMedium {
+    }
+
+    export interface BedrockAgentModelEffortXhigh {
     }
 
     export interface BedrockAgentMultiagent {
@@ -896,7 +1300,7 @@ export namespace beta {
          */
         id?: pulumi.Input<string | undefined>;
         /**
-         * The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
+         * The specific `agent` version to use. If you omit it, it stays at the version that was latest when you added the agent, and removing it keeps the current version. An omitted version moves to the latest when `id` or the entry's position in a list changes. To follow new versions, set it to the agent's `version`. Must be at least 1 if specified.
          */
         version?: pulumi.Input<number | undefined>;
     }
@@ -967,9 +1371,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigBashPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigEdit {
@@ -979,9 +1397,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigEditPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigGlob {
@@ -991,9 +1423,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGlobPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigGrep {
@@ -1003,9 +1449,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigGrepPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigRead {
@@ -1015,9 +1475,23 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigReadPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigWebFetch {
@@ -1039,13 +1513,27 @@ export namespace beta {
         maxContentTokens?: pulumi.Input<number | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy | undefined>;
         /**
          * Which sources contribute URLs the tool may fetch. Omit to allow every source.
          */
         urlSources?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSources | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSources {
@@ -1059,9 +1547,8 @@ export namespace beta {
         serverToolResults?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults | undefined>;
         /**
          * Whether URLs in the text of user messages may be fetched: "all" (the default) or "none".
-         * Available values: "all", "none".
          */
-        userInput?: pulumi.Input<string | undefined>;
+        userInput?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput | undefined>;
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults {
@@ -1146,6 +1633,17 @@ export namespace beta {
         name: pulumi.Input<string>;
     }
 
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput {
+        all?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll | undefined>;
+        none?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputAll {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInputNone {
+    }
+
     export interface BedrockAgentToolAgentToolset20260401ConfigWebSearch {
         /**
          * Only return search results whose host is one of these domains or a subdomain of one. Each entry is a plain hostname like "docs.example.com" (no scheme or port; an optional path suffix is accepted). At most 64 entries; an empty list is rejected (omit the field instead). Cannot be combined with blocked_domains.
@@ -1161,13 +1659,27 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy | undefined>;
         /**
          * Approximate user location for search result localization.
          */
         userLocation?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocation {
@@ -1196,21 +1708,50 @@ export namespace beta {
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401ConfigWritePermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolAgentToolset20260401DefaultConfig {
         /**
          * Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolAgentToolset20260401DefaultConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolCustom {
@@ -1226,6 +1767,25 @@ export namespace beta {
          * Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
          */
         name?: pulumi.Input<string | undefined>;
+        /**
+         * Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluatedPermission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow.
+         */
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolCustomPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolCustomPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolCustomPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolCustomPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolCustomPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolCustomPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolCustomPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolCustomPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolMcpToolset {
@@ -1254,21 +1814,50 @@ export namespace beta {
         name: pulumi.Input<string>;
         /**
          * Permission policy for this tool. Overrides the `defaultConfig` setting.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolMcpToolsetConfigPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolMcpToolsetConfigPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolMcpToolsetConfigPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolMcpToolsetConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolMcpToolsetConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolMcpToolsetDefaultConfig {
         /**
          * Whether tools are enabled by default. Defaults to true if not specified.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Default permission policy for tools from this server.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolMcpToolsetDefaultConfigPermissionPolicyAuto {
     }
 
     export interface BedrockAgentToolMemoryToolset20261030 {
@@ -1278,6 +1867,7 @@ export namespace beta {
         configs?: pulumi.Input<pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030Config>[] | undefined>;
         /**
          * Default configuration applied to all tools in this set. Defaults: `enabled` true, `permissionPolicy` `alwaysAllow`.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          */
         defaultConfig?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfig | undefined>;
     }
@@ -1294,9 +1884,8 @@ export namespace beta {
         name: pulumi.Input<string>;
         /**
          * Permission policy for this tool. Overrides the default*config setting.
-         * Available values: "always*allow", "alwaysAsk", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy | undefined>;
         /**
          * Optional. Must equal `name`.
          * Available values: "memory*list", "memory*read", "memory*search", "memory*write", "memory*str*replace", "memory*append", "memory*delete".
@@ -1304,16 +1893,46 @@ export namespace beta {
         type?: pulumi.Input<string | undefined>;
     }
 
+    export interface BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030ConfigPermissionPolicyAuto {
+    }
+
     export interface BedrockAgentToolMemoryToolset20261030DefaultConfig {
         /**
          * Whether tools are enabled and available to Claude by default. Defaults to true if not specified.
+         * Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
          * Default permission policy for tools. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: "always*allow", "always*ask", "auto".
          */
-        permissionPolicy?: pulumi.Input<string | undefined>;
+        permissionPolicy?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicy | undefined>;
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicy {
+        alwaysAllow?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllow | undefined>;
+        alwaysAsk?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAsk | undefined>;
+        auto?: pulumi.Input<inputs.beta.BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAuto | undefined>;
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAllow {
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAlwaysAsk {
+    }
+
+    export interface BedrockAgentToolMemoryToolset20261030DefaultConfigPermissionPolicyAuto {
     }
 
     export interface BedrockMemoryPrecondition {
@@ -1335,8 +1954,21 @@ export namespace beta {
     }
 
     export interface BedrockMemoryStoreCreatedBy {
+        iamUserActor?: pulumi.Input<inputs.beta.BedrockMemoryStoreCreatedByIamUserActor | undefined>;
         personActor?: pulumi.Input<inputs.beta.BedrockMemoryStoreCreatedByPersonActor | undefined>;
         roleActor?: pulumi.Input<inputs.beta.BedrockMemoryStoreCreatedByRoleActor | undefined>;
+        rootUserActor?: pulumi.Input<inputs.beta.BedrockMemoryStoreCreatedByRootUserActor | undefined>;
+    }
+
+    export interface BedrockMemoryStoreCreatedByIamUserActor {
+        /**
+         * The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+         */
+        arn?: pulumi.Input<string | undefined>;
+        /**
+         * The IAM user's unique ID.
+         */
+        iamUserId?: pulumi.Input<string | undefined>;
     }
 
     export interface BedrockMemoryStoreCreatedByPersonActor {
@@ -1361,6 +1993,13 @@ export namespace beta {
         roleId?: pulumi.Input<string | undefined>;
     }
 
+    export interface BedrockMemoryStoreCreatedByRootUserActor {
+        /**
+         * The root user's ARN.
+         */
+        arn?: pulumi.Input<string | undefined>;
+    }
+
     export interface ClaudeTagSlackChannelSettings {
         /**
          * Whether Claude is on. `true` on a channel turns Claude on in it even when its workspace stores `false`. Null clears it.
@@ -1372,9 +2011,8 @@ export namespace beta {
         environmentId?: pulumi.Input<string | undefined>;
         /**
          * What Claude does in a channel while a Slack guest is in it. Null clears it.
-         * Available values: "allow", "restrict", "channelOnly".
          */
-        guestPolicy?: pulumi.Input<string | undefined>;
+        guestPolicy?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsGuestPolicy | undefined>;
         /**
          * Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
          */
@@ -1385,9 +2023,42 @@ export namespace beta {
         model?: pulumi.Input<string | undefined>;
         /**
          * How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-         * Available values: "automatic", "mentionOnly", "alwaysAwake", "thread".
          */
-        replyMode?: pulumi.Input<string | undefined>;
+        replyMode?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsReplyMode | undefined>;
+    }
+
+    export interface ClaudeTagSlackChannelSettingsGuestPolicy {
+        allow?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsGuestPolicyAllow | undefined>;
+        channelOnly?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsGuestPolicyChannelOnly | undefined>;
+        restrict?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsGuestPolicyRestrict | undefined>;
+    }
+
+    export interface ClaudeTagSlackChannelSettingsGuestPolicyAllow {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsGuestPolicyChannelOnly {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsGuestPolicyRestrict {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyMode {
+        alwaysAwake?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsReplyModeAlwaysAwake | undefined>;
+        automatic?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsReplyModeAutomatic | undefined>;
+        mentionOnly?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsReplyModeMentionOnly | undefined>;
+        thread?: pulumi.Input<inputs.beta.ClaudeTagSlackChannelSettingsReplyModeThread | undefined>;
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyModeAlwaysAwake {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyModeAutomatic {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyModeMentionOnly {
+    }
+
+    export interface ClaudeTagSlackChannelSettingsReplyModeThread {
     }
 
     export interface ClaudeTagSlackChannelSlack {
@@ -1763,9 +2434,8 @@ export namespace beta {
         environmentId?: pulumi.Input<string | undefined>;
         /**
          * What Claude does in a channel while a Slack guest is in it. Null clears it.
-         * Available values: "allow", "restrict", "channelOnly".
          */
-        guestPolicy?: pulumi.Input<string | undefined>;
+        guestPolicy?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsGuestPolicy | undefined>;
         /**
          * Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
          */
@@ -1776,9 +2446,42 @@ export namespace beta {
         model?: pulumi.Input<string | undefined>;
         /**
          * How Claude takes part in the channel: `automatic`, `mentionOnly`, `alwaysAwake` or `thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `automatic`.
-         * Available values: "automatic", "mentionOnly", "alwaysAwake", "thread".
          */
-        replyMode?: pulumi.Input<string | undefined>;
+        replyMode?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsReplyMode | undefined>;
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsGuestPolicy {
+        allow?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsGuestPolicyAllow | undefined>;
+        channelOnly?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnly | undefined>;
+        restrict?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrict | undefined>;
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsGuestPolicyAllow {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsGuestPolicyChannelOnly {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsGuestPolicyRestrict {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyMode {
+        alwaysAwake?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwake | undefined>;
+        automatic?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsReplyModeAutomatic | undefined>;
+        mentionOnly?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnly | undefined>;
+        thread?: pulumi.Input<inputs.beta.ClaudeTagSlackWorkspaceSettingsReplyModeThread | undefined>;
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyModeAlwaysAwake {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyModeAutomatic {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyModeMentionOnly {
+    }
+
+    export interface ClaudeTagSlackWorkspaceSettingsReplyModeThread {
     }
 
     export interface ClaudeTagSlackWorkspaceSlack {
@@ -2149,9 +2852,20 @@ export namespace beta {
          */
         id?: pulumi.Input<string | undefined>;
         /**
-         * The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes.
+         * The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes, and removing it keeps the current version. To follow new versions, set it to the agent's `version`.
          */
         version?: pulumi.Input<number | undefined>;
+    }
+
+    export interface DeploymentAsyncTools {
+        disabled?: pulumi.Input<inputs.beta.DeploymentAsyncToolsDisabled | undefined>;
+        enabled?: pulumi.Input<inputs.beta.DeploymentAsyncToolsEnabled | undefined>;
+    }
+
+    export interface DeploymentAsyncToolsDisabled {
+    }
+
+    export interface DeploymentAsyncToolsEnabled {
     }
 
     export interface DeploymentBudget {
@@ -2355,9 +3069,67 @@ export namespace beta {
     export interface DeploymentPausedReasonError {
         /**
          * The failed run's error.
-         * Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
          */
-        error?: pulumi.Input<string | undefined>;
+        error?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorError | undefined>;
+    }
+
+    export interface DeploymentPausedReasonErrorError {
+        agentArchivedError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorAgentArchivedError | undefined>;
+        environmentArchivedError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorEnvironmentArchivedError | undefined>;
+        environmentNotFoundError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorEnvironmentNotFoundError | undefined>;
+        fileNotFoundError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorFileNotFoundError | undefined>;
+        mcpEgressBlockedError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorMcpEgressBlockedError | undefined>;
+        memoryStoreArchivedError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorMemoryStoreArchivedError | undefined>;
+        organizationDisabledError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorOrganizationDisabledError | undefined>;
+        selfHostedResourcesUnsupportedError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedError | undefined>;
+        sessionResourceNotFoundError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorSessionResourceNotFoundError | undefined>;
+        skillNotFoundError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorSkillNotFoundError | undefined>;
+        unknownError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorUnknownError | undefined>;
+        vaultArchivedError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorVaultArchivedError | undefined>;
+        vaultNotFoundError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorVaultNotFoundError | undefined>;
+        workspaceArchivedError?: pulumi.Input<inputs.beta.DeploymentPausedReasonErrorErrorWorkspaceArchivedError | undefined>;
+    }
+
+    export interface DeploymentPausedReasonErrorErrorAgentArchivedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorEnvironmentArchivedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorEnvironmentNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorFileNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorMcpEgressBlockedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorMemoryStoreArchivedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorOrganizationDisabledError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorSelfHostedResourcesUnsupportedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorSessionResourceNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorSkillNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorUnknownError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorVaultArchivedError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorVaultNotFoundError {
+    }
+
+    export interface DeploymentPausedReasonErrorErrorWorkspaceArchivedError {
     }
 
     export interface DeploymentPausedReasonManual {
@@ -2498,10 +3270,12 @@ export namespace beta {
     export interface EnvironmentConfigCloudNetworkingLimited {
         /**
          * Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowedHosts` array. Defaults to `false`.
+         * Removing it from the configuration keeps the current value.
          */
         allowMcpServers?: pulumi.Input<boolean | undefined>;
         /**
          * Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowedHosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+         * Removing it from the configuration keeps the current value.
          */
         allowPackageManagers?: pulumi.Input<boolean | undefined>;
         /**
@@ -2546,6 +3320,88 @@ export namespace beta {
     }
 
     export interface EnvironmentConfigSelfHosted {
+    }
+
+    export interface ExternalStorageProviderConfig {
+        aws?: pulumi.Input<inputs.beta.ExternalStorageProviderConfigAws | undefined>;
+        gcp?: pulumi.Input<inputs.beta.ExternalStorageProviderConfigGcp | undefined>;
+    }
+
+    export interface ExternalStorageProviderConfigAws {
+        /**
+         * 12-digit ID of the AWS account that owns the bucket.
+         */
+        accountId?: pulumi.Input<string | undefined>;
+        /**
+         * The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit.
+         */
+        bucketName?: pulumi.Input<string | undefined>;
+        /**
+         * The bucket's AWS region. Activating the storage fails if Anthropic can't use buckets in that region.
+         */
+        region?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ExternalStorageProviderConfigGcp {
+        /**
+         * The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit. It can't start with `goog` or contain `google`.
+         */
+        bucketName?: pulumi.Input<string | undefined>;
+        /**
+         * Project number, not project ID, of the Google Cloud project that holds the bucket.
+         */
+        projectNumber?: pulumi.Input<string | undefined>;
+        /**
+         * The bucket's Google Cloud region, such as `us-east5`: one of the single regions that the setup guide lists. Dual-regions and multi-regions aren't supported.
+         */
+        region?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ExternalStorageStatus {
+        active?: pulumi.Input<inputs.beta.ExternalStorageStatusActive | undefined>;
+        available?: pulumi.Input<inputs.beta.ExternalStorageStatusAvailable | undefined>;
+        draining?: pulumi.Input<inputs.beta.ExternalStorageStatusDraining | undefined>;
+        pendingConfiguration?: pulumi.Input<inputs.beta.ExternalStorageStatusPendingConfiguration | undefined>;
+    }
+
+    export interface ExternalStorageStatusActive {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy?: pulumi.Input<boolean | undefined>;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ExternalStorageStatusAvailable {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy?: pulumi.Input<boolean | undefined>;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ExternalStorageStatusDraining {
+        /**
+         * Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+         */
+        healthy?: pulumi.Input<boolean | undefined>;
+        /**
+         * When the bucket's latest recorded check ran, in RFC 3339.
+         */
+        lastCheckedAt?: pulumi.Input<string | undefined>;
+        /**
+         * True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+         */
+        removalStarted?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface ExternalStorageStatusPendingConfiguration {
     }
 
     export interface GetBedrockMemoryFindOneBy {
@@ -2740,6 +3596,42 @@ export namespace beta {
         source?: pulumi.Input<string | undefined>;
     }
 
+    export interface SpendLimitAutoRaise {
+        /**
+         * RFC 3339 datetime at which the raise expires: the start of the limit's next period. The limit keeps the raised amount until Anthropic reverts it some time later, so this can be in the past.
+         */
+        expiresAt?: pulumi.Input<string | undefined>;
+        /**
+         * What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+         */
+        revertsTo?: pulumi.Input<inputs.beta.SpendLimitAutoRaiseRevertsTo | undefined>;
+        /**
+         * Tagged ID (`slir_...`) of the spend-limit increase request whose automatic approval set this limit.
+         */
+        spendLimitIncreaseRequestId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SpendLimitAutoRaiseRevertsTo {
+        /**
+         * Always `amount` for this variant.
+         */
+        amount?: pulumi.Input<inputs.beta.SpendLimitAutoRaiseRevertsToAmount | undefined>;
+        /**
+         * Always `inherited` for this variant.
+         */
+        inherited?: pulumi.Input<inputs.beta.SpendLimitAutoRaiseRevertsToInherited | undefined>;
+    }
+
+    export interface SpendLimitAutoRaiseRevertsToAmount {
+        /**
+         * The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+         */
+        amount?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SpendLimitAutoRaiseRevertsToInherited {
+    }
+
     export interface SpendLimitScope {
         organization?: pulumi.Input<inputs.beta.SpendLimitScopeOrganization | undefined>;
         /**
@@ -2771,6 +3663,13 @@ export namespace beta {
 
     export interface TelemetryDestinationDeliveryHealth {
         /**
+         * The most recent results of the deliveries of spans to this destination.
+         */
+        traces?: pulumi.Input<inputs.beta.TelemetryDestinationDeliveryHealthTraces | undefined>;
+    }
+
+    export interface TelemetryDestinationDeliveryHealthTraces {
+        /**
          * A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
          */
         lastError?: pulumi.Input<string | undefined>;
@@ -2792,9 +3691,27 @@ export namespace beta {
     export interface TelemetryDestinationStateDisabled {
         /**
          * Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-         * Available values: "caller", "sustained*failure", "invalid*address", "redirect".
          */
-        reason?: pulumi.Input<string | undefined>;
+        reason?: pulumi.Input<inputs.beta.TelemetryDestinationStateDisabledReason | undefined>;
+    }
+
+    export interface TelemetryDestinationStateDisabledReason {
+        caller?: pulumi.Input<inputs.beta.TelemetryDestinationStateDisabledReasonCaller | undefined>;
+        invalidAddress?: pulumi.Input<inputs.beta.TelemetryDestinationStateDisabledReasonInvalidAddress | undefined>;
+        redirect?: pulumi.Input<inputs.beta.TelemetryDestinationStateDisabledReasonRedirect | undefined>;
+        sustainedFailure?: pulumi.Input<inputs.beta.TelemetryDestinationStateDisabledReasonSustainedFailure | undefined>;
+    }
+
+    export interface TelemetryDestinationStateDisabledReasonCaller {
+    }
+
+    export interface TelemetryDestinationStateDisabledReasonInvalidAddress {
+    }
+
+    export interface TelemetryDestinationStateDisabledReasonRedirect {
+    }
+
+    export interface TelemetryDestinationStateDisabledReasonSustainedFailure {
     }
 
     export interface TelemetryDestinationStateEnabled {
@@ -3018,5 +3935,86 @@ export namespace beta {
          * Terraform never stores `tokenWo`, so it cannot tell when the value changes. Set this to any number and change it whenever `tokenWo` changes: a change sends the configured `tokenWo` to the API in place. It is not sent to the API itself.
          */
         tokenWoVersion?: pulumi.Input<number | undefined>;
+    }
+
+    export interface WorkspaceDataResidency {
+        /**
+         * Permitted inference geo values. Defaults to 'unrestricted' if omitted, which allows all geos. Use the string 'unrestricted' to allow all geos, or a list of specific geos.
+         * Here the API value "unrestricted" is the one-element list `["unrestricted"]`.
+         * Removing it from the configuration keeps the current value.
+         */
+        allowedInferenceGeos?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Default inference geo applied when requests omit the parameter. Defaults to 'global' if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `"unrestricted"`.
+         * Available values: "global", "us".
+         * Removing it from the configuration keeps the current value.
+         */
+        defaultInferenceGeo?: pulumi.Input<string | undefined>;
+        /**
+         * Geographic region for workspace data storage. Immutable after creation. Defaults to 'us' if omitted.
+         * Available values: "us".
+         * This value can only be set when the resource is created: a plan that changes it fails.
+         */
+        workspaceGeo?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkspaceInferenceDataPrivacy {
+        /**
+         * Whether Anthropic's human review applies to the Workspace. `disabled` needs Anthropic's approval. If you leave this argument out, a new workspace gets `enabled` and an existing workspace keeps the value it has.
+         */
+        humanReview?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacyHumanReview | undefined>;
+        /**
+         * Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it, once the attach takes effect, to the External Storage that `externalStorageId` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. Organizations with zero data retention must use the Console to change to `internal`. For these organizations, `none` turns retention off and detaches this field's External Storage, while changing to `external` turns retention on. If an existing Workspace can't change to `external`, create a new one with that storage. If you leave this argument out, a new workspace gets `internal` (`none` with zero data retention) and an existing workspace keeps the value it has.
+         */
+        safeguardsStorage?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacySafeguardsStorage | undefined>;
+        /**
+         * Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them, once the attach takes effect, to the External Storage that `externalStorageId` names. `internal` means no External Storage, so no copies are made. If you leave this argument out, a new workspace gets `internal` and an existing workspace keeps the value it has.
+         */
+        transcriptsStorage?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacyTranscriptsStorage | undefined>;
+    }
+
+    export interface WorkspaceInferenceDataPrivacyHumanReview {
+        /**
+         * Available values: "disabled", "enabled".
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkspaceInferenceDataPrivacySafeguardsStorage {
+        external?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacySafeguardsStorageExternal | undefined>;
+        internal?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacySafeguardsStorageInternal | undefined>;
+        none?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacySafeguardsStorageNone | undefined>;
+    }
+
+    export interface WorkspaceInferenceDataPrivacySafeguardsStorageExternal {
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        externalStorageId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkspaceInferenceDataPrivacySafeguardsStorageInternal {
+    }
+
+    export interface WorkspaceInferenceDataPrivacySafeguardsStorageNone {
+    }
+
+    export interface WorkspaceInferenceDataPrivacyTranscriptsStorage {
+        external?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacyTranscriptsStorageExternal | undefined>;
+        internal?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacyTranscriptsStorageInternal | undefined>;
+        none?: pulumi.Input<inputs.beta.WorkspaceInferenceDataPrivacyTranscriptsStorageNone | undefined>;
+    }
+
+    export interface WorkspaceInferenceDataPrivacyTranscriptsStorageExternal {
+        /**
+         * The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+         */
+        externalStorageId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkspaceInferenceDataPrivacyTranscriptsStorageInternal {
+    }
+
+    export interface WorkspaceInferenceDataPrivacyTranscriptsStorageNone {
     }
 }

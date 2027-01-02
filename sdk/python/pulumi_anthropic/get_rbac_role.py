@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
+from . import outputs
 
 __all__ = [
     'GetRbacRoleResult',
@@ -39,8 +40,8 @@ class GetRbacRoleResult:
         if rbac_role_id and not isinstance(rbac_role_id, str):
             raise TypeError("Expected argument 'rbac_role_id' to be a str")
         pulumi.set(__self__, "rbac_role_id", rbac_role_id)
-        if source and not isinstance(source, str):
-            raise TypeError("Expected argument 'source' to be a str")
+        if source and not isinstance(source, dict):
+            raise TypeError("Expected argument 'source' to be a dict")
         pulumi.set(__self__, "source", source)
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
@@ -80,10 +81,9 @@ class GetRbacRoleResult:
 
     @_builtins.property
     @pulumi.getter
-    def source(self) -> _builtins.str:
+    def source(self) -> 'outputs.GetRbacRoleSourceResult':
         """
         Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `built_in` as `custom`.
-        Available values: "built_in", "custom".
         """
         return pulumi.get(self, "source")
 

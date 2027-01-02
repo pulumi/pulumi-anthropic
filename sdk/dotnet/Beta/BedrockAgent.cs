@@ -125,7 +125,7 @@ namespace Pulumi.Anthropic.Beta
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `ExecutionIdentity` on create session), as an object: `{"type": "AwsRole", "RoleArn": "&lt;role ARN&gt;"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        /// The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `ExecutionIdentity` on create session), as an object: `{"type": "AwsRole", "RoleArn": "&lt;role ARN&gt;"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
         /// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         /// </summary>
         [Output("executionIdentity")]
@@ -180,7 +180,7 @@ namespace Pulumi.Anthropic.Beta
         public Output<string?> System { get; private set; } = null!;
 
         /// <summary>
-        /// Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `WebFetch` and `WebSearch` are not supported on Amazon Bedrock: a `Configs` entry that names either fails with a 400 error.
+        /// Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `WebFetch` and `WebSearch` are not supported on Amazon Bedrock: a `Configs` entry that names either fails with a 400 error.
         /// </summary>
         [Output("tools")]
         public Output<ImmutableArray<Outputs.BedrockAgentTool>> Tools { get; private set; } = null!;
@@ -268,7 +268,7 @@ namespace Pulumi.Anthropic.Beta
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `ExecutionIdentity` on create session), as an object: `{"type": "AwsRole", "RoleArn": "&lt;role ARN&gt;"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        /// The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `ExecutionIdentity` on create session), as an object: `{"type": "AwsRole", "RoleArn": "&lt;role ARN&gt;"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
         /// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         /// </summary>
         [Input("executionIdentity", required: true)]
@@ -338,7 +338,7 @@ namespace Pulumi.Anthropic.Beta
         private InputList<Inputs.BedrockAgentToolArgs>? _tools;
 
         /// <summary>
-        /// Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `WebFetch` and `WebSearch` are not supported on Amazon Bedrock: a `Configs` entry that names either fails with a 400 error.
+        /// Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `WebFetch` and `WebSearch` are not supported on Amazon Bedrock: a `Configs` entry that names either fails with a 400 error.
         /// </summary>
         public InputList<Inputs.BedrockAgentToolArgs> Tools
         {
@@ -397,7 +397,7 @@ namespace Pulumi.Anthropic.Beta
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `ExecutionIdentity` on create session), as an object: `{"type": "AwsRole", "RoleArn": "&lt;role ARN&gt;"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+        /// The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `ExecutionIdentity` on create session), as an object: `{"type": "AwsRole", "RoleArn": "&lt;role ARN&gt;"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
         /// Cannot be updated in place: changing it replaces (destroys and re-creates) the resource.
         /// </summary>
         [Input("executionIdentity")]
@@ -473,7 +473,7 @@ namespace Pulumi.Anthropic.Beta
         private InputList<Inputs.BedrockAgentToolGetArgs>? _tools;
 
         /// <summary>
-        /// Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `WebFetch` and `WebSearch` are not supported on Amazon Bedrock: a `Configs` entry that names either fails with a 400 error.
+        /// Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `WebFetch` and `WebSearch` are not supported on Amazon Bedrock: a `Configs` entry that names either fails with a 400 error.
         /// </summary>
         public InputList<Inputs.BedrockAgentToolGetArgs> Tools
         {

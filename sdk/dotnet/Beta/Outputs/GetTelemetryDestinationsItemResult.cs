@@ -55,9 +55,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string UpdatedAt;
         /// <summary>
         /// Which of the organization's workspaces the destination covers.
-        /// Available values: "all", "include", "exclude".
         /// </summary>
-        public readonly string Workspaces;
+        public readonly Outputs.GetTelemetryDestinationsItemWorkspacesResult Workspaces;
 
         [OutputConstructor]
         private GetTelemetryDestinationsItemResult(
@@ -79,7 +78,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string updatedAt,
 
-            string workspaces)
+            Outputs.GetTelemetryDestinationsItemWorkspacesResult workspaces)
         {
             CreatedAt = createdAt;
             DeliveryHealth = deliveryHealth;

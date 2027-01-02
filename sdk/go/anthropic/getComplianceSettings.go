@@ -25,8 +25,7 @@ func LookupComplianceSettings(ctx *pulumi.Context, opts ...pulumi.InvokeOption) 
 // A collection of values returned by getComplianceSettings.
 type LookupComplianceSettingsResult struct {
 	// Whether the Compliance API is enabled for this organization.
-	// Available values: "enabled", "disabled".
-	State string `pulumi:"state"`
+	State GetComplianceSettingsState `pulumi:"state"`
 }
 
 func LookupComplianceSettingsOutput(ctx *pulumi.Context, opts ...pulumi.InvokeOption) LookupComplianceSettingsResultOutput {
@@ -50,9 +49,8 @@ func (o LookupComplianceSettingsResultOutput) ToLookupComplianceSettingsResultOu
 }
 
 // Whether the Compliance API is enabled for this organization.
-// Available values: "enabled", "disabled".
-func (o LookupComplianceSettingsResultOutput) State() pulumi.StringOutput {
-	return o.ApplyT(func(v LookupComplianceSettingsResult) string { return v.State }).(pulumi.StringOutput)
+func (o LookupComplianceSettingsResultOutput) State() GetComplianceSettingsStateOutput {
+	return o.ApplyT(func(v LookupComplianceSettingsResult) GetComplianceSettingsState { return v.State }).(GetComplianceSettingsStateOutput)
 }
 
 func init() {

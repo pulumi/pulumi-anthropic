@@ -6,6 +6,7 @@ package com.pulumi.anthropic.beta.outputs;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationDeliveryHealth;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationState;
 import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationTraces;
+import com.pulumi.anthropic.beta.outputs.GetTelemetryDestinationWorkspaces;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -16,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTelemetryDestinationResult {
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     private @Nullable List<String> betas;
@@ -50,11 +51,11 @@ public final class GetTelemetryDestinationResult {
     private GetTelemetryDestinationState state;
     private GetTelemetryDestinationTraces traces;
     private String updatedAt;
-    private String workspaces;
+    private GetTelemetryDestinationWorkspaces workspaces;
 
     private GetTelemetryDestinationResult() {}
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `telemetry-destinations-2026-08-11` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     public List<String> betas() {
@@ -110,7 +111,7 @@ public final class GetTelemetryDestinationResult {
     public String updatedAt() {
         return this.updatedAt;
     }
-    public String workspaces() {
+    public GetTelemetryDestinationWorkspaces workspaces() {
         return this.workspaces;
     }
 
@@ -134,7 +135,7 @@ public final class GetTelemetryDestinationResult {
         private GetTelemetryDestinationState state;
         private GetTelemetryDestinationTraces traces;
         private String updatedAt;
-        private String workspaces;
+        private GetTelemetryDestinationWorkspaces workspaces;
         public Builder() {}
         public Builder(GetTelemetryDestinationResult defaults) {
     	      Objects.requireNonNull(defaults);
@@ -245,7 +246,7 @@ public final class GetTelemetryDestinationResult {
             return this;
         }
         @CustomType.Setter
-        public Builder workspaces(String workspaces) {
+        public Builder workspaces(GetTelemetryDestinationWorkspaces workspaces) {
             if (workspaces == null) {
               throw new MissingRequiredPropertyException("GetTelemetryDestinationResult", "workspaces");
             }

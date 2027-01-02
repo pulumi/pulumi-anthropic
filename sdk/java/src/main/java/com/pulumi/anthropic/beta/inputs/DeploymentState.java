@@ -4,6 +4,7 @@
 package com.pulumi.anthropic.beta.inputs;
 
 import com.pulumi.anthropic.beta.inputs.DeploymentAgentArgs;
+import com.pulumi.anthropic.beta.inputs.DeploymentAsyncToolsArgs;
 import com.pulumi.anthropic.beta.inputs.DeploymentBudgetArgs;
 import com.pulumi.anthropic.beta.inputs.DeploymentInitialEventArgs;
 import com.pulumi.anthropic.beta.inputs.DeploymentPausedReasonArgs;
@@ -51,6 +52,21 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
      */
     public Optional<Output<String>> archivedAt() {
         return Optional.ofNullable(this.archivedAt);
+    }
+
+    /**
+     * Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+     * 
+     */
+    @Import(name="asyncTools")
+    private @Nullable Output<DeploymentAsyncToolsArgs> asyncTools;
+
+    /**
+     * @return Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+     * 
+     */
+    public Optional<Output<DeploymentAsyncToolsArgs>> asyncTools() {
+        return Optional.ofNullable(this.asyncTools);
     }
 
     /**
@@ -270,6 +286,7 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
     private DeploymentState(DeploymentState $) {
         this.agent = $.agent;
         this.archivedAt = $.archivedAt;
+        this.asyncTools = $.asyncTools;
         this.betas = $.betas;
         this.budget = $.budget;
         this.createdAt = $.createdAt;
@@ -344,6 +361,27 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
          */
         public Builder archivedAt(String archivedAt) {
             return archivedAt(Output.of(archivedAt));
+        }
+
+        /**
+         * @param asyncTools Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder asyncTools(@Nullable Output<DeploymentAsyncToolsArgs> asyncTools) {
+            $.asyncTools = asyncTools;
+            return this;
+        }
+
+        /**
+         * @param asyncTools Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `disabled`. Removing this attribute keeps the current value, so set it to `disabled` to turn async tools off.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder asyncTools(DeploymentAsyncToolsArgs asyncTools) {
+            return asyncTools(Output.of(asyncTools));
         }
 
         /**

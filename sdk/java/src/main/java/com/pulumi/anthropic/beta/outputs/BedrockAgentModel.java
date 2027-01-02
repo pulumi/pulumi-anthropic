@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.BedrockAgentModelEffort;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -13,11 +14,10 @@ import javax.annotation.Nullable;
 @CustomType
 public final class BedrockAgentModel {
     /**
-     * @return How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+     * @return How hard Claude works on each inference call. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
      * 
      */
-    private @Nullable String effort;
+    private @Nullable BedrockAgentModelEffort effort;
     /**
      * @return The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.
      * 
@@ -37,11 +37,10 @@ public final class BedrockAgentModel {
 
     private BedrockAgentModel() {}
     /**
-     * @return How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+     * @return How hard Claude works on each inference call. When omitted, the model&#39;s default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
      * 
      */
-    public Optional<String> effort() {
+    public Optional<BedrockAgentModelEffort> effort() {
         return Optional.ofNullable(this.effort);
     }
     /**
@@ -76,7 +75,7 @@ public final class BedrockAgentModel {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String effort;
+        private @Nullable BedrockAgentModelEffort effort;
         private String id;
         private @Nullable String inferenceGeo;
         private @Nullable String speed;
@@ -90,7 +89,7 @@ public final class BedrockAgentModel {
         }
 
         @CustomType.Setter
-        public Builder effort(@Nullable String effort) {
+        public Builder effort(@Nullable BedrockAgentModelEffort effort) {
 
             this.effort = effort;
             return this;

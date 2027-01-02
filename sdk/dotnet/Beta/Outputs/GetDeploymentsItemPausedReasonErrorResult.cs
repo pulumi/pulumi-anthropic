@@ -15,12 +15,11 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// The failed run's error.
-        /// Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
         /// </summary>
-        public readonly string Error;
+        public readonly Outputs.GetDeploymentsItemPausedReasonErrorErrorResult Error;
 
         [OutputConstructor]
-        private GetDeploymentsItemPausedReasonErrorResult(string error)
+        private GetDeploymentsItemPausedReasonErrorResult(Outputs.GetDeploymentsItemPausedReasonErrorErrorResult error)
         {
             Error = error;
         }

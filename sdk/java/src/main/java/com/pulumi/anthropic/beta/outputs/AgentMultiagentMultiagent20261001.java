@@ -15,16 +15,19 @@ import javax.annotation.Nullable;
 public final class AgentMultiagentMultiagent20261001 {
     /**
      * @return Whether the session&#39;s primary thread can consult an advisor model. Defaults to disabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     private @Nullable AgentMultiagentMultiagent20261001Advisor advisor;
     /**
      * @return Whether the agent can spawn session threads. Defaults to enabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     private @Nullable AgentMultiagentMultiagent20261001Subagents subagents;
     /**
      * @return Whether the agent can start workflow runs. Defaults to enabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     private @Nullable AgentMultiagentMultiagent20261001Workflows workflows;
@@ -32,6 +35,7 @@ public final class AgentMultiagentMultiagent20261001 {
     private AgentMultiagentMultiagent20261001() {}
     /**
      * @return Whether the session&#39;s primary thread can consult an advisor model. Defaults to disabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<AgentMultiagentMultiagent20261001Advisor> advisor() {
@@ -39,6 +43,7 @@ public final class AgentMultiagentMultiagent20261001 {
     }
     /**
      * @return Whether the agent can spawn session threads. Defaults to enabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<AgentMultiagentMultiagent20261001Subagents> subagents() {
@@ -46,6 +51,7 @@ public final class AgentMultiagentMultiagent20261001 {
     }
     /**
      * @return Whether the agent can start workflow runs. Defaults to enabled.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<AgentMultiagentMultiagent20261001Workflows> workflows() {

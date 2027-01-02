@@ -14,10 +14,9 @@ namespace Pulumi.Anthropic.Beta.Inputs
     {
         /// <summary>
         /// The failed run's error.
-        /// Available values: "environment*archived*error", "agent*archived*error", "environment*not*found*error", "vault*not*found*error", "file*not*found*error", "session*resource*not*found*error", "workspace*archived*error", "organization*disabled*error", "memory*store*archived*error", "skill*not*found*error", "vault*archived*error", "unknown*error", "self*hosted*resources*unsupported*error", "mcp*egress*blocked_error".
         /// </summary>
         [Input("error")]
-        public Input<string>? Error { get; set; }
+        public Input<Inputs.DeploymentPausedReasonErrorErrorGetArgs>? Error { get; set; }
 
         public DeploymentPausedReasonErrorGetArgs()
         {

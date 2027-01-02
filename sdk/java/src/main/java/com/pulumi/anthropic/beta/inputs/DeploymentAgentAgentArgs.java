@@ -32,14 +32,14 @@ public final class DeploymentAgentAgentArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes.
+     * The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes, and removing it keeps the current version. To follow new versions, set it to the agent&#39;s `version`.
      * 
      */
     @Import(name="version")
     private @Nullable Output<Integer> version;
 
     /**
-     * @return The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes.
+     * @return The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes, and removing it keeps the current version. To follow new versions, set it to the agent&#39;s `version`.
      * 
      */
     public Optional<Output<Integer>> version() {
@@ -93,7 +93,7 @@ public final class DeploymentAgentAgentArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param version The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes.
+         * @param version The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes, and removing it keeps the current version. To follow new versions, set it to the agent&#39;s `version`.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class DeploymentAgentAgentArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param version The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes.
+         * @param version The agent version to deploy. If you omit it, the deployment pins the latest version when it is created or `id` changes, and removing it keeps the current version. To follow new versions, set it to the agent&#39;s `version`.
          * 
          * @return builder
          * 

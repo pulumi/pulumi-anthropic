@@ -91,6 +91,12 @@ namespace Pulumi.Anthropic.Beta
         public Output<string> ArchivedAt { get; private set; } = null!;
 
         /// <summary>
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `Enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `Disabled`. Removing this attribute keeps the current value, so set it to `Disabled` to turn async tools off.
+        /// </summary>
+        [Output("asyncTools")]
+        public Output<Outputs.DeploymentAsyncTools> AsyncTools { get; private set; } = null!;
+
+        /// <summary>
         /// Values to send in the `anthropic-beta` header, in addition to `managed-agents-2026-04-01` (always sent) and the provider's `Betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `pulumi up -refresh=false`.
         /// </summary>
         [Output("betas")]
@@ -227,6 +233,12 @@ namespace Pulumi.Anthropic.Beta
         [Input("agent", required: true)]
         public Input<Inputs.DeploymentAgentArgs> Agent { get; set; } = null!;
 
+        /// <summary>
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `Enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `Disabled`. Removing this attribute keeps the current value, so set it to `Disabled` to turn async tools off.
+        /// </summary>
+        [Input("asyncTools")]
+        public Input<Inputs.DeploymentAsyncToolsArgs>? AsyncTools { get; set; }
+
         [Input("betas")]
         private InputList<string>? _betas;
 
@@ -336,6 +348,12 @@ namespace Pulumi.Anthropic.Beta
         /// </summary>
         [Input("archivedAt")]
         public Input<string>? ArchivedAt { get; set; }
+
+        /// <summary>
+        /// Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `Enabled`, the request gets a 400 if a model that the agent can use does not support async tools. A new deployment defaults to `Disabled`. Removing this attribute keeps the current value, so set it to `Disabled` to turn async tools off.
+        /// </summary>
+        [Input("asyncTools")]
+        public Input<Inputs.DeploymentAsyncToolsGetArgs>? AsyncTools { get; set; }
 
         [Input("betas")]
         private InputList<string>? _betas;

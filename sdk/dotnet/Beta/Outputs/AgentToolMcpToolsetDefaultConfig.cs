@@ -15,19 +15,19 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Whether tools are enabled by default. Defaults to true if not specified.
+        /// Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>
-        /// Default permission policy for tools from this server.
-        /// Available values: "always*allow", "always*ask", "auto".
+        /// Default permission policy for tools from this server. Defaults to always*ask.
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.AgentToolMcpToolsetDefaultConfigPermissionPolicy? PermissionPolicy;
 
         [OutputConstructor]
         private AgentToolMcpToolsetDefaultConfig(
             bool? enabled,
 
-            string? permissionPolicy)
+            Outputs.AgentToolMcpToolsetDefaultConfigPermissionPolicy? permissionPolicy)
         {
             Enabled = enabled;
             PermissionPolicy = permissionPolicy;

@@ -130,6 +130,16 @@ export const getSkills: typeof import("./getSkills").getSkills = null as any;
 export const getSkillsOutput: typeof import("./getSkills").getSkillsOutput = null as any;
 utilities.lazyLoad(exports, ["getSkills","getSkillsOutput"], () => require("./getSkills"));
 
+export { GetTelemetryDestinationArgs, GetTelemetryDestinationResult, GetTelemetryDestinationOutputArgs } from "./getTelemetryDestination";
+export const getTelemetryDestination: typeof import("./getTelemetryDestination").getTelemetryDestination = null as any;
+export const getTelemetryDestinationOutput: typeof import("./getTelemetryDestination").getTelemetryDestinationOutput = null as any;
+utilities.lazyLoad(exports, ["getTelemetryDestination","getTelemetryDestinationOutput"], () => require("./getTelemetryDestination"));
+
+export { GetTelemetryDestinationsArgs, GetTelemetryDestinationsResult, GetTelemetryDestinationsOutputArgs } from "./getTelemetryDestinations";
+export const getTelemetryDestinations: typeof import("./getTelemetryDestinations").getTelemetryDestinations = null as any;
+export const getTelemetryDestinationsOutput: typeof import("./getTelemetryDestinations").getTelemetryDestinationsOutput = null as any;
+utilities.lazyLoad(exports, ["getTelemetryDestinations","getTelemetryDestinationsOutput"], () => require("./getTelemetryDestinations"));
+
 export { GetWorkspaceArgs, GetWorkspaceResult, GetWorkspaceOutputArgs } from "./getWorkspace";
 export const getWorkspace: typeof import("./getWorkspace").getWorkspace = null as any;
 export const getWorkspaceOutput: typeof import("./getWorkspace").getWorkspaceOutput = null as any;
@@ -167,6 +177,11 @@ export { SkillArgs, SkillState } from "./skill";
 export type Skill = import("./skill").Skill;
 export const Skill: typeof import("./skill").Skill = null as any;
 utilities.lazyLoad(exports, ["Skill"], () => require("./skill"));
+
+export { TelemetryDestinationArgs, TelemetryDestinationState } from "./telemetryDestination";
+export type TelemetryDestination = import("./telemetryDestination").TelemetryDestination;
+export const TelemetryDestination: typeof import("./telemetryDestination").TelemetryDestination = null as any;
+utilities.lazyLoad(exports, ["TelemetryDestination"], () => require("./telemetryDestination"));
 
 export { WorkspaceArgs, WorkspaceState } from "./workspace";
 export type Workspace = import("./workspace").Workspace;
@@ -217,6 +232,8 @@ const _module = {
                 return new ServiceAccount(name, <any>undefined, { urn })
             case "anthropic:index/skill:Skill":
                 return new Skill(name, <any>undefined, { urn })
+            case "anthropic:index/telemetryDestination:TelemetryDestination":
+                return new TelemetryDestination(name, <any>undefined, { urn })
             case "anthropic:index/workspace:Workspace":
                 return new Workspace(name, <any>undefined, { urn })
             case "anthropic:index/workspaceMember:WorkspaceMember":
@@ -237,6 +254,7 @@ pulumi.runtime.registerResourceModule("anthropic", "index/rbacGroup", _module)
 pulumi.runtime.registerResourceModule("anthropic", "index/rbacGroupMember", _module)
 pulumi.runtime.registerResourceModule("anthropic", "index/serviceAccount", _module)
 pulumi.runtime.registerResourceModule("anthropic", "index/skill", _module)
+pulumi.runtime.registerResourceModule("anthropic", "index/telemetryDestination", _module)
 pulumi.runtime.registerResourceModule("anthropic", "index/workspace", _module)
 pulumi.runtime.registerResourceModule("anthropic", "index/workspaceMember", _module)
 pulumi.runtime.registerResourceModule("anthropic", "index/workspaceServiceAccount", _module)

@@ -32,6 +32,7 @@ class WorkspaceArgs:
         The set of arguments for constructing a Workspace resource.
 
         :param pulumi.Input['WorkspaceDataResidencyArgs'] data_residency: Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] display_color: Hex color code representing the Workspace in the Anthropic Console.
         :param pulumi.Input[_builtins.str] external_key_id: ID of the customer-managed encryption key (CMEK) configuration to use for this
@@ -48,7 +49,7 @@ class WorkspaceArgs:
                the underlying key on your cloud KMS; the `external_key_id` stays the same.
         :param pulumi.Input[_builtins.str] name: Name of the Workspace.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
                
                To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
                
@@ -75,6 +76,7 @@ class WorkspaceArgs:
     def data_residency(self) -> pulumi.Input[Optional['WorkspaceDataResidencyArgs']]:
         """
         Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "data_residency")
 
@@ -157,7 +159,7 @@ class WorkspaceArgs:
     @pulumi.getter(name="userProfileId")
     def user_profile_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
         To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 
@@ -201,6 +203,7 @@ class _WorkspaceState:
                uses the compartment condition, add this value to it before attaching the key.
         :param pulumi.Input[_builtins.str] created_at: RFC 3339 datetime string indicating when the Workspace was created.
         :param pulumi.Input['WorkspaceDataResidencyArgs'] data_residency: Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] display_color: Hex color code representing the Workspace in the Anthropic Console.
         :param pulumi.Input[_builtins.str] external_key_id: ID of the customer-managed encryption key (CMEK) configuration to use for this
@@ -217,7 +220,7 @@ class _WorkspaceState:
                the underlying key on your cloud KMS; the `external_key_id` stays the same.
         :param pulumi.Input[_builtins.str] name: Name of the Workspace.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
                
                To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
                
@@ -296,6 +299,7 @@ class _WorkspaceState:
     def data_residency(self) -> pulumi.Input[Optional['WorkspaceDataResidencyArgs']]:
         """
         Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "data_residency")
 
@@ -378,7 +382,7 @@ class _WorkspaceState:
     @pulumi.getter(name="userProfileId")
     def user_profile_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
         To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 
@@ -434,6 +438,7 @@ class Workspace(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['WorkspaceDataResidencyArgs', 'WorkspaceDataResidencyArgsDict', 'outputs.WorkspaceDataResidency']] data_residency: Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] display_color: Hex color code representing the Workspace in the Anthropic Console.
         :param pulumi.Input[_builtins.str] external_key_id: ID of the customer-managed encryption key (CMEK) configuration to use for this
@@ -450,7 +455,7 @@ class Workspace(pulumi.CustomResource):
                the underlying key on your cloud KMS; the `external_key_id` stays the same.
         :param pulumi.Input[_builtins.str] name: Name of the Workspace.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
                
                To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
                
@@ -570,6 +575,7 @@ class Workspace(pulumi.CustomResource):
                uses the compartment condition, add this value to it before attaching the key.
         :param pulumi.Input[_builtins.str] created_at: RFC 3339 datetime string indicating when the Workspace was created.
         :param pulumi.Input[Union['WorkspaceDataResidencyArgs', 'WorkspaceDataResidencyArgsDict', 'outputs.WorkspaceDataResidency']] data_residency: Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+               Removing it from the configuration keeps the current value.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether Terraform refuses to destroy or replace the workspace, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
         :param pulumi.Input[_builtins.str] display_color: Hex color code representing the Workspace in the Anthropic Console.
         :param pulumi.Input[_builtins.str] external_key_id: ID of the customer-managed encryption key (CMEK) configuration to use for this
@@ -586,7 +592,7 @@ class Workspace(pulumi.CustomResource):
                the underlying key on your cloud KMS; the `external_key_id` stays the same.
         :param pulumi.Input[_builtins.str] name: Name of the Workspace.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: User-defined tags as string key-value pairs. Keys may not begin with `anthropic`.
-        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        :param pulumi.Input[_builtins.str] user_profile_id: ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
                
                To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
                
@@ -674,6 +680,7 @@ class Workspace(pulumi.CustomResource):
     def data_residency(self) -> pulumi.Output['outputs.WorkspaceDataResidency']:
         """
         Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+        Removing it from the configuration keeps the current value.
         """
         return pulumi.get(self, "data_residency")
 
@@ -732,7 +739,7 @@ class Workspace(pulumi.CustomResource):
     @pulumi.getter(name="userProfileId")
     def user_profile_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
         To use a different value, create a new workspace, as another `Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
 

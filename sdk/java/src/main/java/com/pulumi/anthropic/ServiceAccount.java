@@ -168,6 +168,7 @@ public class ServiceAccount extends com.pulumi.resources.CustomResource {
     /**
      * Org-level role. Defaults to `developer`.
      * Available values: &#34;admin&#34;, &#34;developer&#34;.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Export(name="organizationRole", refs={String.class}, tree="[0]")
@@ -176,6 +177,7 @@ public class ServiceAccount extends com.pulumi.resources.CustomResource {
     /**
      * @return Org-level role. Defaults to `developer`.
      * Available values: &#34;admin&#34;, &#34;developer&#34;.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Output<String> organizationRole() {

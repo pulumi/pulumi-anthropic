@@ -3,8 +3,8 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.TelemetryDestinationStateDisabledReason;
 import com.pulumi.core.annotations.CustomType;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -13,18 +13,16 @@ import javax.annotation.Nullable;
 public final class TelemetryDestinationStateDisabled {
     /**
      * @return Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-     * Available values: &#34;caller&#34;, &#34;sustained*failure&#34;, &#34;invalid*address&#34;, &#34;redirect&#34;.
      * 
      */
-    private @Nullable String reason;
+    private @Nullable TelemetryDestinationStateDisabledReason reason;
 
     private TelemetryDestinationStateDisabled() {}
     /**
      * @return Whether a caller or the API disabled the destination and, when the API did, why. Read-only.
-     * Available values: &#34;caller&#34;, &#34;sustained*failure&#34;, &#34;invalid*address&#34;, &#34;redirect&#34;.
      * 
      */
-    public Optional<String> reason() {
+    public Optional<TelemetryDestinationStateDisabledReason> reason() {
         return Optional.ofNullable(this.reason);
     }
 
@@ -37,7 +35,7 @@ public final class TelemetryDestinationStateDisabled {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable String reason;
+        private @Nullable TelemetryDestinationStateDisabledReason reason;
         public Builder() {}
         public Builder(TelemetryDestinationStateDisabled defaults) {
     	      Objects.requireNonNull(defaults);
@@ -45,7 +43,7 @@ public final class TelemetryDestinationStateDisabled {
         }
 
         @CustomType.Setter
-        public Builder reason(@Nullable String reason) {
+        public Builder reason(@Nullable TelemetryDestinationStateDisabledReason reason) {
 
             this.reason = reason;
             return this;

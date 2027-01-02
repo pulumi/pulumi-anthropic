@@ -23,9 +23,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string? EnvironmentId;
         /// <summary>
         /// What Claude does in a channel while a Slack guest is in it. Null clears it.
-        /// Available values: "allow", "restrict", "ChannelOnly".
         /// </summary>
-        public readonly string? GuestPolicy;
+        public readonly Outputs.ClaudeTagSlackWorkspaceSettingsGuestPolicy? GuestPolicy;
         /// <summary>
         /// Instructions for Claude, up to 8,192 characters after leading and trailing white space is trimmed. Null or blank text clears them.
         /// </summary>
@@ -36,9 +35,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string? Model;
         /// <summary>
         /// How Claude takes part in the channel: `Automatic`, `MentionOnly`, `AlwaysAwake` or `Thread`. Only a channel takes one: an update of a workspace that sends a value is refused, and one that sends null changes nothing. Null never clears it: sent to a channel that stores none it changes nothing, and sent to a channel that stores one it is refused, because a stored reply mode can be changed but never cleared; a caller that wants Claude's default behavior sends `Automatic`.
-        /// Available values: "automatic", "MentionOnly", "AlwaysAwake", "thread".
         /// </summary>
-        public readonly string? ReplyMode;
+        public readonly Outputs.ClaudeTagSlackWorkspaceSettingsReplyMode? ReplyMode;
 
         [OutputConstructor]
         private ClaudeTagSlackWorkspaceSettings(
@@ -46,13 +44,13 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string? environmentId,
 
-            string? guestPolicy,
+            Outputs.ClaudeTagSlackWorkspaceSettingsGuestPolicy? guestPolicy,
 
             string? instructions,
 
             string? model,
 
-            string? replyMode)
+            Outputs.ClaudeTagSlackWorkspaceSettingsReplyMode? replyMode)
         {
             Enabled = enabled;
             EnvironmentId = environmentId;

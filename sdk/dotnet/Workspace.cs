@@ -75,6 +75,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Output("dataResidency")]
         public Output<Outputs.WorkspaceDataResidency> DataResidency { get; private set; } = null!;
@@ -121,7 +122,7 @@ namespace Pulumi.Anthropic
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        /// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
         /// 
         /// To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `Id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
         /// 
@@ -179,6 +180,7 @@ namespace Pulumi.Anthropic
     {
         /// <summary>
         /// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("dataResidency")]
         public Input<Inputs.WorkspaceDataResidencyArgs>? DataResidency { get; set; }
@@ -231,7 +233,7 @@ namespace Pulumi.Anthropic
         }
 
         /// <summary>
-        /// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        /// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
         /// 
         /// To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `Id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
         /// 
@@ -279,6 +281,7 @@ namespace Pulumi.Anthropic
 
         /// <summary>
         /// Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: "us"`, `allowed_inference_geos: "unrestricted"`, and `default_inference_geo: "global"`.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         [Input("dataResidency")]
         public Input<Inputs.WorkspaceDataResidencyGetArgs>? DataResidency { get; set; }
@@ -331,7 +334,7 @@ namespace Pulumi.Anthropic
         }
 
         /// <summary>
-        /// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+        /// ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
         /// 
         /// To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `Id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
         /// 

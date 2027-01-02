@@ -39,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Deployment{}
 	case "anthropic:beta/environment:Environment":
 		r = &Environment{}
+	case "anthropic:beta/externalStorage:ExternalStorage":
+		r = &ExternalStorage{}
 	case "anthropic:beta/memory:Memory":
 		r = &Memory{}
 	case "anthropic:beta/memoryStore:MemoryStore":
@@ -63,6 +65,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Vault{}
 	case "anthropic:beta/vaultCredential:VaultCredential":
 		r = &VaultCredential{}
+	case "anthropic:beta/workspace:Workspace":
+		r = &Workspace{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -123,6 +127,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"anthropic",
+		"beta/externalStorage",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"anthropic",
 		"beta/memory",
 		&module{version},
 	)
@@ -179,6 +188,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"anthropic",
 		"beta/vaultCredential",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"anthropic",
+		"beta/workspace",
 		&module{version},
 	)
 }

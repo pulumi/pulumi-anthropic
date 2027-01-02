@@ -19,6 +19,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly ImmutableArray<Outputs.BedrockAgentToolMemoryToolset20261030Config> Configs;
         /// <summary>
         /// Default configuration applied to all tools in this set. Defaults: `Enabled` true, `PermissionPolicy` `AlwaysAllow`.
+        /// Removing it from the configuration keeps the current value, but editing or moving the list entry can reset it.
         /// </summary>
         public readonly Outputs.BedrockAgentToolMemoryToolset20261030DefaultConfig? DefaultConfig;
 

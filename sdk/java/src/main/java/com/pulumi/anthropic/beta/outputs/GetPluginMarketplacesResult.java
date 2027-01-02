@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPluginMarketplacesResult {
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     private @Nullable List<String> betas;
@@ -26,7 +26,7 @@ public final class GetPluginMarketplacesResult {
      */
     private List<GetPluginMarketplacesItem> items;
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     private @Nullable Integer maxItems;
@@ -50,7 +50,7 @@ public final class GetPluginMarketplacesResult {
 
     private GetPluginMarketplacesResult() {}
     /**
-     * @return Values to send in the `anthropic-beta` header, in addition to `ce-plugins-2026-09-01` (always sent) and the provider&#39;s `betas`.
+     * @return Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`.
      * 
      */
     public List<String> betas() {
@@ -64,7 +64,7 @@ public final class GetPluginMarketplacesResult {
         return this.items;
     }
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     public Optional<Integer> maxItems() {

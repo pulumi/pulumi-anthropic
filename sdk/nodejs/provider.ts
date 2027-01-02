@@ -70,7 +70,7 @@ export class Provider extends pulumi.ProviderResource {
      */
     declare public readonly profile: pulumi.Output<string | undefined>;
     /**
-     * The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+     * The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
      */
     declare public readonly workspaceId: pulumi.Output<string | undefined>;
 
@@ -168,7 +168,7 @@ export interface ProviderArgs {
      */
     profile?: pulumi.Input<string | undefined>;
     /**
-     * The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. The provider stops if the credentials are for another workspace. Omit it for an organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
+     * The `wrkspc_...` ID of the workspace to manage. Required when `platform` is `aws` or `googleCloud`. An API key that isn't scoped to a workspace acts in this workspace. The provider stops if the credentials are for another workspace. Omit it for any other organization-level credential. When `platform` is `bedrock`, the Amazon Bedrock project ID instead: a `proj_...` ID, or `default` (used when unset). The provider doesn't check that the project exists.
      */
     workspaceId?: pulumi.Input<string | undefined>;
 }

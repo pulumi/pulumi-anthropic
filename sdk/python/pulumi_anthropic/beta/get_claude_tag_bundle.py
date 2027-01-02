@@ -80,7 +80,7 @@ class GetClaudeTagBundleResult:
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        What the Bundle is for. Null when it has none. Read-only.
+        What the Bundle is for. Null when it has none.
         """
         return pulumi.get(self, "description")
 
@@ -88,7 +88,7 @@ class GetClaudeTagBundleResult:
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        The Bundle's name. Always set. Read-only.
+        The Bundle's name. Always set.
         """
         return pulumi.get(self, "display_name")
 
@@ -137,7 +137,7 @@ def get_claude_tag_bundle(betas: Optional[Sequence[_builtins.str]] = None,
                           bundle_id: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetClaudeTagBundleResult:
     """
-    A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+    A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
 
     :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `experimental-claude-tag-2026-10-21` (always sent) and the provider's `betas`.
@@ -162,7 +162,7 @@ def get_claude_tag_bundle_output(betas: pulumi.Input[Optional[Sequence[pulumi.In
                                  bundle_id: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClaudeTagBundleResult]:
     """
-    A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, repositories and credentials. Created and edited in claude.ai; Update Bundle also changes its instructions.
+    A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
 
     :param Sequence[_builtins.str] betas: Values to send in the `anthropic-beta` header, in addition to `experimental-claude-tag-2026-10-21` (always sent) and the provider's `betas`.

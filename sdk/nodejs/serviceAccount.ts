@@ -98,6 +98,7 @@ export class ServiceAccount extends pulumi.CustomResource {
     /**
      * Org-level role. Defaults to `developer`.
      * Available values: "admin", "developer".
+     * Removing it from the configuration keeps the current value.
      */
     declare public readonly organizationRole: pulumi.Output<string>;
     /**
@@ -186,6 +187,7 @@ export interface ServiceAccountState {
     /**
      * Org-level role. Defaults to `developer`.
      * Available values: "admin", "developer".
+     * Removing it from the configuration keeps the current value.
      */
     organizationRole?: pulumi.Input<string | undefined>;
     /**
@@ -218,6 +220,7 @@ export interface ServiceAccountArgs {
     /**
      * Org-level role. Defaults to `developer`.
      * Available values: "admin", "developer".
+     * Removing it from the configuration keeps the current value.
      */
     organizationRole?: pulumi.Input<string | undefined>;
 }

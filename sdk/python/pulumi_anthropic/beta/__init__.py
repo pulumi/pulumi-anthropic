@@ -15,6 +15,7 @@ from .claude_tag_slack_channel import *
 from .claude_tag_slack_workspace import *
 from .deployment import *
 from .environment import *
+from .external_storage import *
 from .get_agent import *
 from .get_agents import *
 from .get_bedrock_agent import *
@@ -36,6 +37,8 @@ from .get_deployments import *
 from .get_effective_spend_limits import *
 from .get_environment import *
 from .get_environments import *
+from .get_external_storage import *
+from .get_external_storages import *
 from .get_memories import *
 from .get_memory import *
 from .get_memory_store import *
@@ -61,6 +64,8 @@ from .get_vault import *
 from .get_vault_credential import *
 from .get_vault_credentials import *
 from .get_vaults import *
+from .get_workspace import *
+from .get_workspaces import *
 from .memory import *
 from .memory_store import *
 from .organization_webhook import *
@@ -73,5 +78,6 @@ from .tunnel import *
 from .tunnel_certificate import *
 from .vault import *
 from .vault_credential import *
+from .workspace import *
 from ._inputs import *
 from . import outputs

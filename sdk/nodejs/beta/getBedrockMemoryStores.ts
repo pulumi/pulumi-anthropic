@@ -44,7 +44,7 @@ export interface GetBedrockMemoryStoresArgs {
      */
     includeArchived?: boolean;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
 }
@@ -78,7 +78,7 @@ export interface GetBedrockMemoryStoresResult {
      */
     readonly items: outputs.beta.GetBedrockMemoryStoresItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
 }
@@ -120,7 +120,7 @@ export interface GetBedrockMemoryStoresOutputArgs {
      */
     includeArchived?: pulumi.Input<boolean | undefined>;
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
 }

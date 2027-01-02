@@ -29,10 +29,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
         /// Token endpoint URL used to refresh the access token.
         /// </summary>
         public readonly string TokenEndpoint;
-        /// <summary>
-        /// Available values: "none", "client*secret*basic", "client*secret*post".
-        /// </summary>
-        public readonly string TokenEndpointAuth;
+        public readonly Outputs.GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuthResult TokenEndpointAuth;
 
         [OutputConstructor]
         private GetVaultCredentialsItemAuthMcpOauthRefreshResult(
@@ -44,7 +41,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string tokenEndpoint,
 
-            string tokenEndpointAuth)
+            Outputs.GetVaultCredentialsItemAuthMcpOauthRefreshTokenEndpointAuthResult tokenEndpointAuth)
         {
             ClientId = clientId;
             Resource = resource;

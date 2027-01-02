@@ -13,22 +13,10 @@ namespace Pulumi.Anthropic.Beta.Inputs
     public sealed class TelemetryDestinationDeliveryHealthGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// A message that describes the most recent failed delivery to the destination, or `Null` if no delivery has failed yet.
+        /// The most recent results of the deliveries of spans to this destination.
         /// </summary>
-        [Input("lastError")]
-        public Input<string>? LastError { get; set; }
-
-        /// <summary>
-        /// Time of the failure that `LastError` describes. Changes together with `LastError`. Null until a delivery first fails.
-        /// </summary>
-        [Input("lastErrorAt")]
-        public Input<string>? LastErrorAt { get; set; }
-
-        /// <summary>
-        /// Time of the most recent successful delivery to the destination, or `Null` if no delivery has succeeded yet.
-        /// </summary>
-        [Input("lastSuccessAt")]
-        public Input<string>? LastSuccessAt { get; set; }
+        [Input("traces")]
+        public Input<Inputs.TelemetryDestinationDeliveryHealthTracesGetArgs>? Traces { get; set; }
 
         public TelemetryDestinationDeliveryHealthGetArgs()
         {

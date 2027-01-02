@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 export function getRbacRole(args: GetRbacRoleArgs, opts?: pulumi.InvokeOptions): Promise<GetRbacRoleResult> {
@@ -43,9 +45,8 @@ export interface GetRbacRoleResult {
     readonly rbacRoleId: string;
     /**
      * Whether the RBAC Role is built-in or custom. More values of `type` may be added, so do not treat every role that is not `builtIn` as `custom`.
-     * Available values: "builtIn", "custom".
      */
-    readonly source: string;
+    readonly source: outputs.GetRbacRoleSource;
     /**
      * RFC 3339 datetime string indicating when the RBAC Role was last updated.
      */

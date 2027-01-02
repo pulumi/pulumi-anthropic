@@ -5,8 +5,8 @@ package com.pulumi.anthropic.beta.outputs;
 
 import com.pulumi.anthropic.beta.outputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults;
 import com.pulumi.anthropic.beta.outputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults;
+import com.pulumi.anthropic.beta.outputs.AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput;
 import com.pulumi.core.annotations.CustomType;
-import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -25,10 +25,9 @@ public final class AgentToolAgentToolset20260401ConfigWebFetchUrlSources {
     private @Nullable AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults serverToolResults;
     /**
      * @return Whether URLs in the text of user messages may be fetched: &#34;all&#34; (the default) or &#34;none&#34;.
-     * Available values: &#34;all&#34;, &#34;none&#34;.
      * 
      */
-    private @Nullable String userInput;
+    private @Nullable AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput userInput;
 
     private AgentToolAgentToolset20260401ConfigWebFetchUrlSources() {}
     /**
@@ -47,10 +46,9 @@ public final class AgentToolAgentToolset20260401ConfigWebFetchUrlSources {
     }
     /**
      * @return Whether URLs in the text of user messages may be fetched: &#34;all&#34; (the default) or &#34;none&#34;.
-     * Available values: &#34;all&#34;, &#34;none&#34;.
      * 
      */
-    public Optional<String> userInput() {
+    public Optional<AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput> userInput() {
         return Optional.ofNullable(this.userInput);
     }
 
@@ -65,7 +63,7 @@ public final class AgentToolAgentToolset20260401ConfigWebFetchUrlSources {
     public static final class Builder {
         private @Nullable AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesClientToolResults clientToolResults;
         private @Nullable AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesServerToolResults serverToolResults;
-        private @Nullable String userInput;
+        private @Nullable AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput userInput;
         public Builder() {}
         public Builder(AgentToolAgentToolset20260401ConfigWebFetchUrlSources defaults) {
     	      Objects.requireNonNull(defaults);
@@ -87,7 +85,7 @@ public final class AgentToolAgentToolset20260401ConfigWebFetchUrlSources {
             return this;
         }
         @CustomType.Setter
-        public Builder userInput(@Nullable String userInput) {
+        public Builder userInput(@Nullable AgentToolAgentToolset20260401ConfigWebFetchUrlSourcesUserInput userInput) {
 
             this.userInput = userInput;
             return this;

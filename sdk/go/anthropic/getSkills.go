@@ -23,7 +23,7 @@ func GetSkills(ctx *pulumi.Context, args *GetSkillsArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking getSkills.
 type GetSkillsArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter skills by source.
 	Source *string `pulumi:"source"`
@@ -32,7 +32,7 @@ type GetSkillsArgs struct {
 // A collection of values returned by getSkills.
 type GetSkillsResult struct {
 	Items []GetSkillsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter skills by source.
 	Source *string `pulumi:"source"`
@@ -45,7 +45,7 @@ func GetSkillsOutput(ctx *pulumi.Context, args GetSkillsOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking getSkills.
 type GetSkillsOutputArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Filter skills by source.
 	Source pulumi.StringPtrInput `pulumi:"source"`
@@ -74,7 +74,7 @@ func (o GetSkillsResultOutput) Items() GetSkillsItemArrayOutput {
 	return o.ApplyT(func(v GetSkillsResult) []GetSkillsItem { return v.Items }).(GetSkillsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetSkillsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetSkillsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

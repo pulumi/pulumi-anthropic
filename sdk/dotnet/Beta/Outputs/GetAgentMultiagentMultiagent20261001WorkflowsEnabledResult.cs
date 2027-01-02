@@ -15,9 +15,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Whether a run's plan can define inline agents, which are not saved.
-        /// Available values: "enabled", "disabled".
         /// </summary>
-        public readonly string InlineAgents;
+        public readonly Outputs.GetAgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsResult InlineAgents;
         /// <summary>
         /// Predefined agents, which are saved agents that a run's plan can use, each resolved to a specific version.
         /// </summary>
@@ -25,7 +24,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
         [OutputConstructor]
         private GetAgentMultiagentMultiagent20261001WorkflowsEnabledResult(
-            string inlineAgents,
+            Outputs.GetAgentMultiagentMultiagent20261001WorkflowsEnabledInlineAgentsResult inlineAgents,
 
             ImmutableArray<Outputs.GetAgentMultiagentMultiagent20261001WorkflowsEnabledPredefinedAgentResult> predefinedAgents)
         {

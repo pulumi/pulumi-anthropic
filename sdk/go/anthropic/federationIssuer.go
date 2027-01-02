@@ -59,6 +59,7 @@ type FederationIssuer struct {
 	// Tagged ID (`user_`/`svac_`) of the actor that archived this issuer.
 	ArchivedByActorId pulumi.StringOutput `pulumi:"archivedByActorId"`
 	// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+	// Removing it from the configuration keeps the current value.
 	CheckJti pulumi.BoolOutput `pulumi:"checkJti"`
 	// When this issuer was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
@@ -69,10 +70,12 @@ type FederationIssuer struct {
 	// The `iss` claim value to match against.
 	IssuerUrl pulumi.StringOutput `pulumi:"issuerUrl"`
 	// How signing keys are obtained. Defaults to OIDC discovery.
+	// Removing it from the configuration keeps the current value.
 	Jwks FederationIssuerJwksOutput `pulumi:"jwks"`
 	// If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
 	JwksPollingDisabledAt pulumi.StringOutput `pulumi:"jwksPollingDisabledAt"`
 	// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+	// Removing it from the configuration keeps the current value.
 	MaxJwtLifetimeSeconds pulumi.IntOutput `pulumi:"maxJwtLifetimeSeconds"`
 	// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -122,6 +125,7 @@ type federationIssuerState struct {
 	// Tagged ID (`user_`/`svac_`) of the actor that archived this issuer.
 	ArchivedByActorId *string `pulumi:"archivedByActorId"`
 	// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+	// Removing it from the configuration keeps the current value.
 	CheckJti *bool `pulumi:"checkJti"`
 	// When this issuer was created.
 	CreatedAt *string `pulumi:"createdAt"`
@@ -132,10 +136,12 @@ type federationIssuerState struct {
 	// The `iss` claim value to match against.
 	IssuerUrl *string `pulumi:"issuerUrl"`
 	// How signing keys are obtained. Defaults to OIDC discovery.
+	// Removing it from the configuration keeps the current value.
 	Jwks *FederationIssuerJwks `pulumi:"jwks"`
 	// If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
 	JwksPollingDisabledAt *string `pulumi:"jwksPollingDisabledAt"`
 	// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+	// Removing it from the configuration keeps the current value.
 	MaxJwtLifetimeSeconds *int `pulumi:"maxJwtLifetimeSeconds"`
 	// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 	Name *string `pulumi:"name"`
@@ -153,6 +159,7 @@ type FederationIssuerState struct {
 	// Tagged ID (`user_`/`svac_`) of the actor that archived this issuer.
 	ArchivedByActorId pulumi.StringPtrInput
 	// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+	// Removing it from the configuration keeps the current value.
 	CheckJti pulumi.BoolPtrInput
 	// When this issuer was created.
 	CreatedAt pulumi.StringPtrInput
@@ -163,10 +170,12 @@ type FederationIssuerState struct {
 	// The `iss` claim value to match against.
 	IssuerUrl pulumi.StringPtrInput
 	// How signing keys are obtained. Defaults to OIDC discovery.
+	// Removing it from the configuration keeps the current value.
 	Jwks FederationIssuerJwksPtrInput
 	// If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
 	JwksPollingDisabledAt pulumi.StringPtrInput
 	// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+	// Removing it from the configuration keeps the current value.
 	MaxJwtLifetimeSeconds pulumi.IntPtrInput
 	// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 	Name pulumi.StringPtrInput
@@ -190,14 +199,17 @@ func FederationIssuerExists(ctx *pulumi.Context,
 
 type federationIssuerArgs struct {
 	// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+	// Removing it from the configuration keeps the current value.
 	CheckJti *bool `pulumi:"checkJti"`
 	// Whether Terraform refuses to destroy or replace the federation issuer, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// The `iss` claim value to match against.
 	IssuerUrl string `pulumi:"issuerUrl"`
 	// How signing keys are obtained. Defaults to OIDC discovery.
+	// Removing it from the configuration keeps the current value.
 	Jwks *FederationIssuerJwks `pulumi:"jwks"`
 	// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+	// Removing it from the configuration keeps the current value.
 	MaxJwtLifetimeSeconds *int `pulumi:"maxJwtLifetimeSeconds"`
 	// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 	Name *string `pulumi:"name"`
@@ -206,14 +218,17 @@ type federationIssuerArgs struct {
 // The set of arguments for constructing a FederationIssuer resource.
 type FederationIssuerArgs struct {
 	// Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+	// Removing it from the configuration keeps the current value.
 	CheckJti pulumi.BoolPtrInput
 	// Whether Terraform refuses to destroy or replace the federation issuer, which archives it. Defaults to `true`. To destroy or replace it, set this to `false` and apply that change first.
 	DeletionProtection pulumi.BoolPtrInput
 	// The `iss` claim value to match against.
 	IssuerUrl pulumi.StringInput
 	// How signing keys are obtained. Defaults to OIDC discovery.
+	// Removing it from the configuration keeps the current value.
 	Jwks FederationIssuerJwksPtrInput
 	// Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+	// Removing it from the configuration keeps the current value.
 	MaxJwtLifetimeSeconds pulumi.IntPtrInput
 	// Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409.
 	Name pulumi.StringPtrInput
@@ -317,6 +332,7 @@ func (o FederationIssuerOutput) ArchivedByActorId() pulumi.StringOutput {
 }
 
 // Whether the jwt-bearer exchange enforces JTI single-use (replay protection) for tokens from this issuer. Defaults to true. Applies only to assertions carrying a `jti` claim; tokens without one are accepted without single-use enforcement.
+// Removing it from the configuration keeps the current value.
 func (o FederationIssuerOutput) CheckJti() pulumi.BoolOutput {
 	return o.ApplyT(func(v *FederationIssuer) pulumi.BoolOutput { return v.CheckJti }).(pulumi.BoolOutput)
 }
@@ -342,6 +358,7 @@ func (o FederationIssuerOutput) IssuerUrl() pulumi.StringOutput {
 }
 
 // How signing keys are obtained. Defaults to OIDC discovery.
+// Removing it from the configuration keeps the current value.
 func (o FederationIssuerOutput) Jwks() FederationIssuerJwksOutput {
 	return o.ApplyT(func(v *FederationIssuer) FederationIssuerJwksOutput { return v.Jwks }).(FederationIssuerJwksOutput)
 }
@@ -352,6 +369,7 @@ func (o FederationIssuerOutput) JwksPollingDisabledAt() pulumi.StringOutput {
 }
 
 // Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Defaults to 3600 (1h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected.
+// Removing it from the configuration keeps the current value.
 func (o FederationIssuerOutput) MaxJwtLifetimeSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v *FederationIssuer) pulumi.IntOutput { return v.MaxJwtLifetimeSeconds }).(pulumi.IntOutput)
 }

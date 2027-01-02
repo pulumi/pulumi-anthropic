@@ -128,6 +128,10 @@ namespace Pulumi.Anthropic.Beta
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "url",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -187,11 +191,21 @@ namespace Pulumi.Anthropic.Beta
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("url", required: true)]
+        private Input<string>? _url;
+
         /// <summary>
         /// The HTTPS URL that deliveries are sent to.
         /// </summary>
-        [Input("url", required: true)]
-        public Input<string> Url { get; set; } = null!;
+        public Input<string>? Url
+        {
+            get => _url;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _url = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public OrganizationWebhookArgs()
         {
@@ -261,11 +275,21 @@ namespace Pulumi.Anthropic.Beta
         [Input("updatedAt")]
         public Input<string>? UpdatedAt { get; set; }
 
+        [Input("url")]
+        private Input<string>? _url;
+
         /// <summary>
         /// The HTTPS URL that deliveries are sent to.
         /// </summary>
-        [Input("url")]
-        public Input<string>? Url { get; set; }
+        public Input<string>? Url
+        {
+            get => _url;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _url = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         public OrganizationWebhookState()
         {

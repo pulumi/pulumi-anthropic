@@ -6,6 +6,7 @@ package com.pulumi.anthropic.beta;
 import com.pulumi.anthropic.Utilities;
 import com.pulumi.anthropic.beta.SpendLimitArgs;
 import com.pulumi.anthropic.beta.inputs.SpendLimitState;
+import com.pulumi.anthropic.beta.outputs.SpendLimitAutoRaise;
 import com.pulumi.anthropic.beta.outputs.SpendLimitScope;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
@@ -85,6 +86,20 @@ public class SpendLimit extends com.pulumi.resources.CustomResource {
      */
     public Output<String> amount() {
         return this.amount;
+    }
+    /**
+     * Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member&#39;s per-user limit can have one. The raise is set when the member&#39;s spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise&#39;s `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period&#39;s automatic approval can start a new raise on the same limit.
+     * 
+     */
+    @Export(name="autoRaise", refs={SpendLimitAutoRaise.class}, tree="[0]")
+    private Output<SpendLimitAutoRaise> autoRaise;
+
+    /**
+     * @return Read-only. The automatic raise on this limit, or `null` if it has none. Only a Claude Enterprise member&#39;s per-user limit can have one. The raise is set when the member&#39;s spend-limit increase request is approved automatically, and Anthropic reverts the limit some time after the raise&#39;s `expiresAt`. Setting the limit to a different amount before the revert, through this API or in claude.ai, ends the raise for good: this field becomes `null` and the limit is not reverted, even if a later write sets the raised amount again. Setting the same amount leaves the raise in place, and the limit still reverts. A later period&#39;s automatic approval can start a new raise on the same limit.
+     * 
+     */
+    public Output<SpendLimitAutoRaise> autoRaise() {
+        return this.autoRaise;
     }
     /**
      * Values to send in the `anthropic-beta` header, in addition to the provider&#39;s `betas`. Changing only this list updates the resource in place. If the API stops accepting a value, correct the list and run `terraform apply -refresh=false`.

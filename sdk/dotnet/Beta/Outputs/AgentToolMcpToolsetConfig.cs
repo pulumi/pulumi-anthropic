@@ -23,9 +23,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string Name;
         /// <summary>
         /// Permission policy for this tool. Overrides the `DefaultConfig` setting.
-        /// Available values: "always*allow", "always*ask", "auto".
         /// </summary>
-        public readonly string? PermissionPolicy;
+        public readonly Outputs.AgentToolMcpToolsetConfigPermissionPolicy? PermissionPolicy;
 
         [OutputConstructor]
         private AgentToolMcpToolsetConfig(
@@ -33,7 +32,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string name,
 
-            string? permissionPolicy)
+            Outputs.AgentToolMcpToolsetConfigPermissionPolicy? permissionPolicy)
         {
             Enabled = enabled;
             Name = name;

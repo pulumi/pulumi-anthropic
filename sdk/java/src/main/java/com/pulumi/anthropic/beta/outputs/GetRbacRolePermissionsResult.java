@@ -21,7 +21,7 @@ public final class GetRbacRolePermissionsResult {
      */
     private List<GetRbacRolePermissionsItem> items;
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     private @Nullable Integer maxItems;
@@ -40,7 +40,7 @@ public final class GetRbacRolePermissionsResult {
         return this.items;
     }
     /**
-     * @return Max items to fetch, default: 1000
+     * @return Maximum number of items to fetch. If unset or 0, all items are fetched.
      * 
      */
     public Optional<Integer> maxItems() {

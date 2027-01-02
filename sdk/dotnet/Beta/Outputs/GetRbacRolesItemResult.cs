@@ -27,9 +27,8 @@ namespace Pulumi.Anthropic.Beta.Outputs
         public readonly string Id;
         /// <summary>
         /// Whether the RBAC Role is built-in or custom. More values of `Type` may be added, so do not treat every role that is not `BuiltIn` as `Custom`.
-        /// Available values: "BuiltIn", "custom".
         /// </summary>
-        public readonly string Source;
+        public readonly Outputs.GetRbacRolesItemSourceResult Source;
         /// <summary>
         /// RFC 3339 datetime string indicating when the RBAC Role was last updated.
         /// </summary>
@@ -43,7 +42,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
             string id,
 
-            string source,
+            Outputs.GetRbacRolesItemSourceResult source,
 
             string updatedAt)
         {

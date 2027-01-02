@@ -27,7 +27,7 @@ type GetClaudeTagSlackWorkspacesArgs struct {
 	Betas []string `pulumi:"betas"`
 	// When `true`, `settings` holds what applies in each workspace once the organization's Slack defaults are taken into account, and every member of `sources` names the level a value comes from. When `false` or left out, `settings` holds what each workspace itself stores.
 	IncludeInherited *bool `pulumi:"includeInherited"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Slack's identifier for one workspace, as in the workspace object's `slack.workspace_id`, not its `id`. With it `data` holds that workspace alone, or nothing when it is not set up.
 	SlackWorkspaceId *string `pulumi:"slackWorkspaceId"`
@@ -41,7 +41,7 @@ type GetClaudeTagSlackWorkspacesResult struct {
 	IncludeInherited *bool `pulumi:"includeInherited"`
 	// The items returned by the data source
 	Items []GetClaudeTagSlackWorkspacesItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Slack's identifier for one workspace, as in the workspace object's `slack.workspace_id`, not its `id`. With it `data` holds that workspace alone, or nothing when it is not set up.
 	SlackWorkspaceId *string `pulumi:"slackWorkspaceId"`
@@ -58,7 +58,7 @@ type GetClaudeTagSlackWorkspacesOutputArgs struct {
 	Betas pulumi.StringArrayInput `pulumi:"betas"`
 	// When `true`, `settings` holds what applies in each workspace once the organization's Slack defaults are taken into account, and every member of `sources` names the level a value comes from. When `false` or left out, `settings` holds what each workspace itself stores.
 	IncludeInherited pulumi.BoolPtrInput `pulumi:"includeInherited"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Slack's identifier for one workspace, as in the workspace object's `slack.workspace_id`, not its `id`. With it `data` holds that workspace alone, or nothing when it is not set up.
 	SlackWorkspaceId pulumi.StringPtrInput `pulumi:"slackWorkspaceId"`
@@ -98,7 +98,7 @@ func (o GetClaudeTagSlackWorkspacesResultOutput) Items() GetClaudeTagSlackWorksp
 	return o.ApplyT(func(v GetClaudeTagSlackWorkspacesResult) []GetClaudeTagSlackWorkspacesItem { return v.Items }).(GetClaudeTagSlackWorkspacesItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetClaudeTagSlackWorkspacesResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetClaudeTagSlackWorkspacesResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

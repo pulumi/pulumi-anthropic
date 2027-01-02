@@ -15,12 +15,14 @@ public final class WorkspaceDataResidency {
     /**
      * @return Permitted inference geo values. Defaults to &#39;unrestricted&#39; if omitted, which allows all geos. Use the string &#39;unrestricted&#39; to allow all geos, or a list of specific geos.
      * Here the API value &#34;unrestricted&#34; is the one-element list `[&#34;unrestricted&#34;]`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     private @Nullable List<String> allowedInferenceGeos;
     /**
      * @return Default inference geo applied when requests omit the parameter. Defaults to &#39;global&#39; if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `&#34;unrestricted&#34;`.
      * Available values: &#34;global&#34;, &#34;us&#34;.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     private @Nullable String defaultInferenceGeo;
@@ -36,6 +38,7 @@ public final class WorkspaceDataResidency {
     /**
      * @return Permitted inference geo values. Defaults to &#39;unrestricted&#39; if omitted, which allows all geos. Use the string &#39;unrestricted&#39; to allow all geos, or a list of specific geos.
      * Here the API value &#34;unrestricted&#34; is the one-element list `[&#34;unrestricted&#34;]`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public List<String> allowedInferenceGeos() {
@@ -44,6 +47,7 @@ public final class WorkspaceDataResidency {
     /**
      * @return Default inference geo applied when requests omit the parameter. Defaults to &#39;global&#39; if omitted. Must be a member of `allowedInferenceGeos` unless `allowedInferenceGeos` is `&#34;unrestricted&#34;`.
      * Available values: &#34;global&#34;, &#34;us&#34;.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<String> defaultInferenceGeo() {

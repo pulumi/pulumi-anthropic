@@ -58,7 +58,7 @@ class GetOrganizationUsersResult:
     @pulumi.getter(name="maxItems")
     def max_items(self) -> Optional[_builtins.int]:
         """
-        Max items to fetch, default: 1000
+        Maximum number of items to fetch. If unset or 0, all items are fetched.
         """
         return pulumi.get(self, "max_items")
 
@@ -91,7 +91,7 @@ def get_organization_users(email: Optional[_builtins.str] = None,
     Use this data source to access information about an existing resource.
 
     :param _builtins.str email: Filter by user email.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param Sequence[_builtins.str] roles: Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
     """
     __args__ = dict()
@@ -114,7 +114,7 @@ def get_organization_users_output(email: pulumi.Input[Optional[_builtins.str]] =
     Use this data source to access information about an existing resource.
 
     :param _builtins.str email: Filter by user email.
-    :param _builtins.int max_items: Max items to fetch, default: 1000
+    :param _builtins.int max_items: Maximum number of items to fetch. If unset or 0, all items are fetched.
     :param Sequence[_builtins.str] roles: Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
     """
     __args__ = dict()

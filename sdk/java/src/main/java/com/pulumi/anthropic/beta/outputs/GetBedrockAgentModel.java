@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetBedrockAgentModelEffort;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -12,10 +13,9 @@ import java.util.Objects;
 public final class GetBedrockAgentModel {
     /**
      * @return How hard Claude works on each inference call. One of `low`, `medium`, `high`, `xhigh`, `max`. Always present; resolved to the per-model default at save time when not supplied.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
      * 
      */
-    private String effort;
+    private GetBedrockAgentModelEffort effort;
     /**
      * @return The model that will power your agent.
      * 
@@ -36,10 +36,9 @@ public final class GetBedrockAgentModel {
     private GetBedrockAgentModel() {}
     /**
      * @return How hard Claude works on each inference call. One of `low`, `medium`, `high`, `xhigh`, `max`. Always present; resolved to the per-model default at save time when not supplied.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
      * 
      */
-    public String effort() {
+    public GetBedrockAgentModelEffort effort() {
         return this.effort;
     }
     /**
@@ -74,7 +73,7 @@ public final class GetBedrockAgentModel {
     }
     @CustomType.Builder
     public static final class Builder {
-        private String effort;
+        private GetBedrockAgentModelEffort effort;
         private String id;
         private String inferenceGeo;
         private String speed;
@@ -88,7 +87,7 @@ public final class GetBedrockAgentModel {
         }
 
         @CustomType.Setter
-        public Builder effort(String effort) {
+        public Builder effort(GetBedrockAgentModelEffort effort) {
             if (effort == null) {
               throw new MissingRequiredPropertyException("GetBedrockAgentModel", "effort");
             }

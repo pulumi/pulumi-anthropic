@@ -20,7 +20,7 @@ export function getModels(args?: GetModelsArgs, opts?: pulumi.InvokeOptions): Pr
  */
 export interface GetModelsArgs {
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
     /**
@@ -39,7 +39,7 @@ export interface GetModelsResult {
      */
     readonly items: outputs.GetModelsItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
     /**
@@ -62,7 +62,7 @@ export function getModelsOutput(args?: GetModelsOutputArgs, opts?: pulumi.Invoke
  */
 export interface GetModelsOutputArgs {
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
     /**

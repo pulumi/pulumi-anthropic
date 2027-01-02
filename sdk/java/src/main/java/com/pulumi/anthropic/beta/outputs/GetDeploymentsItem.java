@@ -4,6 +4,7 @@
 package com.pulumi.anthropic.beta.outputs;
 
 import com.pulumi.anthropic.beta.outputs.GetDeploymentsItemAgent;
+import com.pulumi.anthropic.beta.outputs.GetDeploymentsItemAsyncTools;
 import com.pulumi.anthropic.beta.outputs.GetDeploymentsItemBudget;
 import com.pulumi.anthropic.beta.outputs.GetDeploymentsItemInitialEvent;
 import com.pulumi.anthropic.beta.outputs.GetDeploymentsItemPausedReason;
@@ -28,6 +29,11 @@ public final class GetDeploymentsItem {
      * 
      */
     private String archivedAt;
+    /**
+     * @return Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+     * 
+     */
+    private GetDeploymentsItemAsyncTools asyncTools;
     /**
      * @return Spend ceiling stamped onto each session created from this deployment. Absent when no budget is set.
      * 
@@ -114,6 +120,13 @@ public final class GetDeploymentsItem {
      */
     public String archivedAt() {
         return this.archivedAt;
+    }
+    /**
+     * @return Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+     * 
+     */
+    public GetDeploymentsItemAsyncTools asyncTools() {
+        return this.asyncTools;
     }
     /**
      * @return Spend ceiling stamped onto each session created from this deployment. Absent when no budget is set.
@@ -226,6 +239,7 @@ public final class GetDeploymentsItem {
     public static final class Builder {
         private GetDeploymentsItemAgent agent;
         private String archivedAt;
+        private GetDeploymentsItemAsyncTools asyncTools;
         private GetDeploymentsItemBudget budget;
         private String createdAt;
         private String description;
@@ -245,6 +259,7 @@ public final class GetDeploymentsItem {
     	      Objects.requireNonNull(defaults);
     	      this.agent = defaults.agent;
     	      this.archivedAt = defaults.archivedAt;
+    	      this.asyncTools = defaults.asyncTools;
     	      this.budget = defaults.budget;
     	      this.createdAt = defaults.createdAt;
     	      this.description = defaults.description;
@@ -275,6 +290,14 @@ public final class GetDeploymentsItem {
               throw new MissingRequiredPropertyException("GetDeploymentsItem", "archivedAt");
             }
             this.archivedAt = archivedAt;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder asyncTools(GetDeploymentsItemAsyncTools asyncTools) {
+            if (asyncTools == null) {
+              throw new MissingRequiredPropertyException("GetDeploymentsItem", "asyncTools");
+            }
+            this.asyncTools = asyncTools;
             return this;
         }
         @CustomType.Setter
@@ -402,6 +425,7 @@ public final class GetDeploymentsItem {
             final var _resultValue = new GetDeploymentsItem();
             _resultValue.agent = agent;
             _resultValue.archivedAt = archivedAt;
+            _resultValue.asyncTools = asyncTools;
             _resultValue.budget = budget;
             _resultValue.createdAt = createdAt;
             _resultValue.description = description;

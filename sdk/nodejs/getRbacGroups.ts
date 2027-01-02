@@ -19,7 +19,7 @@ export function getRbacGroups(args?: GetRbacGroupsArgs, opts?: pulumi.InvokeOpti
  */
 export interface GetRbacGroupsArgs {
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: number;
 }
@@ -33,7 +33,7 @@ export interface GetRbacGroupsResult {
      */
     readonly items: outputs.GetRbacGroupsItem[];
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     readonly maxItems?: number;
 }
@@ -50,7 +50,7 @@ export function getRbacGroupsOutput(args?: GetRbacGroupsOutputArgs, opts?: pulum
  */
 export interface GetRbacGroupsOutputArgs {
     /**
-     * Max items to fetch, default: 1000
+     * Maximum number of items to fetch. If unset or 0, all items are fetched.
      */
     maxItems?: pulumi.Input<number | undefined>;
 }

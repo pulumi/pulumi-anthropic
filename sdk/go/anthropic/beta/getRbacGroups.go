@@ -23,7 +23,7 @@ func GetRbacGroups(ctx *pulumi.Context, args *GetRbacGroupsArgs, opts ...pulumi.
 
 // A collection of arguments for invoking getRbacGroups.
 type GetRbacGroupsArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -31,7 +31,7 @@ type GetRbacGroupsArgs struct {
 type GetRbacGroupsResult struct {
 	// The items returned by the data source
 	Items []GetRbacGroupsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 }
 
@@ -42,7 +42,7 @@ func GetRbacGroupsOutput(ctx *pulumi.Context, args GetRbacGroupsOutputArgs, opts
 
 // A collection of arguments for invoking getRbacGroups.
 type GetRbacGroupsOutputArgs struct {
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 }
 
@@ -70,7 +70,7 @@ func (o GetRbacGroupsResultOutput) Items() GetRbacGroupsItemArrayOutput {
 	return o.ApplyT(func(v GetRbacGroupsResult) []GetRbacGroupsItem { return v.Items }).(GetRbacGroupsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetRbacGroupsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRbacGroupsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

@@ -15,11 +15,13 @@ import javax.annotation.Nullable;
 public final class EnvironmentConfigCloudNetworkingLimited {
     /**
      * @return Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowedHosts` array. Defaults to `false`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     private @Nullable Boolean allowMcpServers;
     /**
      * @return Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowedHosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     private @Nullable Boolean allowPackageManagers;
@@ -32,6 +34,7 @@ public final class EnvironmentConfigCloudNetworkingLimited {
     private EnvironmentConfigCloudNetworkingLimited() {}
     /**
      * @return Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `allowedHosts` array. Defaults to `false`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Boolean> allowMcpServers() {
@@ -39,6 +42,7 @@ public final class EnvironmentConfigCloudNetworkingLimited {
     }
     /**
      * @return Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `allowedHosts` array. Defaults to `false` on creation. Must be `true` when `packages` are specified.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Optional<Boolean> allowPackageManagers() {

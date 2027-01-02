@@ -3,8 +3,10 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.BedrockMemoryStoreCreatedByIamUserActor;
 import com.pulumi.anthropic.beta.outputs.BedrockMemoryStoreCreatedByPersonActor;
 import com.pulumi.anthropic.beta.outputs.BedrockMemoryStoreCreatedByRoleActor;
+import com.pulumi.anthropic.beta.outputs.BedrockMemoryStoreCreatedByRootUserActor;
 import com.pulumi.core.annotations.CustomType;
 import java.util.Objects;
 import java.util.Optional;
@@ -12,15 +14,23 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class BedrockMemoryStoreCreatedBy {
+    private @Nullable BedrockMemoryStoreCreatedByIamUserActor iamUserActor;
     private @Nullable BedrockMemoryStoreCreatedByPersonActor personActor;
     private @Nullable BedrockMemoryStoreCreatedByRoleActor roleActor;
+    private @Nullable BedrockMemoryStoreCreatedByRootUserActor rootUserActor;
 
     private BedrockMemoryStoreCreatedBy() {}
+    public Optional<BedrockMemoryStoreCreatedByIamUserActor> iamUserActor() {
+        return Optional.ofNullable(this.iamUserActor);
+    }
     public Optional<BedrockMemoryStoreCreatedByPersonActor> personActor() {
         return Optional.ofNullable(this.personActor);
     }
     public Optional<BedrockMemoryStoreCreatedByRoleActor> roleActor() {
         return Optional.ofNullable(this.roleActor);
+    }
+    public Optional<BedrockMemoryStoreCreatedByRootUserActor> rootUserActor() {
+        return Optional.ofNullable(this.rootUserActor);
     }
 
     public static Builder builder() {
@@ -32,15 +42,25 @@ public final class BedrockMemoryStoreCreatedBy {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable BedrockMemoryStoreCreatedByIamUserActor iamUserActor;
         private @Nullable BedrockMemoryStoreCreatedByPersonActor personActor;
         private @Nullable BedrockMemoryStoreCreatedByRoleActor roleActor;
+        private @Nullable BedrockMemoryStoreCreatedByRootUserActor rootUserActor;
         public Builder() {}
         public Builder(BedrockMemoryStoreCreatedBy defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.iamUserActor = defaults.iamUserActor;
     	      this.personActor = defaults.personActor;
     	      this.roleActor = defaults.roleActor;
+    	      this.rootUserActor = defaults.rootUserActor;
         }
 
+        @CustomType.Setter
+        public Builder iamUserActor(@Nullable BedrockMemoryStoreCreatedByIamUserActor iamUserActor) {
+
+            this.iamUserActor = iamUserActor;
+            return this;
+        }
         @CustomType.Setter
         public Builder personActor(@Nullable BedrockMemoryStoreCreatedByPersonActor personActor) {
 
@@ -53,10 +73,18 @@ public final class BedrockMemoryStoreCreatedBy {
             this.roleActor = roleActor;
             return this;
         }
+        @CustomType.Setter
+        public Builder rootUserActor(@Nullable BedrockMemoryStoreCreatedByRootUserActor rootUserActor) {
+
+            this.rootUserActor = rootUserActor;
+            return this;
+        }
         public BedrockMemoryStoreCreatedBy build() {
             final var _resultValue = new BedrockMemoryStoreCreatedBy();
+            _resultValue.iamUserActor = iamUserActor;
             _resultValue.personActor = personActor;
             _resultValue.roleActor = roleActor;
+            _resultValue.rootUserActor = rootUserActor;
             return _resultValue;
         }
     }

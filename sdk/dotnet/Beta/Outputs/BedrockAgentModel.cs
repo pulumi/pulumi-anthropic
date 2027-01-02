@@ -14,10 +14,9 @@ namespace Pulumi.Anthropic.Beta.Outputs
     public sealed class BedrockAgentModel
     {
         /// <summary>
-        /// How hard Claude works on each inference call. Accepts a bare level string (`"high"`) or `{"type": "high"}`. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
-        /// Available values: "low", "medium", "high", "xhigh", "max".
+        /// How hard Claude works on each inference call. When omitted, the model's default level applies, if the model has one. An agent update that omits it and sends the stored model ID keeps the stored level, if the model still accepts that level.
         /// </summary>
-        public readonly string? Effort;
+        public readonly Outputs.BedrockAgentModelEffort? Effort;
         /// <summary>
         /// The inference profile ID of the model, such as `us.anthropic.claude-sonnet-5-5`.
         /// </summary>
@@ -34,7 +33,7 @@ namespace Pulumi.Anthropic.Beta.Outputs
 
         [OutputConstructor]
         private BedrockAgentModel(
-            string? effort,
+            Outputs.BedrockAgentModelEffort? effort,
 
             string id,
 

@@ -14,29 +14,14 @@ namespace Pulumi.Anthropic.Beta.Outputs
     public sealed class GetTelemetryDestinationDeliveryHealthResult
     {
         /// <summary>
-        /// A message that describes the most recent failed delivery to the destination, or `Null` if no delivery has failed yet.
+        /// The most recent results of the deliveries of spans to this destination.
         /// </summary>
-        public readonly string LastError;
-        /// <summary>
-        /// Time of the failure that `LastError` describes. Changes together with `LastError`. Null until a delivery first fails.
-        /// </summary>
-        public readonly string LastErrorAt;
-        /// <summary>
-        /// Time of the most recent successful delivery to the destination, or `Null` if no delivery has succeeded yet.
-        /// </summary>
-        public readonly string LastSuccessAt;
+        public readonly Outputs.GetTelemetryDestinationDeliveryHealthTracesResult Traces;
 
         [OutputConstructor]
-        private GetTelemetryDestinationDeliveryHealthResult(
-            string lastError,
-
-            string lastErrorAt,
-
-            string lastSuccessAt)
+        private GetTelemetryDestinationDeliveryHealthResult(Outputs.GetTelemetryDestinationDeliveryHealthTracesResult traces)
         {
-            LastError = lastError;
-            LastErrorAt = lastErrorAt;
-            LastSuccessAt = lastSuccessAt;
+            Traces = traces;
         }
     }
 }

@@ -5,18 +5,17 @@ package com.pulumi.anthropic;
 
 import com.pulumi.anthropic.ComplianceSettingsArgs;
 import com.pulumi.anthropic.Utilities;
-import com.pulumi.anthropic.inputs.ComplianceSettingsState;
+import com.pulumi.anthropic.outputs.ComplianceSettingsState;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
-import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
  * Whether the Compliance API is turned on for the organization.
  * 
- * Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = &#34;disabled&#34;` before you remove the resource.
+ * Destroying this resource removes it from the Terraform state but does not change it in the API. To turn the Compliance API off, apply `state = { disabled = {} }` before you remove the resource.
  * 
  * ## Example Usage
  * 
@@ -29,6 +28,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.anthropic.ComplianceSettings;
  * import com.pulumi.anthropic.ComplianceSettingsArgs;
+ * import com.pulumi.anthropic.inputs.ComplianceSettingsStateArgs;
+ * import com.pulumi.anthropic.inputs.ComplianceSettingsStateEnabledArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -43,7 +44,10 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var exampleComplianceSettings = new ComplianceSettings("exampleComplianceSettings", ComplianceSettingsArgs.builder()
- *             .state("enabled")
+ *             .state(ComplianceSettingsStateArgs.builder()
+ *                 .enabled(ComplianceSettingsStateEnabledArgs.builder()
+ *                     .build())
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -55,19 +59,17 @@ import javax.annotation.Nullable;
 @ResourceType(type="anthropic:index/complianceSettings:ComplianceSettings")
 public class ComplianceSettings extends com.pulumi.resources.CustomResource {
     /**
-     * Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+     * Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can&#39;t be recovered.
      * 
      */
-    @Export(name="state", refs={String.class}, tree="[0]")
-    private Output<String> state;
+    @Export(name="state", refs={ComplianceSettingsState.class}, tree="[0]")
+    private Output<ComplianceSettingsState> state;
 
     /**
-     * @return Desired state. Accepts the string shorthand &#34;enabled&#34; or &#34;disabled&#34; in place of the object form; the response always returns the canonical object form.
-     * Available values: &#34;enabled&#34;, &#34;disabled&#34;.
+     * @return Turns the Compliance API on or off. Turning it off stops activity recording, and missed events can&#39;t be recovered.
      * 
      */
-    public Output<String> state() {
+    public Output<ComplianceSettingsState> state() {
         return this.state;
     }
 
@@ -96,7 +98,7 @@ public class ComplianceSettings extends com.pulumi.resources.CustomResource {
         super("anthropic:index/complianceSettings:ComplianceSettings", name, makeArgs(args, options), makeResourceOptions(options, Codegen.empty()), false);
     }
 
-    private ComplianceSettings(java.lang.String name, Output<java.lang.String> id, @Nullable ComplianceSettingsState state, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    private ComplianceSettings(java.lang.String name, Output<java.lang.String> id, @Nullable com.pulumi.anthropic.inputs.ComplianceSettingsState state, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         super("anthropic:index/complianceSettings:ComplianceSettings", name, state, makeResourceOptions(options, id), false);
     }
 
@@ -123,7 +125,7 @@ public class ComplianceSettings extends com.pulumi.resources.CustomResource {
      * @param state
      * @param options Optional settings to control the behavior of the CustomResource.
      */
-    public static ComplianceSettings get(java.lang.String name, Output<java.lang.String> id, @Nullable ComplianceSettingsState state, @Nullable com.pulumi.resources.CustomResourceOptions options) {
+    public static ComplianceSettings get(java.lang.String name, Output<java.lang.String> id, @Nullable com.pulumi.anthropic.inputs.ComplianceSettingsState state, @Nullable com.pulumi.resources.CustomResourceOptions options) {
         return new ComplianceSettings(name, id, state, options);
     }
 }

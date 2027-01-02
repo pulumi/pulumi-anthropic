@@ -39,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ServiceAccount{}
 	case "anthropic:index/skill:Skill":
 		r = &Skill{}
+	case "anthropic:index/telemetryDestination:TelemetryDestination":
+		r = &TelemetryDestination{}
 	case "anthropic:index/workspace:Workspace":
 		r = &Workspace{}
 	case "anthropic:index/workspaceMember:WorkspaceMember":
@@ -119,6 +121,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"anthropic",
 		"index/skill",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"anthropic",
+		"index/telemetryDestination",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

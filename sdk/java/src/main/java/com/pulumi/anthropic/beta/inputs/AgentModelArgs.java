@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.AgentModelEffortArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -17,19 +18,17 @@ public final class AgentModelArgs extends com.pulumi.resources.ResourceArgs {
     public static final AgentModelArgs Empty = new AgentModelArgs();
 
     /**
-     * How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+     * How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
      * 
      */
     @Import(name="effort")
-    private @Nullable Output<String> effort;
+    private @Nullable Output<AgentModelEffortArgs> effort;
 
     /**
-     * @return How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-     * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+     * @return How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
      * 
      */
-    public Optional<Output<String>> effort() {
+    public Optional<Output<AgentModelEffortArgs>> effort() {
         return Optional.ofNullable(this.effort);
     }
 
@@ -65,6 +64,8 @@ public final class AgentModelArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+     * 
+     * Removing it from the configuration keeps the current value until the model `id` changes.
      * Available values: &#34;standard&#34;, &#34;fast&#34;.
      * 
      */
@@ -73,6 +74,8 @@ public final class AgentModelArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+     * 
+     * Removing it from the configuration keeps the current value until the model `id` changes.
      * Available values: &#34;standard&#34;, &#34;fast&#34;.
      * 
      */
@@ -108,25 +111,23 @@ public final class AgentModelArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param effort How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-         * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+         * @param effort How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
          * 
          * @return builder
          * 
          */
-        public Builder effort(@Nullable Output<String> effort) {
+        public Builder effort(@Nullable Output<AgentModelEffortArgs> effort) {
             $.effort = effort;
             return this;
         }
 
         /**
-         * @param effort How hard Claude works on each inference call. Accepts a bare level string (`&#34;high&#34;`) or `{&#34;type&#34;: &#34;high&#34;}`. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged.
-         * Available values: &#34;low&#34;, &#34;medium&#34;, &#34;high&#34;, &#34;xhigh&#34;, &#34;max&#34;.
+         * @param effort How hard Claude works on each inference call. On create, omitting it resolves the per-model default; on update, omitting it leaves the stored value unchanged, unless the model `id` changes.
          * 
          * @return builder
          * 
          */
-        public Builder effort(String effort) {
+        public Builder effort(AgentModelEffortArgs effort) {
             return effort(Output.of(effort));
         }
 
@@ -174,6 +175,8 @@ public final class AgentModelArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param speed Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+         * 
+         * Removing it from the configuration keeps the current value until the model `id` changes.
          * Available values: &#34;standard&#34;, &#34;fast&#34;.
          * 
          * @return builder
@@ -186,6 +189,8 @@ public final class AgentModelArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param speed Inference speed mode. `fast` provides significantly faster output token generation at premium pricing. Defaults to `standard`. Not all models support `fast`; invalid combinations are rejected at create time.
+         * 
+         * Removing it from the configuration keeps the current value until the model `id` changes.
          * Available values: &#34;standard&#34;, &#34;fast&#34;.
          * 
          * @return builder

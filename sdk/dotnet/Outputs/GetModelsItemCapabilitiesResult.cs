@@ -14,6 +14,10 @@ namespace Pulumi.Anthropic.Outputs
     public sealed class GetModelsItemCapabilitiesResult
     {
         /// <summary>
+        /// Whether the model accepts async tools: the `Wait20261101` tool, a `ToolResult` whose `Status` is `Running`, and later results for the same tool call. When `Supported` is false, a request that uses any of them gets a 400 from this model.
+        /// </summary>
+        public readonly Outputs.GetModelsItemCapabilitiesAsyncToolsResult AsyncTools;
+        /// <summary>
         /// Whether the model supports the Batch API.
         /// </summary>
         public readonly Outputs.GetModelsItemCapabilitiesBatchResult Batch;
@@ -56,6 +60,8 @@ namespace Pulumi.Anthropic.Outputs
 
         [OutputConstructor]
         private GetModelsItemCapabilitiesResult(
+            Outputs.GetModelsItemCapabilitiesAsyncToolsResult asyncTools,
+
             Outputs.GetModelsItemCapabilitiesBatchResult batch,
 
             Outputs.GetModelsItemCapabilitiesCitationsResult citations,
@@ -76,6 +82,7 @@ namespace Pulumi.Anthropic.Outputs
 
             Outputs.GetModelsItemCapabilitiesThinkingResult thinking)
         {
+            AsyncTools = asyncTools;
             Batch = batch;
             Citations = citations;
             CodeExecution = codeExecution;

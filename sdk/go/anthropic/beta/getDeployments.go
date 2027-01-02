@@ -33,7 +33,7 @@ type GetDeploymentsArgs struct {
 	CreatedAtLte *string `pulumi:"createdAtLte"`
 	// When true, includes archived deployments. Default: false (exclude archived).
 	IncludeArchived *bool `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `includeArchived` instead; the two cannot be combined.
 	// Available values: "active", "paused".
@@ -54,7 +54,7 @@ type GetDeploymentsResult struct {
 	IncludeArchived *bool `pulumi:"includeArchived"`
 	// The items returned by the data source
 	Items []GetDeploymentsItem `pulumi:"items"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems *int `pulumi:"maxItems"`
 	// Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `includeArchived` instead; the two cannot be combined.
 	// Available values: "active", "paused".
@@ -78,7 +78,7 @@ type GetDeploymentsOutputArgs struct {
 	CreatedAtLte pulumi.StringPtrInput `pulumi:"createdAtLte"`
 	// When true, includes archived deployments. Default: false (exclude archived).
 	IncludeArchived pulumi.BoolPtrInput `pulumi:"includeArchived"`
-	// Max items to fetch, default: 1000
+	// Maximum number of items to fetch. If unset or 0, all items are fetched.
 	MaxItems pulumi.IntPtrInput `pulumi:"maxItems"`
 	// Filter by status: `active` or `paused`. Omit for both. To include archived deployments, use `includeArchived` instead; the two cannot be combined.
 	// Available values: "active", "paused".
@@ -134,7 +134,7 @@ func (o GetDeploymentsResultOutput) Items() GetDeploymentsItemArrayOutput {
 	return o.ApplyT(func(v GetDeploymentsResult) []GetDeploymentsItem { return v.Items }).(GetDeploymentsItemArrayOutput)
 }
 
-// Max items to fetch, default: 1000
+// Maximum number of items to fetch. If unset or 0, all items are fetched.
 func (o GetDeploymentsResultOutput) MaxItems() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetDeploymentsResult) *int { return v.MaxItems }).(pulumi.IntPtrOutput)
 }

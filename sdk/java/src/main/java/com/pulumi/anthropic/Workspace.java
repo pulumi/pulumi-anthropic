@@ -131,6 +131,7 @@ public class Workspace extends com.pulumi.resources.CustomResource {
     }
     /**
      * Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: &#34;us&#34;`, `allowed_inference_geos: &#34;unrestricted&#34;`, and `default_inference_geo: &#34;global&#34;`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     @Export(name="dataResidency", refs={WorkspaceDataResidency.class}, tree="[0]")
@@ -138,6 +139,7 @@ public class Workspace extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Data residency configuration for the workspace. If omitted, defaults to `workspace_geo: &#34;us&#34;`, `allowed_inference_geos: &#34;unrestricted&#34;`, and `default_inference_geo: &#34;global&#34;`.
+     * Removing it from the configuration keeps the current value.
      * 
      */
     public Output<WorkspaceDataResidency> dataResidency() {
@@ -236,7 +238,7 @@ public class Workspace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later; only deleting the user profile clears it.
+     * ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later, and it can&#39;t be deleted until every Workspace that has it is archived.
      * 
      * To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
      * 
@@ -248,7 +250,7 @@ public class Workspace extends com.pulumi.resources.CustomResource {
     private Output<String> userProfileId;
 
     /**
-     * @return ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later; only deleting the user profile clears it.
+     * @return ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can&#39;t be replaced or removed later, and it can&#39;t be deleted until every Workspace that has it is archived.
      * 
      * To use a different value, create a new workspace, as another `anthropic.Workspace` resource, and move over to it. A value that is not known until apply, such as the `id` of a resource that the same plan creates, passes the plan. If it turns out to be different, the apply fails and the workspace stays as it is.
      * 

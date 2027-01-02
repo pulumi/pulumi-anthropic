@@ -15,10 +15,12 @@ namespace Pulumi.Anthropic.Beta.Outputs
     {
         /// <summary>
         /// Permits outbound access to MCP server endpoints configured on the agent, beyond those listed in the `AllowedHosts` array. Defaults to `False`.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         public readonly bool? AllowMcpServers;
         /// <summary>
         /// Permits outbound access to public package registries (PyPI, npm, etc.) beyond those listed in the `AllowedHosts` array. Defaults to `False` on creation. Must be `True` when `Packages` are specified.
+        /// Removing it from the configuration keeps the current value.
         /// </summary>
         public readonly bool? AllowPackageManagers;
         /// <summary>

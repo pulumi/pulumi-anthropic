@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.outputs;
 
+import com.pulumi.anthropic.beta.outputs.GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy;
 import com.pulumi.anthropic.beta.outputs.GetAgentToolAgentToolset20260401ConfigWebFetchUrlSources;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -20,10 +21,9 @@ public final class GetAgentToolAgentToolset20260401ConfigWebFetch {
     private Integer maxContentTokens;
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    private String permissionPolicy;
+    private GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy permissionPolicy;
     /**
      * @return Which sources contribute URLs the tool may fetch, always in the object form. Null when not set, which allows every source.
      * 
@@ -45,10 +45,9 @@ public final class GetAgentToolAgentToolset20260401ConfigWebFetch {
     }
     /**
      * @return Permission policy for tool execution.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public String permissionPolicy() {
+    public GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy permissionPolicy() {
         return this.permissionPolicy;
     }
     /**
@@ -72,7 +71,7 @@ public final class GetAgentToolAgentToolset20260401ConfigWebFetch {
         private List<String> blockedDomains;
         private Boolean enabled;
         private Integer maxContentTokens;
-        private String permissionPolicy;
+        private GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy permissionPolicy;
         private GetAgentToolAgentToolset20260401ConfigWebFetchUrlSources urlSources;
         public Builder() {}
         public Builder(GetAgentToolAgentToolset20260401ConfigWebFetch defaults) {
@@ -124,7 +123,7 @@ public final class GetAgentToolAgentToolset20260401ConfigWebFetch {
             return this;
         }
         @CustomType.Setter
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(GetAgentToolAgentToolset20260401ConfigWebFetchPermissionPolicy permissionPolicy) {
             if (permissionPolicy == null) {
               throw new MissingRequiredPropertyException("GetAgentToolAgentToolset20260401ConfigWebFetch", "permissionPolicy");
             }

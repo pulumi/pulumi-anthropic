@@ -3,6 +3,7 @@
 
 package com.pulumi.anthropic.beta.inputs;
 
+import com.pulumi.anthropic.beta.inputs.BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs;
 import com.pulumi.anthropic.beta.inputs.BedrockAgentToolAgentToolset20260401ConfigWebSearchUserLocationArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -65,18 +66,16 @@ public final class BedrockAgentToolAgentToolset20260401ConfigWebSearchArgs exten
 
     /**
      * Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
     @Import(name="permissionPolicy")
-    private @Nullable Output<String> permissionPolicy;
+    private @Nullable Output<BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs> permissionPolicy;
 
     /**
      * @return Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-     * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
      * 
      */
-    public Optional<Output<String>> permissionPolicy() {
+    public Optional<Output<BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs>> permissionPolicy() {
         return Optional.ofNullable(this.permissionPolicy);
     }
 
@@ -208,24 +207,22 @@ public final class BedrockAgentToolAgentToolset20260401ConfigWebSearchArgs exten
 
         /**
          * @param permissionPolicy Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(@Nullable Output<String> permissionPolicy) {
+        public Builder permissionPolicy(@Nullable Output<BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs> permissionPolicy) {
             $.permissionPolicy = permissionPolicy;
             return this;
         }
 
         /**
          * @param permissionPolicy Permission policy for this tool. Controls whether tool calls are auto-approved or require confirmation.
-         * Available values: &#34;always*allow&#34;, &#34;always*ask&#34;, &#34;auto&#34;.
          * 
          * @return builder
          * 
          */
-        public Builder permissionPolicy(String permissionPolicy) {
+        public Builder permissionPolicy(BedrockAgentToolAgentToolset20260401ConfigWebSearchPermissionPolicyArgs permissionPolicy) {
             return permissionPolicy(Output.of(permissionPolicy));
         }
 
